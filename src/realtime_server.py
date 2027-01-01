@@ -117,7 +117,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
     console_path = console_path or DEFAULT_CONSOLE
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "012920-Realtime/V1.0.2"
+        server_version = "012920-Realtime/V2.0.0"
         protocol_version = "HTTP/1.1"
 
         def log_message(self, fmt, *args):

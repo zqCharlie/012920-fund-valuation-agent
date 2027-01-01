@@ -1,0 +1,180 @@
+{
+  "retrieved_at": "2026-12-31T19:40:55+08:00",
+  "funds": {
+    "001513": {
+      "name": "易方达信息产业混合A",
+      "managers": [
+        {
+          "name": "郑希",
+          "workTime": "14年又97天",
+          "fundSize": "311.44亿(12只基金)"
+        }
+      ],
+      "nav_n": 2483,
+      "nav_from": "2016-09-27",
+      "nav_to": "2026-12-30"
+    },
+    "506002": {
+      "name": "易方达科创板两年定开混合",
+      "managers": [
+        {
+          "name": "郑希",
+          "workTime": "14年又97天",
+          "fundSize": "311.44亿(12只基金)"
+        }
+      ],
+      "nav_n": 1469,
+      "nav_from": "2020-07-28",
+      "nav_to": "2026-12-30"
+    },
+    "010013": {
+      "name": "易方达信息行业精选股票A",
+      "managers": [
+        {
+          "name": "郑希",
+          "workTime": "14年又97天",
+          "fundSize": "311.44亿(12只基金)"
+        }
+      ],
+      "nav_n": 1528,
+      "nav_from": "2020-08-24",
+      "nav_to": "2026-12-30"
+    }
+  },
+  "hk": {
+    "master": {
+      "product_id": "61",
+      "classes": [
+        {
+          "id": 598,
+          "name": "A類（累積）港元股份",
+          "currency": "HKD",
+          "n": 104,
+          "first": "2026-08-03",
+          "last": "2026-12-30"
+        },
+        {
+          "id": 599,
+          "name": "A類（累積）美元股份",
+          "currency": "USD",
+          "n": 104,
+          "first": "2026-08-03",
+          "last": "2026-12-30"
+        }
+      ],
+      "documents": [
+        {
+          "title": "易方達（香港）全球動力成長基金-月報",
+          "files": [
+            [
+              "2026-11-30",
+              "/uploadfiles/files/2026_12_18/35ddliXVuSY.pdf"
+            ]
+          ],
+          "saved": "knowledge/hk_docs/hk_61_monthly_2026-11-30.pdf"
+        },
+        {
+          "title": "易方達（香港）全球動力成長基金-基金說明書",
+          "files": [
+            [
+              "2026-09-28",
+              "/uploadfiles/files/2026_09_28/6i0ToVJPXqA.pdf"
+            ],
+            [
+              "2026-08-17",
+              "/uploadfiles/files/2026_08_17/t4QhL70EECA.pdf"
+            ]
+          ]
+        },
+        {
+          "title": "易方達（香港）全球動力成長基金-產品資料概要",
+          "files": [
+            [
+              "2026-09-28",
+              "/uploadfiles/files/2026_09_28/zIyMyDdzn1I.pdf"
+            ],
+            [
+              "2026-08-17",
+              "/uploadfiles/files/2026_08_17/Dh91_OXExhw.pdf"
+            ]
+          ]
+        }
+      ],
+      "url_info": "https://www.efunds.com.hk/tc/products/61/info/"
+    },
+    "feeder": {
+      "product_id": "65",
+      "classes": [
+        {
+          "id": 607,
+          "name": "A類（累積）港元",
+          "currency": "HKD",
+          "n": 20,
+          "first": "2026-11-27",
+          "last": "2026-12-29"
+        },
+        {
+          "id": 608,
+          "name": "A類（累積）人民幣",
+          "currency": "RMB",
+          "n": 20,
+          "first": "2026-11-27",
+          "last": "2026-12-29"
+        },
+        {
+          "id": 609,
+          "name": "A類（累積）美元",
+          "currency": "USD",
+          "n": 20,
+          "first": "2026-11-27",
+          "last": "2026-12-29"
+        },
+        {
+          "id": 610,
+          "name": "I類（累積）港元",
+          "currency": "HKD",
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": 611,
+          "name": "I類（累積）人民幣",
+          "currency": "RMB",
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        {
+          "id": 612,
+          "name": "I類（累積）美元",
+          "currency": "USD",
+          "n": 0,
+          "first": null,
+          "last": null
+        }
+      ],
+      "documents": [
+        {
+          "title": "易方達（香港）全球動力成長聯接基金-基金說明書",
+          "files": [
+            [
+              "2026-11-24",
+              "/uploadfiles/files/2026_11_24/LTZd1ay1_bo.pdf"
+            ]
+          ]
+        },
+        {
+          "title": "易方達（香港）全球動力成長聯接基金-產品資料概要",
+          "files": [
+            [
+              "2026-11-24",
+              "/uploadfiles/files/2026_11_24/-WoORnK347k.pdf"
+            ]
+          ]
+        }
+      ],
+      "url_info": "https://www.efunds.com.hk/tc/products/65/info/"
+    }
+  }
+}

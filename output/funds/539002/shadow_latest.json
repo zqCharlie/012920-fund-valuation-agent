@@ -1,0 +1,847 @@
+{
+  "schema_version": 1,
+  "code": "539002",
+  "name": "建信新兴市场混合(QDII)A",
+  "generated_at": "2027-01-01T20:23:11+08:00",
+  "profile": {
+    "schema_version": 1,
+    "code": "539002",
+    "name": "建信新兴市场优选混合型证券投资基金",
+    "short_name": "建信新兴市场混合(QDII)A",
+    "fund_type": "混合型 QDII",
+    "inception_date": "2011-06-21",
+    "manager_company": "建信基金",
+    "custodian": "工商银行",
+    "share_classes": [
+      {
+        "class": "A",
+        "code": "539002",
+        "currency": "CNY",
+        "is_primary": true
+      }
+    ],
+    "nav_policy": {
+      "official_nav_lag": "T+1",
+      "timezone": "Asia/Shanghai",
+      "expected_disclosure_window": [
+        "19:30",
+        "22:30"
+      ],
+      "valuation_calendar": "fund_official_nav"
+    },
+    "fees": {
+      "management_annual": 0.012,
+      "custody_annual": 0.002,
+      "fee_annual": 0.014,
+      "source": "天天基金档案/基金合同"
+    },
+    "benchmark": {
+      "formula": "MSCI新兴市场指数(MSCI Emerging Markets Index)收益率*90%+中债-综合全价(总值)指数收益率*5%+人民币活期存款基准利率*5%",
+      "source": "天天基金档案"
+    },
+    "markets": [
+      "US",
+      "KR",
+      "TW",
+      "HK",
+      "CN"
+    ],
+    "factors": {
+      "core": [
+        "SOX",
+        "NDX",
+        "HSTECH",
+        "HSI",
+        "CSI800",
+        "ChiNext"
+      ],
+      "proxies": {
+        "SMH": "IDX:SOX",
+        "CN": "IDX:399006",
+        "HSI": "IDX:HSI"
+      }
+    },
+    "model_profile": {
+      "tier": "L2-shadow",
+      "champion": "G4",
+      "window": 20,
+      "lag": 2,
+      "fee_annual": 0.014,
+      "lockbox_start": null,
+      "g5_alpha": 5.0,
+      "base_col": "r_port",
+      "factors": [
+        "r_smh",
+        "r_eem"
+      ],
+      "W": 20,
+      "LAG": 2
+    },
+    "data_sources": {
+      "nav": "eastmoney_pingzhongdata",
+      "holdings": "eastmoney_f10_top10",
+      "quote_priority": [
+        "sina",
+        "tencent",
+        "robinhood",
+        "cnbc"
+      ]
+    },
+    "ui": {
+      "accent": "#7A5A2E",
+      "order": 2,
+      "sections": [
+        "overview",
+        "today",
+        "backtest",
+        "fund",
+        "rules"
+      ]
+    },
+    "lifecycle": {
+      "status": "shadow",
+      "onboarded_at": "2027-01-01",
+      "tier": "L2-shadow",
+      "lockbox": "none",
+      "note": "影子期：使用公共因子/代理价格做基线，待核验合同基准与完整持仓"
+    }
+  },
+  "latest": {
+    "date": "2026-12-30",
+    "nav": 1.727,
+    "ret_pct": -1.2014,
+    "pred_g4_pct": -0.8124,
+    "pred_port_pct": -0.682,
+    "bench_ret_pct": -0.6782,
+    "top10_weight_sum": 0.64,
+    "base_col": "r_port",
+    "factors": [
+      "r_smh",
+      "r_eem"
+    ],
+    "W": 20,
+    "LAG": 2,
+    "tier": "L2-shadow",
+    "shadow": true,
+    "disclaimer": "影子模型：常规仓位/行业代理估算，非官方净值；proxy 收益来自公共行情缓存；不使用 012920 参数与 lockbox。",
+    "coef": {
+      "coef_alpha": 0.002566,
+      "coef_beta": 0.921839,
+      "coef_r_smh": 0.260268,
+      "coef_r_eem": 0.056947
+    }
+  },
+  "metrics": {
+    "all": {
+      "n": 632,
+      "start": "2024-04-08",
+      "end": "2026-12-30",
+      "mae": 0.8884,
+      "rmse": 1.3174,
+      "dir_acc": 0.8244,
+      "corr": 0.868,
+      "base_mae": 0.8143,
+      "base_dir_acc": 0.8481
+    },
+    "last60": {
+      "n": 60,
+      "start": "2026-09-28",
+      "end": "2026-12-30",
+      "mae": 1.197,
+      "rmse": 1.6662,
+      "dir_acc": 0.9,
+      "corr": 0.9216,
+      "base_mae": 1.1042,
+      "base_dir_acc": 0.9333
+    },
+    "last20": {
+      "n": 20,
+      "start": "2026-12-02",
+      "end": "2026-12-30",
+      "mae": 0.93,
+      "rmse": 1.17,
+      "dir_acc": 0.9,
+      "corr": 0.9236,
+      "base_mae": 0.7988,
+      "base_dir_acc": 0.95
+    }
+  },
+  "holdings": {
+    "report_date": "2026-09-30",
+    "rows": [
+      {
+        "code": "TSM",
+        "name": "台积电",
+        "weight": 9.77,
+        "market": "US",
+        "proxy_key": "US:TSM"
+      },
+      {
+        "code": "NVDA",
+        "name": "英伟达",
+        "weight": 9.45,
+        "market": "US",
+        "proxy_key": "US:NVDA"
+      },
+      {
+        "code": "000660",
+        "name": "SK海力士",
+        "weight": 8.92,
+        "market": "KR",
+        "proxy_key": "US:EWY"
+      },
+      {
+        "code": "005930",
+        "name": "三星电子",
+        "weight": 8.49,
+        "market": "KR",
+        "proxy_key": "US:EWY"
+      },
+      {
+        "code": "SNDK",
+        "name": "闪迪",
+        "weight": 7.67,
+        "market": "US",
+        "proxy_key": "US:SNDK"
+      },
+      {
+        "code": "LITE",
+        "name": "Lumentum Holdings Inc",
+        "weight": 4.44,
+        "market": "US",
+        "proxy_key": "US:LITE"
+      },
+      {
+        "code": "MU",
+        "name": "美光科技",
+        "weight": 4.21,
+        "market": "US",
+        "proxy_key": "US:MU"
+      },
+      {
+        "code": "WDC",
+        "name": "西部数据",
+        "weight": 4.11,
+        "market": "US",
+        "proxy_key": "US:WDC"
+      },
+      {
+        "code": "ASML",
+        "name": "阿斯麦",
+        "weight": 3.57,
+        "market": "US",
+        "proxy_key": "US:ASML"
+      },
+      {
+        "code": "ASX",
+        "name": "日月光半导体",
+        "weight": 3.37,
+        "market": "US",
+        "proxy_key": "US:EWT"
+      }
+    ],
+    "sum_weight": 64.0
+  },
+  "nav_series": [
+    {
+      "date": "2026-06-30",
+      "nav": 2.847,
+      "pct_chg": 2.7798
+    },
+    {
+      "date": "2026-07-02",
+      "nav": 2.503,
+      "pct_chg": -12.0829
+    },
+    {
+      "date": "2026-07-06",
+      "nav": 2.569,
+      "pct_chg": 2.6368
+    },
+    {
+      "date": "2026-07-07",
+      "nav": 2.448,
+      "pct_chg": -4.71
+    },
+    {
+      "date": "2026-07-08",
+      "nav": 2.466,
+      "pct_chg": 0.7353
+    },
+    {
+      "date": "2026-07-09",
+      "nav": 2.544,
+      "pct_chg": 3.163
+    },
+    {
+      "date": "2026-07-10",
+      "nav": 2.563,
+      "pct_chg": 0.7469
+    },
+    {
+      "date": "2026-07-13",
+      "nav": 2.41,
+      "pct_chg": -5.9696
+    },
+    {
+      "date": "2026-07-14",
+      "nav": 2.474,
+      "pct_chg": 2.6556
+    },
+    {
+      "date": "2026-07-15",
+      "nav": 2.45,
+      "pct_chg": -0.9701
+    },
+    {
+      "date": "2026-07-16",
+      "nav": 2.307,
+      "pct_chg": -5.8367
+    },
+    {
+      "date": "2026-07-17",
+      "nav": 2.266,
+      "pct_chg": -1.7772
+    },
+    {
+      "date": "2026-07-20",
+      "nav": 2.262,
+      "pct_chg": -0.1765
+    },
+    {
+      "date": "2026-07-21",
+      "nav": 2.417,
+      "pct_chg": 6.8523
+    },
+    {
+      "date": "2026-07-22",
+      "nav": 2.427,
+      "pct_chg": 0.4137
+    },
+    {
+      "date": "2026-07-23",
+      "nav": 2.448,
+      "pct_chg": 0.8653
+    },
+    {
+      "date": "2026-07-24",
+      "nav": 2.312,
+      "pct_chg": -5.5556
+    },
+    {
+      "date": "2026-07-27",
+      "nav": 2.253,
+      "pct_chg": -2.5519
+    },
+    {
+      "date": "2026-07-28",
+      "nav": 2.088,
+      "pct_chg": -7.3236
+    },
+    {
+      "date": "2026-07-29",
+      "nav": 1.967,
+      "pct_chg": -5.795
+    },
+    {
+      "date": "2026-07-30",
+      "nav": 2.122,
+      "pct_chg": 7.88
+    },
+    {
+      "date": "2026-07-31",
+      "nav": 2.238,
+      "pct_chg": 5.4665
+    },
+    {
+      "date": "2026-08-03",
+      "nav": 2.231,
+      "pct_chg": -0.3128
+    },
+    {
+      "date": "2026-08-04",
+      "nav": 2.327,
+      "pct_chg": 4.303
+    },
+    {
+      "date": "2026-08-05",
+      "nav": 2.323,
+      "pct_chg": -0.1719
+    },
+    {
+      "date": "2026-08-06",
+      "nav": 2.275,
+      "pct_chg": -2.0663
+    },
+    {
+      "date": "2026-08-07",
+      "nav": 2.287,
+      "pct_chg": 0.5275
+    },
+    {
+      "date": "2026-08-10",
+      "nav": 2.256,
+      "pct_chg": -1.3555
+    },
+    {
+      "date": "2026-08-11",
+      "nav": 2.282,
+      "pct_chg": 1.1525
+    },
+    {
+      "date": "2026-08-12",
+      "nav": 2.36,
+      "pct_chg": 3.4181
+    },
+    {
+      "date": "2026-08-13",
+      "nav": 2.417,
+      "pct_chg": 2.4153
+    },
+    {
+      "date": "2026-08-14",
+      "nav": 2.461,
+      "pct_chg": 1.8204
+    },
+    {
+      "date": "2026-08-17",
+      "nav": 2.515,
+      "pct_chg": 2.1942
+    },
+    {
+      "date": "2026-08-18",
+      "nav": 2.403,
+      "pct_chg": -4.4533
+    },
+    {
+      "date": "2026-08-19",
+      "nav": 2.329,
+      "pct_chg": -3.0795
+    },
+    {
+      "date": "2026-08-20",
+      "nav": 2.384,
+      "pct_chg": 2.3615
+    },
+    {
+      "date": "2026-08-21",
+      "nav": 2.391,
+      "pct_chg": 0.2936
+    },
+    {
+      "date": "2026-08-24",
+      "nav": 2.305,
+      "pct_chg": -3.5968
+    },
+    {
+      "date": "2026-08-25",
+      "nav": 2.335,
+      "pct_chg": 1.3015
+    },
+    {
+      "date": "2026-08-26",
+      "nav": 2.353,
+      "pct_chg": 0.7709
+    },
+    {
+      "date": "2026-08-27",
+      "nav": 2.393,
+      "pct_chg": 1.7
+    },
+    {
+      "date": "2026-08-28",
+      "nav": 2.335,
+      "pct_chg": -2.4237
+    },
+    {
+      "date": "2026-08-31",
+      "nav": 2.358,
+      "pct_chg": 0.985
+    },
+    {
+      "date": "2026-09-01",
+      "nav": 2.332,
+      "pct_chg": -1.1026
+    },
+    {
+      "date": "2026-09-02",
+      "nav": 2.33,
+      "pct_chg": -0.0858
+    },
+    {
+      "date": "2026-09-03",
+      "nav": 2.33,
+      "pct_chg": 0.0
+    },
+    {
+      "date": "2026-09-04",
+      "nav": 2.418,
+      "pct_chg": 3.7768
+    },
+    {
+      "date": "2026-09-08",
+      "nav": 2.47,
+      "pct_chg": 2.1505
+    },
+    {
+      "date": "2026-09-09",
+      "nav": 2.486,
+      "pct_chg": 0.6478
+    },
+    {
+      "date": "2026-09-10",
+      "nav": 2.43,
+      "pct_chg": -2.2526
+    },
+    {
+      "date": "2026-09-11",
+      "nav": 2.416,
+      "pct_chg": -0.5761
+    },
+    {
+      "date": "2026-09-14",
+      "nav": 2.295,
+      "pct_chg": -5.0083
+    },
+    {
+      "date": "2026-09-15",
+      "nav": 2.28,
+      "pct_chg": -0.6536
+    },
+    {
+      "date": "2026-09-16",
+      "nav": 2.308,
+      "pct_chg": 1.2281
+    },
+    {
+      "date": "2026-09-17",
+      "nav": 2.345,
+      "pct_chg": 1.6031
+    },
+    {
+      "date": "2026-09-18",
+      "nav": 2.428,
+      "pct_chg": 3.5394
+    },
+    {
+      "date": "2026-09-21",
+      "nav": 2.487,
+      "pct_chg": 2.43
+    },
+    {
+      "date": "2026-09-22",
+      "nav": 2.538,
+      "pct_chg": 2.0507
+    },
+    {
+      "date": "2026-09-23",
+      "nav": 2.518,
+      "pct_chg": -0.788
+    },
+    {
+      "date": "2026-09-24",
+      "nav": 2.505,
+      "pct_chg": -0.5163
+    },
+    {
+      "date": "2026-09-28",
+      "nav": 2.477,
+      "pct_chg": -1.1178
+    },
+    {
+      "date": "2026-09-29",
+      "nav": 2.503,
+      "pct_chg": 1.0497
+    },
+    {
+      "date": "2026-09-30",
+      "nav": 2.498,
+      "pct_chg": -0.1998
+    },
+    {
+      "date": "2026-10-08",
+      "nav": 2.468,
+      "pct_chg": -1.201
+    },
+    {
+      "date": "2026-10-09",
+      "nav": 2.464,
+      "pct_chg": -0.1621
+    },
+    {
+      "date": "2026-10-12",
+      "nav": 2.39,
+      "pct_chg": -3.0032
+    },
+    {
+      "date": "2026-10-13",
+      "nav": 2.331,
+      "pct_chg": -2.4686
+    },
+    {
+      "date": "2026-10-14",
+      "nav": 2.249,
+      "pct_chg": -3.5178
+    },
+    {
+      "date": "2026-10-15",
+      "nav": 2.178,
+      "pct_chg": -3.157
+    },
+    {
+      "date": "2026-10-16",
+      "nav": 2.12,
+      "pct_chg": -2.663
+    },
+    {
+      "date": "2026-10-20",
+      "nav": 2.142,
+      "pct_chg": 1.0377
+    },
+    {
+      "date": "2026-10-21",
+      "nav": 2.198,
+      "pct_chg": 2.6144
+    },
+    {
+      "date": "2026-10-22",
+      "nav": 2.066,
+      "pct_chg": -6.0055
+    },
+    {
+      "date": "2026-10-23",
+      "nav": 2.077,
+      "pct_chg": 0.5324
+    },
+    {
+      "date": "2026-10-26",
+      "nav": 2.111,
+      "pct_chg": 1.637
+    },
+    {
+      "date": "2026-10-27",
+      "nav": 2.179,
+      "pct_chg": 3.2212
+    },
+    {
+      "date": "2026-10-28",
+      "nav": 2.264,
+      "pct_chg": 3.9009
+    },
+    {
+      "date": "2026-10-29",
+      "nav": 2.232,
+      "pct_chg": -1.4134
+    },
+    {
+      "date": "2026-10-30",
+      "nav": 2.09,
+      "pct_chg": -6.362
+    },
+    {
+      "date": "2026-11-02",
+      "nav": 2.032,
+      "pct_chg": -2.7751
+    },
+    {
+      "date": "2026-11-03",
+      "nav": 2.045,
+      "pct_chg": 0.6398
+    },
+    {
+      "date": "2026-11-04",
+      "nav": 1.978,
+      "pct_chg": -3.2763
+    },
+    {
+      "date": "2026-11-05",
+      "nav": 1.723,
+      "pct_chg": -12.8918
+    },
+    {
+      "date": "2026-11-06",
+      "nav": 1.746,
+      "pct_chg": 1.3349
+    },
+    {
+      "date": "2026-11-09",
+      "nav": 1.83,
+      "pct_chg": 4.811
+    },
+    {
+      "date": "2026-11-10",
+      "nav": 1.839,
+      "pct_chg": 0.4918
+    },
+    {
+      "date": "2026-11-11",
+      "nav": 1.955,
+      "pct_chg": 6.3078
+    },
+    {
+      "date": "2026-11-12",
+      "nav": 1.923,
+      "pct_chg": -1.6368
+    },
+    {
+      "date": "2026-11-13",
+      "nav": 1.869,
+      "pct_chg": -2.8081
+    },
+    {
+      "date": "2026-11-16",
+      "nav": 1.751,
+      "pct_chg": -6.3135
+    },
+    {
+      "date": "2026-11-17",
+      "nav": 1.728,
+      "pct_chg": -1.3135
+    },
+    {
+      "date": "2026-11-18",
+      "nav": 1.746,
+      "pct_chg": 1.0417
+    },
+    {
+      "date": "2026-11-19",
+      "nav": 1.716,
+      "pct_chg": -1.7182
+    },
+    {
+      "date": "2026-11-20",
+      "nav": 1.54,
+      "pct_chg": -10.2564
+    },
+    {
+      "date": "2026-11-23",
+      "nav": 1.689,
+      "pct_chg": 9.6753
+    },
+    {
+      "date": "2026-11-24",
+      "nav": 1.624,
+      "pct_chg": -3.8484
+    },
+    {
+      "date": "2026-11-25",
+      "nav": 1.55,
+      "pct_chg": -4.5567
+    },
+    {
+      "date": "2026-11-27",
+      "nav": 1.656,
+      "pct_chg": 6.8387
+    },
+    {
+      "date": "2026-11-30",
+      "nav": 1.755,
+      "pct_chg": 5.9783
+    },
+    {
+      "date": "2026-12-01",
+      "nav": 1.82,
+      "pct_chg": 3.7037
+    },
+    {
+      "date": "2026-12-02",
+      "nav": 1.799,
+      "pct_chg": -1.1538
+    },
+    {
+      "date": "2026-12-03",
+      "nav": 1.875,
+      "pct_chg": 4.2246
+    },
+    {
+      "date": "2026-12-04",
+      "nav": 1.782,
+      "pct_chg": -4.96
+    },
+    {
+      "date": "2026-12-07",
+      "nav": 1.706,
+      "pct_chg": -4.2649
+    },
+    {
+      "date": "2026-12-08",
+      "nav": 1.705,
+      "pct_chg": -0.0586
+    },
+    {
+      "date": "2026-12-09",
+      "nav": 1.739,
+      "pct_chg": 1.9941
+    },
+    {
+      "date": "2026-12-10",
+      "nav": 1.683,
+      "pct_chg": -3.2202
+    },
+    {
+      "date": "2026-12-11",
+      "nav": 1.691,
+      "pct_chg": 0.4753
+    },
+    {
+      "date": "2026-12-14",
+      "nav": 1.672,
+      "pct_chg": -1.1236
+    },
+    {
+      "date": "2026-12-15",
+      "nav": 1.644,
+      "pct_chg": -1.6746
+    },
+    {
+      "date": "2026-12-16",
+      "nav": 1.728,
+      "pct_chg": 5.1095
+    },
+    {
+      "date": "2026-12-17",
+      "nav": 1.849,
+      "pct_chg": 7.0023
+    },
+    {
+      "date": "2026-12-18",
+      "nav": 1.828,
+      "pct_chg": -1.1357
+    },
+    {
+      "date": "2026-12-21",
+      "nav": 1.839,
+      "pct_chg": 0.6018
+    },
+    {
+      "date": "2026-12-22",
+      "nav": 1.753,
+      "pct_chg": -4.6765
+    },
+    {
+      "date": "2026-12-23",
+      "nav": 1.775,
+      "pct_chg": 1.255
+    },
+    {
+      "date": "2026-12-24",
+      "nav": 1.774,
+      "pct_chg": -0.0563
+    },
+    {
+      "date": "2026-12-28",
+      "nav": 1.761,
+      "pct_chg": -0.7328
+    },
+    {
+      "date": "2026-12-29",
+      "nav": 1.748,
+      "pct_chg": -0.7382
+    },
+    {
+      "date": "2026-12-30",
+      "nav": 1.727,
+      "pct_chg": -1.2014
+    }
+  ]
+}

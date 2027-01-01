@@ -1,0 +1,82 @@
+{
+  "code": "539002",
+  "name": "建信新兴市场混合(QDII)A",
+  "generated_at": "2027-01-01T20:23:11+08:00",
+  "model_profile": {
+    "tier": "L2-shadow",
+    "champion": "G4",
+    "window": 20,
+    "lag": 2,
+    "fee_annual": 0.014,
+    "lockbox_start": null,
+    "g5_alpha": 5.0,
+    "base_col": "r_port",
+    "factors": [
+      "r_smh",
+      "r_eem"
+    ],
+    "W": 20,
+    "LAG": 2
+  },
+  "metrics": {
+    "all": {
+      "n": 632,
+      "start": "2024-04-08",
+      "end": "2026-12-30",
+      "mae": 0.8884,
+      "rmse": 1.3174,
+      "dir_acc": 0.8244,
+      "corr": 0.868,
+      "base_mae": 0.8143,
+      "base_dir_acc": 0.8481
+    },
+    "last60": {
+      "n": 60,
+      "start": "2026-09-28",
+      "end": "2026-12-30",
+      "mae": 1.197,
+      "rmse": 1.6662,
+      "dir_acc": 0.9,
+      "corr": 0.9216,
+      "base_mae": 1.1042,
+      "base_dir_acc": 0.9333
+    },
+    "last20": {
+      "n": 20,
+      "start": "2026-12-02",
+      "end": "2026-12-30",
+      "mae": 0.93,
+      "rmse": 1.17,
+      "dir_acc": 0.9,
+      "corr": 0.9236,
+      "base_mae": 0.7988,
+      "base_dir_acc": 0.95
+    }
+  },
+  "latest": {
+    "date": "2026-12-30",
+    "nav": 1.727,
+    "ret_pct": -1.2014,
+    "pred_g4_pct": -0.8124,
+    "pred_port_pct": -0.682,
+    "bench_ret_pct": -0.6782,
+    "top10_weight_sum": 0.64,
+    "base_col": "r_port",
+    "factors": [
+      "r_smh",
+      "r_eem"
+    ],
+    "W": 20,
+    "LAG": 2,
+    "tier": "L2-shadow",
+    "shadow": true,
+    "disclaimer": "影子模型：常规仓位/行业代理估算，非官方净值；proxy 收益来自公共行情缓存；不使用 012920 参数与 lockbox。",
+    "coef": {
+      "coef_alpha": 0.002566,
+      "coef_beta": 0.921839,
+      "coef_r_smh": 0.260268,
+      "coef_r_eem": 0.056947
+    }
+  },
+  "note": "新基金影子基线：公开净值/季报 + 公共因子代理；非官方估值，不构成投资建议。"
+}

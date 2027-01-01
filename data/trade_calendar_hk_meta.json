@@ -1,0 +1,39 @@
+{
+  "market": "HK",
+  "exchange": "The Stock Exchange of Hong Kong Limited (SEHK)",
+  "coverage": [
+    "2025-01-01",
+    "2027-12-31"
+  ],
+  "timezone": "Asia/Hong_Kong",
+  "fields": {
+    "is_trading": "1=交易日（含半日市），0=周末或公众假期休市",
+    "is_half_day": "1=半日市，12:00收盘（12:00-12:10收市竞价）",
+    "session_close": "正常交易日16:00；半日市12:00"
+  },
+  "sources": [
+    {
+      "year": 2025,
+      "ref": "CT/075/24",
+      "date": "2024-06-04",
+      "title": "2025年香港证券市场假期",
+      "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2024/cc_SEHK_CT_075_2024.pdf"
+    },
+    {
+      "year": 2026,
+      "ref": "CT/075/25",
+      "date": "2025-06-02",
+      "title": "2026年香港证券市场假期",
+      "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/cc_SEHK_CT_075_2025.pdf"
+    },
+    {
+      "year": 2027,
+      "ref": "CT/077/26",
+      "date": "2026-01-06",
+      "title": "2027年香港证券市场假期",
+      "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/cc_SEHK_CT_077_2026.pdf"
+    }
+  ],
+  "notes": "2026年休市14天+半日市3天；2027年休市13天+半日市3天；周末自动休市。 2025年按 HKEX 2025 假期通告补充（休市16天+半日市3天），用于长假回放。",
+  "generated_at": "2027-01-01"
+}

@@ -1,0 +1,856 @@
+report_date,seq,code,code_norm,market,name_en,name_cn,shares,value,pct_nav,country,exchange,pub_date,source,parser_version,source_page,page_confirmed,parse_confidence,industry,notes
+2022-06-30,1,601012,601012,A,"Longi Green Energy Technolog y Co., Ltd.",隆基绿能 科技股份 有限公司,402016.0,26786326.08,6.66,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,2,600522,600522,A,"Jiangsu Zhongtian Technolog y Co.,Ltd.",江苏中天 科技股份 有限公司,957100.0,22109010.0,5.5,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,3,700,00700,HK,Tencent Holdings Ltd,腾讯控股 有限公司,68100.0,20639702.78,5.13,中国香港,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,4,3690,03690,HK,Meituan,美团,104900.0,17421571.5,4.33,中国香港,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,5,600519,600519,A,"Kweicho w Moutai Co.,Ltd.",贵州茅台 酒股份有 限公司,6100.0,12474500.0,3.1,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,6,002049,002049,A,Unigroup Guoxin Microelec tronics,紫光国芯 微电子股 份有限公 司,64400.0,12217968.0,3.04,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,7,688066,688066,A,"Piesat Informati on Technolog y Co., Ltd.",航天宏图 信息技术 股份有限 公司,149976.0,11818108.8,2.94,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,8,1024,01024,HK,Kuaishou Technolog y,快手科技,141100.0,10546322.81,2.62,中国香港,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,9,002025,002025,A,"Guizhou Space Appliance Co.,Ltd.",贵州航天 电器股份 有限公司,145300.0,10144846.0,2.52,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,10,300373,300373,A,"Yangzhou Yangjie Electronic Technolog y Co.,Ltd.",扬州扬杰 电子科技 股份有限 公司,140700.0,10024875.0,2.49,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,11,2382,02382,HK,Sunny Optical Technolog y (Group) Company Limited,舜宇光学 科技(集团) 有限公司,88400.0,9669086.01,2.4,中国香港,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,12,002484,002484,A,"Nantong Jianghai Capacitor Co.,Ltd.",南通江海 电容器股 份有限公 司,394900.0,9216966.0,2.29,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,13,300476,300476,A,"Victory Giant Technolog y (Huizhou) Co.,Ltd.",胜宏科技 (惠州)股份 有限公司,460000.0,8445600.0,2.1,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,14,000762,000762,A,"Tibet Mineral Developm ent Co.,Ltd",西藏矿业 发展股份 有限公司,143700.0,8037141.0,2.0,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,15,600754,600754,A,"Shanghai Jin Jiang Internatio nal Hotels Co.,Ltd.",上海锦江 国际酒店 股份有限 公司,123000.0,7736700.0,1.92,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,16,300750,300750,A,"Contempo rary Amperex Technolog y Co., Limited",宁德时代 新能源科 技股份有 限公司,13600.0,7262400.0,1.81,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,17,688223,688223,A,"Jinko Solar Co., Ltd.",晶科能源 股份有限 公司,407245.0,6080167.85,1.51,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,18,300604,300604,A,"Hangzhou Changchu an Technolog y Co.,Ltd",杭州长川 科技股份 有限公司,134300.0,6063645.0,1.51,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,19,002920,002920,A,"Huizhou Desay Sv Automoti ve Co., Ltd.",惠州市德 赛西威汽 车电子股 份有限公 司,35900.0,5313200.0,1.32,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,20,688052,688052,A,"Suzhou Novosens e Microlectr onics Co.,Ltd",苏州纳芯 微电子股 份有限公 司,9887.0,3746777.52,0.93,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,21,175,00175,HK,Geely Automobi le Holdings Limited,吉利汽车 控股有限 公司,203000.0,3097087.69,0.77,中国香港,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,22,688348,688348,A,"Yuneng Technolog y Co., Ltd.",昱能科技 股份有限 公司,6292.0,3070496.0,0.76,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,23,603290,603290,A,Starpower Semicond uctor Ltd.,嘉兴斯达 半导体股 份有限公 司,7800.0,3010020.0,0.75,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,24,002402,002402,A,"Shenzhen H&T Intelligent Control Co.,Ltd.",深圳和而 泰智能控 制股份有 限公司,150000.0,2859000.0,0.71,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,25,002714,002714,A,Muyuan Foods,牧原食品 股份有限,50000.0,2763500.0,0.69,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,26,388,00388,HK,Hong Kong Exchange s and Clearing Ltd.,香港交易 及结算所 有限公司,8100.0,2673837.05,0.66,中国香港,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,27,000733,000733,A,"China Zhenhua( Group) Science & Technolog y Co.,Ltd",中国振华 (集团)科技 股份有限 公司,17900.0,2433863.0,0.61,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,28,002463,002463,A,"Wus Printed Circuit (Kunshan) Co.,Ltd.",沪士电子 股份有限 公司,159987.0,2361408.12,0.59,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,29,300015,300015,A,"Aier Eye Hospital Group Co.,Ltd",爱尔眼科 医院集团 股份有限 公司,52500.0,2350425.0,0.58,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,30,603606,603606,A,"Ningbo Orient Wires & Cables Co.,Ltd.",宁波东方 电缆股份 有限公司,30300.0,2320980.0,0.58,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,31,002738,002738,A,"Sinomine Resource Group Co., Ltd.",中矿资源 集团股份 有限公司,24400.0,2259684.0,0.56,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,32,002466,002466,A,Tianqi Lithium Corporati on,天齐锂业 股份有限 公司,17500.0,2184000.0,0.54,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,33,688063,688063,A,"Pylon Technolog ies Co., Ltd.",上海派能 能源科技 股份有限 公司,6923.0,2161360.6,0.54,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,34,002124,002124,A,"Tech-Ban k Food Co.,Ltd.",天邦食品 股份有限 公司,299000.0,2009280.0,0.5,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,35,688187,688187,A,Zhuzhou CRRC,株洲中车 时代电气,30685.0,1994218.15,0.5,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,36,300014,300014,A,"Eve Energy Co., Ltd.",惠州亿纬 锂能股份 有限公司,19300.0,1881750.0,0.47,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,37,688233,688233,A,Thinkon Semicond uctor Jinzhou Corp.,锦州神工 半导体股 份有限公 司,33175.0,1864435.0,0.46,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,38,002567,002567,A,"Tangrensh en Group Co., Ltd",唐人神集 团股份有 限公司,202318.0,1721726.18,0.43,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,39,300260,300260,A,"Kunshan Kinglai Hygienic Materials Co.,Ltd.",昆山新莱 洁净应用 材料股份 有限公司,33800.0,1719406.0,0.43,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,40,600845,600845,A,"Shanghai Baosight Software Co.,Ltd.",上海宝信 软件股份 有限公司,30300.0,1654380.0,0.41,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,41,688123,688123,A,Giantec Semicond uctor Corporati on,聚辰半导 体股份有 限公司,14755.0,1571702.6,0.39,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,42,603596,603596,A,"Bethel Automoti ve Safety Systems Co.,Ltd",芜湖伯特 利汽车安 全系统股 份有限公 司,19300.0,1547474.0,0.38,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,43,2331,02331,HK,Li Ning Co. Ltd.,李宁有限 公司,20000.0,1243446.26,0.31,中国香港,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,44,603799,603799,A,"Zhejiang Huayou Cobalt Co., Ltd",浙江华友 钴业股份 有限公司,13000.0,1243060.0,0.31,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,45,002850,002850,A,"Shenzhen Kedali Industry Co.,Ltd",深圳市科 达利实业 股份有限 公司,7000.0,1113000.0,0.28,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,46,835640,835640,A,"Avic Forstar S&T Co.,Ltd",中航富士 达科技股 份有限公 司,52466.0,818469.6,0.2,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,47,000858,000858,A,"Wuliangy e Yibin Co.,Ltd",宜宾五粮 液股份有 限公司,4000.0,807720.0,0.2,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,48,002129,002129,A,"TCL Zhonghua n Renewabl e Energy Technolog yCo.,Ltd.",TCL中环 新能源科 技股份有 限公司,10000.0,588900.0,0.15,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,49,002371,002371,A,"NAURA Technolog y Group Co.,Ltd.",北方华创 科技集团 股份有限 公司,2000.0,554240.0,0.14,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,50,002180,002180,A,Ninestar Corporati on,纳思达股 份有限公 司,10000.0,506200.0,0.13,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,51,300498,300498,A,"Wens Foodstuff Group Co., Ltd.",温氏食品 集团股份 有限公司,20000.0,425800.0,0.11,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,52,002475,002475,A,"Luxshare Precision Industry Co., Ltd.",立讯精密 工业股份 有限公司,10000.0,337900.0,0.08,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,53,603198,603198,A,"Anhui Ying Jia Distillery Co.,Ltd.",安徽迎驾 贡酒股份 有限公司,5000.0,325700.0,0.08,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,54,301175,301175,A,"Beijing China Sciences Runyu Environm ental Technolog y Co., Ltd.",北京中科 润宇环保 科技股份 有限公司,45541.0,173966.62,0.04,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,55,688400,688400,A,"LUSTER LightTech Co., LTD.",凌云光技 术股份有 限公司,7866.0,172501.38,0.04,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,56,301239,301239,A,"Chengdu Bright Eye Hospital Co., Ltd.",成都普瑞 眼科医院 股份有限 公司,5076.0,170807.4,0.04,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,57,002405,002405,A,"Navinfo Co., Ltd.",北京四维 图新科技 股份有限 公司,10000.0,150700.0,0.04,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,58,002036,002036,A,"Lianchuan g Electronic Technolog y Co. , Ltd",联创电子 科技股份 有限公司,8000.0,122880.0,0.03,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,59,688237,688237,A,"Hubei Chaozhuo Aviation Technolog y Co., Ltd.",湖北超卓 航空科技 股份有限 公司,2891.0,119311.57,0.03,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,60,605333,605333,A,"Kunshan Huguang Auto Harness Co., Ltd.",昆山沪光 汽车电器 股份有限 公司,5000.0,115500.0,0.03,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,61,301233,301233,A,"Chengdu Shengban g Seals Co., Ltd.",成都盛帮 密封件股 份有限公 司,1576.0,65435.52,0.02,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,62,603328,603328,A,"Guangdon g Ellington Electronic s Technolog y Co.,Ltd.",广东依顿 电子科技 股份有限 公司,10000.0,63500.0,0.02,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,63,301238,301238,A,"Jiangsu Ruitai New Energy Materials Co.,Ltd.",江苏瑞泰 新能源材 料股份有 限公司,1191.0,38195.37,0.01,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-06-30,64,601089,601089,A,Beijing Winsunny,北京福元 医药股份,1749.0,36816.45,0.01,中国内地,,2022-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,1,700,00700,HK,Tencent Holdings Ltd,腾讯控股 有限公司,69100.0,20616135.64,6.98,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,2,688066,688066,A,"Piesat Informati on Technolog y Co., Ltd.",航天宏图 信息技术 股份有限 公司,191756.0,16169138.0,5.47,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,3,1024,01024,HK,Kuaishou Technolog y,快手科技,197900.0,12560086.35,4.25,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,4,388,00388,HK,Hong Kong Exchange s and Clearing Ltd.,香港交易 及结算所 有限公司,41500.0,12500241.73,4.23,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,5,002049,002049,A,"Unigroup Guoxin Microelec tronics Co., Ltd.",紫光国芯 微电子股 份有限公 司,90160.0,11884891.2,4.02,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,6,002025,002025,A,"Guizhou Space Appliance Co.,Ltd.",贵州航天 电器股份 有限公司,154400.0,10229000.0,3.46,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,7,2382,02382,HK,Sunny Optical Technolog y (Group),舜宇光学 科技(集团) 有限公司,121100.0,10044048.47,3.4,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,8,600845,600845,A,"Shanghai Baosight Software Co.,Ltd.",上海宝信 软件股份 有限公司,208490.0,9340352.0,3.16,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,9,WOLF,WOLF,US,Wolfspeed Inc,-,16941.0,8145842.4,2.76,美国,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,10,ON,ON,US,ON Semicond uctor Corp,-,12132.0,5269923.66,1.78,美国,纳斯达 克证券 交易所,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,11,2331,02331,HK,Li Ning Co. Ltd.,李宁有限 公司,83500.0,5053340.05,1.71,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,12,688279,688279,A,"Fortior Technolog y(Shenzhe n)Co., Ltd.",峰岹科技 (深圳)股份 有限公司,57111.0,4917257.1,1.66,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,13,002180,002180,A,Ninestar Corporati on,纳思达股 份有限公 司,90500.0,4696045.0,1.59,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,14,300593,300593,A,"Beijing Relpow Technolog y Co., Ltd",北京新雷 能科技股 份有限公 司,111878.0,4625120.88,1.57,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,15,300394,300394,A,"Suzhou Tfc Optical Communi cation Co.,Ltd",苏州天孚 光通信股 份有限公 司,179000.0,4537650.0,1.54,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,16,002555,002555,A,"37 Interactiv e Entertain ment Network Technolog y Group Co.,Ltd.",三七互娱 网络科技 集团股份 有限公司,243700.0,4410970.0,1.49,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,17,3690,03690,HK,Meituan,美团,28200.0,4400730.39,1.49,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,18,603290,603290,A,Starpower Semicond uctor Ltd.,嘉兴斯达 半导体股 份有限公 司,13300.0,4379690.0,1.48,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,19,1415,01415,HK,Cowell e Holdings Inc.,高伟电子 控股有限 公司,447000.0,4336307.75,1.47,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,20,1797,01797,HK,Koolearn Technolog y Holding Limited,新东方在 线科技控 股有限公 司,85000.0,3986217.38,1.35,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,21,600754,600754,A,"Shanghai Jin Jiang Internatio nal Hotels Co.,Ltd.",上海锦江 国际酒店 股份有限 公司,62000.0,3617700.0,1.22,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,22,QCOM,QCOM,US,QUALCO MM Inc,-,4355.0,3334571.78,1.13,美国,纳斯达 克证券 交易所,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,23,300724,300724,A,Shenzhen S.C New Energy Technolog y Corporati on,深圳市捷 佳伟创新 能源装备 股份有限 公司,30000.0,3194700.0,1.08,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,24,688052,688052,A,"Suzhou Novosens e Microlectr onics Co.,Ltd",苏州纳芯 微电子股 份有限公 司,9883.0,3138840.8,1.06,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,25,688201,688201,A,"Beijing Infosec Technolog ies Co.,Ltd",北京信安 世纪科技 股份有限 公司,54840.0,3113815.2,1.05,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,26,002937,002937,A,"Ningbo Sunrise Elc Technolog y Co.,Ltd",宁波兴瑞 电子科技 股份有限 公司,135600.0,3071340.0,1.04,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,27,AMD,AMD,US,Advanced Micro,-,6554.0,2956490.67,1.0,美国,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,28,NVDA,NVDA,US,NVIDIA Corp,-,2759.0,2808128.53,0.95,美国,纳斯达 克证券 交易所,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,29,ASML,ASML,US,ASML Holding NV,-,729.0,2774178.47,0.94,美国,纳斯达 克证券 交易所,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,30,600519,600519,A,"Kweicho w Moutai Co.,Ltd.",贵州茅台 酒股份有 限公司,1500.0,2590500.0,0.88,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,31,688008,688008,A,"Montage Technolog y Co.,Ltd.",澜起科技 股份有限 公司,38243.0,2394011.8,0.81,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,32,600009,600009,A,"Shanghai Internatio nal Airport Co.,Ltd.",上海国际 机场股份 有限公司,39300.0,2268003.0,0.77,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,33,300327,300327,A,Sino Wealth Electronic Ltd.,中颖电子 股份有限 公司,62900.0,2224773.0,0.75,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,34,688111,688111,A,"Beijing Kingsoft Office Software, Inc.",北京金山 办公软件 股份有限 公司,8193.0,2166966.57,0.73,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,35,605333,605333,A,"Kunshan Huguang Auto Harness Co., Ltd.",昆山沪光 汽车电器 股份有限 公司,97421.0,2051686.26,0.69,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,36,002335,002335,A,"Kehua Data Co.,Ltd.",科华数据 股份有限 公司,39900.0,1990611.0,0.67,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,37,002138,002138,A,"Shenzhen Sunlord Electronic s Co.,Ltd.",深圳顺络 电子股份 有限公司,75400.0,1973972.0,0.67,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,38,688776,688776,A,"Guoguang Electric Co.,Ltd.C hengdu",成都国光 电气股份 有限公司,10710.0,1875106.8,0.63,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,39,688138,688138,A,Shenzhen,深圳清溢,102313.0,1862096.6,0.63,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,40,300782,300782,A,Maxscend Microelec tronics Company Limited,江苏卓胜 微电子股 份有限公 司,15400.0,1760220.0,0.6,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,41,9869,09869,HK,Helens Internatio nal Holdings Company Limited,海伦司国 际控股有 限公司,129000.0,1707735.72,0.58,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,42,688233,688233,A,Thinkon Semicond uctor Jinzhou Corp.,锦州神工 半导体股 份有限公 司,39606.0,1615924.8,0.55,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,43,688200,688200,A,"Beijing Huafeng Test & Control Technolog y Co.,Ltd.",北京华峰 测控技术 股份有限 公司,5679.0,1570073.13,0.53,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,44,301117,301117,A,"Jiayuan Science and Technolog y Co.,Ltd.",佳缘科技 股份有限 公司,18800.0,1490840.0,0.5,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,45,688195,688195,A,"Optowide Technolog ies Co., Ltd.",腾景科技 股份有限 公司,63785.0,1458125.1,0.49,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,46,603136,603136,A,"Jiangsu Tianmu Lake Tourism Co.,Ltd.",江苏天目 湖旅游股 份有限公 司,50835.0,1380170.25,0.47,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,47,SE,SE,US,Sea Ltd,-,3681.0,1333877.12,0.45,美国,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,48,688283,688283,A,Chengdu KSW Technolog,成都坤恒 顺维科技 股份有限,22463.0,1303078.63,0.44,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,49,688271,688271,A,"Shanghai United Imaging Healthcar e Co., Ltd.",上海联影 医疗科技 股份有限 公司,7306.0,1293015.88,0.44,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,50,MU,MU,US,Micron Technolog y Inc,-,3507.0,1220754.11,0.41,美国,纳斯达 克证券 交易所,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,51,688232,688232,A,"Guotai Epoint Software Co., Ltd.",国泰新点 软件股份 有限公司,20960.0,1195977.6,0.4,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,52,688390,688390,A,"GoodWe Technolog ies Co., Ltd.",固德威技 术股份有 限公司,3630.0,1172816.7,0.4,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,53,600563,600563,A,"Xiamen Faratronic Co.,Ltd.",厦门法拉 电子股份 有限公司,7124.0,1138985.12,0.39,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,54,688337,688337,A,"Rigol Technolog ies Co.,Ltd.",普源精电 科技股份 有限公司,11298.0,1103701.62,0.37,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,55,TSLA,TSLA,US,Tesla Inc,-,1186.0,1017468.72,0.34,美国,纳斯达 克证券 交易所,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,56,300633,300633,A,Sonoscap e Medical Corp.,深圳开立 生物医疗 科技股份 有限公司,15900.0,871797.0,0.3,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,57,AAPL,AAPL,US,Apple Inc,-,953.0,862379.69,0.29,美国,纳斯达 克证券 交易所,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,58,600570,600570,A,Hundsun Technolog ies Inc.,恒生电子 股份有限 公司,19500.0,788970.0,0.27,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,59,300059,300059,A,"East Money Informati on Co., Ltd.",东方财富 信息股份 有限公司,31800.0,616920.0,0.21,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,60,688248,688248,A,China Southern,南方电网 电力科技,10369.0,592069.9,0.2,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,61,300438,300438,A,"Guangzho u Great Power Energy and Technolog y Co., Ltd",广州鹏辉 能源科技 股份有限 公司,7100.0,553729.0,0.19,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,62,688516,688516,A,"Wuxi Autowell Technolog y Co.,Ltd.",无锡奥特 维科技股 份有限公 司,2548.0,512148.0,0.17,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,63,688114,688114,A,"Mgi Tech Co., Ltd.",深圳华大 智造科技 股份有限 公司,4345.0,472573.97,0.16,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,64,241,00241,HK,Alibaba Health Informati on Technolog y Limited,阿里健康 信息技术 有限公司,72000.0,427697.68,0.14,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,65,300820,300820,A,"Sichuan Injet Electric Co., Ltd.",四川英杰 电气股份 有限公司,5400.0,396792.0,0.13,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,66,9696,09696,HK,Tianqi Lithium Corp,天齐锂业 股份有限 公司,6800.0,338942.37,0.11,中国香港,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,67,688439,688439,A,"Guizhou Zhenhua Fengguan g Semicond uctor Co., Ltd.",贵州振华 风光半导 体股份有 限公司,2412.0,277042.32,0.09,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,68,688083,688083,A,"Zwsoft Co.,Ltd.( Guangzho u)",广州中望 龙腾软件 股份有限 公司,1405.0,273384.9,0.09,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,69,301301,301301,A,Yili Chuannig,伊犁川宁 生物技术,25420.0,223899.36,0.08,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,70,688475,688475,A,"Hangzhou Ezviz Network Co.,Ltd.",杭州萤石 网络股份 有限公司,6978.0,180939.54,0.06,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,71,301297,301297,A,"Ferrotec (An Hui) Technolog y Developm ent Co.,Ltd",安徽富乐 德科技发 展股份有 限公司,10147.0,150256.17,0.05,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,72,688152,688152,A,"Hunan Kylinsec Technolog y Co., Ltd.",湖南麒麟 信安科技 股份有限 公司,1130.0,147713.6,0.05,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,73,688489,688489,A,"Sansec Technolog y Co., Ltd.",三未信安 科技股份 有限公司,1295.0,131222.35,0.04,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,74,688381,688381,A,"Dioo Microcirc uits Co., Ltd. Jiangsu",江苏帝奥 微电子股 份有限公 司,3177.0,120662.46,0.04,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,75,688496,688496,A,"Suzhou Qingyue Optoelectr onics Technolog y Co., Ltd.",苏州清越 光电科技 股份有限 公司,12000.0,108960.0,0.04,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,76,688147,688147,A,"Jiangsu Leadmicr o Nano Technolog y Co., Ltd.",江苏微导 纳米科技 股份有限 公司,4321.0,108370.68,0.04,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,77,688410,688410,A,"Sws Hemodial ysis Care Co .,Ltd.",重庆山外 山血液净 化技术股 份有限公,3841.0,97062.07,0.03,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,78,002876,002876,A,"Shenzhen Sunnypol Optoelectr onics Co.,Ltd.",深圳市三 利谱光电 科技股份 有限公司,2300.0,83720.0,0.03,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,79,601136,601136,A,Capital Securities Corporati on Limited,首创证券 股份有限 公司,4739.0,82553.38,0.03,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,80,688525,688525,A,"Biwin Storage Technolog y Co., Ltd.",深圳佰维 存储科技 股份有限 公司,4614.0,74100.84,0.03,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,81,001301,001301,A,"Shijiazhua ng Shangtai Technolog y Co., Ltd.",石家庄尚 太科技股 份有限公 司,1164.0,68722.56,0.02,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,82,301266,301266,A,"Suzhou Yourbest New-Type Materials Co.,Ltd.",苏州宇邦 新型材料 股份有限 公司,517.0,39085.2,0.01,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,83,301269,301269,A,"Empyrean Technolog y Co., Ltd.",北京华大 九天科技 股份有限 公司,414.0,36407.16,0.01,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,84,301239,301239,A,"Chengdu Bright Eye Hospital Co., Ltd.",成都普瑞 眼科医院 股份有限 公司,508.0,35397.44,0.01,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,85,301175,301175,A,"Beijing China Sciences Runyu Environm ental Technolog y Co., Ltd.",北京中科 润宇环保 科技股份 有限公司,4555.0,27375.55,0.01,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,86,301238,301238,A,"Jiangsu Ruitai New Energy Materials Co.,Ltd.",江苏瑞泰 新能源材 料股份有 限公司,1191.0,26785.59,0.01,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,87,688032,688032,A,Hoymiles Power Electronic s Inc.,杭州禾迈 电力电子 股份有限 公司,23.0,21554.45,0.01,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,88,301367,301367,A,"Bmc Medical Co., Ltd.",北京怡和 嘉业医疗 科技股份 有限公司,101.0,17753.78,0.01,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,89,301363,301363,A,Mehow Innovativ e Ltd.,深圳市美 好创亿医 疗科技股 份有限公 司,437.0,16540.45,0.01,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,90,301160,301160,A,"Suzhou Xianglou New Material Co., Ltd.",苏州翔楼 新材料股 份有限公 司,392.0,13963.04,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,91,301328,301328,A,"Wcon Electronic s (Guangdo ng) Co.,Ltd.",维峰电子 (广东)股份 有限公司,174.0,13391.04,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,92,301311,301311,A,"Ksec Intelligent Technolog y Co.,Ltd.",昆船智能 技术股份 有限公司,832.0,13195.52,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,93,301296,301296,A,"Shandong Xinjufeng Technolog y Packaging Co.,Ltd.",山东新巨 丰科技包 装股份有 限公司,851.0,12679.9,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,94,301338,301338,A,"Gkg Precision Machine Co., Ltd.",东莞市凯 格精机股 份有限公 司,257.0,12590.43,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,95,301339,301339,A,Jiangsu,江苏通行,789.0,12300.51,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,96,301283,301283,A,Focus Hotmelt Company Ltd.,聚胶新材 料股份有 限公司,235.0,12081.35,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,97,301171,301171,A,"Easy Click Worldwid e Network Technolog y Co., Ltd.",易点天下 网络科技 股份有限 公司,631.0,11181.32,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,98,301290,301290,A,"Jiangsu Canopus Wisdom Medical Technolog y Co.,Ltd.",江苏东星 智慧医疗 科技股份 有限公司,303.0,10644.39,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,99,301220,301220,A,"Kunshan Asia Aroma Corp., Ltd.",昆山亚香 香料股份 有限公司,285.0,10496.55,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,100,301282,301282,A,"Camelot Electronic s Technolog y Co.,Ltd.",金禄电子 科技股份 有限公司,400.0,10100.0,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,101,301349,301349,A,"Liaoning Xinde New Material Technolog y Co., Ltd.",辽宁信德 新材料科 技股份有 限公司,92.0,9523.84,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,102,301176,301176,A,Ganzhou Yihao New,赣州逸豪 新材料股 份有限公,544.0,9188.16,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,103,301227,301227,A,"Harbin Sayyas Windows Co., Ltd.",哈尔滨森 鹰窗业股 份有限公 司,284.0,8375.16,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,104,301125,301125,A,"Nanjing Toua Hardware &Tools Co.,Ltd.",南京腾亚 精工科技 股份有限 公司,327.0,7877.43,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,105,301197,301197,A,"Hebei Gongda Keya Energy Technolog y Co., Ltd.",河北工大 科雅能源 科技股份 有限公司,380.0,7630.4,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,106,301265,301265,A,"Hwaxin Environm ental Co.,Ltd.",华新绿源 环保股份 有限公司,665.0,7581.0,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,107,301161,301161,A,Voneseals Technolog y (Shanghai ) Inc.,上海唯万 密封科技 股份有限 公司,346.0,7518.58,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,108,301313,301313,A,"Guangzho u Frontop Digital Creative Technolog y Co., Ltd.",广州凡拓 数字创意 科技股份 有限公司,247.0,7197.58,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,109,301285,301285,A,Hong Ri Da Technolog y Company Limited,鸿日达科 技股份有 限公司,565.0,7119.0,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,110,301276,301276,A,"Beijing Jiaman Dress Co.,Ltd",北京嘉曼 服饰股份 有限公司,303.0,6850.83,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2022-12-31,111,301300,301300,A,Fujian,福建远翔,211.0,6197.07,0.0,中国内地,,2023-03-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,1,NVDA,NVDA,US,NVIDIA Corp,英伟达,8465.0,25874609.26,9.83,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,2,MSFT,MSFT,US,Microsoft Corp,微软公司,10464.0,25748492.02,9.79,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,3,700,00700,HK,Tencent Holdings Ltd,腾讯控股 有限公司,64000.0,19566628.35,7.44,中国香港,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,4,QCOM,QCOM,US,QUALCO MM Inc,高通公司,15056.0,12950557.4,4.92,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,5,AMD,AMD,US,Advanced Micro Devices Inc,-,12213.0,10052408.89,3.82,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,6,688072,688072,A,Piotech Inc.,拓荆科技 股份有限 公司,20255.0,8518962.35,3.24,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,7,002050,002050,A,"Zhejiang Sanhua Intelligent Controls Co.,Ltd.",浙江三花 智能控制 股份有限 公司,234900.0,7108074.0,2.7,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,8,MRVL,MRVL,US,Marvell Technolog y Ltd,美满电子 科技公司,16335.0,7056039.22,2.68,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,9,941,00941,HK,China Mobile Limited,中国移动 有限公司,119000.0,7027285.46,2.67,中国香港,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,10,RMBS,RMBS,US,Rambus Inc,-,14822.0,6872658.82,2.61,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,11,600845,600845,A,"Shanghai Baosight Software Co.,Ltd.",上海宝信 软件股份 有限公司,134962.0,6857419.22,2.61,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,12,MDB,MDB,US,MongoD B Inc,-,2258.0,6705653.82,2.55,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,13,ASML,ASML,US,ASML,阿斯麦控,1252.0,6556596.98,2.49,美国,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,14,NOW,NOW,US,ServiceNo w Inc,-,1565.0,6354968.62,2.42,美国,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,15,TSLA,TSLA,US,Tesla Inc,特斯拉公 司,3123.0,5907147.21,2.25,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,16,300494,300494,A,Hubei Century Network Technolog y Inc.,湖北盛天 网络技术 股份有限 公司,236880.0,5872255.2,2.23,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,17,728,00728,HK,China Telecom Corporati on Limited,中国电信 股份有限 公司,1396000.0,4826565.3,1.83,中国香港,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,18,DDOG,DDOG,US,Datadog Inc,-,6683.0,4750772.31,1.81,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,19,AAPL,AAPL,US,Apple Inc,苹果公司,3254.0,4560768.74,1.73,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,20,601689,601689,A,"Ningbo Tuopu Group Co., Ltd.",宁波拓普 集团股份 有限公司,52300.0,4220610.0,1.6,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,21,688279,688279,A,"Fortior Technolog y(Shenzhe n)Co., Ltd.",峰岹科技 (深圳)股份 有限公司,29230.0,3858360.0,1.47,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,22,788,00788,HK,China Tower Corporati on Limited,中国铁塔 股份有限 公司,4806000.0,3855001.22,1.47,中国香港,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,23,300308,300308,A,"Zhongji Innolight Co., Ltd.",中际旭创 股份有限 公司,25700.0,3789465.0,1.44,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,24,603019,603019,A,Dawning Informati on,曙光信息 产业股份 有限公司,58400.0,2972560.0,1.13,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,25,002558,002558,A,"Giant Network Group Co., Ltd.",巨人网络 集团股份 有限公司,159500.0,2859835.0,1.09,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,26,GOOGL,GOOGL,US,Alphabet Inc,-,3195.0,2763445.79,1.05,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,27,002156,002156,A,"Tongfu Microelec tronics Co.,Ltd",通富微电 子股份有 限公司,110100.0,2488260.0,0.95,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,28,601138,601138,A,"Foxconn Industrial Internet Co.,Ltd.",富士康工 业互联网 股份有限 公司,93000.0,2343600.0,0.89,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,29,002920,002920,A,"Huizhou Desay Sv Automoti ve Co., Ltd.",惠州市德 赛西威汽 车电子股 份有限公 司,10800.0,1682748.0,0.64,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,30,688036,688036,A,"Shenzhen Transsion Holdings Co., Ltd.",深圳传音 控股股份 有限公司,11213.0,1648311.0,0.63,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,31,688283,688283,A,"Chengdu KSW Technolog ies Co.,Ltd",成都坤恒 顺维科技 股份有限 公司,24451.0,1626480.52,0.62,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,32,U,U,US,Unity Software Inc,-,4927.0,1545817.85,0.59,美国,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,33,522,00522,HK,ASMPT Limited,-,21200.0,1507972.05,0.57,中国香港,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,34,688066,688066,A,"Piesat Informati on Technolog y Co., Ltd.",航天宏图 信息技术 股份有限 公司,24758.0,1507762.2,0.57,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,35,601928,601928,A,Jiangsu,江苏凤凰,128200.0,1461480.0,0.56,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,36,601899,601899,A,Zijin Mining Group Company Limited,紫金矿业 集团股份 有限公司,111600.0,1268892.0,0.48,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,37,300002,300002,A,"Beijing Ultrapowe r Software Co.,Ltd.",北京神州 泰岳软件 股份有限 公司,88800.0,1243200.0,0.47,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,38,000977,000977,A,"Inspur Electronic Informati on Industry Co.,Ltd",浪潮电子 信息产业 股份有限 公司,24200.0,1173700.0,0.45,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,39,300624,300624,A,"Wondersh are Technolog y Group Co.,Ltd.",万兴科技 集团股份 有限公司,8500.0,995775.0,0.38,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,40,3690,03690,HK,Meituan,美团,8810.0,993399.34,0.38,中国香港,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,41,002230,002230,A,"Iflytek Co.,Ltd",科大讯飞 股份有限 公司,14100.0,958236.0,0.36,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,42,002555,002555,A,"37 Interactiv e Entertain ment Network Technolog y Group Co.,Ltd.",三七互娱 网络科技 集团股份 有限公司,24800.0,865024.0,0.33,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,43,2331,02331,HK,Li Ning Co. Ltd.,李宁有限 公司,20000.0,777229.14,0.3,中国香港,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,44,PDD,PDD,US,PDD,拼多多,1381.0,689936.29,0.26,美国,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,45,001309,001309,A,Shenzhen Techwinse mi Technolog y Company Limited,深圳市德 明利技术 股份有限 公司,5000.0,465000.0,0.18,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,46,300570,300570,A,"T&S Communi cations Co.,Ltd.",深圳太辰 光通信股 份有限公 司,7300.0,399383.0,0.15,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,47,603596,603596,A,"Bethel Automoti ve Safety Systems Co.,Ltd",芜湖伯特 利汽车安 全系统股 份有限公 司,4100.0,324966.0,0.12,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,48,688515,688515,A,"Motorcom m Electronic Technolog y Co., Ltd.",裕太微电 子股份有 限公司,1972.0,320943.0,0.12,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,49,688111,688111,A,"Beijing Kingsoft Office Software, Inc.",北京金山 办公软件 股份有限 公司,655.0,309304.1,0.12,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,50,002153,002153,A,"Beijing Shiji Informati on Technolog y Co.,Ltd.",北京中长 石基信息 技术股份 有限公司,21710.0,303940.0,0.12,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,51,300369,300369,A,"Nsfocus Technolog ies Group Co., Ltd.",绿盟科技 集团股份 有限公司,23800.0,294406.0,0.11,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,52,300496,300496,A,"Thunder Software Technolog y Co.,Ltd.",中科创达 软件股份 有限公司,2900.0,279415.0,0.11,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,53,601900,601900,A,Southern Publishin,南方出版 传媒股份,11700.0,239967.0,0.09,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,54,688639,688639,A,"Anhui Huaheng Biotechno logy Co., Ltd.",安徽华恒 生物科技 股份有限 公司,2490.0,225295.2,0.09,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,55,ON,ON,US,ON Semicond uctor Corp,安森美半 导体公司,296.0,202291.18,0.08,美国,纳斯达 克证券 交易所,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,56,688522,688522,A,"Naruida Technolog y Co., Ltd.",广东纳睿 雷达科技 股份有限 公司,2182.0,112373.0,0.04,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,57,688307,688307,A,"Jiaxing Zmax Optech Co., Ltd.",嘉兴中润 光学科技 股份有限 公司,2455.0,77897.15,0.03,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,58,301297,301297,A,"Ferrotec (An Hui) Technolog y Developm ent Co.,Ltd",安徽富乐 德科技发 展股份有 限公司,1015.0,22847.65,0.01,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,59,301301,301301,A,"Yili Chuannig Biotechno logy Co.,Ltd.",伊犁川宁 生物技术 股份有限 公司,2542.0,22776.32,0.01,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,60,688531,688531,A,"Wuxi Unicomp Technolog y Co., Ltd.",无锡日联 科技股份 有限公司,104.0,14140.88,0.01,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,61,301171,301171,A,"Easy Click Worldwid e Network Technolog y Co., Ltd.",易点天下 网络科技 股份有限 公司,631.0,13945.1,0.01,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,62,301282,301282,A,Camelot,金禄电子,400.0,12024.0,0.0,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,63,301270,301270,A,"Beijing Hanyi Innovatio n Technolog y Co., Ltd.",北京汉仪 创新科技 股份有限 公司,210.0,11468.1,0.0,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,64,301125,301125,A,"Nanjing Toua Hardware &Tools Co.,Ltd.",南京腾亚 精工科技 股份有限 公司,327.0,9993.12,0.0,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,65,301290,301290,A,"Jiangsu Canopus Wisdom Medical Technolog y Co.,Ltd.",江苏东星 智慧医疗 科技股份 有限公司,303.0,9711.15,0.0,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,66,301176,301176,A,"Ganzhou Yihao New Materials Co., Ltd.",赣州逸豪 新材料股 份有限公 司,544.0,9345.92,0.0,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,67,301197,301197,A,"Hebei Gongda Keya Energy Technolog y Co., Ltd.",河北工大 科雅能源 科技股份 有限公司,380.0,9158.0,0.0,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,68,688535,688535,A,"Jiangsu HHCK Advanced Materials Co.,Ltd.",江苏华海 诚科新材 料股份有 限公司,161.0,8248.03,0.0,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-06-30,69,301265,301265,A,"Hwaxin Environm ental Co.,Ltd.",华新绿源 环保股份 有限公司,665.0,7727.3,0.0,中国内地,,2023-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,1,MSFT,MSFT,US,Microsoft Corp,微软公司,6720.0,17897903.57,8.16,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,2,MU,MU,US,Micron Technolog y Inc,美光科技 股份有限 公司,16900.0,10214995.74,4.66,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,3,AMD,AMD,US,Advanced Micro Devices Inc,-,9697.0,10124257.65,4.61,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,4,NOW,NOW,US,ServiceNo w Inc,-,1511.0,7560827.51,3.45,美国,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,5,981,00981,HK,Semicond uctor Manufact uring Internatio nal Corporati on,中芯国际 集成电路 制造有限 公司,393000.0,7073028.98,3.22,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,6,QCOM,QCOM,US,QUALCO MM Inc,高通公司,6425.0,6581583.04,3.0,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,7,GOOGL,GOOGL,US,Alphabet Inc,-,4820.0,4768822.99,2.17,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,8,GOOG,GOOG,US,,,1660.0,1656953.75,0.76,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,low,,无原文页码;缺名称
+2023-12-31,9,600845,600845,A,"Shanghai Baosight Software Co.,Ltd.",上海宝信 软件股份 有限公司,124462.0,6073745.6,2.77,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,10,MDB,MDB,US,MongoD B Inc,-,1927.0,5580133.17,2.54,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,11,AVGO,AVGO,US,Broadcom Inc,博通股份 有限公司,665.0,5257532.48,2.4,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,12,728,00728,HK,China Telecom Corporati,中国电信 股份有限 公司,1114000.0,3775638.76,1.72,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,13,601728,601728,A,on Limited,,248200.0,1342762.0,0.61,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,14,002463,002463,A,"Wus Printed Circuit (Kunshan) Co.,Ltd.",沪士电子 股份有限 公司,213400.0,4720408.0,2.15,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,15,TSM,TSM,US,Taiwan Semicond uctor Manufact uring Co Ltd,台积电,6361.0,4685517.69,2.14,美国,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,16,941,00941,HK,China Mobile Limited,中国移动 有限公司,79000.0,4639121.42,2.11,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,17,CAMT,CAMT,US,Camtek Ltd/Israel,以色列康 代公司,8627.0,4239288.18,1.93,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,18,EDU,EDU,US,New Oriental Education & Technolog y Group Inc,新东方教 育科技(集 团)有限公 司,7764.0,4029673.27,1.84,美国,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,19,700,00700,HK,Tencent Holdings Ltd,腾讯控股 有限公司,15000.0,3990992.88,1.82,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,20,002050,002050,A,"Zhejiang Sanhua Intelligent Controls Co.,Ltd.",浙江三花 智能控制 股份有限 公司,126500.0,3719100.0,1.7,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,21,WDAY,WDAY,US,Workday Inc,-,1785.0,3490121.54,1.59,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,22,NVDA,NVDA,US,NVIDIA Corp,英伟达,989.0,3468912.25,1.58,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,23,U,U,US,Unity Software Inc,-,9211.0,2667612.48,1.22,美国,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,24,AAPL,AAPL,US,Apple Inc,苹果公司,1903.0,2594992.14,1.18,美国,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,25,DDOG,DDOG,US,Datadog Inc,-,3008.0,2585971.96,1.18,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,26,600114,600114,A,"NBTM New Materials Group Co., Ltd.",东睦新材 料集团股 份有限公 司,166600.0,2580634.0,1.18,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,27,688072,688072,A,Piotech Inc.,拓荆科技 股份有限 公司,10240.0,2368512.0,1.08,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,28,PDD,PDD,US,PDD Holdings Inc,拼多多,2221.0,2301555.31,1.05,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,29,268,00268,HK,Kingdee Internatio nal Software Group Co. Ltd.,金蝶国际 软件集团 有限公司,211000.0,2175997.34,0.99,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,30,002756,002756,A,"Yongxing Special Materials Technolog y Co.,Ltd",永兴特种 材料科技 股份有限 公司,41200.0,2151052.0,0.98,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,31,300502,300502,A,"Eoptolink Technolog y Inc.,Ltd.",成都新易 盛通信技 术股份有 限公司,41700.0,2056644.0,0.94,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,32,603890,603890,A,"Suzhou Chunqiu Electronic Technolog y Co., Ltd",苏州春秋 电子科技 股份有限 公司,176600.0,2022070.0,0.92,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,33,INTC,INTC,US,Intel Corp,英特尔,5202.0,1851421.32,0.84,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,34,TAL,TAL,US,TAL Education Group,好未来教 育集团,19157.0,1713679.88,0.78,美国,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,35,9995,09995,HK,"Remegen Co., Ltd.",荣昌生物 制药(烟台) 股份有限,43500.0,1476300.35,0.67,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,36,600183,600183,A,SHENGY I TECHNO LOGY CO LTD -A,广东生益 科技股份 有限公司,79500.0,1455645.0,0.66,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,37,600276,600276,A,"Jiangsu Hengrui Pharmace uticals Co.,Ltd",江苏恒瑞 医药股份 有限公司,30900.0,1397607.0,0.64,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,38,300136,300136,A,"Shenzhen Sunway Communi cation Co.,Ltd.",深圳市信 维通信股 份有限公 司,57200.0,1349920.0,0.62,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,39,522,00522,HK,ASMPT Limited,-,19800.0,1336765.12,0.61,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,40,300308,300308,A,"Zhongji Innolight Co., Ltd.",中际旭创 股份有限 公司,11800.0,1332338.0,0.61,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,41,301308,301308,A,"Shenzhen Longsys Electronic s Co., Ltd.",深圳市江 波龙电子 股份有限 公司,14000.0,1288700.0,0.59,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,42,603501,603501,A,"Will Semicond uctor Co.,Ltd. Shanghai",上海韦尔 半导体股 份有限公 司,11600.0,1237836.0,0.56,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,43,002609,002609,A,"Shenzhen Jieshun Science and Technolog y Industry Co.,Ltd.",深圳市捷 顺科技实 业股份有 限公司,108300.0,1236786.0,0.56,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,44,600456,600456,A,"Baoji Titanium Industry Co.,Ltd.",宝鸡钛业 股份有限 公司,38800.0,1217932.0,0.56,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,45,9999,09999,HK,"NetEase, Inc",网易公司,9500.0,1210438.05,0.55,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,46,300033,300033,A,"Hithink Royalflus h Informati on Network Co., Ltd.",浙江核新 同花顺网 络信息股 份有限公 司,7300.0,1145151.0,0.52,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,47,ADBE,ADBE,US,Adobe Inc,奥多比,254.0,1073286.86,0.49,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,48,CRSP,CRSP,US,CRISPR Therapeut ics AG,-,2018.0,894734.83,0.41,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,49,2018,02018,HK,AAC Technolog ies Holdings Inc.,瑞声科技 控股有限 公司,41500.0,872508.62,0.4,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,50,002156,002156,A,"Tongfu Microelec tronics Co.,Ltd",通富微电 子股份有 限公司,37400.0,864688.0,0.39,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,51,CRDO,CRDO,US,Credo Technolog y Group Holding Ltd,-,5868.0,809198.19,0.37,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,52,603650,603650,A,"Red Avenue New Materials Group Co., Ltd.",彤程新材 料集团股 份有限公 司,22700.0,755910.0,0.34,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,53,601138,601138,A,"Foxconn Industrial Internet Co.,Ltd.",富士康工 业互联网 股份有限 公司,47200.0,713664.0,0.33,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,54,COIN,COIN,US,Coinbase Global Inc,-,579.0,713225.62,0.33,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,55,DUOL,DUOL,US,Duolingo Inc,多邻国,439.0,705345.91,0.32,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,56,ALNY,ALNY,US,Alnylam,艾拉伦制,515.0,698185.3,0.32,美国,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,57,601900,601900,A,"Southern Publishin g and Media Co.,Ltd.",南方出版 传媒股份 有限公司,51000.0,662490.0,0.3,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,58,3690,03690,HK,Meituan,美团,8710.0,646451.13,0.29,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,59,688484,688484,A,"Southchip Semicond uctor Technolog y(Shangh ai) Co., Ltd.",上海南芯 半导体科 技股份有 限公司,15684.0,625007.4,0.28,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,60,688249,688249,A,Nexchip Semicond uctor Corporati on,合肥晶合 集成电路 股份有限 公司,36068.0,622173.0,0.28,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,61,688108,688108,A,Sino Medical Sciences Technolog y Inc.,赛诺医疗 科学技术 股份有限 公司,49129.0,616568.95,0.28,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,62,MRNA,MRNA,US,Moderna Inc,莫德纳公 司,789.0,555751.49,0.25,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,63,600750,600750,A,"Jiang Zhong Pharmace utical Co.,Ltd.",江中药业 股份有限 公司,25200.0,526176.0,0.24,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,64,603203,603203,A,"Quick Intelligent Equipmen t Co.,Ltd.",快克智能 装备股份 有限公司,18100.0,523271.0,0.24,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,65,TSLA,TSLA,US,Tesla Inc,特斯拉公 司,252.0,443497.14,0.2,美国,纳斯达 克证券 交易所,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,66,301117,301117,A,Jiayuan Science and,佳缘科技 股份有限 公司,8000.0,436080.0,0.2,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,67,600399,600399,A,"Fushun Special Steel Co.,LTD.",抚顺特殊 钢股份有 限公司,44800.0,435456.0,0.2,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,68,600566,600566,A,"Hubei Jumpcan Pharmace utical Co., Ltd.",湖北济川 药业股份 有限公司,13700.0,430591.0,0.2,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,69,688601,688601,A,"Wuxi Etek Microelec tronics Co.,Ltd.",无锡力芯 微电子股 份有限公 司,7566.0,396382.74,0.18,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,70,000661,000661,A,"Changchu n High-Tech Industry (Group) Co., Ltd.",长春高新 技术产业 (集团)股份 有限公司,2600.0,379080.0,0.17,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,71,688008,688008,A,"Montage Technolog y Co.,Ltd.",澜起科技 股份有限 公司,6070.0,356673.2,0.16,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,72,1415,01415,HK,Cowell e Holdings Inc.,高伟电子 控股有限 公司,12000.0,250660.45,0.11,中国香港,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,73,000526,000526,A,"Xueda (Xiamen) Education Technolog y Group Co., Ltd",学大(厦门) 教育科技 集团股份 有限公司,4600.0,229954.0,0.1,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,74,300748,300748,A,"Jl Mag Rare-Eart h Co.,Ltd.",江西金力 永磁科技 股份有限 公司,11200.0,226464.0,0.1,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,75,688720,688720,A,"Jiangsu Aisen Semicond uctor Material Co.,Ltd.",江苏艾森 半导体材 料股份有 限公司,3692.0,222479.92,0.1,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2023-12-31,76,002436,002436,A,Shenzhen,深圳市兴,14200.0,209166.0,0.1,中国内地,,2024-03-29,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,1,NVDA,NVDA,US,NVIDIA Corp,英伟达,24352.0,21440593.52,8.66,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,2,TSM,TSM,US,Taiwan Semicond uctor Manufact uring Co Ltd,台湾积体 电路制造 股份有限 公司,16233.0,20107964.95,8.12,美国,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,3,MSFT,MSFT,US,Microsoft Corp,微软,5496.0,17506536.64,7.07,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,4,AAPL,AAPL,US,Apple Inc,苹果公司,7376.0,11071719.84,4.47,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,5,MU,MU,US,Micron Technolog y Inc,美光科技 股份有限 公司,10468.0,9812577.63,3.96,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,6,AVGO,AVGO,US,Broadcom Inc,博通股份 有限公司,847.0,9691620.65,3.91,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,7,700,00700,HK,Tencent Holdings Ltd,腾讯控股 有限公司,27200.0,9244791.27,3.73,中国香港,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,8,GOOGL,GOOGL,US,Alphabet Inc,-,4606.0,5979263.33,2.41,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,9,GOOG,GOOG,US,,,1142.0,1492819.72,0.6,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,low,,无原文页码;缺名称
+2024-06-30,10,002463,002463,A,Wus Printed Circuit (Kunshan),沪士电子 股份有限 公司,199800.0,7292700.0,2.95,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,11,APH,APH,US,Amphenol Corp,安费诺公 司,15002.0,7202948.01,2.91,美国,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,12,3690,03690,HK,Meituan,美团,64410.0,6531093.36,2.64,中国香港,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,13,300502,300502,A,"Eoptolink Technolog y Inc.,Ltd.",成都新易 盛通信技 术股份有 限公司,51000.0,5383050.0,2.17,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,14,AMZN,AMZN,US,Amazon.c om Inc,亚马逊公 司,3811.0,5248715.38,2.12,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,15,ANET,ANET,US,Arista Networks Inc,-,2057.0,5137976.38,2.07,美国,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,16,CAMT,CAMT,US,Camtek Ltd/Israel,以色列康 代公司,5227.0,4665413.38,1.88,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,17,ETN,ETN,US,Eaton Corp PLC,伊顿,1795.0,4011121.61,1.62,美国,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,18,QCOM,QCOM,US,QUALCO MM Inc,高通公司,2669.0,3788688.27,1.53,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,19,000423,000423,A,"Dong-E-E -Jiao Co.,Ltd.",东阿阿胶 股份有限 公司,56800.0,3555680.0,1.44,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,20,000933,000933,A,"Henan Shenhuo Coal & Power Co.,Ltd",河南神火 煤电股份 有限公司,131000.0,2650130.0,1.07,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,21,002371,002371,A,"NAURA Technolog y Group Co.,Ltd.",北方华创 科技集团 股份有限 公司,8100.0,2591109.0,1.05,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,22,941,00941,HK,China Mobile Limited,中国移动 有限公司,36500.0,2565087.14,1.04,中国香港,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,23,601985,601985,A,China National Nuclear,中国核能 电力股份 有限公司,232200.0,2475252.0,1.0,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,24,600066,600066,A,"Yutong Bus Co.,Ltd.",宇通客车 股份有限 公司,82600.0,2131080.0,0.86,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,25,600398,600398,A,"Hla Group Corp., Ltd.",海澜之家 集团股份 有限公司,230200.0,2127048.0,0.86,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,26,601398,601398,A,Industrial and Commerci al Bank of China Limited,中国工商 银行股份 有限公司,350900.0,2000130.0,0.81,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,27,002916,002916,A,"Shennan Circuits Co.,Ltd.",深南电路 股份有限 公司,18300.0,1935591.0,0.78,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,28,300308,300308,A,"Zhongji Innolight Co., Ltd.",中际旭创 股份有限 公司,13940.0,1922047.2,0.78,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,29,TSLA,TSLA,US,Tesla Inc,特斯拉公 司,1255.0,1769865.24,0.71,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,30,601288,601288,A,Agricultur al Bank of China Limited,中国农业 银行股份 有限公司,359200.0,1566112.0,0.63,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,31,1816,01816,HK,"CGN Power Co., Ltd.",中国广核 电力股份 有限公司,375000.0,1177357.2,0.48,中国香港,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,32,003816,003816,A,,,49300.0,228259.0,0.09,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,low,,无原文页码;缺名称
+2024-06-30,33,600845,600845,A,"Shanghai Baosight Software Co.,Ltd.",上海宝信 软件股份 有限公司,40034.0,1278285.62,0.52,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,34,002475,002475,A,"Luxshare Precision Industry Co., Ltd.",立讯精密 工业股份 有限公司,31400.0,1234334.0,0.5,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,35,002241,002241,A,Goertek Inc.,歌尔股份 有限公司,59400.0,1158894.0,0.47,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,36,600582,600582,A,"Tian Di Science & Technolog y Co.,Ltd",天地科技 股份有限 公司,166100.0,1144429.0,0.46,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,37,600183,600183,A,"Shengyi Technolog y Co.,Ltd.",广东生益 科技股份 有限公司,51200.0,1078272.0,0.44,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,38,1258,01258,HK,China Nonferrou s Mining Corporati on Limited,中国有色 矿业有限 公司,159000.0,988240.78,0.4,中国香港,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,39,1088,01088,HK,China Shenhua Energy Company Limited,中国神华 能源股份 有限公司,30000.0,984325.38,0.4,中国香港,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,40,BABA,BABA,US,Alibaba Group Holding Limited,阿里巴巴 集团控股 有限公司,1632.0,837427.51,0.34,美国,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,41,600276,600276,A,"Jiangsu Hengrui Pharmace uticals Co.,Ltd",江苏恒瑞 医药股份 有限公司,21400.0,823044.0,0.33,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,42,300017,300017,A,"Wangsu Science & Technolog y Co., Ltd.",网宿科技 股份有限 公司,97100.0,767090.0,0.31,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,43,000786,000786,A,Beijing New Building Materials Public Limited Company,北新集团 建材股份 有限公司,25800.0,765228.0,0.31,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,44,002028,002028,A,"Sieyuan Electric Co.,Ltd.",思源电气 股份有限 公司,10400.0,695760.0,0.28,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,45,601567,601567,A,Ningbo Sanxing Medical,宁波三星 医疗电气 股份有限,18900.0,661500.0,0.27,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,46,600547,600547,A,"Shandong Gold Mining Co.,Ltd.",山东黄金 矿业股份 有限公司,23000.0,629740.0,0.25,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,47,600114,600114,A,"NBTM New Materials Group Co., Ltd.",东睦新材 料集团股 份有限公 司,42100.0,605819.0,0.24,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,48,NOW,NOW,US,ServiceNo w Inc,-,102.0,571856.86,0.23,美国,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,49,1070,01070,HK,TCL Electronic s Holdings Limited,TCL电子 控股有限 公司,95000.0,547973.07,0.22,中国香港,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,50,DELL,DELL,US,Dell Technolog ies Inc,戴尔科技 公司,557.0,547451.34,0.22,美国,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,51,600938,600938,A,Cnooc Limited,中国海洋 石油有限 公司,16500.0,544500.0,0.22,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,52,SNPS,SNPS,US,Synopsys Inc,新思科技 公司,122.0,517386.58,0.21,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,53,LRCX,LRCX,US,Lam Research Corp,泛林集团,64.0,485694.27,0.2,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,54,002947,002947,A,"Suzhou Hengming da Electronic Technolog y Co., Ltd",苏州恒铭 达电子科 技股份有 限公司,11300.0,397760.0,0.16,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,55,000858,000858,A,"Wuliangy e Yibin Co.,Ltd.",宜宾五粮 液股份有 限公司,2700.0,345708.0,0.14,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,56,002415,002415,A,Hangzhou Hikvision Digital Technolog,杭州海康 威视数字 技术股份 有限公司,9000.0,278190.0,0.11,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,57,600584,600584,A,"JCET Group Co., Ltd.",江苏长电 科技股份 有限公司,7800.0,247338.0,0.1,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,58,601138,601138,A,"Foxconn Industrial Internet Co.,Ltd.",富士康工 业互联网 股份有限 公司,9000.0,246600.0,0.1,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,59,189,00189,HK,Dongyue Group Limited,东岳集团 有限公司,30000.0,232459.6,0.09,中国香港,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,60,601857,601857,A,Petrochin a Company Limited,中国石油 天然气股 份有限公 司,22000.0,227040.0,0.09,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,61,600011,600011,A,"Huaneng Power Internatio nal,Inc.",华能国际 电力股份 有限公司,21900.0,210678.0,0.09,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,62,002938,002938,A,"Avary Holding (Shenzhen ) Co., Limited",鹏鼎控股 (深圳)股份 有限公司,5100.0,202776.0,0.08,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,63,MRVL,MRVL,US,Marvell Technolog y Ltd,美满电子 科技公司,404.0,201257.98,0.08,美国,纳斯达 克证券 交易所,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,64,000651,000651,A,"Gree Electric Appliance s,Inc.of Zhuhai",珠海格力 电器股份 有限公司,5000.0,196100.0,0.08,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,65,300274,300274,A,"Sungrow Power Supply Co., Ltd.",阳光电源 股份有限 公司,2940.0,182368.2,0.07,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,66,002920,002920,A,"Huizhou Desay Sv Automoti ve Co., Ltd.",惠州市德 赛西威汽 车电子股 份有限公 司,2000.0,174180.0,0.07,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-06-30,67,603129,603129,A,Zhejiang Cfmoto Power,浙江春风 动力股份 有限公司,1200.0,170808.0,0.07,中国内地,,2024-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,1,TSM,TSM,US,Taiwan Semicond uctor Manufact uring Co Ltd,台湾积体 电路制造 股份有限 公司,33704.0,47847449.36,5.91,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,2,AVGO,AVGO,US,Broadcom Inc,博通股份 有限公司,24471.0,40782356.87,5.03,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,3,NVDA,NVDA,US,NVIDIA Corp,英伟达,40923.0,39504209.25,4.88,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,4,MSFT,MSFT,US,Microsoft Corp,微软,12667.0,38379877.57,4.74,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,5,700,00700,HK,Tencent Holdings Ltd,腾讯控股 有限公司,75300.0,29077748.6,3.59,中国香港,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,6,1810,01810,HK,Xiaomi Corporati on,小米集团,904800.0,28906894.22,3.57,中国香港,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,7,TSLA,TSLA,US,Tesla Inc,特斯拉公 司,9466.0,27479452.07,3.39,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,8,MRVL,MRVL,US,Marvell Technolog y Ltd,美满电子 科技公司,28514.0,22638940.65,2.79,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,9,600941,600941,A,China Mobile Limited,中国移动 有限公司,183500.0,21682360.0,2.68,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,10,CRDO,CRDO,US,Credo Technolog y Group Holding Ltd,-,44844.0,21665587.73,2.67,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,11,NOW,NOW,US,ServiceNo w Inc,-,2705.0,20613632.67,2.54,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,12,AMZN,AMZN,US,Amazon.c om Inc,亚马逊公 司,12671.0,19982966.24,2.47,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,13,981,00981,HK,Semicond uctor Manufact uring Internatio nal Corporati on,中芯国际 集成电路 制造有限 公司,632000.0,18611181.5,2.3,中国香港,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,14,CRM,CRM,US,Salesforce Inc,-,6773.0,16277535.81,2.01,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,15,002916,002916,A,"Shennan Circuits Co.,Ltd.",深南电路 股份有限 公司,123300.0,15412500.0,1.9,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,16,300750,300750,A,Contempo,宁德时代,51200.0,13619200.0,1.68,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,17,TER,TER,US,Teradyne Inc,泰瑞达,15000.0,13577449.92,1.68,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,18,002463,002463,A,"Wus Printed Circuit (Kunshan) Co.,Ltd.",沪士电子 股份有限 公司,336000.0,13322400.0,1.64,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,19,DUOL,DUOL,US,Duolingo Inc,多邻国,4919.0,11464688.37,1.42,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,20,3690,03690,HK,Meituan,美团,69310.0,9736687.38,1.2,中国香港,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,21,600900,600900,A,"China Yangtze Power Co., Ltd.",中国长江 电力股份 有限公司,325500.0,9618525.0,1.19,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,22,300502,300502,A,"Eoptolink Technolog y Inc.,Ltd.",成都新易 盛通信技 术股份有 限公司,82400.0,9523792.0,1.18,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,23,601398,601398,A,Industrial and Commerci al Bank of China Limited,中国工商 银行股份 有限公司,1297300.0,8977316.0,1.11,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,24,GOOGL,GOOGL,US,Alphabet Inc,-,5413.0,7365816.18,0.91,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,25,CDNS,CDNS,US,Cadence Design Systems Inc,-,3323.0,7177104.0,0.89,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,26,002138,002138,A,"Shenzhen Sunlord Electronic s Co.,Ltd.",深圳顺络 电子股份 有限公司,227600.0,7164848.0,0.88,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,27,AAPL,AAPL,US,Apple Inc,苹果公司,3885.0,6993462.81,0.86,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,28,META,META,US,Meta Platforms Inc,-,1553.0,6536390.77,0.81,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,29,APH,APH,US,Amphenol Corp,安费诺公 司,12202.0,6091657.9,0.75,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,30,GEV,GEV,US,GE Vernova Inc,通用电气 Vernova股 份有限公 司,2492.0,5892285.19,0.73,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,31,FICO,FICO,US,FAIR ISAAC CORP,费埃哲公 司,407.0,5824821.69,0.72,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,32,688256,688256,A,Cambrico n Technolog ies Corporati on Limited,中科寒武 纪科技股 份有限公 司,8199.0,5394942.0,0.67,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,33,002993,002993,A,"Dongguan Aohai Technolog y Co., Ltd.",东莞市奥 海科技股 份有限公 司,130800.0,5362800.0,0.66,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,34,600183,600183,A,"Shengyi Technolog y Co.,Ltd.",广东生益 科技股份 有限公司,219100.0,5269355.0,0.65,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,35,601900,601900,A,"Southern Publishin g and Media Co.,Ltd.",南方出版 传媒股份 有限公司,317200.0,4792892.0,0.59,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,36,000977,000977,A,"Ieit Systems Co., Ltd.",浪潮电子 信息产业 股份有限 公司,90500.0,4695140.0,0.58,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,37,688183,688183,A,"Shengyi Electronic s Co., Ltd.",生益电子 股份有限 公司,115419.0,4531349.94,0.56,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,38,SNOW,SNOW,US,Snowflak e Inc,-,3821.0,4241160.38,0.52,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,39,VST,VST,US,Vistra Corp,-,4201.0,4163462.84,0.51,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,40,SNPS,SNPS,US,Synopsys Inc,新思科技 公司,1089.0,3799479.43,0.47,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,41,601318,601318,A,"Ping An Insurance (Group) Company of China, Ltd.",中国平安 保险(集团) 股份有限 公司,67900.0,3574935.0,0.44,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,42,6088,06088,HK,Fit Hon Teng Limited,鸿腾六零 八八精密 科技股份 有限公司,1036000.0,3501727.66,0.43,中国香港,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,43,688205,688205,A,"Wuxi Taclink Optoelectr onics Technolog y Co., Ltd.",无锡市德 科立光电 子技术股 份有限公 司,33817.0,3077347.0,0.38,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,44,603380,603380,A,"Suzhou Etron Technolog ies Co.,Ltd.",苏州易德 龙科技股 份有限公 司,121400.0,3033786.0,0.37,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,45,600036,600036,A,"China Merchants Bank Co., Ltd.",招商银行 股份有限 公司,76800.0,3018240.0,0.37,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,46,9992,09992,HK,Pop Mart Internatio nal Group Limited,泡泡玛特 国际集团 有限公司,36200.0,3005305.39,0.37,中国香港,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,47,ANET,ANET,US,Arista Networks Inc,-,3690.0,2931829.91,0.36,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,48,2382,02382,HK,Sunny Optical Technolog y (Group) Company Limited,舜宇光学 科技(集团) 有限公司,45800.0,2920109.71,0.36,中国香港,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,49,600487,600487,A,"Hengtong Optic-Ele ctric Co.,Ltd",江苏亨通 光电股份 有限公司,168800.0,2906736.0,0.36,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,50,603809,603809,A,"Chengdu Haoneng Technolog y Co., Ltd.",成都豪能 科技股份 有限公司,239700.0,2787711.0,0.34,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,51,300972,300972,A,"Fujian Wanchen Biotechno logy Group Co.,Ltd.",福建万辰 生物科技 集团股份 有限公司,33826.0,2719948.66,0.34,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,52,300347,300347,A,"Hangzhou Tigermed Consultin g Co., Ltd",杭州泰格 医药科技 股份有限 公司,49000.0,2676380.0,0.33,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,53,300308,300308,A,"Zhongji Innolight Co., Ltd.",中际旭创 股份有限 公司,20340.0,2512193.4,0.31,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,54,688036,688036,A,"Shenzhen Transsion Holdings Co., Ltd.",深圳传音 控股股份 有限公司,26215.0,2490425.0,0.31,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,55,605088,605088,A,"GSP Automoti ve Group Wenzhou Co., Ltd",温州市冠 盛汽车零 部件集团 股份有限 公司,91200.0,2287296.0,0.28,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,56,DDOG,DDOG,US,Datadog Inc,-,2147.0,2205292.07,0.27,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,57,MSI,MSI,US,Motorola Solutions Inc,摩托罗拉 解决方案 股份有限 公司,640.0,2126524.24,0.26,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,58,300679,300679,A,"Electric Connector Technolog y Co., Ltd.",电连技术 股份有限 公司,35100.0,2095470.0,0.26,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,59,NET,NET,US,Cloudflar e Inc,-,2569.0,1988526.52,0.25,美国,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,60,601288,601288,A,Agricultur al Bank of China Limited,中国农业 银行股份 有限公司,368900.0,1969926.0,0.24,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,61,603995,603995,A,"Yongjin Technolog y Group Co., Ltd",甬金科技 集团股份 有限公司,92500.0,1691825.0,0.21,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,62,300035,300035,A,"Hunan Zhongke Electric Co.,Ltd.",湖南中科 电气股份 有限公司,97800.0,1462110.0,0.18,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,63,001301,001301,A,"Shijiazhua ng Shangtai Technolog y Co., Ltd.",石家庄尚 太科技股 份有限公 司,19800.0,1357290.0,0.17,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,64,COIN,COIN,US,Coinbase Global Inc,-,720.0,1285113.4,0.16,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,65,002371,002371,A,"NAURA Technolog y Group Co.,Ltd.",北方华创 科技集团 股份有限 公司,2400.0,938400.0,0.12,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,66,601567,601567,A,"Ningbo Sanxing Medical Electric Co. , Ltd.",宁波三星 医疗电气 股份有限 公司,29900.0,919724.0,0.11,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,67,PDD,PDD,US,PDD Holdings Inc.,拼多多,1257.0,876384.07,0.11,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,68,300033,300033,A,"Hithink Royalflus h Informati on Network Co.,Ltd.",浙江核新 同花顺网 络信息股 份有限公 司,2800.0,805000.0,0.1,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,69,601985,601985,A,China National Nuclear Power,中国核能 电力股份 有限公司,59200.0,617456.0,0.08,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,70,AMKR,AMKR,US,Amkor Technolog y Inc,安靠技术 公司,3000.0,554009.99,0.07,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,71,688372,688372,A,"Shanghai V-Test Semicond uctor Tech. Co., Ltd.",上海伟测 半导体科 技股份有 限公司,9394.0,549736.88,0.07,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,72,APP,APP,US,AppLovin Corp,-,181.0,421335.34,0.05,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,73,600415,600415,A,"Zhejiang China Commodi ties City Group Co.,Ltd",浙江中国 小商品城 集团股份 有限公司,20100.0,269541.0,0.03,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,74,MU,MU,US,Micron Technolog y Inc,美光科技 股份有限 公司,390.0,235940.54,0.03,美国,纳斯达 克证券 交易所,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,75,603194,603194,A,"Zhejiang E-P Equipmen t Co., Ltd.",浙江中力 机械股份 有限公司,2904.0,101705.1,0.01,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,76,601615,601615,A,Ming Yang Smart Energy Group Limited,明阳智慧 能源集团 股份公司,6700.0,84487.0,0.01,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,77,688605,688605,A,"Sprint Precision Technolog ies Co., Ltd.",江苏先锋 精密科技 股份有限 公司,744.0,39937.92,0.0,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,78,603072,603072,A,"Baotou Tianhe Magnetics Technolog y Co., Ltd.",包头天和 磁材科技 股份有限 公司,2255.0,27736.5,0.0,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2024-12-31,79,920016,920016,A,Anhui Chinaherb,安徽中草 香料股份,600.0,11886.0,0.0,中国内地,,2025-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,1,AVGO,AVGO,US,Broadcom Inc,博通股份 有限公司,46869.0,92485102.11,7.02,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,2,CLS,CLS,US,Celestica Inc,天弘股份 有限公司,71300.0,79679820.98,6.04,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,3,300502,300502,A,"Eoptolink Technolog y Inc.,Ltd.",成都新易 盛通信技 术股份有 限公司,521740.0,66271414.8,5.03,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,4,NVDA,NVDA,US,NVIDIA Corp,英伟达,58266.0,65898101.01,5.0,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,5,MSFT,MSFT,US,Microsoft Corp,微软,17659.0,62879447.17,4.77,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,6,002463,002463,A,"Wus Printed Circuit (Kunshan) Co.,Ltd.",沪士电子 股份有限 公司,961700.0,40949186.0,3.11,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,7,APH,APH,US,Amphenol Corp,安费诺公 司,52686.0,37244352.46,2.83,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,8,AMD,AMD,US,Advanced Micro Devices Inc,美国超威 半导体公 司,35130.0,35685241.59,2.71,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,9,002602,002602,A,"Zhejiang Century Huatong Group Co.,Ltd.",浙江世纪 华通集团 股份有限 公司,3033620.0,33612509.6,2.55,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,10,ZS,ZS,US,Zscaler Inc,-,11486.0,25813301.97,1.96,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,11,700,00700,HK,Tencent Holdings Limited,腾讯控股 有限公司,55500.0,25458452.18,1.93,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,12,AMZN,AMZN,US,Amazon.c om Inc,亚马逊公 司,15387.0,24165672.08,1.83,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,13,300476,300476,A,"Victory Giant Technolog y (Huizhou) Co.,Ltd.",胜宏科技 (惠州)股份 有限公司,169400.0,22763972.0,1.73,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,14,9606,09606,HK,"Duality Biotherap eutics, Inc.",映恩生物,111800.0,21524952.83,1.63,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,15,AAOI,AAOI,US,Applied Optoelectr onics Inc,应用光电 公司,114400.0,21038667.25,1.6,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,16,TSM,TSM,US,Taiwan Semicond uctor Manufact uring Co Ltd,台湾积体 电路制造 股份有限 公司,12808.0,20766267.63,1.58,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,17,ORCL,ORCL,US,Oracle Corp,甲骨文,12190.0,19078382.71,1.45,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,18,GOOGL,GOOGL,US,Alphabet Inc,-,15122.0,19077311.5,1.45,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,19,300308,300308,A,"Zhongji Innolight Co., Ltd.",中际旭创 股份有限 公司,128840.0,18792602.4,1.43,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,20,NOW,NOW,US,ServiceNo w Inc,-,2523.0,18568304.83,1.41,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,21,NFLX,NFLX,US,Netflix Inc,奈飞公司,1844.0,17677129.86,1.34,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,22,981,00981,HK,Semicond uctor Manufact uring Internatio nal Corporati on,中芯国际 集成电路 制造有限 公司,419000.0,17080185.14,1.3,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,23,002384,002384,A,"Suzhou Dongshan Precision Manufact uring Co.,Ltd",苏州东山 精密制造 股份有限 公司,446000.0,16845420.0,1.28,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,24,NET,NET,US,Cloudflar e Inc,-,11594.0,16253264.99,1.23,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,25,688123,688123,A,Giantec Semicond uctor Corporati on,聚辰半导 体股份有 限公司,200090.0,16205289.1,1.23,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,26,2276,02276,HK,"Shanghai Conant Optical Co., Ltd.",上海康耐 特光学科 技集团股 份有限公 司,459500.0,15672134.34,1.19,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,27,1801,01801,HK,"Innovent Biologics, Inc.",信达生物 制药,216000.0,15443326.08,1.17,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,28,MU,MU,US,Micron Technolog y Inc,美光科技 股份有限 公司,17357.0,15314036.84,1.16,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,29,002315,002315,A,Focus Technolog,焦点科技 股份有限,314900.0,14387781.0,1.09,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,30,002916,002916,A,"Shennan Circuits Co.,Ltd.",深南电路 股份有限 公司,130010.0,14016378.1,1.06,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,31,META,META,US,Meta Platforms Inc,-,2630.0,13896107.52,1.05,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,32,PLTR,PLTR,US,Palantir Technolog ies Inc,-,14068.0,13728403.43,1.04,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,33,688183,688183,A,"Shengyi Electronic s Co., Ltd.",生益电子 股份有限 公司,250725.0,12837120.0,0.97,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,34,002993,002993,A,"Dongguan Aohai Technolog y Co., Ltd.",东莞市奥 海科技股 份有限公 司,294800.0,12225356.0,0.93,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,35,189,00189,HK,Dongyue Group Limited,东岳集团 有限公司,1229000.0,11745843.04,0.89,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,36,002558,002558,A,"Giant Network Group Co.,Ltd.",巨人网络 集团股份 有限公司,459900.0,10830645.0,0.82,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,37,268,00268,HK,Kingdee Internatio nal Software Group Co. Ltd.,金蝶国际 软件集团 有限公司,729000.0,10264690.33,0.78,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,38,9899,09899,HK,NetEase Cloud Music Inc.,网易云音 乐股份有 限公司,41000.0,9010977.95,0.68,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,39,TME,TME,US,Tencent Music Entertain ment Group,腾讯音乐 娱乐集团,55910.0,7800625.48,0.59,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,40,1698,01698,HK,,,13500.0,933814.0,0.07,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,low,,无原文页码;缺名称
+2025-06-30,41,601838,601838,A,Bank of Chengdu,成都银行 股份有限,432400.0,8691240.0,0.66,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,42,APP,APP,US,AppLovin Corp,-,3147.0,7886642.22,0.6,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,43,1258,01258,HK,China Nonferrou s Mining Corporati on Limited,中国有色 矿业有限 公司,1153000.0,7665277.17,0.58,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,44,1651,01651,HK,Precision Tsugami (China) Corporati on Limited,津上精密 机床(中国) 有限公司,384000.0,7581587.52,0.58,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,45,RBRK,RBRK,US,Rubrik Inc,-,11200.0,7182996.51,0.54,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,46,762,00762,HK,China Unicom (Hong Kong) Limited,中国联合 网络通信 (香港)股份 有限公司,840000.0,7124153.4,0.54,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,47,388,00388,HK,Hong Kong Exchange s and Clearing Ltd.,香港交易 及结算所 有限公司,18500.0,7065606.21,0.54,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,48,600919,600919,A,"Bank of Jiangsu Co.,Ltd.",江苏银行 股份有限 公司,569600.0,6801024.0,0.52,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,49,CDNS,CDNS,US,Cadence Design Systems Inc,-,2829.0,6240555.01,0.47,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,50,TSLA,TSLA,US,Tesla Inc,特斯拉公 司,2647.0,6019280.32,0.46,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,51,002609,002609,A,Shenzhen Jieshun Science and,深圳市捷 顺科技实 业股份有 限公司,512900.0,5990672.0,0.45,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,52,941,00941,HK,China Mobile Limited,中国移动 有限公司,75000.0,5957313.38,0.45,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,53,1810,01810,HK,Xiaomi Corporati on,小米集团,108800.0,5948248.59,0.45,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,54,300274,300274,A,"Sungrow Power Supply Co., Ltd.",阳光电源 股份有限 公司,78420.0,5314523.4,0.4,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,55,600114,600114,A,"NBTM New Materials Group Co., Ltd.",东睦新材 料集团股 份有限公 司,256700.0,5221278.0,0.4,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,56,ON,ON,US,ON Semicond uctor Corp,安森美半 导体公司,13177.0,4943776.19,0.38,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,57,1109,01109,HK,China Resources Land Limited,华润置地 有限公司,202500.0,4912218.68,0.37,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,58,COHR,COHR,US,Coherent Corp,相干公司,7000.0,4470330.94,0.34,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,59,DDOG,DDOG,US,Datadog Inc,-,4530.0,4356114.76,0.33,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,60,RBLX,RBLX,US,ROBLOX Corp,-,5600.0,4217274.43,0.32,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,61,002396,002396,A,"Fujian Star-Net Communi cation Co.,Ltd.",福建星网 锐捷通讯 股份有限 公司,184400.0,4139780.0,0.31,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,62,603444,603444,A,G-Bits Network Technolog y(Xiamen,厦门吉比 特网络技 术股份有 限公司,13600.0,4106520.0,0.31,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,63,605088,605088,A,"GSP Automoti ve Group Wenzhou Co., Ltd",温州市冠 盛汽车零 部件集团 股份有限 公司,103900.0,3939888.0,0.3,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,64,603019,603019,A,"Dawning Informati on Industry Co.,Ltd",曙光信息 产业股份 有限公司,55000.0,3872000.0,0.29,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,65,1357,01357,HK,"Meitu, Inc.",美图公司,456000.0,3755118.28,0.28,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,66,6060,06060,HK,"ZhongAn Online P&C Insurance Co.,Ltd.",众安在线 财产保险 股份有限 公司,210000.0,3496963.47,0.27,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,67,COIN,COIN,US,Coinbase Global Inc,-,1326.0,3326957.49,0.25,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,68,1347,01347,HK,Hua Hong Semicond uctor Limited,华虹半导 体有限公 司,101000.0,3196111.17,0.24,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,69,688376,688376,A,"Mayair Technolog y (China) Co., Ltd.",美埃(中国) 环境科技 股份有限 公司,82799.0,3085918.73,0.23,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,70,2050,02050,HK,"Zhejiang Sanhua Intelligent Controls Co.,Ltd.",浙江三花 智能控制 股份有限 公司,131600.0,3018317.39,0.23,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,71,002371,002371,A,"NAURA Technolog y Group Co.,Ltd.",北方华创 科技集团 股份有限 公司,6500.0,2874365.0,0.22,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,72,6869,06869,HK,Yangtze Optical Fibre and Cable Joint,长飞光纤 光缆股份 有限公司,140000.0,2719434.9,0.21,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,73,002080,002080,A,"Sinoma Science & Technolog y Co.,Ltd.",中材科技 股份有限 公司,139000.0,2710500.0,0.21,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,74,RDDT,RDDT,US,Reddit Inc,-,2500.0,2694676.01,0.2,美国,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,75,603256,603256,A,"Grace Fabric Technolog y Co.,Ltd.",宏和电子 材料科技 股份有限 公司,177100.0,2624622.0,0.2,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,76,241,00241,HK,Alibaba Health Informati on Technolog y Limited,阿里健康 信息技术 有限公司,602000.0,2602231.09,0.2,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,77,688258,688258,A,"Jiangsu Eazytec Co., Ltd.",江苏卓易 信息科技 股份有限 公司,52477.0,2541461.11,0.19,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,78,688008,688008,A,"Montage Technolog y Co.,Ltd",澜起科技 股份有限 公司,30845.0,2529290.0,0.19,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,79,2105,02105,HK,"Laekna, Inc.",来凯医药 有限公司,155500.0,2475971.61,0.19,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,80,603083,603083,A,"CIG Shanghai Co., Ltd.",上海剑桥 科技股份 有限公司,51400.0,2431220.0,0.18,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,81,688458,688458,A,"Maxic Technolog y, Inc.",美芯晟科 技(北京)股 份有限公 司,49500.0,2334420.0,0.18,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,82,6181,06181,HK,"Laopu Gold Co., Ltd.",老铺黄金 股份有限 公司,2500.0,2298114.0,0.17,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,83,002683,002683,A,Guangdon g Hongda Holdings Group,广东宏大 控股集团 股份有限 公司,65200.0,2212888.0,0.17,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,84,001309,001309,A,Shenzhen Techwinse mi Technolog y Company Limited,深圳市德 明利技术 股份有限 公司,18660.0,2208224.4,0.17,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,85,002487,002487,A,"Dajin Heavy Industry Co., Ltd.",大金重工 股份有限 公司,66300.0,2181270.0,0.17,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,86,CRDO,CRDO,US,Credo Technolog y Group Holding Ltd,-,3185.0,2111065.06,0.16,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,87,002867,002867,A,"Chow Tai Seng Jewellery Co.,Ltd.",周大生珠 宝股份有 限公司,155800.0,2053444.0,0.16,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,88,6969,06969,HK,Smoore Internatio nal Holdings Limited,思摩尔国 际控股有 限公司,114000.0,1896272.35,0.14,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,89,HOOD,HOOD,US,Robinhoo d Markets Inc,罗宾汉市 场股份公 司,2200.0,1474571.38,0.11,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,90,002555,002555,A,"37 Interactiv e Entertain ment Network Technolog y Group Co.,Ltd.",三七互娱 网络科技 集团股份 有限公司,76100.0,1315769.0,0.1,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,91,MRVL,MRVL,US,Marvell Technolog y Ltd,美满电子 科技公司,2360.0,1307618.51,0.1,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,92,TTWO,TTWO,US,Take-Two Interactiv e,-,733.0,1274295.59,0.1,美国,纳斯达 克证券 交易所,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,93,9636,09636,HK,JF SmartInve st Holdings Ltd,九方智投 控股有限 公司,29000.0,1266789.75,0.1,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,94,002600,002600,A,Lingyi Itech (Guangdo ng) Company,广东领益 智造股份 有限公司,146900.0,1261871.0,0.1,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,95,603306,603306,A,"HMT(Xia men) New Technical Materials Co.,Ltd.",华懋(厦门) 新材料科 技股份有 限公司,27800.0,1209300.0,0.09,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,96,300010,300010,A,Doushen( Beijing) Education & Technolog y Inc.,豆神教育 科技(北京) 股份有限 公司,139600.0,1157284.0,0.09,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,97,9896,09896,HK,Miniso Group Holding Limited,名创优品 集团控股 有限公司,35600.0,1155768.95,0.09,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,98,688595,688595,A,"Chipsea Technolog ies (Shenzhen ) Corp., Ltd.",芯海科技 (深圳)股份 有限公司,30151.0,1127345.89,0.09,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,99,688433,688433,A,"Farsoon Technolog ies Co., Ltd.",湖南华曙 高科技股 份有限公 司,29442.0,1081993.5,0.08,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,100,002847,002847,A,"Yankersho pFood Co., Ltd",盐津铺子 食品股份 有限公司,12200.0,980880.0,0.07,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,101,601963,601963,A,"Bank of Chongqin g Co., Ltd.",重庆银行 股份有限 公司,87700.0,952422.0,0.07,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,102,301626,301626,A,"Suzhou Tianmai Thermal Technolog y Co., Ltd.",苏州天脉 导热科技 股份有限 公司,9000.0,948600.0,0.07,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,103,6682,06682,HK,"Beijing Fourth Paradigm Technolog y Co., Ltd.",北京第四 范式智能 技术股份 有限公司,19900.0,932797.18,0.07,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,104,1024,01024,HK,Kuaishou Technolog y,快手科技,16100.0,929395.6,0.07,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,105,600418,600418,A,"Anhui Jianghuai Automobi le Group Corp.,Ltd.",安徽江淮 汽车集团 股份有限 公司,22700.0,910043.0,0.07,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,106,3690,03690,HK,Meituan,美团,6900.0,788444.61,0.06,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,107,601615,601615,A,Ming Yang Smart Energy Group Limited,明阳智慧 能源集团 股份公司,6700.0,76983.0,0.01,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,108,688775,688775,A,Arashi Vision Inc.,影石创新 科技股份 有限公司,573.0,71143.68,0.01,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,109,9992,09992,HK,Pop Mart Internatio nal Group Limited,泡泡玛特 国际集团 有限公司,200.0,48625.17,0.0,中国香港,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,110,688411,688411,A,"Beijing Hyperstro ng Technolog y Co., Ltd.",北京海博 思创科技 股份有限 公司,560.0,46754.4,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,111,688545,688545,A,Hubei Sinophoru,湖北兴福 电子材料,994.0,26788.3,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,112,301275,301275,A,"Hanshow Technolog y Co., Ltd.",汉朔科技 股份有限 公司,397.0,22307.43,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,113,688583,688583,A,"Scantech (Hangzho u) Co., Ltd.",思看科技 (杭州)股份 有限公司,227.0,18087.36,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,114,301678,301678,A,HENGHU I Technolog y Corporati on Limited,新恒汇电 子股份有 限公司,382.0,17014.28,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,115,301602,301602,A,"Shantou Institute of Ultrasonic Instrumen t Co., Ltd.",汕头市超 声仪器研 究所股份 有限公司,658.0,16318.4,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,116,920016,920016,A,"Anhui Chinaherb Flavors & Fragrance s Co.,Ltd.",安徽中草 香料股份 有限公司,600.0,16182.0,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,117,301501,301501,A,"Hefei Hengxin Life Science and Technolog y Co., Ltd.",合肥恒鑫 生活科技 股份有限 公司,349.0,15781.78,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,118,001388,001388,A,"Shandong Senter Electronic Co.,Ltd.",山东信通 电子股份 有限公司,937.0,15385.54,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,119,603202,603202,A,Heilongjia ng,黑龙江天 有为电子,166.0,15049.56,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,120,301479,301479,A,Guangdon g Hongjing Optoelectr onic Technolog y Inc.,广东弘景 光电科技 股份有限 公司,182.0,14172.34,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,121,301535,301535,A,"Zhejiang Huayuan Auto Technolog y Co.,Ltd.",浙江华远 汽车科技 股份有限 公司,734.0,13938.66,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,122,688758,688758,A,"Suzhou Sepax Technolog ies Co., Ltd.",苏州赛分 科技股份 有限公司,777.0,13185.69,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,123,603072,603072,A,"Baotou Tianhe Magnetics Technolog y Co., Ltd.",包头天和 磁材科技 股份有限 公司,226.0,12305.7,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,124,001356,001356,A,"Fuling Technolog y Co., Ltd",富岭科技 股份有限 公司,709.0,10237.96,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,125,301590,301590,A,"Shenzhen UUGreen Power Co., Ltd.",深圳市优 优绿能股 份有限公 司,73.0,10182.04,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,126,301658,301658,A,"Shenzhen Sofarsolar Co., Ltd.",深圳市首 航新能源 股份有限 公司,437.0,10042.26,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,127,301665,301665,A,"CAC Nantong Chemical Co., Ltd.",南通泰禾 化工股份 有限公司,393.0,8799.27,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,128,300394,300394,A,Suzhou Tfc,苏州天孚 光通信股,100.0,7984.0,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,129,688755,688755,A,"Jiangsu Hanbon Science and Technolog y Co., Ltd.",江苏汉邦 科技股份 有限公司,203.0,7983.99,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,130,301173,301173,A,"Shanghai Mobitech Technolog y Co.,Ltd.",上海毓恬 冠佳科技 股份有限 公司,173.0,7781.54,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,131,603014,603014,A,"Shandong Weigao Blood Purificatio n Products Co., Ltd.",山东威高 血液净化 制品股份 有限公司,205.0,6699.4,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,132,301636,301636,A,"Zerun Co., Ltd",江苏泽润 新能科技 股份有限 公司,128.0,6074.88,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,133,301595,301595,A,"Guangdon g Taili Technolog y Group Co.,Ltd.",广东太力 科技集团 股份有限 公司,196.0,5703.6,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,134,603210,603210,A,"Zhejiang Tion Vanly Tech. Co., Ltd.",浙江泰鸿 万立科技 股份有限 公司,286.0,4464.46,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,135,603271,603271,A,"Yong Jie New Material Co.,Ltd.",永杰新材 料股份有 限公司,126.0,4420.08,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,136,603124,603124,A,Jiangxi Jiangnan New Material Technolog,江西江南 新材料科 技股份有 限公司,88.0,4075.28,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,137,001395,001395,A,"Yalian Machiner y Co., Ltd.",亚联机械 股份有限 公司,80.0,3780.0,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,138,002475,002475,A,"Luxshare Precision Industry Co., Ltd.",立讯精密 工业股份 有限公司,100.0,3469.0,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,139,603409,603409,A,"Hefei Conver Holding Co.,Ltd.",合肥汇通 控股股份 有限公司,100.0,3332.0,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,140,603257,603257,A,"China Nerin Engineeri ng Co., Ltd",中国瑞林 工程技术 股份有限 公司,78.0,2922.66,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,141,603400,603400,A,"Suzhou Huazhijie Telecom Co., Ltd.",苏州华之 杰电讯股 份有限公 司,57.0,2497.17,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,142,603382,603382,A,"Haiyang Technolog y Co., Ltd.",海阳科技 股份有限 公司,105.0,2350.95,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,143,001335,001335,A,"Trust Chem Co., Ltd.",浙江信凯 科技集团 股份有限 公司,80.0,2244.0,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,144,603120,603120,A,Kente Catalysts Inc.,肯特催化 材料股份 有限公司,65.0,2172.95,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-06-30,145,688256,688256,A,Cambrico n Technolog ies Corporati on Limited,中科寒武 纪科技股 份有限公 司,1.0,601.5,0.0,中国内地,,2025-08-30,workbuddy_parsed+verified,D5-v2,,False,medium,,无原文页码
+2025-12-31,1,TSM,TSM,US,Taiwan Semicond uctor Manufact uring Co Ltd,台湾积体 电路制造 股份有限 公司,268640.0,573810213.08,7.07,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,62.0,True,high,,
+2025-12-31,2,300502,300502,A,"Eoptolink Technolog y Inc.,Ltd.",成都新易 盛通信技 术股份有 限公司,1210617.0,521630652.96,6.43,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,62.0,True,high,,
+2025-12-31,3,GOOGL,GOOGL,US,Alphabet Inc,谷歌公司,230870.0,507917324.53,6.26,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,62.0,True,high,,
+2025-12-31,4,300308,300308,A,"Zhongji Innolight Co., Ltd.",中际旭创 股份有限 公司,780440.0,476068400.0,5.87,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,62.0,True,high,,
+2025-12-31,5,LITE,LITE,US,Lumentu m Holdings Inc,-,159300.0,412705740.95,5.09,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,62.0,True,high,,
+2025-12-31,6,MU,MU,US,Micron Technolog,美光科技 股份有限,202898.0,407031609.86,5.02,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,62.0,True,high,,
+2025-12-31,7,AVGO,AVGO,US,Broadcom Inc,博通股份 有限公司,163032.0,396602677.21,4.89,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,8,TSEM,TSEM,US,Tower Semicond uctor Ltd,塔尔半导 体有限公 司,447700.0,369496523.3,4.56,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,9,COHR,COHR,US,Coherent Corp,相干公司,195400.0,253493517.37,3.13,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,10,700,00700,HK,Tencent Holdings Limited,腾讯控股 有限公司,367900.0,199044488.16,2.45,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,11,TSLA,TSLA,US,Tesla Inc,特斯拉公 司,47771.0,151003745.77,1.86,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,12,002384,002384,A,"Suzhou Dongshan Precision Manufact uring Co.,Ltd",苏州东山 精密制造 股份有限 公司,1751000.0,148222150.0,1.83,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,13,AXTI,AXTI,US,AXT Inc,-,1236465.0,142095645.89,1.75,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,14,SNDK,SNDK,US,Sandisk Corp/DE,闪迪公司/ 特拉华州,82300.0,137317265.57,1.69,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,15,NVDA,NVDA,US,NVIDIA Corp,英伟达公 司,104134.0,136506261.54,1.68,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,16,002916,002916,A,"Shennan Circuits Co.,Ltd.",深南电路 股份有限 公司,550160.0,127796666.4,1.58,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,17,CIEN,CIEN,US,Ciena Corp,-,76600.0,125917029.93,1.55,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,18,300750,300750,A,"Contempo rary Amperex Technolog y Co., Ltd.",宁德时代 新能源科 技股份有 限公司,338860.0,124449723.6,1.53,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,19,688256,688256,A,Cambrico n,中科寒武 纪科技股,87984.0,119266711.2,1.47,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,63.0,True,high,,
+2025-12-31,20,9988,09988,HK,Alibaba Group Holding Limited,阿里巴巴 集团控股 有限公司,855000.0,110277742.68,1.36,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,21,002475,002475,A,"Luxshare Precision Industry Co., Ltd.",立讯精密 工业股份 有限公司,1662500.0,94280375.0,1.16,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,22,601688,601688,A,"Huatai Securities Co.,Ltd.",华泰证券 股份有限 公司,3322700.0,78382493.0,0.97,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,23,688498,688498,A,"Yuanjie Semicond uctor Technolog y Co., Ltd.",陕西源杰 半导体科 技股份有 限公司,115528.0,74167820.72,0.91,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,24,601138,601138,A,"Foxconn Industrial Internet Co.,Ltd.",富士康工 业互联网 股份有限 公司,1065863.0,66136799.15,0.82,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,25,600183,600183,A,"Shengyi Technolog y Co.,Ltd.",广东生益 科技股份 有限公司,901000.0,64340410.0,0.79,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,26,GLW,GLW,US,Corning Inc,康宁公司,99941.0,61507861.74,0.76,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,27,603228,603228,A,"Shenzhen Kinwong Electronic Co.,Ltd.",深圳市景 旺电子股 份有限公 司,827900.0,60511211.0,0.75,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,28,MSFT,MSFT,US,Microsoft Corp,微软公司,13433.0,45662370.48,0.56,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,29,KLAC,KLAC,US,KLA Corp,科磊公司,5286.0,45145370.05,0.56,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,30,002273,002273,A,"Zhejiang Crystal-O ptech Co.,",浙江水晶 光电科技 股份有限,1603700.0,40284944.0,0.5,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,64.0,True,high,,
+2025-12-31,31,300604,300604,A,"Hangzhou Changchu an Technolog y Co.,Ltd",杭州长川 科技股份 有限公司,395905.0,40109135.55,0.49,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,65.0,True,high,,
+2025-12-31,32,688652,688652,A,"Beijing Jingyi Automati on Equipmen t Co., Ltd.",北京京仪 自动化装 备技术股 份有限公 司,365474.0,35341038.78,0.44,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,65.0,True,high,,
+2025-12-31,33,META,META,US,Meta Platforms Inc,-,7486.0,34732349.47,0.43,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,65.0,True,high,,
+2025-12-31,34,6869,06869,HK,Yangtze Optical Fibre and Cable Joint Stock Limited Company,长飞光纤 光缆股份 有限公司,529000.0,24702434.75,0.3,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,35,601869,601869,A,,,76900.0,8948084.0,0.11,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,65.0,True,low,,缺名称
+2025-12-31,36,603659,603659,A,"Shanghai Putailai New Energy Technolog y Group Co.,Ltd.",上海璞泰 来新能源 科技集团 股份有限 公司,1204600.0,32933764.0,0.41,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,65.0,True,high,,
+2025-12-31,37,002371,002371,A,"NAURA Technolog y Group Co.,Ltd.",北方华创 科技集团 股份有限 公司,69075.0,31710951.0,0.39,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,65.0,True,high,,
+2025-12-31,38,1258,01258,HK,China Nonferrou s Mining Corporati on Limited,中国有色 矿业有限 公司,2208000.0,29416068.96,0.36,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,39,8035,8035,JP,Tokyo Electron Ltd,东京电子,18900.0,29057484.46,0.36,日本,,2026-03-31,workbuddy_parsed+verified,D5-v2,65.0,True,high,,
+2025-12-31,40,601377,601377,A,Industrial Securities,兴业证券 股份有限,3850050.0,28567371.0,0.35,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,65.0,True,high,,
+2025-12-31,41,FN,FN,US,Fabrinet,-,8408.0,26906205.91,0.33,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,42,LRCX,LRCX,US,Lam Research Corp,泛林集团,19885.0,23925432.83,0.29,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,43,600711,600711,A,"Chengtun Mining Group Co., Ltd",盛屯矿业 集团股份 有限公司,1572300.0,23836068.0,0.29,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,44,NET,NET,US,Cloudflar e Inc,-,15053.0,20859362.38,0.26,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,45,301377,301377,A,"Guangdon g Dtech Technolog y Co.,Ltd.",广东鼎泰 高科技术 股份有限 公司,147534.0,20521979.4,0.25,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,46,301550,301550,A,"Zhejiang Sling Intelligent Drive Group Co., Ltd.",浙江斯菱 智能驱动 集团股份 有限公司,117835.0,16343714.5,0.2,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,47,HOOD,HOOD,US,Robinhoo d Markets Inc,罗宾汉市 场股份公 司,19600.0,15581162.69,0.19,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,48,600941,600941,A,China Mobile Limited,中国移动 有限公司,151300.0,15288865.0,0.19,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,49,601100,601100,A,"Jiangsu Hengli Hydraulic CO.,Ltd",江苏恒立 液压股份 有限公司,138362.0,15207367.42,0.19,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,50,002812,002812,A,"Yunnan Energy New Material (Group) Co., Ltd.",云南恩捷 新材料(集 团)股份有 限公司,265500.0,15037920.0,0.19,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,51,688484,688484,A,Southchip Semicond uctor Technolog y(Shangh,上海南芯 半导体科 技股份有 限公司,357133.0,14521027.78,0.18,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,66.0,True,high,,
+2025-12-31,52,148,00148,HK,Kingboar d Holdings Limited,建滔集团 有限公司,513500.0,13617269.88,0.17,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,53,5803,5803,JP,Fujikura Ltd,藤仓株式 会社,17100.0,13359540.53,0.16,日本,,2026-03-31,workbuddy_parsed+verified,D5-v2,67.0,True,high,,
+2025-12-31,54,388,00388,HK,Hong Kong Exchange s and Clearing Ltd.,香港交易 及结算所 有限公司,34900.0,12848521.27,0.16,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,55,2698,02698,HK,Softcare Limited,乐舒适有 限公司,415000.0,11672402.38,0.14,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,56,300274,300274,A,"Sungrow Power Supply Co., Ltd.",阳光电源 股份有限 公司,56840.0,9721913.6,0.12,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,67.0,True,high,,
+2025-12-31,57,601318,601318,A,"Ping An Insurance (Group) Company of China, Ltd.",中国平安 保险(集团) 股份有限 公司,141200.0,9658080.0,0.12,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,67.0,True,high,,
+2025-12-31,58,DDOG,DDOG,US,Datadog Inc,数据狗,9175.0,8769891.75,0.11,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,67.0,True,high,,
+2025-12-31,59,002947,002947,A,"Suzhou Hengming da Electronic Technolog y Co., Ltd",苏州恒铭 达电子科 技股份有 限公司,168400.0,8760168.0,0.11,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,67.0,True,high,,
+2025-12-31,60,002064,002064,A,"Huafon Chemical Co., Ltd",华峰化学 股份有限 公司,786900.0,8655900.0,0.11,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,67.0,True,high,,
+2025-12-31,61,189,00189,HK,Dongyue Group Limited,东岳集团 有限公司,884000.0,8639190.91,0.11,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,62,603920,603920,A,Olympic Circuit,广东世运 电路科技,177260.0,8581156.6,0.11,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,67.0,True,high,,
+2025-12-31,63,603337,603337,A,"Jack Technolog y Co., Ltd",杰克科技 股份有限 公司,193500.0,8384355.0,0.1,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,64,002558,002558,A,"Giant Network Group Co.,Ltd.",巨人网络 集团股份 有限公司,190500.0,8246745.0,0.1,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,65,600487,600487,A,"Hengtong Optic-Ele ctric Co.,Ltd",江苏亨通 光电股份 有限公司,328600.0,8126278.0,0.1,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,66,601888,601888,A,China Tourism Group Duty Free Corporati on Limited,中国旅游 集团中免 股份有限 公司,84300.0,7971408.0,0.1,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,67,ORCL,ORCL,US,Oracle Corp,甲骨文,5779.0,7917134.11,0.1,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,68,MRVL,MRVL,US,Marvell Technolog y Ltd,美满电子 科技公司,13185.0,7875498.39,0.1,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,69,688052,688052,A,"Suzhou Novosens e Microelec tronics Co., Ltd.",苏州纳芯 微电子股 份有限公 司,49142.0,7773281.56,0.1,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,70,002497,002497,A,"Sichuan Yahua Industrial Group Co.,Ltd",四川雅化 实业集团 股份有限 公司,312900.0,7744275.0,0.1,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,71,600519,600519,A,"Kweicho w Moutai Co.,Ltd.",贵州茅台 酒股份有 限公司,5600.0,7712208.0,0.1,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,72,002407,002407,A,"Do-Fluori de New Materials Co., Ltd.",多氟多新 材料股份 有限公司,223853.0,7590855.23,0.09,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,73,4062,4062,JP,Ibiden Co,揖斐电株,25000.0,7538215.18,0.09,日本,,2026-03-31,workbuddy_parsed+verified,D5-v2,68.0,True,high,,
+2025-12-31,74,AMD,AMD,US,Advanced Micro Devices Inc,美国超威 半导体公 司,4779.0,7193770.43,0.09,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,75,688018,688018,A,"Espressif Systems (Shanghai ) Co., Ltd.",乐鑫信息 科技(上海) 股份有限 公司,40867.0,6947390.0,0.09,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,76,AMZN,AMZN,US,Amazon.c om Inc,亚马逊公 司,4065.0,6595005.66,0.08,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,77,INTC,INTC,US,Intel Corp,英特尔公 司,25031.0,6492108.24,0.08,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,78,688376,688376,A,"Mayair Technolog y (China) Co., Ltd.",美埃(中国) 环境科技 股份有限 公司,104116.0,6019987.12,0.07,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,79,002851,002851,A,"Shenzhen Megmeet Electrical Co.,Ltd.",深圳麦格 米特电气 股份有限 公司,65100.0,5863557.0,0.07,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,80,VRT,VRT,US,Vertiv Holdings Co,维谛技术 控股公司,5120.0,5830327.75,0.07,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,81,603019,603019,A,"Dawning Informati on Industry Co.,Ltd",曙光信息 产业股份 有限公司,67900.0,5814956.0,0.07,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,82,600031,600031,A,"Sany Heavy Industry Co.,Ltd",三一重工 股份有限 公司,273600.0,5781168.0,0.07,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,83,MDB,MDB,US,MongoD B Inc,-,1903.0,5613692.19,0.07,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,84,285,00285,HK,BYD Electronic (Internatio nal) Company Limited,比亚迪电 子(国际)有 限公司,172000.0,5226103.18,0.06,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,69.0,True,high,,
+2025-12-31,85,601615,601615,A,Ming Yang Smart Energy Group Limited,明阳智慧 能源集团 股份公司,344200.0,4984016.0,0.06,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,70.0,True,high,,
+2025-12-31,86,PLTR,PLTR,US,Palantir Technolog ies Inc,帕兰提尔 技术公司,3794.0,4740106.74,0.06,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,70.0,True,high,,
+2025-12-31,87,688795,688795,A,"Moore Threads Technolog y Co., Ltd.",摩尔线程 智能科技 (北京)股份 有限公司,10828.0,4504664.56,0.06,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,45.0,True,high,,
+2025-12-31,88,688195,688195,A,"Optowide Technolog ies Co., Ltd.",腾景科技 股份有限 公司,24250.0,4111587.5,0.05,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,70.0,True,high,,
+2025-12-31,89,688629,688629,A,"Sichuan Huafeng Technolog y Co., LTD.",四川华丰 科技股份 有限公司,37096.0,3711825.76,0.05,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,70.0,True,high,,
+2025-12-31,90,CRCL,CRCL,US,Circle Internet Group Inc,-,5800.0,3232826.27,0.04,美国,,2026-03-31,workbuddy_parsed+verified,D5-v2,70.0,True,high,,
+2025-12-31,91,6969,06969,HK,Smoore Internatio nal Holdings Limited,思摩尔国 际控股有 限公司,298000.0,3205690.36,0.04,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,92,ADI,ADI,US,Analog Devices Inc,亚德诺半 导体公司,1602.0,3053749.32,0.04,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,70.0,True,high,,
+2025-12-31,93,6082,06082,HK,"Shanghai Biren Technolog y Co., Ltd.",上海壁仞 科技股份 有限公司,161000.0,2850201.03,0.04,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,94,9887,09887,HK,"Nanjing Leads Biolabs Co., Ltd.",南京维立 志博生物 科技股份 有限公司,56100.0,2518330.91,0.03,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,95,002463,002463,A,Wus Printed,沪士电子 股份有限,34000.0,2484380.0,0.03,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,70.0,True,high,,
+2025-12-31,96,601633,601633,A,Great Wall Motor Company Limited,长城汽车 股份有限 公司,79500.0,1799085.0,0.02,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,97,688802,688802,A,"Metax Integrated Circuits (Shanghai ) Co., Ltd.",沐曦集成 电路(上海) 股份有限 公司,3994.0,1595203.6,0.02,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,98,002338,002338,A,"Changchu n UP Optotech Co.,Ltd.",长春奥普 光电技术 股份有限 公司,26600.0,1553174.0,0.02,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,99,TTWO,TTWO,US,Take-Two Interactiv e Software Inc,-,733.0,1319094.83,0.02,美国,纳斯达 克证券 交易所,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,100,603259,603259,A,"Wuxi Apptec Co.,Ltd.",无锡药明 康德新药 开发股份 有限公司,11500.0,1042360.0,0.01,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,101,688783,688783,A,"Xi'An Eswin Material Technolog y Co., Ltd.",西安奕斯 伟材料科 技股份有 限公司,44370.0,815964.3,0.01,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,102,688809,688809,A,"Maxone Semicond uctor (Suzhou) Co., Ltd.",强一半导 体(苏州)股 份有限公 司,2584.0,649717.29,0.01,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,103,3690,03690,HK,Meituan,美团,6900.0,643788.12,0.01,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,104,300548,300548,A,"Everprox Technolog ies Co., Ltd.",长芯博创 科技股份 有限公司,2690.0,381980.0,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,105,688759,688759,A,Bebetter,广州必贝,12552.0,315431.76,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,71.0,True,high,,
+2025-12-31,106,688790,688790,A,"Beijing Onmicro Electronic s Co., Ltd.",北京昂瑞 微电子技 术股份有 限公司,2319.0,271485.33,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,72.0,True,high,,
+2025-12-31,107,688807,688807,A,"Xiamen Ux Ic Co., Ltd.",厦门优迅 芯片股份 有限公司,1303.0,237273.96,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,72.0,True,high,,
+2025-12-31,108,6166,06166,HK,"CIG Shanghai Co., Ltd.",上海剑桥 科技股份 有限公司,2400.0,202682.57,0.0,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,109,301656,301656,A,"Suzhou Inovance Automoti ve Co., Ltd.",苏州汇川 联合动力 系统股份 有限公司,7395.0,188276.7,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,72.0,True,high,,
+2025-12-31,110,001369,001369,A,"Inner Mongolia Shuangxi n Environm ent-Friend ly Material Co., Ltd.",内蒙古双 欣环保材 料股份有 限公司,8966.0,144781.52,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,72.0,True,high,,
+2025-12-31,111,301687,301687,A,"Suzhou Xinguang yi Electronic s Co., Ltd.",苏州市新 广益电子 股份有限 公司,1942.0,135202.09,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,72.0,True,high,,
+2025-12-31,112,301667,301667,A,"RNBC New Energy Co., Ltd.",纳百川新 能源股份 有限公司,1501.0,116955.07,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,72.0,True,high,,
+2025-12-31,113,688805,688805,A,"Ningbo Jansen Supercon ducting Technolog ies Co., Ltd.",宁波健信 超导科技 股份有限 公司,2643.0,108786.97,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,45.0,True,high,,
+2025-12-31,114,001280,001280,A,China National,中国铀业 股份有限,2277.0,103284.72,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,72.0,True,high,,
+2025-12-31,115,688729,688729,A,"Beijing E-Town Semicond uctor Technolog y Co., Ltd.",北京屹唐 半导体科 技股份有 限公司,3505.0,85101.4,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,73.0,True,high,,
+2025-12-31,116,1347,01347,HK,Hua Hong Semicond uctor Limited,华虹半导 体有限公 司,840.0,56371.77,0.0,中国香港,,2026-03-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2025-12-31,117,603248,603248,A,"Jiangsu Xihua New Energy Technolog y Co., Ltd.",江苏锡华 新能源科 技股份有 限公司,2592.0,55472.04,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,73.0,True,high,,
+2025-12-31,118,301638,301638,A,"Csg Digital Power Grid Research Institute Co.,Ltd.",南方电网 数字电网 研究院股 份有限公 司,2322.0,32995.62,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,73.0,True,high,,
+2025-12-31,119,001386,001386,A,"Marcopol o Holdings Co.,Ltd.",马可波罗 控股股份 有限公司,1626.0,30129.78,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,73.0,True,high,,
+2025-12-31,120,001396,001396,A,Shanghai Re·Fine Environm ent Sci-Tech Ltd.,上海誉帆 环境科技 股份有限 公司,688.0,29151.76,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,44.0,True,high,,
+2025-12-31,121,301678,301678,A,HENGHU I Technolog y Corporati on Limited,新恒汇电 子股份有 限公司,382.0,24532.04,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,73.0,True,high,,
+2025-12-31,122,688727,688727,A,Xiamen,厦门恒坤,563.0,19631.81,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,73.0,True,high,,
+2025-12-31,123,001233,001233,A,"Haian Rubber Group Co., Ltd.",海安橡胶 集团股份 公司,367.0,19039.96,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,74.0,True,high,,
+2025-12-31,124,688796,688796,A,"Biocytoge n Pharmace uticals (Beijing) Co., Ltd.",百奥赛图 (北京)医药 科技股份 有限公司,423.0,17871.75,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,74.0,True,high,,
+2025-12-31,125,301632,301632,A,"Guangdon g Provincial Academy of Building Research Group Co., Ltd.",广东省建 筑科学研 究院集团 股份有限 公司,656.0,15534.08,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,74.0,True,high,,
+2025-12-31,126,301563,301563,A,"ICkey (Shanghai )Internet and Technolog y Co.,Ltd.",云汉芯城 (上海)互联 网科技股 份有限公 司,110.0,14705.9,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,74.0,True,high,,
+2025-12-31,127,300620,300620,A,"Advanced Fiber Resources (Zhuhai), Ltd.",珠海光库 科技股份 有限公司,100.0,14705.0,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,74.0,True,high,,
+2025-12-31,128,301584,301584,A,"Shanghai C&D INNOSTI C Medical Technolog y Group Co., Ltd.",上海建发 致新医疗 科技集团 股份有限 公司,447.0,11988.54,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,74.0,True,high,,
+2025-12-31,129,920016,920016,A,Anhui Chinaherb,安徽中草 香料股份,600.0,11604.0,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,74.0,True,high,,
+2025-12-31,130,301609,301609,A,"Shandong University Electric Power Technolog y Co., Ltd.",山东山大 电力技术 股份有限 公司,277.0,11354.23,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,75.0,True,high,,
+2025-12-31,131,001221,001221,A,"Higold Group Co., Ltd.",悍高集团 股份有限 公司,160.0,9110.4,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,75.0,True,high,,
+2025-12-31,132,603418,603418,A,"Shanghai Unison Aluminiu m Products Co., Ltd.",上海友升 铝业股份 有限公司,139.0,8209.34,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,75.0,True,high,,
+2025-12-31,133,603175,603175,A,"Dynamic Electronic s Co., Ltd.",超颖电子 电路股份 有限公司,169.0,8206.64,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,75.0,True,high,,
+2025-12-31,134,603092,603092,A,"Delijia Transmiss ion Technolog y (Jiangsu) Co.,Ltd.",德力佳传 动科技(江 苏)股份有 限公司,146.0,8126.36,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,75.0,True,high,,
+2025-12-31,135,001285,001285,A,"Guangzho u Ruili Kormee Automoti ve Electronic Co.,Ltd.",广州瑞立 科密汽车 电子股份 有限公司,137.0,7682.96,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,75.0,True,high,,
+2025-12-31,136,301668,301668,A,"Beijing HCRT Electrical Equipmen ts Co.,Ltd.",北京昊创 瑞通电气 设备股份 有限公司,165.0,7392.0,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,75.0,True,high,,
+2025-12-31,137,002738,002738,A,"Sinomine Resource Group Co., Ltd.",中矿资源 集团股份 有限公司,82.0,6441.1,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,75.0,True,high,,
+2025-12-31,138,601026,601026,A,Techstorm Advanced Material Corporati on Limited,道生天合 材料科技 (上海)股份 有限公司,451.0,6440.28,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,139,301575,301575,A,"Jiangxi Avonflow Hvac Tech Co.,Ltd.",江西艾芬 达暖通科 技股份有 限公司,126.0,6243.3,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,140,603406,603406,A,"Yangzhou Tinfulong Group Co., Ltd.",扬州天富 龙集团股 份有限公 司,153.0,6144.48,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,141,603262,603262,A,"TSI Group Co., Ltd.",技源集团 股份有限 公司,155.0,4355.5,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,142,001388,001388,A,"Shandong Senter Electronic Co.,Ltd.",山东信通 电子股份 有限公司,94.0,4036.36,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,143,603370,603370,A,Jiangyin Huaxin Precision Technolog y Corporati on,江阴华新 精密科技 股份有限 公司,82.0,3800.7,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,144,600114,600114,A,"NBTM New Materials Group Co., Ltd.",东睦新材 料集团股 份有限公 司,100.0,3055.0,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,145,603400,603400,A,"Suzhou Huazhijie Telecom Co., Ltd.",苏州华之 杰电讯股 份有限公 司,57.0,2980.53,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,146,603376,603376,A,"Daming Electronic s Co.,Ltd.",大明电子 股份有限 公司,111.0,2909.31,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2025-12-31,147,603334,603334,A,"Suzhou Fengbei Biotech Stock Co.,",苏州丰倍 生物科技 股份有限 公司,88.0,2888.16,0.0,中国内地,,2026-03-31,workbuddy_parsed+verified,D5-v2,76.0,True,high,,
+2026-06-30,1,LRCX,LRCX,US,Lam Research Corp,泛林集团,422253.0,1246223695.26,6.41,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,46.0,True,high,,
+2026-06-30,2,285A,285A,JP,Kioxia Holdings Corp,铠侠控股 株式会社,303700.0,1145129883.72,5.89,日本,,2026-08-31,workbuddy_parsed+verified,D5-v2,46.0,True,high,,
+2026-06-30,3,TSM,TSM,US,Taiwan Semicond uctor Manufact uring Co Ltd,台湾积体 电路制造 股份有限 公司,331560.0,1078459082.45,5.54,美国,,2026-08-31,workbuddy_parsed+verified,D5-v2,46.0,True,high,,
+2026-06-30,4,AMD,AMD,US,Advanced Micro Devices Inc,美国超威 半导体公 司,243950.0,965193034.24,4.96,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,46.0,True,high,,
+2026-06-30,5,300502,300502,A,"Eoptolink Technolog y Inc.,Ltd.",成都新易 盛通信技 术股份有 限公司,1500224.0,910635968.0,4.68,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,46.0,True,high,,
+2026-06-30,6,300308,300308,A,"Zhongji Innolight Co., Ltd.",中际旭创 股份有限 公司,705550.0,896048500.0,4.61,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,46.0,True,high,,
+2026-06-30,7,SNDK,SNDK,US,Sandisk Corp/DE,闪迪公司/ 特拉华州,56086.0,868556077.49,4.46,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,46.0,True,high,,
+2026-06-30,8,INTC,INTC,US,Intel Corp,英特尔公 司,871628.0,828923429.0,4.26,美国,,2026-08-31,workbuddy_parsed+verified,D5-v2,46.0,True,high,,
+2026-06-30,9,688498,688498,A,"Yuanjie Semicond uctor Technolog y Co., Ltd.",陕西源杰 半导体科 技股份有 限公司,344225.0,649208350.0,3.34,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,10,ASML,ASML,US,ASML Holding NV,阿斯麦控 股公司,47779.0,647399568.21,3.33,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,11,ALAB,ALAB,US,Astera Labs Inc,-,190802.0,627700594.76,3.23,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,12,KLAC,KLAC,US,KLA Corp,科磊公司,304410.0,625537174.08,3.22,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,13,MRVL,MRVL,US,Marvell Technolog y Ltd,美满电子 科技公司,290832.0,590068754.26,3.03,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,14,600183,600183,A,"Shengyi Technolog y Co.,Ltd.",广东生益 科技股份 有限公司,3382017.0,586441747.8,3.01,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,15,148,00148,HK,Kingboar d Holdings Limited,建滔集团 有限公司,5501000.0,563313649.55,2.9,中国香港,,2026-08-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2026-06-30,16,000660,000660,KR,SK Hynix Inc,-,45819.0,534608797.07,2.75,韩国,,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,17,300408,300408,A,"Chaozhou Three-Cir cle (Group) Co.,Ltd.",潮州三环 (集团)股份 有限公司,3169967.0,529067492.3,2.72,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,18,1347,01347,HK,Hua Hong Grace Semicond uctor Limited,华虹宏力 半导体有 限公司,2549840.0,476595592.09,2.45,中国香港,,2026-08-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2026-06-30,19,688347,688347,A,,,29244.0,9834757.2,0.05,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,low,,缺名称
+2026-06-30,20,688256,688256,A,Cambrico n Technolog ies Corporati,中科寒武 纪科技股 份有限公 司,269947.0,430713935.85,2.21,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,47.0,True,high,,
+2026-06-30,21,002384,002384,A,"Suzhou Dongshan Precision Manufact uring Co.,Ltd",苏州东山 精密制造 股份有限 公司,1570221.0,411947479.35,2.12,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,48.0,True,high,,
+2026-06-30,22,301511,301511,A,"Jiujiang Defu Technolog y Co., Ltd.",九江德福 科技股份 有限公司,2101835.0,302348964.75,1.55,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,48.0,True,high,,
+2026-06-30,23,1888,01888,HK,Kingboar d Laminates Holdings Limited,建滔积层 板控股有 限公司,2948500.0,253915185.78,1.31,中国香港,,2026-08-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2026-06-30,24,6981,6981,JP,Murata Manufact uring Co Ltd,村田制作 所,501200.0,240126310.83,1.23,日本,,2026-08-31,workbuddy_parsed+verified,D5-v2,48.0,True,high,,
+2026-06-30,25,MU,MU,US,Micron Technolog y Inc,美光科技 股份有限 公司,30425.0,239193858.18,1.23,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,48.0,True,high,,
+2026-06-30,26,2513,02513,HK,Knowledg e Atlas Technolog y Joint Stock Company Limited,北京智谱 华章科技 股份有限 公司,118400.0,216367617.28,1.11,中国香港,,2026-08-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2026-06-30,27,UMC,UMC,US,United Microelec tronics Corp,联华电子 股份有限 公司,980943.0,181792858.31,0.93,美国,,2026-08-31,workbuddy_parsed+verified,D5-v2,48.0,True,high,,
+2026-06-30,28,002371,002371,A,"NAURA Technolog y Group Co.,Ltd.",北方华创 科技集团 股份有限 公司,167210.0,147907277.6,0.76,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,48.0,True,high,,
+2026-06-30,29,005930,005930,KR,Samsung Electronic s Co Ltd,三星电子 有限公司,99995.0,147051470.58,0.76,韩国,,2026-08-31,workbuddy_parsed+verified,D5-v2,48.0,True,high,,
+2026-06-30,30,4062,4062,JP,Ibiden Co Ltd,揖斐电株 式会社,133100.0,133273252.94,0.68,日本,,2026-08-31,workbuddy_parsed+verified,D5-v2,48.0,True,high,,
+2026-06-30,31,300661,300661,A,Sg Micro Corp,圣邦微电 子(北京)股 份有限公 司,879885.0,126245899.8,0.65,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,32,301377,301377,A,"Guangdon g Dtech Technolog y Co.,Ltd.",广东鼎泰 高科技术 股份有限 公司,240577.0,125884489.3,0.65,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,33,688409,688409,A,"Shenyang Fortune Precision Equipmen t Co., Ltd.",沈阳富创 精密设备 股份有限 公司,388108.0,118858075.0,0.61,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,34,8035,8035,JP,Tokyo Electron Ltd,东京电子,35200.0,114180765.6,0.59,日本,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,35,688012,688012,A,Advanced Micro-Fa brication Equipmen t Inc. China,中微半导 体设备(上 海)股份有 限公司,201414.0,94362459.0,0.49,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,36,CRDO,CRDO,US,Credo Technolog y Group Holding Ltd,-,46948.0,86958224.32,0.45,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,37,CIEN,CIEN,US,Ciena Corp,-,24071.0,80424944.51,0.41,美国,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,38,688368,688368,A,"Shanghai Bright Power Semicond uctor Co., Ltd.",上海晶丰 明源半导 体股份有 限公司,262294.0,50850937.78,0.26,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,39,GLW,GLW,US,Corning Inc,康宁公司,28511.0,49600820.12,0.25,美国,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,40,100,00100,HK,MiniMax Group Inc.,-,134380.0,47748412.92,0.25,中国香港,,2026-08-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2026-06-30,41,AMZN,AMZN,US,Amazon.c om Inc,亚马逊公 司,28994.0,47066247.41,0.24,美国,,2026-08-31,workbuddy_parsed+verified,D5-v2,49.0,True,high,,
+2026-06-30,42,3037,3037,TW,Unimicro n Technolog y Corp,欣兴电子 股份有限 公司,197000.0,45075968.95,0.23,中国台湾,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,43,COHR,COHR,US,Coherent Corp,相干公司,13267.0,35644392.16,0.18,美国,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,44,WDC,WDC,US,Western Digital Corp,西部数据 公司,7495.0,32605184.07,0.17,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,45,NVDA,NVDA,US,NVIDIA Corp,英伟达公 司,23490.0,32012007.12,0.16,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,46,LITE,LITE,US,Lumentu m Holdings Inc,-,5452.0,31862364.98,0.16,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,47,AIXA,AIXA,DE,AIXTRO N SE,爱思强股 份有限公 司,73084.0,29869781.75,0.15,德国,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,48,5332,5332,JP,TOTO Ltd,东陶,73700.0,26683047.78,0.14,日本,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,49,603256,603256,A,"Grace Fabric Technolog y Co.,Ltd.",宏和电子 材料科技 股份有限 公司,97500.0,25869675.0,0.13,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,50,688072,688072,A,Piotech Inc.,拓荆科技 股份有限 公司,31028.0,24445409.8,0.13,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,51,301217,301217,A,"Anhui Tongguan Copper Foil Group Co., Ltd",安徽铜冠 铜箔集团 股份有限 公司,145457.0,24010586.99,0.12,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,52,BE,BE,US,Bloom Energy Corp,-,11087.0,22857618.1,0.12,美国,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,53,000657,000657,A,China Tungsten and,中钨高新 材料股份 有限公司,184500.0,17660340.0,0.09,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,50.0,True,high,,
+2026-06-30,54,002851,002851,A,"Shenzhen Megmeet Electrical Co.,Ltd.",深圳麦格 米特电气 股份有限 公司,86013.0,13387923.45,0.07,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,51.0,True,high,,
+2026-06-30,55,002436,002436,A,"Shenzhen Fastprint Circuit Tech Co.,Ltd.",深圳市兴 森快捷电 路科技股 份有限公 司,236400.0,12044580.0,0.06,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,51.0,True,high,,
+2026-06-30,56,000938,000938,A,Unisplend our Corporati on Limited,紫光股份 有限公司,415500.0,11991330.0,0.06,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,51.0,True,high,,
+2026-06-30,57,002463,002463,A,"Wus Printed Circuit (Kunshan) Co.,Ltd.",沪士电子 股份有限 公司,67200.0,10268160.0,0.05,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,51.0,True,high,,
+2026-06-30,58,688795,688795,A,"Moore Threads Technolog y Co., Ltd.",摩尔线程 智能科技 (北京)股份 有限公司,10828.0,7329906.32,0.04,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,51.0,True,high,,
+2026-06-30,59,688020,688020,A,"Guangzho u Fangbang Electronic s Co.,Ltd",广州方邦 电子股份 有限公司,20575.0,5135520.0,0.03,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,51.0,True,high,,
+2026-06-30,60,1768,01768,HK,"Busy Ming Group Co., Ltd.",湖南鸣鸣 很忙商业 连锁股份 有限公司,14100.0,3681804.3,0.02,中国香港,,2026-08-31,workbuddy_parsed+verified,D5-v2,,False,medium,,原文未定位到代码
+2026-06-30,61,688802,688802,A,"Metax Integrated Circuits (Shanghai ) Co., Ltd.",沐曦集成 电路(上海) 股份有限 公司,3994.0,3070946.66,0.02,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,51.0,True,high,,
+2026-06-30,62,688783,688783,A,Xi'An Eswin Material Technolog,西安奕斯 伟材料科 技股份有 限公司,44370.0,2547725.4,0.01,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,51.0,True,high,,
+2026-06-30,63,PAYP,PAYP,US,PayPay Corp,-,6173.0,602486.02,0.0,美国,纳斯达 克证券 交易所,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,64,301666,301666,A,Dapustor Corporati on,深圳大普 微电子股 份有限公 司,1220.0,565262.6,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,65,301362,301362,A,"Up-Shine Lighting Co.,Limit ed",深圳民爆 光电股份 有限公司,2500.0,459800.0,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,66,688759,688759,A,Bebetter Med Inc.,广州必贝 特医药股 份有限公 司,12552.0,384718.8,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,67,688820,688820,A,Sj Semicond uctor Corporati on,盛合晶微 半导体有 限公司,2391.0,338302.59,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,68,688790,688790,A,"Beijing Onmicro Electronic s Co., Ltd.",北京昂瑞 微电子技 术股份有 限公司,2319.0,293237.55,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,69,688781,688781,A,Seeya Technolog y Corp.,视涯科技 股份有限 公司,6335.0,267083.6,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,70,688808,688808,A,"Semight Instrumen ts Co., Ltd.",苏州联讯 仪器股份 有限公司,163.0,258245.79,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,71,001399,001399,A,HKC Corporati on Limited,惠科股份 有限公司,6488.0,179912.24,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,72,688809,688809,A,"Maxone Semicond uctor (Suzhou) Co., Ltd.",强一半导 体(苏州)股 份有限公 司,259.0,161357.0,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,73,688818,688818,A,Cetc Lantian Technolog,中电科蓝 天科技股 份有限公,1717.0,120430.38,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,52.0,True,high,,
+2026-06-30,74,301682,301682,A,"Chengdu Hongmin g Electronic Co., Ltd",成都宏明 电子股份 有限公司,714.0,114282.84,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,75,688797,688797,A,"Chongqin g Genori Technolog y Co., Ltd.",重庆臻宝 科技股份 有限公司,207.0,97014.69,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,76,603986,603986,A,Gigadevic e Semicond uctor Inc.,兆易创新 科技集团 股份有限 公司,72.0,58680.0,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,77,688712,688712,A,"Insight Lifetech Co., Ltd.",深圳北芯 生命科技 股份有限 公司,1500.0,53880.0,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,78,688785,688785,A,"Shenzhen CSL Vacuum Science and Technolog y Co., Ltd.",深圳市恒 运昌真空 技术股份 有限公司,116.0,53725.4,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,79,688813,688813,A,"Xi'an Taijin Xinneng Technolog y Co., Ltd.",西安泰金 新能科技 股份有限 公司,234.0,40269.06,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,80,688635,688635,A,"Wuhan Changjin Photonics Technolog y Co., Ltd",武汉长进 光子技术 股份有限 公司,128.0,39448.32,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,81,001257,001257,A,"Luoyang Shenglon g Mining Group Co., Ltd.",洛阳盛龙 矿业集团 股份有限 公司,1743.0,36149.82,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,82,603459,603459,A,Jiangxi,江西红板,330.0,27825.6,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,53.0,True,high,,
+2026-06-30,83,001365,001365,A,"Tianhai Auto Electronic s Group Co., Ltd.",天海汽车 电子集团 股份有限 公司,719.0,22511.89,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,54.0,True,high,,
+2026-06-30,84,688811,688811,A,"Grinm Metal Composit es (Beijing) Technolgy Co., Ltd.",有研金属 复合材料 (北京)股份 公司,834.0,20124.42,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,54.0,True,high,,
+2026-06-30,85,301696,301696,A,"Nanchang Sanrui Intelligen ce Technolog y Co., Ltd.",南昌三瑞 智能科技 股份有限 公司,216.0,18748.8,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,54.0,True,high,,
+2026-06-30,86,001237,001237,A,"Ningbo Hicon Industry Technolog y Co., Ltd.",宁波惠康 工业科技 股份有限 公司,285.0,16740.9,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,54.0,True,high,,
+2026-06-30,87,301669,301669,A,"Hangzhou Gold Electronic Equipmen t Co., Ltd.",杭州高特 电子设备 股份有限 公司,546.0,15506.4,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,54.0,True,high,,
+2026-06-30,88,301687,301687,A,"Suzhou Xinguang yi Electronic s Co., Ltd.",苏州市新 广益电子 股份有限 公司,195.0,15167.1,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,54.0,True,high,,
+2026-06-30,89,001393,001393,A,"Beijing Victory Electric Co.,Ltd.",北京维通 利电气股 份有限公 司,387.0,15089.13,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,54.0,True,high,,
+2026-06-30,90,301531,301531,A,Shandong Chunguan g,山东春光 科技集团 股份有限,290.0,14952.4,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,54.0,True,high,,
+2026-06-30,91,301599,301599,A,"Wuxi Rich Intelligent Equipmen t Co., Ltd.",无锡理奇 智能装备 股份有限 公司,433.0,14059.51,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,55.0,True,high,,
+2026-06-30,92,601112,601112,A,"Zhejiang Zhenshi New Materials Co., Ltd.",浙江振石 新材料股 份有限公 司,775.0,13632.25,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,32.0,True,high,,
+2026-06-30,93,301680,301680,A,"Goode Eis (Suzhou) Corp., Ltd.",固德电材 系统(苏州) 股份有限 公司,117.0,13122.72,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,55.0,True,high,,
+2026-06-30,94,001369,001369,A,"Inner Mongolia Shuangxi n Environm ent-Friend ly Material Co., Ltd.",内蒙古双 欣环保材 料股份有 限公司,897.0,12127.44,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,55.0,True,high,,
+2026-06-30,95,301683,301683,A,"Guangzho u Human New Material Science and Technolog y Co.,Ltd.",广州慧谷 新材料科 技股份有 限公司,96.0,11689.92,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,55.0,True,high,,
+2026-06-30,96,001248,001248,A,China Resources New Energy Holdings Company Limited,华润新能 源控股有 限公司,1000.0,10110.0,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,55.0,True,high,,
+2026-06-30,97,688816,688816,A,"Isvision(H angzhou)T echnology Co.,Ltd.",易思维(杭 州)科技股 份有限公 司,177.0,10106.7,0.0,中国内地,,2026-08-31,workbuddy_parsed+verified,D5-v2,55.0,True,high,,

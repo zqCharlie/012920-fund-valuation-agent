@@ -224,7 +224,7 @@
   /* ============================================================
      4. 视图：总览
      ============================================================ */
-  /* ---- G 系列（R2）：主推 G4、公共样本 PK、全持仓、费率 ---- */
+  /* ---- G 系列（V0.2.0）：主推 G4、公共样本 PK、全持仓、费率 ---- */
   function navBanner() {
     var ns = D.nav_status || {};
     if (!ns.status || ns.status === 'published') return '';
@@ -534,7 +534,7 @@
       ? '影子挑战者<small>同门篮子 COHORT_T 过 MR6 门槛，challenger 影子运行；主推仍 G4</small>'
       : '否<small>经理 / 同门 / 文本信号未过 MR6 门槛，只展示</small>';
 
-    // ---- R4 同门画像（MR2）
+    // ---- V0.4.0 同门画像（MR2）
     var sibBlock = '';
     if (r4) {
       var pf = r4.mr2.per_fund || [];
@@ -567,7 +567,7 @@
         + '<div class="tbl-foot">本币口径的跨基金收益仅作背景，起点不同、市场不同，不能当作 012920 的标签；模型只从中提取持仓重叠与经理 A 股观点信号。</div></div>';
     }
 
-    // ---- R4 香港影子（MR4）
+    // ---- V0.4.0 香港影子（MR4）
     var hkBlock = '';
     if (r4 && r4.mr4) {
       var h = r4.mr4;
@@ -613,7 +613,7 @@
       }).join('');
     }
 
-    // ---- R4 同门协同与 MR6 消融
+    // ---- V0.4.0 同门协同与 MR6 消融
     var mr6Block = '';
     if (r4) {
       var co = (r4.mr3.coheld || []);
@@ -687,7 +687,7 @@
         + '', false);
     }
 
-    // ---- R5 补齐：公告日 / 全持仓 / 汇率 / 披露频率 / 剩余消融
+    // ---- V0.5.0 补齐：公告日 / 全持仓 / 汇率 / 披露频率 / 剩余消融
     var r5 = GN.r5 || null;
     var r5Block = '';
     if (r5) {
@@ -741,7 +741,7 @@
       var fs = r5.freshness || {};
       var pit = r5.pit || {};
       var metaHk = (r5.mr7 && r5.mr7.share_class_ids) || {};
-      r5Block = foldSec('R5 补齐：公告日、全持仓、汇率折算与剩余消融', '同门 PIT 公告覆盖 ' + (pit.coverage || '—') + ' · 最新 2026Q3 公告 ' + ((pit.latest_publish || {})['001513'] || '—'), ''
+      r5Block = foldSec('V0.5.0 补齐：公告日、全持仓、汇率折算与剩余消融', '同门 PIT 公告覆盖 ' + (pit.coverage || '—') + ' · 最新 2026Q3 公告 ' + ((pit.latest_publish || {})['001513'] || '—'), ''
         + '<div class="fig"><div class="fig-h"><span class="cap">同门 2026-06-30 全持仓 vs 012920 同报告期全持仓（中报）</span><span class="note">前十仅覆盖全持仓重叠的 2%–5%，只看前十会严重低估共持度</span></div>'
         + '    <div class="tbl-scroll"><table class="tbl"><thead><tr><th class="l">同门基金</th><th>全持仓只数</th><th>与 012920 共持只数</th><th>占 012920 权重</th><th>前十捕获重叠</th></tr></thead><tbody>' + fullRows + '</tbody></table></div>'
         + '    <div class="tbl-foot">PIT：季报公告日平均滞后 ' + fn(((pit.mean_lag_days || {})['001513'] || 0), 1) + ' 天，15 期覆盖率 ' + (pit.coverage || '—') + '；全持仓来自半年报（公告日 2026-08-31），季报前十与中报全持仓分别按各自公告日生效。</div></div>'
@@ -758,7 +758,7 @@
         + '  <div class="fig mt"><div class="fig-h"><span class="cap">MR6 剩余消融：文本主题 ETF 组合、G3 动态 λ_t（同一公共样本 n=' + (GN.sample ? GN.sample.n : (r4.mr6.sample ? r4.mr6.sample.n : '—')) + '，W=20 LAG=2）</span><span class="note">DM p 与 bootstrap 双门槛；未显著 → 不改主推 G4</span></div>'
         + '    <div class="tbl-scroll"><table class="tbl"><thead><tr><th class="l">候选</th><th>原 MAE</th><th>新 MAE</th><th>ΔMAE</th><th>DM p</th><th>Bootstrap 95% CI</th><th>判定</th></tr></thead><tbody>' + ab.join('') + '</tbody></table></div>'
         + '    <div class="tbl-foot">文本主题 ETF 组合（SOXX/XLK/XLC/XLV/XLI/XLY/XLP）与 SMH 相关 0.84，加入后 G4 MAE 0.504→0.520、G5 0.531→0.561（均变差）；动态 λ_t 对 G4 0.504→0.507 不显著、G5 变差。结论：' + ((mr.verdict || {}).action || '不改主推') + '。</div></div>'
-        + '  <div class="fig mt"><div class="fig-h"><span class="cap">R5 待办与客观阻塞项</span></div><ul class="bullets">' + pend + '</ul>'
+        + '  <div class="fig mt"><div class="fig-h"><span class="cap">V0.5.0 待办与客观阻塞项</span></div><ul class="bullets">' + pend + '</ul>'
         + '    <div class="note" style="margin-top:6px">数据新鲜度：012920 净值至 ' + (fs.nav_012_latest || '—') + '，同门净值至 ' + ((fs.sibling_nav_latest || {})['001513'] || '—') + '，香港主基金至 ' + (fs.hk_master_nav_latest || '—') + '，联接至 ' + (fs.hk_feeder_nav_latest || '—') + '。份额核验：' + (metaHk.note || '') + '。</div></div>'
         + '', false);
     }
@@ -806,9 +806,9 @@
             var mm6 = r4.mr6.metrics, sg6 = r4.mr6.significance || {};
             var s4 = sg6['G4+COHORT_T_vs_G4'] || {}, s5 = sg6['G5+COHORT_T_vs_G5'] || {};
             var win = s4.significant_better && s5.significant_better ? 'G4 / G5 双通道' : (s5.significant_better ? 'G5 通道' : (s4.significant_better ? 'G4 通道' : '边缘通道'));
-            return '<li><b>R4 结果</b>：同门篮子 COHORT_T 在 <b>' + win + '</b> 显著改善（G4 ' + fn(mm6.G4_base.mae, 3) + '→' + fn(mm6['G4+COHORT_T'].mae, 3) + '，p=' + fn((s4.dm || {}).p_value, 3) + '；G5 ' + fn(mm6.G5_base.mae, 3) + '→' + fn(mm6['G5+COHORT_T'].mae, 3) + '，p=' + fn((s5.dm || {}).p_value, 3) + '），按任一通道显著规则晋升 <b>challenger 影子</b>；champion 仍为 G4 + G7。2027 lockbox 继续验证。</li>';
+            return '<li><b>V0.4.0 结果</b>：同门篮子 COHORT_T 在 <b>' + win + '</b> 显著改善（G4 ' + fn(mm6.G4_base.mae, 3) + '→' + fn(mm6['G4+COHORT_T'].mae, 3) + '，p=' + fn((s4.dm || {}).p_value, 3) + '；G5 ' + fn(mm6.G5_base.mae, 3) + '→' + fn(mm6['G5+COHORT_T'].mae, 3) + '，p=' + fn((s5.dm || {}).p_value, 3) + '），按任一通道显著规则晋升 <b>challenger 影子</b>；champion 仍为 G4 + G7。2027 lockbox 继续验证。</li>';
           })()
-        : '<li><b>R4 结果</b>：同门篮子未过门槛，仅解释性展示。</li>')
+        : '<li><b>V0.4.0 结果</b>：同门篮子未过门槛，仅解释性展示。</li>')
       + '<li><b>香港影子</b>：master 月报前十大与 012920 2026Q3 前十零重叠；净值相关 ' + fn(((r4 && r4.mr4 && r4.mr4.performance && r4.mr4.performance.corr_daily_usd_local) || 0) * 100, 0) + '%（' + ((r4 && r4.mr4 && r4.mr4.performance && r4.mr4.performance.n) || '—') + ' 日，本币），仅作方向参考，币种不同、建仓期短，不进模型。</li>'
       + '<li><b>份额代码核验</b>：联接基金 A 类累积港元为 HK0001370094；官网列表另显示 A 类累积美元 HK0001370086。份额代码与币种标注「部分核验」，待官网文件再确认。</li>'
       + '</ul>';
@@ -1991,7 +1991,7 @@
     return { html: html, mount: function () { /* 无图表 */ } };
   }
   /* ============================================================
-     9B. 今日实时（R7 嵌入标签：静态快照兜底 + 本地服务可刷新）
+     9B. 今日实时（V0.7.0 嵌入标签：静态快照兜底 + 本地服务可刷新）
      ============================================================ */
   var RT_MODE = location.protocol === 'file:' ? 'file' : (/(doubao\.link|feishu\.link)$/i.test(location.hostname || '') ? 'static' : 'http');
   var RT_STATIC = RT_MODE !== 'http';

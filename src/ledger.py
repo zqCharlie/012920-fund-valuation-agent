@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-ledger.py — 预测台账（prediction ledger）与按目标日学习（D1，R1→R6 升级）
+ledger.py — 预测台账（prediction ledger）与按目标日学习（D1，V0.1.0→V0.6.0 升级）
 
 设计要点：
   * 每一笔预测按 (prediction_id, valuation_date) 唯一登记，记录输入快照、模型版本、冻结时间；
@@ -165,7 +165,7 @@ def _fill_g_columns(row: dict, g: dict, g7: dict | None):
     """把 G3/G4/G5、区间、置信写入台账行；缺失保持 NaN，不伪造。"""
     row["champion_model"] = "G4"
     row["model_version"] = "G4-v1"
-    row["engine_version"] = "v2-R6"
+    row["engine_version"] = "v2-V0.6.0"
     if g:
         row["g3_core"] = g.get("g3_core_pct")
         row["g4_calib"] = g.get("g4_calib_pct")
@@ -240,7 +240,7 @@ def seed_from_live_log() -> int:
                 df.at[i, "g4_calib"] = g.get("g4_calib_pct")
                 df.at[i, "g5_ridge"] = g.get("g5_ridge_pct")
                 df.at[i, "pred_main"] = g.get("g4_calib_pct")
-                df.at[i, "champion_model"] = "G4"; df.at[i, "model_version"] = "G4-v1"; df.at[i, "engine_version"] = "v2-R6"
+                df.at[i, "champion_model"] = "G4"; df.at[i, "model_version"] = "G4-v1"; df.at[i, "engine_version"] = "v2-V0.6.0"
                 df.at[i, "snapshot_asof"] = g.get("snapshot_asof"); df.at[i, "weights_covered"] = g.get("weights_covered")
                 df.at[i, "fee_pct"] = g.get("fee_pct")
                 coef = g.get("g4_coef") or {}
@@ -319,7 +319,7 @@ def seed_replay(n: int = REPLAY_DAYS) -> int:
             df.at[i, "g4_calib"] = round(float(r["g4_calib"]), 3)
             df.at[i, "g5_ridge"] = round(float(r["g5_ridge"]), 3)
             df.at[i, "pred_main"] = round(float(r["g4_calib"]), 3)
-            df.at[i, "champion_model"] = "G4"; df.at[i, "model_version"] = "G4-v1→replay"; df.at[i, "engine_version"] = "v2-R6"
+            df.at[i, "champion_model"] = "G4"; df.at[i, "model_version"] = "G4-v1→replay"; df.at[i, "engine_version"] = "v2-V0.6.0"
             df.at[i, "snapshot_asof"] = str(r.get("asof", "")) if pd.notna(r.get("asof", np.nan)) else ""
             df.at[i, "weights_covered"] = round(float(r["sumw"]) * 100, 2) if pd.notna(r.get("sumw")) else np.nan
             df.at[i, "fee_pct"] = round(float(r["fee"]) * 100, 4) if pd.notna(r.get("fee")) else np.nan
@@ -355,7 +355,7 @@ def seed_replay(n: int = REPLAY_DAYS) -> int:
             "actual_nav": round(actual_nav, 4) if actual_nav is not None else np.nan,
             "label_available_at": vd if actual is not None else "",
             "note": "历史回放（model_panel + model_g_panel），用于展示台账结构与误差；非实时记录",
-            "champion_model": "G4", "model_version": "G4-v1→replay", "engine_version": "v2-R6",
+            "champion_model": "G4", "model_version": "G4-v1→replay", "engine_version": "v2-V0.6.0",
         })
         if d in gp.index:
             gr = gp.loc[d]
@@ -419,7 +419,7 @@ def record_live(out: Dict) -> str:
                 sid = out.get("snapshot_id") or _snapshot_fill()
                 if sid:
                     df.at[i, "snapshot_id"] = sid; changed = True
-            # 同一估值日、M1–M5 未变但 G 系列主推被上游修订（如美股收盘后 R8 EOD 冻结块桥接）：
+            # 同一估值日、M1–M5 未变但 G 系列主推被上游修订（如美股收盘后 V0.8.0 EOD 冻结块桥接）：
             # 以最新 G 值刷新 G 列并重算区间，避免待披露行保留较早的旧主推。
             if out.get("g4_calib_pct") is not None:
                 old_g4 = df.at[i, "g4_calib"]

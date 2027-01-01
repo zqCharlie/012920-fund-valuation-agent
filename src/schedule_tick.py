@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-schedule_tick.py — R9「单一时钟 + 到期判定」调度器
+schedule_tick.py — V0.9.0「单一时钟 + 到期判定」调度器
 
 由系统 cron 每 2 分钟唤醒一次（也可手动 --once / --dry-run）：
   * 锁：output/.scheduler.lock（原子创建；PID 不存在或超过 20 分钟回收）
@@ -9,8 +9,8 @@ schedule_tick.py — R9「单一时钟 + 到期判定」调度器
   * 任务：nav_status → nav_watch（官方净值）→ eod_watch（EOD 冻结）→ morning_daily（早间日更门控）
           → realtime_tick（今日实时刷新，含服务心跳检测/静态兜底）→ weekly/monthly/heal → publish（节流发布）
 
-设计约束（见《012920_定时任务与自动刷新调度方案设计_R9_20270101.md》）：
-  * 时间一律用北京时间；交易日/时段判断用项目内 R8 状态机，不按中国工作日写死；
+设计约束（见《012920_定时任务与自动刷新调度方案设计_V0.9.0_20270101.md》）：
+  * 时间一律用北京时间；交易日/时段判断用项目内 V0.8.0 状态机，不按中国工作日写死；
   * 任何子进程失败只影响本任务状态，不阻断其他任务；数据落盘优先于发布；
   * 不修改模型参数与 2027 lockbox；不 0 回填/伪造官方净值；live_now 只在有效时由 estimator 原子替换。
 """
@@ -236,7 +236,7 @@ def _features_last_date(path: Path) -> Optional[str]:
 
 
 def validate_live_now(data: Optional[dict], now: datetime, st: dict, phase: dict) -> Tuple[bool, str]:
-    """R9 今日实时快照有效性（不依赖 realtime_estimator 的全局 import）。"""
+    """V0.9.0 今日实时快照有效性（不依赖 realtime_estimator 的全局 import）。"""
     if not isinstance(data, dict):
         return False, "missing"
     for k in ("valuation_date", "target_date", "phase", "generated_at", "today_live"):
@@ -979,7 +979,7 @@ class Scheduler:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="R9 定时任务调度 tick（单一时钟 + 到期判定）")
+    ap = argparse.ArgumentParser(description="V0.9.0 定时任务调度 tick（单一时钟 + 到期判定）")
     ap.add_argument("--now", default=None, help="调试/测试用 ISO 时间（默认当前北京时间）")
     ap.add_argument("--config", default="", help="调度配置路径（默认 config/scheduler.json）")
     ap.add_argument("--dry-run", action="store_true", help="只计算并打印到期动作，不执行/不写状态")

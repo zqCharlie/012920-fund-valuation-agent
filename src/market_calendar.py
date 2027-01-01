@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""market_calendar.py — R8 四历分离的日历基础层（CN / HK / US / 官方净值日）.
+"""market_calendar.py — V0.8.0 四历分离的日历基础层（CN / HK / US / 官方净值日）.
 
 四历各自独立：
   1. CN 交易日历（data/trade_calendar_cn.csv）

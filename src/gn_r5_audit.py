@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gn_r5_audit.py — R5：补齐 R4 遗漏并做剩余消融
+gn_r5_audit.py — V0.5.0：补齐 V0.4.0 遗漏并做剩余消融
 产物：data/cohort_holdings_pit.csv（加公告日）
       data/security_master.csv（并入同门全部代码，保留原 78 条）
       data/hk_shadow.json（补 PDF hash/页码/RMB 缺口语义/披露频率）
@@ -311,7 +311,7 @@ def main():
     tl = outlook.get("timeline_hk_merged", outlook["reports"] + [hk_item])
     mr5 = {"hk_commentary_merged": True, "hk_item": hk_item,
            "cohort_report_text": {"status": "未抽取", "reason": "同门 3 只 5 期报告正文需逐份下载 PDF 解析，本轮仅补齐公告日与全持仓；不编造文本主题",
-                                  "next": "R6 可批量抓取 001513/010002? 季报全文并复用 build_manager 的主题词频"},
+                                  "next": "V0.6.0 可批量抓取 001513/010002? 季报全文并复用 build_manager 的主题词频"},
            "theme_timeline": [{"id": x["id"], "label": x["label"], "published": x["published"], "themes": len(x["themes"])} for x in tl]}
     ke = json.loads((DATA / "key_events.json").read_text(encoding="utf-8"))
     alerts = []
@@ -342,7 +342,7 @@ def main():
            "pending": [
                {"item": "香港主基金 RMB 份额净值序列", "status": "官网业绩页仅 HKD/USD；月报单点 83.4140", "owner": "数据源限制"},
                {"item": "香港联接月报/份额流向", "status": "成立 2026-11-26，月报未上线", "owner": "等待 2027-01 披露"},
-               {"item": "同门 3 只报告正文主题抽取", "status": "未抽取（仅公告日/全持仓已补齐）", "owner": "R6"},
+               {"item": "同门 3 只报告正文主题抽取", "status": "未抽取（仅公告日/全持仓已补齐）", "owner": "V0.6.0"},
                {"item": "C1 影子期 ≥60 有效日", "status": "0/60（2026-12-31 登记，需按交易日累计）", "owner": "时间依赖"},
                {"item": "G6 专家池接入 C1 / 晋升主推", "status": "C1 已登记 challenger 影子；G6 晋升需 ≥60 有效日 + 显著性 + 人工确认；自动告警已落本地日志（外发渠道未配置）", "owner": "时间依赖 + 人工确认"},
                {"item": "香港月报下期（2026-12）", "status": "待 2027-01 发布", "owner": "时间依赖"},

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-nav_status.py — S1 净值状态（对应《012920_净值未更新补充方案》与 R9 §4.2）
+nav_status.py — S1 净值状态（对应《012920_净值未更新补充方案》与 V0.9.0 §4.2）
 
 根据最新官方净值、D1 台账最新 live 行与数据质量快照，生成 output/nav_status.json。
 不依赖常驻进程：每次由 DAG / 调度 tick / 重试任务调用，幂等更新 last_checked_at / retries。
 
-R9 修正：
+V0.9.0 修正：
   * 按 official_nav_calendar.csv 计算预计披露日 E（严格晚于 target 的下一个官方净值日）；
   * next_retry_at 不再简单写“次日 07:30”，而是 E 19:30 → 窗口内每 30 分钟 → E+1 07:30；
   * E+1 08:30 仍未披露 → stale_anchor（gap≤2）或 blocked（gap≥3）；
@@ -238,7 +238,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="S1 官方净值状态")
     ap.add_argument("--now", default=None, help="调试/测试用 ISO 时间")
     ap.add_argument("--nav-date", default=None, help="可选：覆盖当前 nav_last_date（仅测试）")
-    ap.add_argument("--fetch-error", default=None, help="R9：净值抓取网络/解析失败时标记 fetch_error（保留上次锚点）")
+    ap.add_argument("--fetch-error", default=None, help="V0.9.0：净值抓取网络/解析失败时标记 fetch_error（保留上次锚点）")
     a = ap.parse_args(argv)
     now = datetime.fromisoformat(a.now).astimezone(TZ) if a.now else now_cst()
     if a.fetch_error:

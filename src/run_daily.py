@@ -44,11 +44,11 @@ STEPS = [
     ("daily_learn", "src/daily_agent.py", ["learn"], "D1 按目标日学习并重建学习日志", False),
     ("ledger_learn", "src/ledger.py", ["learn"], "D1 台账幂等回填（二次保护）", False),
     ("nav_status", "src/nav_status.py", [], "S1 净值状态（published/待披露/隔夜等待/阻塞）", False),
-    ("realtime", "src/realtime_estimator.py", ["--once", "--no-history"], "R7 今日实时/上日收盘快照 + EOD 冻结（公开行情）", True),
+    ("realtime", "src/realtime_estimator.py", ["--once", "--no-history"], "V0.7.0 今日实时/上日收盘快照 + EOD 冻结（公开行情）", True),
     ("backtest", "src/backtest.py", [], "E3 历史滚动验证指标", False),
     ("siblings_fetch", "src/fetch_siblings_daily.py", [], "可选：同门/香港公开数据刷新（<20h 缓存跳过，失败不阻断）", True),
-    ("r4", "src/gn_r4_cohort.py", [], "R4 同门/香港影子/MR6 消融（读本地缓存）", False),
-    ("r5", "src/gn_r5_audit.py", [], "R5 公告日/全持仓/汇率/披露频率/剩余消融（读本地缓存）", False),
+    ("r4", "src/gn_r4_cohort.py", [], "V0.4.0 同门/香港影子/MR6 消融（读本地缓存）", False),
+    ("r5", "src/gn_r5_audit.py", [], "V0.5.0 公告日/全持仓/汇率/披露频率/剩余消融（读本地缓存）", False),
     ("site_data", "src/build_site_data.py", [], "汇总站点数据", False),
     ("site", "src/build_site.py", [], "生成单文件 HTML", False),
 ]
@@ -69,7 +69,7 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--from", dest="start", default="")
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--require-eod", action="store_true", help="R9：早间日更要求同日 EOD 冻结块存在")
+    ap.add_argument("--require-eod", action="store_true", help="V0.9.0：早间日更要求同日 EOD 冻结块存在")
     args = ap.parse_args()
     st = load()
     if args.only:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""realtime_estimator.py — R7 今日实时 / 上日收盘估值引擎.
+"""realtime_estimator.py — V0.7.0 今日实时 / 上日收盘估值引擎.
 
 输出（output/realtime/）：
   - live_now.json           最新实时页快照（含 今日实时 与 上日收盘 两块）
@@ -460,7 +460,7 @@ def compute_position_returns(event: Dict, ref_date: str, bundle: Dict, fx: Dict)
         raw_used = q.get("used_price") if q else None
         used_px = (float(raw_used) * adj_f) if raw_used is not None else None
         quality = _quote_quality_for(q, (bundle or {}).get("mode", "live"))
-        source = "sina" if q else "missing"
+        source = (q.get("source") if q else "missing") or "unknown"
         basis = q.get("price_basis") if q else None
         proxy = False
         proxy_note = None
@@ -526,7 +526,7 @@ def compute_factor_returns(bundle: Dict, ref_date: str, fx: Dict) -> Tuple[Dict[
         used = (float(raw_used) * adj_f) if raw_used is not None else None
         local = None
         quality = _quote_quality_for(q, (bundle or {}).get("mode", "live"))
-        source = "sina"
+        source = (q.get("source") if q else "missing") or "unknown"
         if q and used and ref_px and ref_px > 0:
             local = float(used) / float(ref_px) - 1.0
         elif key in US_PROXY_BASE:
@@ -1061,7 +1061,7 @@ def append_history(block: Dict, ts: Optional[str] = None):
 # ---------------------------------------------------------------- 主流程
 def build_live_now(now: Optional[datetime] = None, fetch: bool = True,
                    bundle: Optional[Dict] = None) -> Dict:
-    """R8 双地/三地交易日实时估值入口（实现见 realtime_r8.py）。"""
+    """V0.8.0 双地/三地交易日实时估值入口（实现见 realtime_r8.py）。"""
     import realtime_r8 as R8
     return R8.build_live_now_r8(now=now, fetch=fetch, bundle=bundle)
 
@@ -1117,7 +1117,7 @@ def _atomic_write_json(path: Path, obj: Dict) -> None:
 
 
 def validate_live_snapshot(data: Dict, previous: Optional[Dict] = None) -> None:
-    """R9 写入前有效性校验；不通过则抛错，绝不覆盖上次成功快照。"""
+    """V0.9.0 写入前有效性校验；不通过则抛错，绝不覆盖上次成功快照。"""
     if not isinstance(data, dict):
         raise ValueError("live_now 不是 JSON 对象")
     for k in ("valuation_date", "target_date", "phase", "generated_at", "today_live"):
@@ -1134,7 +1134,7 @@ def validate_live_snapshot(data: Dict, previous: Optional[Dict] = None) -> None:
         raise ValueError(f"generated_at 非法：{e}")
     if data.get("overall_quality") == "bad":
         raise ValueError("overall_quality=bad，拒绝覆盖上次可用快照")
-    # R10：全市场行情抓取失败时可能仍生成 poor 快照（核心 alpha+费用、可用权重极低）。
+    # V1.0.0：全市场行情抓取失败时可能仍生成 poor 快照（核心 alpha+费用、可用权重极低）。
     # 同目标日/同阶段已有 good/warning 快照时保留上次成功快照，避免把可用快照降级成失真估算。
     if (data.get("overall_quality") == "poor" and isinstance(previous, dict)
             and previous.get("overall_quality") in ("good", "warning")
@@ -1182,7 +1182,7 @@ def update_live_state(state_path: Path, ok: bool, data: Optional[Dict], error: O
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="R7 实时估值估算引擎（今日实时 / 上日收盘）")
+    ap = argparse.ArgumentParser(description="V0.7.0 实时估值估算引擎（今日实时 / 上日收盘）")
     ap.add_argument("--once", action="store_true", help="运行一次并写 output/realtime/live_now.json")
     ap.add_argument("--out", default=str(RT_OUT / "live_now.json"), help="输出 JSON 路径")
     ap.add_argument("--state-out", default="", help="live_state.json 路径（默认与 --out 同目录）")

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""R8 T14 长假窗口回放脚本与附件一致性测试."""
+"""V0.8.0 T14 长假窗口回放脚本与附件一致性测试."""
 import json
 import sys
 import unittest

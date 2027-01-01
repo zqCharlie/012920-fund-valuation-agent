@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""R7 实时估值引擎测试：23/5 会话、行情解析、复权对齐、双锚、命名与当前快照。"""
+"""V0.7.0 实时估值引擎测试：23/5 会话、行情解析、复权对齐、双锚、命名与当前快照。"""
 import json
 import sys
 import unittest
@@ -33,7 +33,7 @@ class TestSessions(unittest.TestCase):
         self.assertEqual(s2["trade_date"], "2026-12-31")
 
     def test_us_235_session_boundaries(self):
-        # R8：用正常交易日 2026-12-30（周三，次日 12-31 交易）测边界；
+        # V0.8.0：用正常交易日 2026-12-30（周三，次日 12-31 交易）测边界；
         # 12-31 为假日前一晚 21:00 后按官方规则不开夜盘（见下一条测试）。
         def st(h, m, day=30):
             return RQ.us_session_at(datetime(2026, 12, day, h, m, tzinfo=US))["session"]
@@ -51,7 +51,7 @@ class TestSessions(unittest.TestCase):
         self.assertEqual(RQ.us_session_at(datetime(2026, 12, 30, 23, 0, tzinfo=US))["trade_date"], "2026-12-31")
 
     def test_us_weekend_and_holiday_closed(self):
-        # R8：2026-12-31（周四）为 2027-01-01 假日前一晚，21:00 ET 后不开夜盘
+        # V0.8.0：2026-12-31（周四）为 2027-01-01 假日前一晚，21:00 ET 后不开夜盘
         s = RQ.us_session_at(datetime(2026, 12, 31, 23, 0, tzinfo=US))
         self.assertEqual(s["session"], "closed")
         # 周六中午休市

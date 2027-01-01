@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""realtime_quotes.py — R7 实时行情适配层（A/HK/US 23/5、指数、期货、FX）.
+"""realtime_quotes.py — V0.7.0 实时行情适配层（A/HK/US 23/5、指数、期货、FX）.
 
 职责：
   1. 将估值键（如 US:NVDA / CH:300308 / HK:700 / IDX:399006）映射到公开行情源代码；
@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time as dtime, timedelta
+import math
 import re
 from typing import Dict, Iterable, List, Optional, Tuple
 from zoneinfo import ZoneInfo
@@ -28,10 +29,23 @@ SINA_HEADERS = {
     "Referer": "https://finance.sina.com.cn/",
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
 }
-# 备用行情源：新浪对云主机出口偶发 403 时，按缺失代码回落到腾讯行情（只补缺，不覆盖已取到的新浪报价）
+# 备用行情源（V1.0.1）：新浪对云主机出口偶发 403 时，按缺失代码回落到腾讯行情（只补缺，不覆盖已取到的新浪报价）
 TENCENT_HQ_URL = "https://qt.gtimg.cn/q="
 TENCENT_HEADERS = {
     "Referer": "https://finance.qq.com/",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+}
+# 美股备用源（V1.0.2）：新浪始终优先；仅当美股报价缺失或缺少延长时段价时，
+# 才批量请求 Robinhood（主延长时段源，24/5）与 CNBC（官方常规收盘/备用延长时段价）。
+# 两个接口均为无需 API Key 的公开 Web 接口，不承诺 SLA；只作研究估算降级来源。
+ROBINHOOD_QUOTES_URL = "https://api.robinhood.com/marketdata/quotes/"
+ROBINHOOD_HEADERS = {
+    "Accept": "application/json",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+}
+CNBC_QUOTES_URL = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol"
+CNBC_HEADERS = {
+    "Accept": "application/json",
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
 }
 
@@ -60,7 +74,7 @@ def _next_weekday(d: date) -> date:
 
 
 def us_session_at(now: datetime) -> Dict[str, str]:
-    """美股 23/5 会话与所属交易日（R8 官方日历版，见 market_calendar.us_session_at）."""
+    """美股 23/5 会话与所属交易日（V0.8.0 官方日历版，见 market_calendar.us_session_at）."""
     return MC.us_session_at(now)
 
 
@@ -150,9 +164,12 @@ def sina_symbol_for_key(key: str) -> Optional[str]:
 
 def _safe_float(v, default=None):
     try:
-        if v is None or str(v).strip() in ("", "-", "--", "0.000"):
+        if v is None:
             return default
-        return float(v)
+        s = str(v).strip().replace(",", "")
+        if s in ("", "-", "--", "0.000"):
+            return default
+        return float(s)
     except Exception:
         return default
 
@@ -193,6 +210,333 @@ def _parse_est_datetime(s: str, now_et: datetime) -> Optional[datetime]:
     if past:
         return max(past)
     return min(cands, key=lambda c: abs((c - now_et).total_seconds())) if cands else None
+
+
+def us_ticker_for_key(key: str) -> Optional[str]:
+    """从模型键提取真实美股 ticker（必须用 US: 后的真实代码，不能用持仓里的内部代理码）。"""
+    s = str(key or "")
+    if not s.startswith("US:"):
+        return None
+    t = s.split(":", 1)[1].strip().upper()
+    if not t or t.startswith("IDX_"):
+        return None
+    return t
+
+
+def _parse_iso_dt(s, tz) -> Optional[datetime]:
+    """解析 ISO 时间（兼容 Z、-0500 与超过 6 位的小数秒），并转换到目标时区。"""
+    raw = str(s or "").strip()
+    if not raw:
+        return None
+    raw = raw.replace("Z", "+00:00")
+    # Python fromisoformat 最多接受 6 位小数秒；Robinhood venue 时间可到纳秒
+    m = re.match(r"^(.*?\.\d{6})\d+(\+.*|-.*)$", raw)
+    if m:
+        raw = m.group(1) + m.group(2)
+    try:
+        dt = datetime.fromisoformat(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=tz)
+        return dt.astimezone(tz)
+    except Exception:
+        return None
+
+
+def _cnbc_time_and_date(s) -> Tuple[Optional[datetime], Optional[str]]:
+    """CNBC 的 last_time 可能是 YYYY-MM-DD（休市时）或带时区的 ISO 时间。"""
+    raw = str(s or "").strip()
+    if not raw:
+        return None, None
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", raw):
+        return None, raw
+    dt = _parse_iso_dt(raw, US_TZ)
+    if dt is not None:
+        return dt, dt.date().isoformat()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})[ T]", raw)
+    return None, (m.group(1) if m else None)
+
+
+def _cnbc_short_date(s) -> Optional[str]:
+    """解析 CNBC last_timedate（如 12/31/26 EST）为 YYYY-MM-DD；仅用于日期，不伪造时刻。"""
+    raw = str(s or "").strip()
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{2,4})", raw)
+    if not m:
+        return None
+    mo, da, yr = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if yr < 100:
+        yr += 2000
+    try:
+        return date(yr, mo, da).isoformat()
+    except ValueError:
+        return None
+
+
+def us_ext_price_is_fresh(ext_time: Optional[datetime], ext_date: Optional[str],
+                          us_state: Dict, now: datetime,
+                          ext_type: Optional[str] = None) -> bool:
+    """按当前美股会话窗口校验延长时段成交是否新鲜。
+
+    - pre：交易日 04:00 ET 起；
+    - post/pause：交易日常规收盘（提前收盘日 13:00，否则 16:00 ET）起；
+    - overnight：交易日 D 的夜盘自 D-1 21:00 ET 起（北京时间凌晨 00:00–04:00 同属该窗口）；
+    - closed：仅接受最近一个美股交易日（us_state.trade_date）常规收盘后的延长时段价，
+      用于假日/周末空窗的 extended_close（例如 2027-01-01 保留 12-31 盘后价）；
+    - 未来时间 > now+5min 一律拒绝。
+    CNBC 休市时只有日期、没有时刻：只在 pre/post/pause/closed 且日期、类型均匹配时接受；
+    夜盘无法仅凭日期确认，必须提供精确时间。
+    """
+    if not us_state:
+        return False
+    session = str(us_state.get("session") or "")
+    td = str(us_state.get("trade_date") or "")[:10]
+    if not td:
+        return False
+    now_et = now.astimezone(US_TZ)
+    etype = str(ext_type or "").upper()
+
+    if ext_time is None:
+        if not ext_date:
+            return False
+        if session == "pre":
+            return ext_date == td and etype in ("PRE_MKT", "PRE", "PREMARKET")
+        if session in ("post", "pause"):
+            return ext_date == td and etype in ("POST_MKT", "POST", "POSTMARKET")
+        if session == "closed":
+            return ext_date == td and etype in ("POST_MKT", "POST", "POSTMARKET")
+        # regular / overnight 不接受无精确时间的延长价
+        return False
+
+    et = ext_time.astimezone(US_TZ)
+    if et > now_et + timedelta(minutes=5):
+        return False
+    try:
+        tdate = date.fromisoformat(td)
+    except ValueError:
+        return False
+    if session == "pre":
+        start = datetime.combine(tdate, dtime(4, 0), tzinfo=US_TZ)
+        return et >= start and et.date().isoformat() == td
+    if session in ("post", "pause"):
+        close_t = dtime(13, 0) if us_state.get("is_early_close") else dtime(16, 0)
+        start = datetime.combine(tdate, close_t, tzinfo=US_TZ)
+        return et >= start and et.date().isoformat() == td and et <= now_et + timedelta(minutes=5)
+    if session == "overnight":
+        start_date = tdate - timedelta(days=1)
+        start = datetime.combine(start_date, dtime(21, 0), tzinfo=US_TZ)
+        return et >= start and et <= now_et + timedelta(minutes=5)
+    if session == "closed":
+        close_t = dtime(13, 0) if us_state.get("is_early_close") else dtime(16, 0)
+        start = datetime.combine(tdate, close_t, tzinfo=US_TZ)
+        return et >= start and et.date().isoformat() == td and et <= now_et + timedelta(minutes=5)
+    return False
+
+
+def parse_robinhood_us_quote(key: str, symbol: str, row: Dict, now: datetime,
+                             us_state: Optional[Dict] = None) -> Optional[Dict]:
+    """解析 Robinhood quotes?bounds=24_5 单只美股结果为统一 Quote。
+
+    - regular_price 取 last_trade_price（注意：它不是官方收盘集合竞价价，需在组合报价时
+      优先用 CNBC 官方 last 覆盖）；
+    - 延长时段价取 last_non_reg_trade_price（其次 last_extended_hours_trade_price），
+      并用 venue_last_non_reg_trade_time 做会话窗口新鲜度校验；
+    - previous_close 保留供应商字段（可能滞后常规交易日），仅作为最后兜底昨收。
+    """
+    if not isinstance(row, dict):
+        return None
+    us_state = us_state or us_session_at(now)
+    regular = _safe_float(row.get("last_trade_price"))
+    if regular is None or not math.isfinite(regular) or regular <= 0:
+        return None
+    reg_dt = _parse_iso_dt(row.get("venue_last_trade_time"), US_TZ)
+    trade_date = reg_dt.date().isoformat() if reg_dt else None
+    prev = _safe_float(row.get("previous_close"))
+    ext_raw = _safe_float(row.get("last_non_reg_trade_price"))
+    if ext_raw is None:
+        ext_raw = _safe_float(row.get("last_extended_hours_trade_price"))
+    ext_dt = _parse_iso_dt(row.get("venue_last_non_reg_trade_time"), US_TZ)
+    ext_date = ext_dt.date().isoformat() if ext_dt else None
+    ext_price = None
+    ext_time = None
+    if (ext_raw is not None and math.isfinite(ext_raw) and ext_raw > 0
+            and us_ext_price_is_fresh(ext_dt, ext_date, us_state, now)):
+        ext_price = ext_raw
+        ext_time = ext_dt
+    ext_pct = ((ext_price / regular - 1.0) * 100.0) if ext_price and regular else None
+    quote_time = ext_time or reg_dt
+    ticker = str(row.get("symbol") or us_ticker_for_key(key) or "").upper()
+    return {
+        "key": key, "symbol": symbol, "external_symbol": ticker, "name": ticker or symbol,
+        "source": "robinhood", "regular_source": "robinhood", "ext_source": "robinhood" if ext_price else None,
+        "regular_price_kind": "last_trade", "market": "US", "currency": "USD",
+        "price": regular, "regular_price": regular, "ext_price": ext_price,
+        "prev_close": prev, "pct_chg": ((regular / prev - 1.0) * 100.0) if prev and prev > 0 else None,
+        "ext_pct_chg": ext_pct,
+        "ext_chg": (ext_price - regular) if (ext_price and regular) else None,
+        "open": None, "high": None, "low": None,
+        "trade_date": trade_date, "quote_time": quote_time,
+        "ext_date": ext_time.date().isoformat() if ext_time else None,
+        "regular_time": reg_dt, "ext_time": ext_time,
+        "remote_time_bj": None, "session_hint": None, "raw_fields": [],
+        "provider_meta": {
+            "venue_last_trade_time": row.get("venue_last_trade_time"),
+            "venue_last_non_reg_trade_time": row.get("venue_last_non_reg_trade_time"),
+            "last_non_reg_trade_price_source": row.get("last_non_reg_trade_price_source"),
+            "previous_close_date": row.get("previous_close_date"),
+            "trading_halted": row.get("trading_halted"),
+        },
+    }
+
+
+def parse_cnbc_us_quote(key: str, symbol: str, obj: Dict, now: datetime,
+                        us_state: Optional[Dict] = None) -> Optional[Dict]:
+    """解析 CNBC restQuote 单只美股为统一 Quote。
+
+    regular_price 用 CNBC last（官方常规收盘/最新常规价）；ExtendedMktQuote 仅在
+    时段窗口校验通过时作为延长时段价（夜盘无精确时间时拒绝，避免把盘后/盘前旧价误当夜盘）。
+    """
+    if not isinstance(obj, dict):
+        return None
+    us_state = us_state or us_session_at(now)
+    regular = _safe_float(obj.get("last"))
+    if regular is None or not math.isfinite(regular) or regular <= 0:
+        return None
+    reg_dt, reg_date = _cnbc_time_and_date(obj.get("last_time"))
+    prev = _safe_float(obj.get("previous_day_closing"))
+    ext = obj.get("ExtendedMktQuote") if isinstance(obj.get("ExtendedMktQuote"), dict) else {}
+    ext_raw = _safe_float(ext.get("last"))
+    ext_dt, ext_date = _cnbc_time_and_date(ext.get("last_time"))
+    if not ext_date:
+        ext_date = _cnbc_short_date(ext.get("last_timedate"))
+    ext_type = str(ext.get("type") or "").strip().upper()
+    ext_price = None
+    ext_time = None
+    if (ext_raw is not None and math.isfinite(ext_raw) and ext_raw > 0
+            and us_ext_price_is_fresh(ext_dt, ext_date, us_state, now, ext_type=ext_type)):
+        ext_price = ext_raw
+        ext_time = ext_dt
+    ext_pct = ((ext_price / regular - 1.0) * 100.0) if ext_price and regular else None
+    name = str(obj.get("shortName") or obj.get("name") or obj.get("symbol") or us_ticker_for_key(key) or symbol)
+    ticker = str(obj.get("symbol") or obj.get("feedSymbol") or us_ticker_for_key(key) or "").upper().lstrip("@")
+    quote_time = ext_time or reg_dt
+    return {
+        "key": key, "symbol": symbol, "external_symbol": ticker, "name": name,
+        "source": "cnbc", "regular_source": "cnbc", "ext_source": "cnbc" if ext_price else None,
+        "regular_price_kind": "official_close", "market": "US", "currency": "USD",
+        "price": regular, "regular_price": regular, "ext_price": ext_price,
+        "prev_close": prev, "pct_chg": ((regular / prev - 1.0) * 100.0) if prev and prev > 0 else None,
+        "ext_pct_chg": ext_pct,
+        "ext_chg": (ext_price - regular) if (ext_price and regular) else None,
+        "open": _safe_float(obj.get("open")), "high": _safe_float(obj.get("high")),
+        "low": _safe_float(obj.get("low")),
+        "trade_date": reg_date, "quote_time": quote_time,
+        "ext_date": ext_date if ext_price else None,
+        "regular_time": reg_dt, "ext_time": ext_time,
+        "remote_time_bj": None, "session_hint": None, "raw_fields": [],
+        "provider_meta": {
+            "curmktstatus": obj.get("curmktstatus"),
+            "ext_type": ext_type or None,
+            "ext_source": ext.get("source"),
+            "last_time": obj.get("last_time"),
+            "ext_last_time": ext.get("last_time"),
+            "ext_last_timedate": ext.get("last_timedate"),
+        },
+    }
+
+
+def compose_us_backup_quote(key: str, symbol: str, rh_q: Optional[Dict],
+                            cnbc_q: Optional[Dict]) -> Optional[Dict]:
+    """合并美股备用源报价：常规收盘优先 CNBC（官方 last），延长时段优先 Robinhood。
+
+    只由两个已通过会话新鲜度校验的备用解析结果合成；不读取/覆盖任何新浪报价。
+    """
+    if not rh_q and not cnbc_q:
+        return None
+    use_cnbc_reg = False
+    if cnbc_q and cnbc_q.get("regular_price"):
+        if not rh_q or not rh_q.get("regular_price"):
+            use_cnbc_reg = True
+        else:
+            rh_d = str(rh_q.get("trade_date") or "")
+            cn_d = str(cnbc_q.get("trade_date") or "")
+            # CNBC 日期不旧于 Robinhood 时，用 CNBC 官方常规收盘价
+            use_cnbc_reg = bool(cn_d and (not rh_d or cn_d >= rh_d))
+    reg_q = cnbc_q if use_cnbc_reg else rh_q
+    if not reg_q or not reg_q.get("regular_price"):
+        return None
+    ext_q = rh_q if (rh_q and rh_q.get("ext_price")) else (
+        cnbc_q if (cnbc_q and cnbc_q.get("ext_price")) else None)
+
+    q = dict(reg_q)
+    q["key"] = key
+    q["symbol"] = symbol
+    q["market"] = "US"
+    q["currency"] = "USD"
+    if cnbc_q and cnbc_q.get("name"):
+        q["name"] = cnbc_q["name"]
+    # 常规时间：CNBC 休市只有日期时，用同一交易日的 Robinhood 交易所时间补足
+    if (rh_q and rh_q.get("regular_time")
+            and str(rh_q.get("trade_date") or "") == str(q.get("trade_date") or "")):
+        q["regular_time"] = rh_q.get("regular_time")
+    if reg_q is rh_q and cnbc_q and str(cnbc_q.get("trade_date") or "") == str(q.get("trade_date") or ""):
+        for f in ("open", "high", "low"):
+            if q.get(f) is None and cnbc_q.get(f) is not None:
+                q[f] = cnbc_q.get(f)
+
+    if ext_q:
+        q["ext_price"] = ext_q.get("ext_price")
+        q["ext_date"] = ext_q.get("ext_date")
+        q["ext_time"] = ext_q.get("ext_time")
+        q["ext_source"] = ext_q.get("source")
+    else:
+        q["ext_price"] = None
+        q["ext_date"] = None
+        q["ext_time"] = None
+        q["ext_source"] = None
+    reg_price = q.get("regular_price")
+    if q.get("ext_price") and reg_price:
+        q["ext_pct_chg"] = (float(q["ext_price"]) / float(reg_price) - 1.0) * 100.0
+        q["ext_chg"] = float(q["ext_price"]) - float(reg_price)
+    else:
+        q["ext_pct_chg"] = None
+        q["ext_chg"] = None
+    q["quote_time"] = q.get("ext_time") or q.get("regular_time") or q.get("quote_time")
+    q["regular_source"] = reg_q.get("source")
+
+    parts: List[str] = []
+    for src in ("robinhood", "cnbc"):
+        used = (reg_q.get("source") == src) or (ext_q and ext_q.get("source") == src)
+        if used:
+            parts.append(src)
+    q["sources"] = parts
+    q["source"] = "+".join(parts) if parts else (reg_q.get("source") or "unknown")
+    return q
+
+
+def fill_us_ext_from_backup(q: Dict, rh_q: Optional[Dict], cnbc_q: Optional[Dict]) -> Optional[str]:
+    """给已有新浪美股报价补缺失的延长时段字段；不改 regular/prev/trade_date，并返回补充源。"""
+    if not q or q.get("market") != "US" or q.get("ext_price"):
+        return None
+    cand = None
+    src = None
+    if rh_q and rh_q.get("ext_price"):
+        cand, src = rh_q, "robinhood"
+    elif cnbc_q and cnbc_q.get("ext_price"):
+        cand, src = cnbc_q, "cnbc"
+    if not cand:
+        return None
+    q["ext_price"] = cand.get("ext_price")
+    q["ext_date"] = cand.get("ext_date")
+    q["ext_time"] = cand.get("ext_time")
+    q["ext_source"] = src
+    reg = q.get("regular_price")
+    if q.get("ext_price") and reg:
+        q["ext_pct_chg"] = (float(q["ext_price"]) / float(reg) - 1.0) * 100.0
+        q["ext_chg"] = float(q["ext_price"]) - float(reg)
+    if cand.get("ext_time"):
+        cur_qt = q.get("quote_time")
+        if cur_qt is None or cand["ext_time"] > cur_qt:
+            q["quote_time"] = cand["ext_time"]
+    return src
 
 
 def parse_a_quote(key: str, symbol: str, fields: List[str], now: datetime) -> Optional[Dict]:
@@ -441,6 +785,89 @@ def _fetch_tencent_raw(symbols: Iterable[str], timeout: int = 12, retries: int =
     return out
 
 
+def _fetch_robinhood_raw(tickers: Iterable[str], timeout: int = 12, retries: int = 1) -> Dict:
+    """批量抓取 Robinhood 24/5 美股报价；按 ticker 返回原始 results 行，异常写入 __errors__。"""
+    syms = list(dict.fromkeys(str(t).strip().upper() for t in tickers if str(t).strip()))
+    out: Dict = {}
+    for i in range(0, len(syms), 40):
+        chunk = syms[i:i + 40]
+        last_err = None
+        for attempt in range(retries + 1):
+            try:
+                resp = requests.get(
+                    ROBINHOOD_QUOTES_URL,
+                    params={"symbols": ",".join(chunk), "bounds": "24_5", "include_inactive": "true"},
+                    headers=ROBINHOOD_HEADERS, timeout=timeout)
+                resp.raise_for_status()
+                data = resp.json() or {}
+                for row in data.get("results") or []:
+                    if not isinstance(row, dict):
+                        continue
+                    t = str(row.get("symbol") or "").upper()
+                    if t:
+                        out[t] = row
+                last_err = None
+                break
+            except requests.HTTPError as e:
+                last_err = e
+                code = getattr(getattr(e, "response", None), "status_code", None)
+                if code in (403, 429):
+                    break
+            except Exception as e:
+                last_err = e
+        if last_err is not None:
+            out.setdefault("__errors__", []).append(
+                f"robinhood {chunk[0]}..: {type(last_err).__name__}: {last_err}")
+    return out
+
+
+def _fetch_cnbc_raw(tickers: Iterable[str], timeout: int = 12, retries: int = 1) -> Dict:
+    """批量抓取 CNBC quote-html-webservice 美股报价；按 ticker 返回原始报价对象。"""
+    syms = list(dict.fromkeys(str(t).strip().upper() for t in tickers if str(t).strip()))
+    out: Dict = {}
+    for i in range(0, len(syms), 40):
+        chunk = syms[i:i + 40]
+        last_err = None
+        for attempt in range(retries + 1):
+            try:
+                resp = requests.get(
+                    CNBC_QUOTES_URL,
+                    params={"symbols": "|".join(chunk), "requestMethod": "itv", "noform": "1",
+                            "partnerId": "2", "fund": "1", "exthrs": "1", "output": "json", "events": "1"},
+                    headers=CNBC_HEADERS, timeout=timeout)
+                resp.raise_for_status()
+                data = resp.json() or {}
+                result = data.get("FormattedQuoteResult") or {}
+                rows = result.get("FormattedQuote") or []
+                if isinstance(rows, dict):
+                    rows = [rows]
+                want = set(chunk)
+                for row in rows:
+                    if not isinstance(row, dict):
+                        continue
+                    keys = [str(row.get("symbol") or "").upper().lstrip("@"),
+                            str(row.get("feedSymbol") or "").upper().lstrip("@"),
+                            str(row.get("altSymbol") or "").upper().lstrip("@")]
+                    for k in keys:
+                        if k and (k in want or not out.get(k)):
+                            out.setdefault(k, row)
+                            if k in want:
+                                break
+                last_err = None
+                break
+            except requests.HTTPError as e:
+                last_err = e
+                code = getattr(getattr(e, "response", None), "status_code", None)
+                if code in (403, 429):
+                    break
+            except Exception as e:
+                last_err = e
+        if last_err is not None:
+            out.setdefault("__errors__", []).append(
+                f"cnbc {chunk[0]}..: {type(last_err).__name__}: {last_err}")
+    return out
+
+
 def _fetch_sina_raw(symbols: Iterable[str], timeout: int = 12, retries: int = 2) -> Dict[str, List[str]]:
     syms = list(dict.fromkeys(s for s in symbols if s))
     out: Dict[str, List[str]] = {}
@@ -541,13 +968,85 @@ def fetch_quotes(keys: Iterable[str], now: Optional[datetime] = None) -> Dict:
             if q:
                 _store(alias, sym, q)
 
-    # 新浪整体/部分失败或缺失时，用腾讯行情补齐缺口；不覆盖已成功解析的新浪报价。
-    missing_syms = [sym for sym, aliases in sym_to_aliases.items() if not any(a in filled for a in aliases)]
+    # 第一步：仅针对美股缺口启用 V1.0.2 备用源。
+    # 缺口包括：①新浪完全未返回该美股；②新浪返回了报价但缺延长时段价（盘前/盘后/夜盘/休市空窗）。
+    # 两个备用源只补缺，不覆盖新浪已成功解析的常规字段；A/HK/指数/FX/期货不走本分支。
     fallback_used = False
     fallback_errors: List[str] = []
+    provider_counts = {"robinhood": 0, "cnbc": 0, "tencent": 0}
+    us_backup_attempted = False
+    us_ext_fields_filled = 0
+    warnings_all: List[str] = list(primary_errors)
+    ext_sessions = ("pre", "post", "overnight", "pause", "closed")
+    us_gap_syms: List[str] = []
+    for sym, aliases in sym_to_aliases.items():
+        if not sym.startswith("gb_"):
+            continue
+        if not any(a in filled for a in aliases):
+            us_gap_syms.append(sym)
+        elif us_state.get("session") in ext_sessions and any(
+                a in quotes and quotes[a].get("market") == "US" and not quotes[a].get("ext_price")
+                for a in aliases):
+            us_gap_syms.append(sym)
+
+    if us_gap_syms:
+        us_backup_attempted = True
+        ticker_for_sym: Dict[str, str] = {}
+        for sym in us_gap_syms:
+            for alias in sym_to_aliases[sym]:
+                t = us_ticker_for_key(alias)
+                if t:
+                    ticker_for_sym[sym] = t
+                    break
+        tickers = list(dict.fromkeys(ticker_for_sym.values()))
+        rh_raw = _fetch_robinhood_raw(tickers) if tickers else {}
+        rh_errs = list(rh_raw.pop("__errors__", []))
+        cnbc_raw = _fetch_cnbc_raw(tickers) if tickers else {}
+        cnbc_errs = list(cnbc_raw.pop("__errors__", []))
+        warnings_all.extend(rh_errs + cnbc_errs)
+
+        for sym in us_gap_syms:
+            ticker = ticker_for_sym.get(sym)
+            if not ticker:
+                continue
+            rh_row = rh_raw.get(ticker)
+            cnbc_row = cnbc_raw.get(ticker)
+            aliases = sym_to_aliases[sym]
+            if not any(a in filled for a in aliases):
+                for alias in aliases:
+                    if alias in filled:
+                        continue
+                    rh_q = parse_robinhood_us_quote(alias, sym, rh_row, now, us_state) if rh_row else None
+                    cnbc_q = parse_cnbc_us_quote(alias, sym, cnbc_row, now, us_state) if cnbc_row else None
+                    q = compose_us_backup_quote(alias, sym, rh_q, cnbc_q)
+                    if not q:
+                        continue
+                    fallback_used = True
+                    for src in q.get("sources") or []:
+                        if src in provider_counts:
+                            provider_counts[src] += 1
+                    _store(alias, sym, q)
+            else:
+                # 新浪已有报价，仅补缺失的延长时段字段，source 保持 sina
+                for alias in aliases:
+                    q0 = quotes.get(alias)
+                    if not q0 or q0.get("market") != "US" or q0.get("ext_price"):
+                        continue
+                    rh_q = parse_robinhood_us_quote(alias, sym, rh_row, now, us_state) if rh_row else None
+                    cnbc_q = parse_cnbc_us_quote(alias, sym, cnbc_row, now, us_state) if cnbc_row else None
+                    ext_src = fill_us_ext_from_backup(q0, rh_q, cnbc_q)
+                    if ext_src:
+                        fallback_used = True
+                        us_ext_fields_filled += 1
+                        if ext_src in provider_counts:
+                            provider_counts[ext_src] += 1
+
+    # 第二步：所有市场（含美股备用源仍未补齐的常规缺口）最后回落腾讯；不覆盖已填报价。
+    missing_syms = [sym for sym, aliases in sym_to_aliases.items() if not any(a in filled for a in aliases)]
     if missing_syms:
         traw = _fetch_tencent_raw(missing_syms)
         fallback_errors = list(traw.pop("__errors__", []))
+        warnings_all.extend(fallback_errors)
         for sym in missing_syms:
             fields = traw.get(sym)
             if not fields:
@@ -558,6 +1057,7 @@ def fetch_quotes(keys: Iterable[str], now: Optional[datetime] = None) -> Dict:
                 q = parse_tencent_quote(alias, sym, fields, now)
                 if q:
                     fallback_used = True
+                    provider_counts["tencent"] += 1
                     _store(alias, sym, q)
     remaining = [sym for sym, aliases in sym_to_aliases.items() if not any(a in filled for a in aliases)]
     errors = list(fallback_errors)
@@ -571,8 +1071,14 @@ def fetch_quotes(keys: Iterable[str], now: Optional[datetime] = None) -> Dict:
         "futures": futures,
         "fx": fx,
         "errors": errors,
-        "warnings": primary_errors if fallback_used else [],
-        "fallback": {"used": fallback_used, "remaining_missing": len(remaining)},
+        "warnings": warnings_all,
+        "fallback": {
+            "used": fallback_used,
+            "remaining_missing": len(remaining),
+            "providers": provider_counts,
+            "us_backup_attempted": us_backup_attempted,
+            "us_ext_fields_filled": us_ext_fields_filled,
+        },
     }
 
 
@@ -591,8 +1097,8 @@ def enrich_quotes(bundle: Dict, valuation_date: str, mode: str, now: Optional[da
 
     - EOD 模式：使用常规收盘价（美股 regular_price，A/HK 收盘价）；
     - LIVE 模式：A/HK 用最新价；美股常规用 regular_price，盘前/盘后/夜盘优先 ext_price；
-    - quality: ok / prev_close / stale / missing / closed_zero（R8 在估值器按市场门控覆盖）。
-    R8：同时标注 session_trade_date（美股夜盘/盘前等所属交易日）与 calendar_date。
+    - quality: ok / prev_close / stale / missing / closed_zero（V0.8.0 在估值器按市场门控覆盖）。
+    V0.8.0：同时标注 session_trade_date（美股夜盘/盘前等所属交易日）与 calendar_date。
     """
     now = now or bundle.get("now") or datetime.now(tz=BJ_TZ)
     today_str = now.astimezone(BJ_TZ).date().isoformat()
@@ -608,7 +1114,7 @@ def enrich_quotes(bundle: Dict, valuation_date: str, mode: str, now: Optional[da
             q["session_trade_date"] = trade_date
             q["calendar_date"] = us_state.get("calendar_date")
             q["is_early_close"] = us_state.get("is_early_close", False)
-            # 选择使用价格：R8 仅当会话属于“有效当日/目标窗口”时采用扩展时段价；
+            # 选择使用价格：V0.8.0 仅当会话属于“有效当日/目标窗口”时采用扩展时段价；
             # 是否计入由估值器按 session_trade_date 与 ref_date 门控，这里只标注价格来源。
             if mode == "eod":
                 used = q.get("regular_price")

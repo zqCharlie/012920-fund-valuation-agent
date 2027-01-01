@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""R6：遗漏遗留项补齐后的数据/模型/治理回归测试。"""
+"""V0.6.0：遗漏遗留项补齐后的数据/模型/治理回归测试。"""
 import json, sys, unittest
 from pathlib import Path
 import pandas as pd

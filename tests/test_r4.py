@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""R4 单测：同门持仓口径、重叠统计、COHORT_T 无前视、MR6 判定与香港影子数据约束。"""
+"""V0.4.0 单测：同门持仓口径、重叠统计、COHORT_T 无前视、MR6 判定与香港影子数据约束。"""
 from __future__ import annotations
 
 import json

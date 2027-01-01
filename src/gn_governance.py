@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gn_governance.py — V2 R3：G6 在线专家集成、G7 区间与置信、E4 监控告警、E5 周度复盘、
+gn_governance.py — V2 V0.3.0：G6 在线专家集成、G7 区间与置信、E4 监控告警、E5 周度复盘、
                     E2 2027 lockbox、A2 模型登记、MR7 关键人事件
 产物：
   output/gn_governance.json      G6/G7 指标、覆盖率、置信字段、告警、lockbox
@@ -516,30 +516,30 @@ def main():
          "approved_by": "—", "approved_at": "—", "effective_to": "", "rollback_to": "—", "evidence": "合同基准复刻"},
         {"model": "G2", "name": "前十大穿透", "params": "季报前十 + 残差代理；公告日生效", "effective_from": "2026-12-31",
          "status": "expert（G6 专家池）", "note": "公共样本 MAE %.3fpp" % met_g2["mae"], "version": "G2-v1", "approval_status": "专家池成员（自动）",
-         "approved_by": "R3 评估", "approved_at": "2026-12-31", "effective_to": "", "rollback_to": "—", "evidence": "公共样本 MAE"},
+         "approved_by": "V0.3.0 评估", "approved_at": "2026-12-31", "effective_to": "", "rollback_to": "—", "evidence": "公共样本 MAE"},
         {"model": "G3", "name": "全持仓重建核心", "params": "季报前十50/50国别补全 + 中报全持仓；漂移；1.40%/365", "effective_from": "2026-12-31",
          "status": "expert（G6 专家池）", "note": "未校准 MAE %.3fpp" % met_g3["mae"], "version": "G3-v1", "approval_status": "专家池成员（自动）",
-         "approved_by": "R3 评估", "approved_at": "2026-12-31", "effective_to": "", "rollback_to": "—", "evidence": "公共样本 MAE"},
+         "approved_by": "V0.3.0 评估", "approved_at": "2026-12-31", "effective_to": "", "rollback_to": "—", "evidence": "公共样本 MAE"},
         {"model": "G4", "name": "两段式滚动校准", "params": "W=20 LAG=2；α+β·core+γ·SMH+δ·创业板", "effective_from": "2026-12-31",
          "status": "champion（主推）", "note": "公共样本 MAE %.3fpp；DM p=%.3f 胜 M5（n=%d）" % (met_g4["mae"], g4_vs_m5_p, met_g4["n"]), "version": "G4-v1",
-         "approval_status": "研究口径系统复核通过；待人工签署", "approved_by": "R3 评估记录（自动）", "approved_at": "2026-12-31",
+         "approval_status": "研究口径系统复核通过；待人工签署", "approved_by": "V0.3.0 评估记录（自动）", "approved_at": "2026-12-31",
          "effective_to": "", "rollback_to": "G4-v1", "evidence": "gn_pk_metrics.json / lockbox.json"},
         {"model": "G5", "name": "标准化因子扩展校准", "params": "z-score + Ridge(positive, α=5)；SMH/QQQ/创业板/恒生", "effective_from": "2026-12-31",
          "status": "challenger（专家池）", "note": "MAE %.3fpp，未显著胜 G4" % met_g5["mae"], "version": "G5-v1", "approval_status": "专家池成员（自动）",
-         "approved_by": "R3 评估", "approved_at": "2026-12-31", "effective_to": "", "rollback_to": "—", "evidence": "公共样本 MAE"},
+         "approved_by": "V0.3.0 评估", "approved_at": "2026-12-31", "effective_to": "", "rollback_to": "—", "evidence": "公共样本 MAE"},
         {"model": "G6", "name": "在线专家集成", "params": "专家 {G2,G4,G5(W20/60/120)}；逆 EWMA-MSE；半衰期10；下限3%；LAG=2", "effective_from": "2026-12-31",
          "status": "challenger（影子）", "note": "MAE %.3fpp；见 G6_vs_G4" % met_g6["mae"], "version": "G6-v1",
          "approval_status": "晋升待定：需≥60 有效日+显著+人工确认", "approved_by": "—", "approved_at": "—",
          "effective_to": "", "rollback_to": "G4-v1", "evidence": "gn_governance.json#g6"},
         {"model": "G7", "name": "区间与置信", "params": "conformal 对称残差 K=%d LAG=2；80/95 区间；置信含数据陈旧权重" % K, "effective_from": "2026-12-31",
          "status": "champion（输出层）", "note": "覆盖率见 gn_governance.json；g7_inputs 仅说明", "version": "G7-K%d-v1" % K,
-         "approval_status": "研究口径系统复核通过；待人工签署", "approved_by": "R3 评估记录（自动）", "approved_at": "2026-12-31",
+         "approval_status": "研究口径系统复核通过；待人工签署", "approved_by": "V0.3.0 评估记录（自动）", "approved_at": "2026-12-31",
          "effective_to": "", "rollback_to": "G7-K%d-v1" % K, "evidence": "gn_governance.json#g7"},
-        {"model": "M5", "name": "原在线集成", "params": "原 M5 四专家 EWMA（R1 版本）", "effective_from": "2026-12-31",
+        {"model": "M5", "name": "原在线集成", "params": "原 M5 四专家 EWMA（V0.1.0 版本）", "effective_from": "2026-12-31",
          "status": "retired（对照保留）", "note": "公共样本 MAE %.3fpp" % met_m5["mae"], "version": "M5-r1", "approval_status": "已退役（只读对照）",
          "approved_by": "—", "approved_at": "2026-12-31", "effective_to": "2026-12-31", "rollback_to": "—", "evidence": "model_panel.csv"},
     ]
-    # R4：MR6 通过显著性门槛的候选因子进入登记（challenger 影子，不替换 champion）
+    # V0.4.0：MR6 通过显著性门槛的候选因子进入登记（challenger 影子，不替换 champion）
     _r4p = OUT / "r4_cohort_mr6.json"
     if _r4p.exists():
         try:
@@ -632,19 +632,19 @@ def main():
     lines.append("| 9 因子残差 | 20 日平均偏差 %+.3fpp，方向连续 %d 天；**未解释残差**，不称 alpha |" % (last_bias, streak))
     lines.append("\n## 本周动作\n")
     lines.append("- 本轮：修复 G7 conformal 窗口错位（LAG=2 严格只用 t−2 及以前残差）并将实时区间/置信动态绑定当前 EOD/live 目标；K=120 冻结；lockbox write-once；补条件覆盖诊断。")
-    _r4msg = "- R4：同门篮子 COHORT_T 未过 MR6 显著性门槛，仅作解释性信号。"
+    _r4msg = "- V0.4.0：同门篮子 COHORT_T 未过 MR6 显著性门槛，仅作解释性信号。"
     if _r4p.exists():
         try:
             _r4j = json.loads(_r4p.read_text(encoding="utf-8"))["mr6_ablation"]
             _mm6 = _r4j["metrics"]; _s4 = _r4j["significance"]["G4+COHORT_T_vs_G4"]; _s5 = _r4j["significance"]["G5+COHORT_T_vs_G5"]
             if _r4j["verdict"].get("promote_to_challenger"):
                 _wins = "G4/G5 双通道" if (_s4["significant_better"] and _s5["significant_better"]) else ("G5 通道" if _s5["significant_better"] else ("G4 通道" if _s4["significant_better"] else "边缘通道"))
-                _r4msg = ("- R4：同门篮子 COHORT_T 在 %s 显著改善（G4 %.3f→%.3f，DM p=%.4f；G5 %.3f→%.3f，DM p=%.4f）→ 登记为 challenger 影子，主推仍为 G4；香港 master 月报仅影子展示，不进模型；文本信号仍只展示。"
+                _r4msg = ("- V0.4.0：同门篮子 COHORT_T 在 %s 显著改善（G4 %.3f→%.3f，DM p=%.4f；G5 %.3f→%.3f，DM p=%.4f）→ 登记为 challenger 影子，主推仍为 G4；香港 master 月报仅影子展示，不进模型；文本信号仍只展示。"
                           % (_wins, _mm6["G4_base"]["mae"], _mm6["G4+COHORT_T"]["mae"], _s4["dm"]["p_value"], _mm6["G5_base"]["mae"], _mm6["G5+COHORT_T"]["mae"], _s5["dm"]["p_value"]))
         except Exception:
             pass
     lines.append(_r4msg)
-    lines.append("- R5/R6：补齐披露页码/解析置信度、资产桥与 T 类费率版本、原始/复权行情与拆股核查、D2 分市场门控；G7 置信纳入数据陈旧权重，g7_inputs 仅说明；告警落本地日志（外发渠道未配置，已如实标注）。")
+    lines.append("- V0.5.0/V0.6.0：补齐披露页码/解析置信度、资产桥与 T 类费率版本、原始/复权行情与拆股核查、D2 分市场门控；G7 置信纳入数据陈旧权重，g7_inputs 仅说明；告警落本地日志（外发渠道未配置，已如实标注）。")
     lines.append("- 待人工：G4/G7 研究口径已登记，正式上线需人工签署；G6/C1 晋升未满足条件，不替换主推。")
     (OUT / "weekly_review_20261231.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""R5：补抓同门基金公告日期（季报/中报/年报）与半年报全持仓（东财公开接口）。"""
+"""V0.5.0：补抓同门基金公告日期（季报/中报/年报）与半年报全持仓（东财公开接口）。"""
 from __future__ import annotations
 import json, re, time
 from datetime import datetime

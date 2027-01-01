@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""realtime_server.py — R7 实时估值页面与 /api/live_now 服务.
+"""realtime_server.py — V0.7.0 实时估值页面与 /api/live_now 服务.
 
 用法：
     python src/realtime_server.py --port 8765 --refresh 20
@@ -50,7 +50,7 @@ STATE = RefreshState()
 
 
 def write_heartbeat(path: Path = HEARTBEAT, **extra) -> None:
-    """R9：写服务心跳，供 schedule_tick 判断服务存活/是否切静态兜底。"""
+    """V0.9.0：写服务心跳，供 schedule_tick 判断服务存活/是否切静态兜底。"""
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
@@ -117,7 +117,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
     console_path = console_path or DEFAULT_CONSOLE
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "012920-Realtime/1.1"
+        server_version = "012920-Realtime/V1.0.2"
         protocol_version = "HTTP/1.1"
 
         def log_message(self, fmt, *args):
@@ -210,7 +210,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="R7 实时估值 HTTP 服务")
+    ap = argparse.ArgumentParser(description="V0.7.0 实时估值 HTTP 服务")
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--refresh", type=int, default=20, help="后台刷新间隔（秒，最小 5）")

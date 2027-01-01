@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""realtime_r8.py — R8 双地/三地交易日实时估值（CN ∪ HK ∪ US 驱动）.
+"""realtime_r8.py — V0.8.0 双地/三地交易日实时估值（CN ∪ HK ∪ US 驱动）.
 
-核心口径（见《012920_双地交易日实时估值方案设计_R8_20270101.md》）：
+核心口径（见《012920_双地交易日实时估值方案设计_V0.8.0_20270101.md》）：
   * 实时观察日历 = CN ∪ HK ∪ US（美股 23/5，官方日历 + 提前收盘）；
   * 目标净值日 T = 今天若为官方净值日则今天，否则下一官方净值日；
     参考日 P = T 的前一个官方净值日；
@@ -629,7 +629,7 @@ def resolve_anchor_r8(T: str, P: str, bundle: Optional[Dict] = None,
     }
 
 
-# ---------------------------------------------------------------- 收益计算（R8）
+# ---------------------------------------------------------------- 收益计算（V0.8.0）
 def _snapshot_div_r8(rows: List[Dict], P: str, anchor: Dict) -> Tuple[Optional[float], Dict[str, float], str]:
     s = G.last_nav_date(P)
     if not s:
@@ -703,7 +703,7 @@ def _position_returns_r8(event: Dict, P: str, bundle: Dict, fx: Dict, st: Dict,
             if qq == "prev_close":
                 qq = "ok" if (q_td > P or post_close) else qq
             quality = qq if qq in ("ok", "stale", "missing", "proxy") else "ok"
-            source = "sina"
+            source = (q.get("source") if q else "missing") or "unknown"
             basis = q.get("price_basis")
         elif key in E.US_PROXY_BASE:
             pr, fq, beta = E._proxy_return(key, bundle, P)
@@ -795,7 +795,7 @@ def _factor_returns_r8(bundle: Dict, P: str, fx: Dict, st: Dict,
                 quality = "ok"
             if quality not in ("ok", "stale", "missing", "proxy"):
                 quality = "ok"
-            source = "sina"
+            source = (q.get("source") if q else "missing") or "unknown"
             status = "live" if eff in st.get("active_markets", []) else "traded"
         elif key in E.US_PROXY_BASE:
             pr, fq, beta = E._proxy_return(key, bundle, P)
@@ -1209,12 +1209,15 @@ def build_live_now_r8(now: Optional[datetime] = None, fetch: bool = True,
     curve = E.build_curve_24h(now_bj, today_block, hours=24, max_points=288)
     quotes = bt.get("quotes", {})
     q_counts = {"total": len(quotes), "ok": 0, "prev_close": 0, "stale": 0, "missing": 0, "proxy": 0}
+    source_counts: Dict[str, int] = {}
     for q in quotes.values():
         qq = q.get("quality", "ok")
         if qq in q_counts:
             q_counts[qq] += 1
         elif qq != "total":
             q_counts["ok"] += 1
+        src = str(q.get("source") or "unknown")
+        source_counts[src] = source_counts.get(src, 0) + 1
     missing_keys = []
     for ev_d in {T, P}:
         ev = G.snapshot_at(ev_d) if ev_d else None
@@ -1268,6 +1271,7 @@ def build_live_now_r8(now: Optional[datetime] = None, fetch: bool = True,
         "prev_close": prev_block,
         "quote_summary": {
             "counts": q_counts,
+            "source_counts": source_counts,
             "missing_keys": missing_keys[:30],
             "fetch_errors": (bt.get("errors") or [])[:10],
             "fetch_warnings": (bt.get("warnings") or [])[:10],

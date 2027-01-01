@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-gn_r4_cohort.py — R4：MR2 经理风格、MR3 同门协同、MR4 香港影子、MR6 消融
+gn_r4_cohort.py — V0.4.0：MR2 经理风格、MR3 同门协同、MR4 香港影子、MR6 消融
 
 输入：data/cohort_holdings.csv、data/cohort_overlap.csv、data/siblings/nav_*.csv、data/nav.csv、
       data/holdings_top10.csv、data/holdings_full.csv、data/model_g_panel.csv、data/fx_mid.csv

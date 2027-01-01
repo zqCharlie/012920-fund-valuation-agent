@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""tests/test_r3.py — R3 关键单测（pytest / unittest 均可运行）"""
+"""tests/test_r3.py — V0.3.0 关键单测（pytest / unittest 均可运行）"""
 import json
 import sys
 import unittest

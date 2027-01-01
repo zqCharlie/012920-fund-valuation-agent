@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""R8 双地/三地交易日实时估值测试（CN∪HK∪US 驱动、目标累计、closed_zero、死区 carry）."""
+"""V0.8.0 双地/三地交易日实时估值测试（CN∪HK∪US 驱动、目标累计、closed_zero、死区 carry）."""
 import json
 import sys
 import tempfile

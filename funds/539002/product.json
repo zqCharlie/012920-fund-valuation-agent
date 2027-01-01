@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "code": "539002",
+  "name": "建信新兴市场优选混合型证券投资基金",
+  "short_name": "建信新兴市场混合(QDII)A",
+  "fund_type": "混合型 QDII",
+  "inception_date": "2011-06-21",
+  "manager_company": "建信基金",
+  "custodian": "工商银行",
+  "share_classes": [
+    {
+      "class": "A",
+      "code": "539002",
+      "currency": "CNY",
+      "is_primary": true
+    }
+  ],
+  "nav_policy": {
+    "official_nav_lag": "T+1",
+    "timezone": "Asia/Shanghai",
+    "expected_disclosure_window": [
+      "19:30",
+      "22:30"
+    ],
+    "valuation_calendar": "fund_official_nav"
+  },
+  "fees": {
+    "management_annual": 0.012,
+    "custody_annual": 0.002,
+    "fee_annual": 0.014,
+    "source": "天天基金档案/基金合同"
+  },
+  "benchmark": {
+    "formula": "MSCI新兴市场指数(MSCI Emerging Markets Index)收益率*90%+中债-综合全价(总值)指数收益率*5%+人民币活期存款基准利率*5%",
+    "source": "天天基金档案"
+  },
+  "markets": [
+    "US",
+    "KR",
+    "TW",
+    "HK",
+    "CN"
+  ],
+  "factors": {
+    "core": [
+      "SOX",
+      "NDX",
+      "HSTECH",
+      "HSI",
+      "CSI800",
+      "ChiNext"
+    ],
+    "proxies": {
+      "SMH": "IDX:SOX",
+      "CN": "IDX:399006",
+      "HSI": "IDX:HSI"
+    }
+  },
+  "model_profile": {
+    "tier": "L2-shadow",
+    "champion": "G4",
+    "window": 20,
+    "lag": 2,
+    "fee_annual": 0.014,
+    "lockbox_start": null,
+    "g5_alpha": 5.0,
+    "base_col": "r_port",
+    "factors": [
+      "r_smh",
+      "r_eem"
+    ],
+    "W": 20,
+    "LAG": 2
+  },
+  "data_sources": {
+    "nav": "eastmoney_pingzhongdata",
+    "holdings": "eastmoney_f10_top10",
+    "quote_priority": [
+      "sina",
+      "tencent",
+      "robinhood",
+      "cnbc"
+    ]
+  },
+  "ui": {
+    "accent": "#7A5A2E",
+    "order": 2,
+    "sections": [
+      "overview",
+      "today",
+      "backtest",
+      "fund",
+      "rules"
+    ]
+  },
+  "lifecycle": {
+    "status": "shadow",
+    "onboarded_at": "2027-01-01",
+    "tier": "L2-shadow",
+    "lockbox": "none",
+    "note": "影子期：使用公共因子/代理价格做基线，待核验合同基准与完整持仓"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "fund_code": "539002",
+  "fund_name": "建信新兴市场优选混合型证券投资基金",
+  "short_name": "建信新兴市场混合(QDII)A",
+  "fund_type": "QDII-混合偏股",
+  "inception_date": "2011-06-21",
+  "net_assets": "35.06亿元（截止至：2026年09月30日）",
+  "shares_scale": "14.0359亿份 （截止至：2026年09月30日）",
+  "manager_company": "建信基金",
+  "custodian": "工商银行",
+  "managers": [
+    {
+      "name": "李博涵",
+      "tenure": "13年又152天",
+      "desc": ""
+    },
+    {
+      "name": "程星烨",
+      "tenure": "7年又23天",
+      "desc": ""
+    },
+    {
+      "name": "房乐",
+      "tenure": "2年又197天",
+      "desc": ""
+    }
+  ],
+  "fees": {
+    "management_fee": 0.012,
+    "custody_fee": 0.002,
+    "sales_service_fee": 0.0,
+    "fee_annual": 0.014
+  },
+  "benchmark": {
+    "formula": "MSCI新兴市场指数(MSCI Emerging Markets Index)收益率*90%+中债-综合全价(总值)指数收益率*5%+人民币活期存款基准利率*5%",
+    "source": "基金合同/天天基金档案"
+  },
+  "sources": [
+    "https://fund.eastmoney.com/pingzhongdata/539002.js",
+    "https://fundf10.eastmoney.com/jbgk_539002.html"
+  ],
+  "as_of": "2027-01-01"
+}

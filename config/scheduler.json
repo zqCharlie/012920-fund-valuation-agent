@@ -1,0 +1,59 @@
+{
+  "timezone": "Asia/Shanghai",
+  "mode": "static_publish",
+  "app_id": "app_17n0gknder1",
+  "lark_cli": "/home/user/vm/resource-loader/bin/lark-cli",
+  "live_refresh_live_sec": 300,
+  "live_refresh_ext_sec": 600,
+  "live_refresh_idle_sec": 900,
+  "live_stale_warn_sec": 900,
+  "live_stale_warn_ext_sec": 1800,
+  "live_fail_retry_sec": [
+    120,
+    300,
+    600
+  ],
+  "server_heartbeat_stale_sec": 90,
+  "publish_min_interval_sec": 300,
+  "publish_force_refresh_sec": 1800,
+  "publish_retry_backoff_sec": [
+    60,
+    120,
+    240
+  ],
+  "morning_window": [
+    "08:30",
+    "10:30"
+  ],
+  "morning_retry_sec": 900,
+  "morning_max_retries": 5,
+  "eod_grace_window": [
+    "05:00",
+    "05:40"
+  ],
+  "eod_grace_window_early": [
+    "15:00",
+    "16:30"
+  ],
+  "eod_retry_sec": 300,
+  "nav_window": [
+    "19:30",
+    "22:30"
+  ],
+  "nav_poll_sec": 1800,
+  "weekly_cron": "FRI 17:30",
+  "monthly_cron": "last_day 18:00",
+  "heal_cron": "SUN 06:00",
+  "job_timeouts_sec": {
+    "nav_status": 60,
+    "nav_watch": 600,
+    "eod_watch": 180,
+    "morning_daily": 900,
+    "realtime_tick": 180,
+    "build_site": 180,
+    "publish": 180,
+    "weekly_review": 900,
+    "monthly_archive": 120,
+    "heal_refresh": 1800
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "started_at": "2027-01-01T20:23:09+08:00",
+  "codes": {
+    "539002": {
+      "name": "建信新兴市场混合(QDII)A",
+      "fetch": {
+        "ran": false,
+        "skipped": true
+      },
+      "shadow": {
+        "ok": true,
+        "rows": 654,
+        "metrics": {
+          "all": {
+            "n": 632,
+            "start": "2024-04-08",
+            "end": "2026-12-30",
+            "mae": 0.8884,
+            "rmse": 1.3174,
+            "dir_acc": 0.8244,
+            "corr": 0.868,
+            "base_mae": 0.8143,
+            "base_dir_acc": 0.8481
+          },
+          "last60": {
+            "n": 60,
+            "start": "2026-09-28",
+            "end": "2026-12-30",
+            "mae": 1.197,
+            "rmse": 1.6662,
+            "dir_acc": 0.9,
+            "corr": 0.9216,
+            "base_mae": 1.1042,
+            "base_dir_acc": 0.9333
+          },
+          "last20": {
+            "n": 20,
+            "start": "2026-12-02",
+            "end": "2026-12-30",
+            "mae": 0.93,
+            "rmse": 1.17,
+            "dir_acc": 0.9,
+            "corr": 0.9236,
+            "base_mae": 0.7988,
+            "base_dir_acc": 0.95
+          }
+        }
+      },
+      "error": null,
+      "seconds": 1.36
+    },
+    "002891": {
+      "name": "华夏移动互联混合人民币",
+      "fetch": {
+        "ran": false,
+        "skipped": true
+      },
+      "shadow": {
+        "ok": true,
+        "rows": 690,
+        "metrics": {
+          "all": {
+            "n": 668,
+            "start": "2024-04-02",
+            "end": "2026-12-30",
+            "mae": 0.7813,
+            "rmse": 1.1299,
+            "dir_acc": 0.7994,
+            "corr": 0.8753,
+            "base_mae": 0.8447,
+            "base_dir_acc": 0.7964
+          },
+          "last60": {
+            "n": 60,
+            "start": "2026-10-08",
+            "end": "2026-12-30",
+            "mae": 1.0101,
+            "rmse": 1.5757,
+            "dir_acc": 0.8833,
+            "corr": 0.9375,
+            "base_mae": 0.8224,
+            "base_dir_acc": 0.9
+          },
+          "last20": {
+            "n": 20,
+            "start": "2026-12-03",
+            "end": "2026-12-30",
+            "mae": 0.6672,
+            "rmse": 0.8938,
+            "dir_acc": 0.75,
+            "corr": 0.8965,
+            "base_mae": 0.5885,
+            "base_dir_acc": 0.8
+          }
+        }
+      },
+      "error": null,
+      "seconds": 1.45
+    }
+  },
+  "ok": true,
+  "multifund_funds": [
+    "012920",
+    "539002",
+    "002891"
+  ],
+  "multifund_data": "output/common/multifund_data.json",
+  "finished_at": "2027-01-01T20:23:12+08:00"
+}

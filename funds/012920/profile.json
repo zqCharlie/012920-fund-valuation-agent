@@ -1,0 +1,204 @@
+{
+  "fund_code": "012920",
+  "fund_name": "易方达全球成长精选混合型证券投资基金（QDII）",
+  "short_name": "易方达全球成长精选混合（QDII）A",
+  "share_classes": {
+    "A类人民币": "012920",
+    "A类美元现汇": "012921",
+    "C类人民币": "012922",
+    "C类美元现汇": "012923"
+  },
+  "fund_type": "混合型 QDII（海外股票与存托凭证为主，可投港股通、境内股票、基金、债券）",
+  "inception_date": "2022-01-11",
+  "inception_shares_yi": 4.367,
+  "manager": {
+    "name": "郑希",
+    "since": "2022-01-11",
+    "notes": "硕士研究生，证券从业年限20年（截至2026Q3报告）；同时管理易方达信息产业混合等多只基金，任权益投资管理部副总经理、权益投资决策委员会委员"
+  },
+  "manager_company": "易方达基金管理有限公司",
+  "custodian": "宁波银行股份有限公司",
+  "overseas_custodian": "The Northern Trust Company（美国北美信托银行）",
+  "overseas_investment_advisor": "无",
+  "fees": {
+    "management_fee_A": "1.20%/年（按前一日该类基金资产净值×年费率/当年天数每日计提）",
+    "management_fee_C": "1.20%/年",
+    "management_fee_T": "0.72%/年（2026-12-29 公告的基金合同修订后新增 T 类）",
+    "custodian_fee": "0.20%/年（按前一日基金资产净值×年费率/当年天数每日计提）",
+    "sales_service_fee_C": "0.40%/年，A 类不计提",
+    "subscription_fee_A": "最高 1.50%（含优惠申购 0.15% 档）",
+    "redemption_fee_A": "最高 1.50%",
+    "fee_note": "以上费率来自基金合同§15（2026-12-29 公告版）与产品资料概要；模型回测按管理费+托管费合计 1.40%/年、自然日数/365 逐日扣减，未计申赎费与销售服务费（A 类无）"
+  },
+  "benchmark": {
+    "current": {
+      "effective_date": "2026-06-01",
+      "formula": "MSCI全球指数(ACWI)收益率×30% + 中证港股通综合指数(人民币)收益率×25% + 中证800指数收益率×30% + 中债-总全价(总值)指数收益率×15%"
+    },
+    "previous": {
+      "formula": "中证800指数收益率×65% + 标普全球1200指数(估值汇率折算)收益率×20% + 中债总指数收益率×15%"
+    },
+    "notes": "基准股债比 85:15；新基准下境外股票=ACWI 30%+港股通 25%，境内 30%（合同§12：境外股票中港股通:其他境外=25:30）"
+  },
+  "investment_limits": {
+    "equity_range": "股票及存托凭证等权益类资产占基金资产 60%–95%",
+    "cash_floor": "现金或到期日在一年以内的政府债券不低于基金资产净值的 5%",
+    "region_floor": "境外资产不低于基金资产的 20%，境内资产不低于 20%",
+    "leverage": "基金总资产不超过基金净资产的 140%",
+    "single_domestic": "单一境内证券市值不超过基金资产净值的 10%",
+    "derivatives": "仅用于套期保值"
+  },
+  "valuation_rules_summary": {
+    "valuation_date": "相关证券交易场所的交易日及需要披露净值的非交易日",
+    "listed_equity": "上市股票/存托凭证按估值日收盘价估值；无交易取最近交易日收盘价",
+    "listed_fund": "按估值日收盘价估值；未上市基金按份额净值或估值技术",
+    "fx": "以估值日中国人民银行公布的人民币与主要货币汇率中间价折算；非美元/港币货币以美元为中间货币换算",
+    "timing_and_decimals": "基金管理人于每个估值日的下一个工作日估值并复核后公布；净值保留4位小数",
+    "error_thresholds": "估值差错偏差达 0.25% 通报证监会并备案，达 0.5% 公告；重大事件影响资产净值 0.25% 以上时调整估值",
+    "special_mechanisms": "合同含摆动定价机制与侧袋机制条款"
+  },
+  "q3_2026": {
+    "pub_date": "2026-10-27",
+    "report_period": "2026-07-01 至 2026-09-30",
+    "shares_total_yi": 26.0613,
+    "shares_A_yi": 10.7288,
+    "shares_C_yi": 15.3326,
+    "nav_A": 3.746,
+    "nav_C": 3.6685,
+    "net_assets_A_yi": 40.19,
+    "net_assets_C_yi": 56.25,
+    "net_assets_total_yi": 96.44,
+    "profit_A_yi": -21.22,
+    "profit_C_yi": -33.7,
+    "performance_A": {
+      "past_3m": "-29.07%（基准 -2.99%）",
+      "past_6m": "34.66%（基准 4.45%）",
+      "past_1y": "62.33%（基准 2.54%）",
+      "past_3y": "293.49%（基准 31.82%）",
+      "since_inception": "274.60%（基准 12.72%）"
+    },
+    "allocation_of_total_assets": {
+      "equity_total": 86.6,
+      "common_stock": 72.6,
+      "depositary_receipts": 14.0,
+      "fund_investment": 1.68,
+      "cash_and_settlement": 11.62,
+      "other": 0.1
+    },
+    "allocation_of_nav": {
+      "equity_total": 88.32,
+      "hk_connect": 3.85
+    },
+    "region_of_nav": {
+      "美国": 57.07,
+      "中国内地": 22.29,
+      "中国香港": 4.72,
+      "日本": 3.31,
+      "中国台湾": 0.94
+    },
+    "industry_of_nav": {
+      "信息技术": 73.95,
+      "工业": 5.42,
+      "电信服务": 2.92,
+      "保健": 2.62,
+      "金融": 1.68,
+      "非必需消费品": 1.32,
+      "能源": 0.31,
+      "必需消费品": 0.09,
+      "材料": 0.01,
+      "其他": 0.01
+    },
+    "top10": [
+      {
+        "code": "TSM",
+        "name": "台积电",
+        "market": "US",
+        "weight_pct": 8.28
+      },
+      {
+        "code": "NVDA",
+        "name": "英伟达",
+        "market": "US",
+        "weight_pct": 7.05
+      },
+      {
+        "code": "INTC",
+        "name": "英特尔",
+        "market": "US",
+        "weight_pct": 5.54
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "market": "SZ",
+        "weight_pct": 4.16
+      },
+      {
+        "code": "03308",
+        "name": "中际旭创（港股）",
+        "market": "HK",
+        "weight_pct": 0.22
+      },
+      {
+        "code": "BE",
+        "name": "Bloom Energy",
+        "market": "US",
+        "weight_pct": 4.03
+      },
+      {
+        "code": "AMD",
+        "name": "AMD",
+        "market": "US",
+        "weight_pct": 3.94
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "market": "SZ",
+        "weight_pct": 3.4
+      },
+      {
+        "code": "LITE",
+        "name": "Lumentum",
+        "market": "US",
+        "weight_pct": 3.23
+      },
+      {
+        "code": "ASML",
+        "name": "ASML",
+        "market": "US",
+        "weight_pct": 2.76
+      },
+      {
+        "code": "002463",
+        "name": "沪电股份",
+        "market": "SZ",
+        "weight_pct": 2.41
+      }
+    ],
+    "manager_view": "2026Q3 全球风险资产波动率大幅提升；AI 算力产业链因头部大模型公司 ARR 增速下滑出现结构性下跌，算力瓶颈从存储、通信扩散到 DSP、CPU、MLCC 等；维持较高仓位，提升 GPU、数据中心电力、AI 应用、光通信配置，降低海外半导体设备"
+  },
+  "sources": [
+    {
+      "type": "基金合同（2026-12-29 公告版）",
+      "url": "http://fund.eastmoney.com/gonggao/012922,AN202612291833256448.html"
+    },
+    {
+      "type": "2026年第3季度报告",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830959154_1.pdf"
+    },
+    {
+      "type": "2025年年度报告（估值原则 7.4.4.5）",
+      "url": "http://fund.eastmoney.com/gonggao/012921,AN202603311820890556.html"
+    },
+    {
+      "type": "易方达基金官网 012920 页面",
+      "url": "https://www.efunds.com.cn/fund/012920_org.shtml"
+    },
+    {
+      "type": "2026-12-28 编制 C 类产品资料概要",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202612311833424859_1.pdf"
+    }
+  ],
+  "as_of": "2026-12-31"
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "code": "012920",
+  "name": "易方达全球成长精选混合型证券投资基金（QDII）",
+  "short_name": "易方达全球成长精选混合（QDII）A",
+  "fund_type": "混合型 QDII",
+  "inception_date": "2022-01-11",
+  "manager_company": "易方达基金管理有限公司",
+  "custodian": "宁波银行股份有限公司",
+  "share_classes": [
+    {
+      "class": "A",
+      "code": "012920",
+      "currency": "CNY",
+      "is_primary": true
+    },
+    {
+      "class": "A",
+      "code": "012921",
+      "currency": "USD",
+      "is_primary": false
+    }
+  ],
+  "nav_policy": {
+    "official_nav_lag": "T+1",
+    "timezone": "Asia/Shanghai",
+    "expected_disclosure_window": [
+      "19:30",
+      "22:30"
+    ],
+    "valuation_calendar": "fund_official_nav"
+  },
+  "fees": {
+    "management_annual": 0.012,
+    "custody_annual": 0.002,
+    "fee_annual": 0.014,
+    "source": "fund_contract",
+    "note": "A 类管理费 1.20% + 托管费 0.20%"
+  },
+  "benchmark": {
+    "formula": "MSCI全球指数(ACWI)30% + 中证港股通综合指数(人民币)25% + 中证800 30% + 中债-总全价15%",
+    "effective_date": "2026-06-01"
+  },
+  "markets": [
+    "US",
+    "HK",
+    "CN"
+  ],
+  "factors": {
+    "core": [
+      "SOX",
+      "NDX",
+      "HSI",
+      "ChiNext"
+    ],
+    "proxies": {
+      "SMH": "IDX:SOX",
+      "CN": "IDX:399006",
+      "HSI": "IDX:HSI"
+    }
+  },
+  "model_profile": {
+    "tier": "L4",
+    "champion": "G4",
+    "window": 20,
+    "lag": 2,
+    "fee_annual": 0.014,
+    "lockbox_start": "2027-01-01",
+    "g5_alpha": 5.0
+  },
+  "data_sources": {
+    "nav": "eastmoney_pingzhongdata",
+    "holdings": "fund_quarterly_reports",
+    "quote_priority": [
+      "sina",
+      "tencent",
+      "robinhood",
+      "cnbc"
+    ]
+  },
+  "ui": {
+    "accent": "#1E5D4A",
+    "order": 1,
+    "sections": [
+      "overview",
+      "today",
+      "live",
+      "backtest",
+      "adjust",
+      "fund",
+      "rules",
+      "manager"
+    ]
+  },
+  "lifecycle": {
+    "status": "active",
+    "onboarded_at": "2022-01-11",
+    "tier": "L4",
+    "lockbox": "armed"
+  }
+}

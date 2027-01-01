@@ -81,7 +81,7 @@ def default_target() -> str:
 
 
 def predict_for_date(target: str, verbose: bool = True, require_eod: bool = False) -> Dict:
-    # R9 早间门控：EOD 冻结块是上日收盘 G4 的权威来源；require_eod=True 时缺失直接拒绝，
+    # V0.9.0 早间门控：EOD 冻结块是上日收盘 G4 的权威来源；require_eod=True 时缺失直接拒绝，
     # 不允许退回 prices_v2.json 的旧 G4（本次 12-31 曾出现 −0.398% vs +0.129% 不一致）。
     if require_eod:
         eod_file = OUT / "realtime" / f"eod_{str(target).replace('-', '')}.json"
@@ -145,7 +145,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
         "m5_expert_weights_used": res["m5_weights"].iloc[-1].dropna().round(3).to_dict(),
         "factor_returns_on_target": feat_ext[FACTORS].iloc[-1].round(5).to_dict(),
     }
-    # V2 R5→R6：合并 G3/G4/G5 实时估算与 G7 区间/置信（G4 为主推）
+    # V2 V0.5.0→V0.6.0：合并 G3/G4/G5 实时估算与 G7 区间/置信（G4 为主推）
     try:
         import gn_models as G
         ge = G.live_estimate(target)
@@ -162,11 +162,11 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
             out["predictions_pct"]["g5_ridge"] = ge["g5_ridge_pct"]
             out["champion_model"] = "G4"
             out["model_version"] = "G4-v1"
-            out["engine_version"] = "v2-R6"
+            out["engine_version"] = "v2-V0.6.0"
     except Exception as e:  # G 系列失败不阻断 legacy 预测，但留下可追溯提示
         out["g_series_error"] = str(e)
 
-    # R8 桥接：美股收盘后由 R8 冻结的 EOD 估算块是「上日收盘」的权威数值；
+    # V0.8.0 桥接：美股收盘后由 V0.8.0 冻结的 EOD 估算块是「上日收盘」的权威数值；
     # 日更 G4 依赖的 prices_v2 行情库可能是上一交易日，直接用会把美股因子算成 0。
     # 存在同日 EOD 冻结块时，以冻结块覆盖 G3/G4/G5 及归因，保证上日收盘待披露行与 EOD 一致。
     try:
@@ -213,7 +213,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
                 out["predictions_pct"]["g5_ridge"] = eod.get("g5_pct")
                 out["champion_model"] = "G4"
                 out["model_version"] = "G4-v1"
-                out["engine_version"] = "v2-R8"
+                out["engine_version"] = "v2-V0.8.0"
     except Exception as e:  # EOD 读取失败不阻断，但留下可追溯提示
         out["eod_bridge_error"] = str(e)
 
@@ -327,7 +327,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p1 = sub.add_parser("predict"); p1.add_argument("date", nargs="?", default="")
-    p1.add_argument("--require-eod", action="store_true", help="R9：EOD 冻结块缺失时拒绝生成上日收盘主推")
+    p1.add_argument("--require-eod", action="store_true", help="V0.9.0：EOD 冻结块缺失时拒绝生成上日收盘主推")
     p2 = sub.add_parser("learn")
     p3 = sub.add_parser("replay"); p3.add_argument("--start", default="2026-12-01"); p3.add_argument("--end", default="2026-12-29")
     a = ap.parse_args()

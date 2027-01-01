@@ -278,7 +278,7 @@ def fetch_stocks(force=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--nav-only", action="store_true", help="R9：仅抓官方净值（nav_watch 用）")
+    ap.add_argument("--nav-only", action="store_true", help="V0.9.0：仅抓官方净值（nav_watch 用）")
     args = ap.parse_args()
     if args.nav_only:
         ok = fetch_nav(args.force)

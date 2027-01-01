@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-fetch_siblings.py — R4：MR2/MR3 数据获取（内地同门 3 只基金净值与季报持仓；香港主/联接基金净值与月报）
+fetch_siblings.py — V0.4.0：MR2/MR3 数据获取（内地同门 3 只基金净值与季报持仓；香港主/联接基金净值与月报）
 
 来源：
   内地：天天基金（fund.eastmoney.com/pingzhongdata/<code>.js 完整净值；fundf10.eastmoney.com FundArchivesDatas.aspx 季报前十）

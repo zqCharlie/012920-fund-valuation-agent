@@ -1,0 +1,206 @@
+{
+  "manager": {
+    "name": "郑希",
+    "company": "易方达基金",
+    "as_of": "2026-12-31",
+    "titles": "基金经理（权益投资）",
+    "scope": "内地公募 4 只 + 香港 2 只（6 只产品，17 个份额代码）"
+  },
+  "funds": [
+    {
+      "id": "001513",
+      "name": "易方达信息产业混合",
+      "market": "内地公募",
+      "role": "在任·同门",
+      "type": "混合型",
+      "inception": "2016-09-27",
+      "classes": [
+        {
+          "code": "001513",
+          "cls": "A"
+        },
+        {
+          "code": "019018",
+          "cls": "C"
+        },
+        {
+          "code": "030594",
+          "cls": "T"
+        }
+      ],
+      "disclosure": "季报/中报/年报；持仓仅季报前十与半年全持仓",
+      "status": "用户清单（代码口径已核对为易方达信息产业混合）",
+      "source": "用户提供清单 2026-12-31"
+    },
+    {
+      "id": "506002",
+      "name": "易方达科创板两年定开混合",
+      "market": "内地公募",
+      "role": "在任·同门",
+      "type": "混合型（两年定开）",
+      "inception": "",
+      "classes": [
+        {
+          "code": "506002",
+          "cls": "主代码"
+        }
+      ],
+      "disclosure": "季报/中报/年报；两年定开，申赎受限",
+      "status": "用户清单",
+      "source": "用户提供清单 2026-12-31"
+    },
+    {
+      "id": "010013",
+      "name": "易方达信息行业精选股票",
+      "market": "内地公募",
+      "role": "在任·同门",
+      "type": "股票型",
+      "inception": "",
+      "classes": [
+        {
+          "code": "010013",
+          "cls": "A"
+        },
+        {
+          "code": "019024",
+          "cls": "C"
+        },
+        {
+          "code": "030523",
+          "cls": "T"
+        }
+      ],
+      "disclosure": "季报/中报/年报；持仓仅季报前十与半年全持仓",
+      "status": "用户清单",
+      "source": "用户提供清单 2026-12-31"
+    },
+    {
+      "id": "012920",
+      "name": "易方达全球成长精选混合（QDII）",
+      "market": "内地公募·QDII",
+      "role": "在任·目标基金",
+      "type": "QDII 混合型",
+      "inception": "2021-01-28",
+      "classes": [
+        {
+          "code": "012920",
+          "cls": "A 人民币"
+        },
+        {
+          "code": "012921",
+          "cls": "A 美元"
+        },
+        {
+          "code": "012922",
+          "cls": "C 人民币"
+        },
+        {
+          "code": "012923",
+          "cls": "C 美元"
+        },
+        {
+          "code": "030425",
+          "cls": "T"
+        }
+      ],
+      "disclosure": "季报/中报/年报 + 基金合同/招募书；本平台已建 2022–2026 全持仓 9 期",
+      "status": "已核验（本站主数据）",
+      "source": "基金定期报告与合同（knowledge/report_text）"
+    },
+    {
+      "id": "LU3410895810",
+      "name": "易方达（香港）全球动力成长基金",
+      "market": "香港·UCITS（卢森堡 SICAV 子基金）",
+      "role": "香港同策略·主基金",
+      "type": "股票型 UCITS（MRF）",
+      "inception": "2026-08-03",
+      "classes": [
+        {
+          "code": "LU3410895810",
+          "cls": "A 累积 美元"
+        },
+        {
+          "code": "LU3410895737",
+          "cls": "A 累积 港元"
+        },
+        {
+          "code": "LU3410895637",
+          "cls": "A 累积 人民币"
+        }
+      ],
+      "disclosure": "月报（月度）+ 中期/年度财务报告；交易日每日估值",
+      "status": "官方核验（网站/产品资料概要 2026-09-28；2026-12-18 基金资料）",
+      "source": "efunds.com.hk 产品页 / 东方财富基金资料 PDF",
+      "fee": "投资管理费 1.8%（A 类）；认购费最高 3%；无表现费；托管/行政另计",
+      "size_usd_yi": 0.96
+    },
+    {
+      "id": "HK0001370094",
+      "name": "易方达（香港）全球动力成长联接基金",
+      "market": "香港公募·联接基金",
+      "role": "香港同策略·联接",
+      "type": "联接基金（≥90% 投资主基金）",
+      "inception": "2026-11-26",
+      "classes": [
+        {
+          "code": "HK0001370094",
+          "cls": "A 累积 港元（用户清单）"
+        },
+        {
+          "code": "HK0001370086",
+          "cls": "A 累积 美元（官网列表）"
+        }
+      ],
+      "disclosure": "月报 + 中期/年度财务报告；刚成立无历史持仓披露",
+      "status": "部分核验：官网列表显示 A 美元 HK0001370086，HK0001370094 需再核验份额币种",
+      "source": "efunds.com.hk 产品页 / 新华 hash 搜索快照"
+    }
+  ],
+  "retrieved_at": "2026-12-31T19:30:00+08:00",
+  "metadata_hashes": {
+    "knowledge/report_text/ar_2025.txt": {
+      "sha256": "d99cae2d750224c975e8fa93ec178ba50db2cdbbc2a8c12f1744cddcd5b83570",
+      "retrieved_at": "2026-12-31T19:30:00+08:00",
+      "bytes": 206533
+    },
+    "knowledge/report_text/interim_2026.txt": {
+      "sha256": "a487a6e96cdaa52d303a257e02edb6c10daec54d64f8c3034394239a04c7f34b",
+      "retrieved_at": "2026-12-31T19:30:00+08:00",
+      "bytes": 144281
+    },
+    "knowledge/report_text/q1_2026.txt": {
+      "sha256": "82c29d724a6248acc8923f80726ab8d8abaf384b974af039af5d1f4bce789070",
+      "retrieved_at": "2026-12-31T19:30:00+08:00",
+      "bytes": 24160
+    },
+    "knowledge/report_text/q2_2026.txt": {
+      "sha256": "4a43fd4b4f215ad857a98def712c5b465a64e334ed6ea8964c019f7d5eafa323",
+      "retrieved_at": "2026-12-31T19:30:00+08:00",
+      "bytes": 28087
+    },
+    "knowledge/report_text/q3_2026.txt": {
+      "sha256": "f7b002441484b2fe1f00c79acf5e4ccde06eb33bff06b1d8c3a3f16851a3322f",
+      "retrieved_at": "2026-12-31T19:30:00+08:00",
+      "bytes": 26128
+    },
+    "data/holdings_top10.csv": {
+      "sha256": "b0702c4a2f57c421bf86610129d054f43e98afe28c734016860972328cfefaad",
+      "retrieved_at": "2026-12-31T19:30:00+08:00",
+      "bytes": 10572
+    },
+    "data/holdings_full.csv": {
+      "sha256": "b163a241dc0d1cfec2ac43273136442a521f5e1b3dcbf7ef8f331cabf8471f5f",
+      "retrieved_at": "2026-12-31T19:30:00+08:00",
+      "bytes": 174584
+    },
+    "data/quarterly_ref.json": {
+      "sha256": "074e708f36467e5ffda431d42045aa26bda9b1fb550fc89274867554a248ceb4",
+      "retrieved_at": "2026-12-31T19:30:00+08:00",
+      "bytes": 6975
+    }
+  },
+  "notes": [
+    "香港主基金 2026-08-03 成立、联接基金 2026-11-26 成立，均无完整历史持仓/年度报告披露；只做展示，不进模型（MR6）。",
+    "份额代码、成立日期与费率以官方产品页/产品资料概要为准；内地同门持仓已入 cohort_holdings_pit；MR2/MR3 数据见 R4/R5。"
+  ]
+}

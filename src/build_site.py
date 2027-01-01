@@ -84,7 +84,7 @@ def _safe_json(obj) -> str:
 
 
 def build_rt_data():
-    """把 live_now.json 裁剪成原观测台「今日实时」标签所需的最小 R8 快照。"""
+    """把 live_now.json 裁剪成原观测台「今日实时」标签所需的最小 V0.8.0 快照。"""
     if not RT_JSON.exists():
         return {}
     d = json.loads(RT_JSON.read_text(encoding="utf-8"))

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-build_manager.py — V2 R2 经理研究层（MR1/MR4/MR5）：
+build_manager.py — V2 V0.2.0 经理研究层（MR1/MR4/MR5）：
   MR1 经理与同门主数据：郑希 6 只在任基金（含份额代码/成立日/费用/披露节奏/来源/核验状态）
   MR4 香港同策略影子：LU3410895810（主基金，2026-08-03 成立）与 HK0001370094（联接，2026-11-26 成立）——
       尚无完整持仓与周年报告，页面诚实展示「新成立，数据未获取/待核验」，不进入模型
@@ -123,7 +123,7 @@ def main():
                           "scope": "内地公募 4 只 + 香港 2 只（6 只产品，17 个份额代码）"},
               "funds": FUNDS, "retrieved_at": NOW, "metadata_hashes": srcs,
               "notes": ["香港主基金 2026-08-03 成立、联接基金 2026-11-26 成立，均无完整历史持仓/年度报告披露；只做展示，不进模型（MR6）。",
-                        "份额代码、成立日期与费率以官方产品页/产品资料概要为准；内地同门持仓已入 cohort_holdings_pit；MR2/MR3 数据见 R4/R5。"]}
+                        "份额代码、成立日期与费率以官方产品页/产品资料概要为准；内地同门持仓已入 cohort_holdings_pit；MR2/MR3 数据见 V0.4.0/V0.5.0。"]}
     (DATA / "manager_master.json").write_text(json.dumps(master, ensure_ascii=False, indent=2), encoding="utf-8")
 
     outlook = []

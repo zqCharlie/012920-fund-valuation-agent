@@ -26,7 +26,7 @@ SITE.mkdir(exist_ok=True)
 
 
 def atomic_write_text(path: Path, text: str) -> None:
-    """R9：站点数据原子写，避免发布/定时任务读到半截 JSON。"""
+    """V0.9.0：站点数据原子写，避免发布/定时任务读到半截 JSON。"""
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(path)
@@ -338,7 +338,7 @@ def main():
         "alloc": alloc,
         "events": events.fillna("").to_dict(orient="records"),
     }
-    # R6：七类资产桥（14 期，缺失项轧差估计标注）+ 行业表
+    # V0.6.0：七类资产桥（14 期，缺失项轧差估计标注）+ 行业表
     if (DATA / "asset_bridge.csv").exists():
         ab = pd.read_csv(DATA / "asset_bridge.csv")
         ab_out = []
@@ -375,7 +375,7 @@ def main():
                 "status": str(r.get("status", "")), "actual": rnd(r.get("actual_ret_pct"), 3),
                 "nav": rnd(r.get("actual_nav"), 4), "label_at": "" if pd.isna(r.get("label_available_at")) else str(r.get("label_available_at")),
                 "err5": rnd(r.get("err_m5_pct"), 3), "note": "" if pd.isna(r.get("note")) else str(r.get("note")),
-                # R6 新口径列（45 列台账）
+                # V0.6.0 新口径列（45 列台账）
                 "ver": "" if pd.isna(r.get("model_version")) else str(r.get("model_version")),
                 "g3": rnd(r.get("g3_core"), 3), "g4": rnd(r.get("g4_calib"), 3), "g5": rnd(r.get("g5_ridge"), 3),
                 "pred": rnd(r.get("pred_main"), 3),
@@ -413,12 +413,12 @@ def main():
         "ledger": ledger_out,
         "ledger_summary": {"n": len(ledger_out), "backfilled": n_bf, "pending": n_pend, "pending_dates": pend_dates},
     }
-    # R6：主推 G4 实时输出（闭合归因、区间/置信、版本、持仓贡献、数据门控）
+    # V0.6.0：主推 G4 实时输出（闭合归因、区间/置信、版本、持仓贡献、数据门控）
     _g4 = live_rec.get("g4_calib_pct", live_rec.get("g4_calib"))
     live_out.update({
         "champion": "G4 两段式滚动校准（W=20, LAG=2）",
         "model_version": live_rec.get("model_version", "G4-v1"),
-        "engine_version": live_rec.get("engine_version", "v2-R6"),
+        "engine_version": live_rec.get("engine_version", "v2-V0.6.0"),
         "anchor": {"nav_date": live_rec.get("anchor_nav_date"), "nav": live_rec.get("anchor_nav")},
         "g_series": {"g3": live_rec.get("g3_core_pct"), "g4": _g4, "g5": live_rec.get("g5_ridge_pct")},
         "g4_coef": live_rec.get("g4_coef"),
@@ -463,7 +463,7 @@ def main():
             disc_out.append({k: ("" if pd.isna(r.get(k)) else (bool(r.get(k)) if k == "has_stock_detail" else str(r.get(k))))
                              for k in ["event_id", "event_type", "report_period", "report_date", "pub_date", "effective_date", "has_stock_detail", "note"]})
 
-    # ---------- 6) G 系列模型 / 公共样本 PK（R2）
+    # ---------- 6) G 系列模型 / 公共样本 PK（V0.2.0）
     gn = {}
     gn_meta_path = OUT / "gn_pk_metrics.json"
     if gn_meta_path.exists():
@@ -476,7 +476,7 @@ def main():
         gn["dates"] = pkd["date"].astype(str).tolist()
         gn["y"] = [rnd(v, 2) for v in pkd["y"]]
         gn["pred"] = {v: [rnd(x, 2) for x in pkd[k]] for k, v in cols.items()}
-        # R8：若日更 live 预测已推进到新估值日（如美股收盘后 T+1 早间预测），
+        # V0.8.0：若日更 live 预测已推进到新估值日（如美股收盘后 T+1 早间预测），
         # 以当日 live_prediction + EOD 桥接结果作为 GN.live，保证「上日收盘」主推卡/头部徽标
         # 与当天待披露行口径一致，而不是停留在上一交易日的 gn_pk live。
         _gl = dict(gm["live"])
@@ -565,7 +565,7 @@ def main():
                     for e in __import__("gn_models").EVENTS]
     gn["manager"] = mgr
 
-    # ---------- 7) 治理层（R3）：G6/G7、监控告警、模型登记、lockbox、关键人事件、周度复盘
+    # ---------- 7) 治理层（V0.3.0）：G6/G7、监控告警、模型登记、lockbox、关键人事件、周度复盘
     gov = {}
     gp = OUT / "gn_governance.json"
     if gp.exists():
@@ -576,7 +576,7 @@ def main():
                "registry": gj["registry"], "lockbox": gj["lockbox"], "key_events": gj["key_events"]}
         if isinstance(gov.get("key_events"), dict):
             gov["key_events"]["events"] = sorted(gov["key_events"].get("events", []), key=lambda e: str(e.get("date", "")))
-        # R6：公告检查/告警设置/审批与登记历史
+        # V0.6.0：公告检查/告警设置/审批与登记历史
         try:
             gov["alert_config"] = json.loads((DATA / "alert_config.json").read_text(encoding="utf-8"))
         except Exception:
@@ -609,7 +609,7 @@ def main():
             gov["weekly_review"] = wr.read_text(encoding="utf-8")
 
 
-    # ---------- 8) R4：MR2 同门风格 / MR3 同门协同 / MR4 香港影子 / MR6 消融
+    # ---------- 8) V0.4.0：MR2 同门风格 / MR3 同门协同 / MR4 香港影子 / MR6 消融
     r4p = OUT / "r4_cohort_mr6.json"
     if r4p.exists():
         r4j = json.loads(r4p.read_text(encoding="utf-8"))
@@ -697,7 +697,7 @@ def main():
             "perf": {"periods": perf_periods, "rows": perf_rows},
         }
 
-    # ---------- 9) R5：公告日 / 全持仓重叠 / 汇率折算 / 披露频率 / 剩余消融
+    # ---------- 9) V0.5.0：公告日 / 全持仓重叠 / 汇率折算 / 披露频率 / 剩余消融
     r5p = OUT / "r5_audit.json"
     if r5p.exists():
         r5j = json.loads(r5p.read_text(encoding="utf-8"))
@@ -725,7 +725,7 @@ def main():
             if not any(x.get("id") == hk_item["id"] for x in reps):
                 reps.append(hk_item)
 
-    # ---------- 10) R6：遗漏遗留项补齐汇总（数据质量/主数据/行情/交易成本/审计）
+    # ---------- 10) V0.6.0：遗漏遗留项补齐汇总（数据质量/主数据/行情/交易成本/审计）
     r6 = {}
     try:
         sm = pd.read_csv(DATA / "security_master.csv", dtype=str)

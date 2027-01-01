@@ -21,6 +21,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 SITE = ROOT / "site"
 OUT = ROOT / "012920-valuation-console.html"
 RT_JSON = ROOT / "output" / "realtime" / "live_now.json"
@@ -48,14 +51,16 @@ def _strip_volatile(obj, path=()):
     return obj
 
 
-def compute_site_hash(data_obj, rt) -> str:
-    """对 site_data（去时间戳）与内嵌 RT（去 gen/fetched/curve 时间点）做语义哈希。"""
+def compute_site_hash(data_obj, rt, extra=None) -> str:
+    """对 site_data（去时间戳）、内嵌 RT（去 gen/fetched/curve 时间点）与多基金包做语义哈希。"""
     rt_sem = dict(rt or {})
     rt_sem.pop("gen", None)
     if isinstance(rt_sem.get("q"), dict):
         rt_sem["q"] = {k: v for k, v in rt_sem["q"].items() if k != "fetched"}
     rt_sem.pop("curve", None)
     payload = {"site": _strip_volatile(data_obj), "rt": _strip_volatile(rt_sem)}
+    if extra is not None:
+        payload["multi"] = _strip_volatile(extra)
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
@@ -174,11 +179,17 @@ def main():
     tpl = (SITE / "template.html").read_text(encoding="utf-8")
     css = (SITE / "styles.css").read_text(encoding="utf-8")
     js = (SITE / "app.js").read_text(encoding="utf-8")
+    mf_css = (SITE / "multifund.css").read_text(encoding="utf-8")
+    mf_js = (SITE / "multifund.js").read_text(encoding="utf-8")
+    from fundcore.console_data import build_multifund_data
+    multifund = build_multifund_data()
     # 去注释、行首缩进与空行，压缩交付单文件体积，便于手机加载
     js = re.sub(r"/\*[\s\S]*?\*/", "", js)
     css = re.sub(r"/\*[\s\S]*?\*/", "", css)
     js = "\n".join(l.lstrip() for l in js.splitlines() if l.strip())
     css = "\n".join(l.lstrip() for l in css.splitlines() if l.strip())
+    mf_css = "\n".join(l.lstrip() for l in mf_css.splitlines() if l.strip())
+    mf_js = "\n".join(l.lstrip() for l in mf_js.splitlines() if l.strip())
     tpl = "\n".join(l.strip() for l in tpl.splitlines() if l.strip())
 
     data_obj = _clean(json.loads((SITE / "site_data.json").read_text(encoding="utf-8")))
@@ -186,16 +197,21 @@ def main():
     data_gz = base64.b64encode(gzip.compress(data_text.encode("utf-8"), compresslevel=9)).decode("ascii")
     rt = build_rt_data()
 
-    html = tpl.replace("__CSS_INLINE__", css)
+    html = tpl.replace("__CSS_INLINE__", css + "\n" + mf_css)
     html = html.replace("__JS_INLINE__", js)
     html = html.replace("__RT_INLINE__", _safe_json(rt))
     html = html.replace("__DATA_GZ_B64__", data_gz)
     html = html.replace("__BOOT_SCRIPT__", BOOT_SCRIPT)
+    # 多基金数据包与增量脚本：独立于旧应用的覆盖层，先于旧 console 启动
+    mf_data_js = "<script>window.__MULTIFUND__=" + _safe_json(multifund) + ";</script>\n<script>\n" + mf_js + "\n</script>\n"
+    html = html.replace("</body>", mf_data_js + "</body>")
     for ph in ("__CSS_INLINE__", "__JS_INLINE__", "__RT_INLINE__", "__DATA_GZ_B64__", "__BOOT_SCRIPT__", "__DATA_INLINE__"):
         assert ph not in html, f"placeholder left: {ph}"
     assert len(html) <= MAX_CHARS, f"HTML too long: {len(html)} > {MAX_CHARS}"
     atomic_write_text(OUT, html)
-    site_hash = compute_site_hash(data_obj, rt)
+    # GitHub Pages 入口 index.html 与单人入口保持同一份内容（文件名/路径不变）
+    atomic_write_text(ROOT / "index.html", html)
+    site_hash = compute_site_hash(data_obj, rt, extra=multifund)
     atomic_write_text(SITE_HASH, site_hash + "\n")
     atomic_write_text(EMBEDDED_RT, json.dumps({
         "embedded_at": datetime.now(tz=BJ).isoformat(timespec="seconds"),
@@ -204,7 +220,7 @@ def main():
         "rt_phase": rt.get("phase"),
         "site_hash": site_hash,
     }, ensure_ascii=False, indent=2))
-    print(f"built: {OUT}  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB; rt={len(_safe_json(rt))} chars)")
+    print(f"built: {OUT} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB; rt={len(_safe_json(rt))} chars)")
     if RT_JSON.exists():
         print(f"embedded realtime snapshot: {rt.get('gen')} vd={rt.get('vd')} phase={rt.get('phl')}")
 

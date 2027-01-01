@@ -49,8 +49,9 @@ STEPS = [
     ("siblings_fetch", "src/fetch_siblings_daily.py", [], "可选：同门/香港公开数据刷新（<20h 缓存跳过，失败不阻断）", True),
     ("r4", "src/gn_r4_cohort.py", [], "V0.4.0 同门/香港影子/MR6 消融（读本地缓存）", False),
     ("r5", "src/gn_r5_audit.py", [], "V0.5.0 公告日/全持仓/汇率/披露频率/剩余消融（读本地缓存）", False),
+    ("multifund", "src/run_multifund_daily.py", [], "多基金影子：新基金公开净值/持仓→影子模型→多基金数据包（失败不阻断）", True),
     ("site_data", "src/build_site_data.py", [], "汇总站点数据", False),
-    ("site", "src/build_site.py", [], "生成单文件 HTML", False),
+    ("site", "src/build_site.py", [], "生成单文件 HTML（含多基金观测台）", False),
 ]
 STEP_NAMES = [s[0] for s in STEPS]
 

@@ -1,0 +1,13 @@
+{
+  "last_attempt": "2027-01-01T16:58:04+08:00",
+  "updated_at": "2027-01-01T16:58:04+08:00",
+  "last_success": "2027-01-01T15:35:47+08:00",
+  "last_error": "ValueError: 新快照质量 poor（可用权重 31.17%），保留同目标/时段上次成功快照（2027-01-01T15:35:47+08:00）",
+  "consecutive_failures": 5,
+  "degraded": true,
+  "last_quality": "good",
+  "last_valuation_date": "2027-01-04",
+  "last_phase": "closed",
+  "restored_at": "2027-01-01T16:40:00+08:00",
+  "restored_from": "012920-valuation-console.html window.__RT__（15:35:47 good）"
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "last_tick_at": "2027-01-01T17:02:35+08:00",
+  "jobs": {
+    "nav_watch": {},
+    "realtime_tick": {
+      "last_checked_at": "2027-01-01T17:02:35+08:00",
+      "skipped_reason": "market_closed_no_refresh",
+      "last_attempt": "2027-01-01T16:46:37+08:00",
+      "last_success": "2027-01-01T15:35:45+08:00",
+      "last_phase_sig": "2027-01-01|2027-01-04|2026-12-31|closed|live||1|0",
+      "last_phase": "closed",
+      "last_interval_sec": 600,
+      "last_valuation_date": "2027-01-04",
+      "last_snapshot_gen": "2027-01-01T15:35:47+08:00",
+      "last_snapshot_age_sec": -1.6,
+      "retries": 1,
+      "last_error": "{\"ok\": false, \"error\": \"ValueError: 新快照质量 poor（可用权重 30.61%），保留同目标/时段上次成功快照（2027-01-01T15:35:47+08:00）\", \"out\": \"/home/user/Doubao/chats/38462970991738626/fund_valuation_agent/output/realtime/live_now.json\"}",
+      "degraded": false,
+      "next_attempt_at": null,
+      "last_due_reason": "interval>=600s"
+    },
+    "publish": {
+      "dirty_since": null,
+      "dirty": false,
+      "dirty_reason": "realtime_tick",
+      "force": false,
+      "last_success": "2027-01-01T16:46:37+08:00",
+      "last_hash": "0e70cb1b2f1f9902c355dc2f6ba88d5739eb7c6780abf7eb85fa97dafc177bb1",
+      "retries": 0,
+      "last_error": null,
+      "next_attempt_at": null
+    },
+    "weekly_review": {},
+    "monthly_archive": {},
+    "heal_refresh": {}
+  }
+}

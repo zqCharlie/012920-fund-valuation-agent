@@ -1,0 +1,2 @@
+valuation_date,frozen_at,g3_pct,g4_pct,g5_pct,est_nav_g4,est_nav_g5,anchor_nav,anchor_kind,snapshot_asof,weights_covered_pct,quality_level
+2026-12-31,2027-01-01T08:20:35+08:00,-0.844,-0.398,-0.064,3.166,3.1766,3.1786,official_prev,2026-09-30,88.32,good

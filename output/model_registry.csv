@@ -1,0 +1,10 @@
+model,name,params,effective_from,status,note,version,approval_status,approved_by,approved_at,effective_to,rollback_to,evidence
+G1,合同基准代理复刻,proxy=true；2026-06-01 基准分段,2026-12-31,baseline（参照）,不单独作为主推,G1-v1,仅参照，无需审批,—,—,,—,合同基准复刻
+G2,前十大穿透,季报前十 + 残差代理；公告日生效,2026-12-31,expert（G6 专家池）,公共样本 MAE 0.699pp,G2-v1,专家池成员（自动）,R3 评估,2026-12-31,,—,公共样本 MAE
+G3,全持仓重建核心,季报前十50/50国别补全 + 中报全持仓；漂移；1.40%/365,2026-12-31,expert（G6 专家池）,未校准 MAE 0.673pp,G3-v1,专家池成员（自动）,R3 评估,2026-12-31,,—,公共样本 MAE
+G4,两段式滚动校准,W=20 LAG=2；α+β·core+γ·SMH+δ·创业板,2026-12-31,champion（主推）,公共样本 MAE 0.504pp；DM p=0.023 胜 M5（n=542）,G4-v1,研究口径系统复核通过；待人工签署,R3 评估记录（自动）,2026-12-31,,G4-v1,gn_pk_metrics.json / lockbox.json
+G5,标准化因子扩展校准,"z-score + Ridge(positive, α=5)；SMH/QQQ/创业板/恒生",2026-12-31,challenger（专家池）,MAE 0.547pp，未显著胜 G4,G5-v1,专家池成员（自动）,R3 评估,2026-12-31,,—,公共样本 MAE
+G6,在线专家集成,"专家 {G2,G4,G5(W20/60/120)}；逆 EWMA-MSE；半衰期10；下限3%；LAG=2",2026-12-31,challenger（影子）,MAE 0.523pp；见 G6_vs_G4,G6-v1,晋升待定：需≥60 有效日+显著+人工确认,—,—,,G4-v1,gn_governance.json#g6
+G7,区间与置信,conformal 对称残差 K=120 LAG=2；80/95 区间；置信含数据陈旧权重,2026-12-31,champion（输出层）,覆盖率见 gn_governance.json；g7_inputs 仅说明,G7-K120-v1,研究口径系统复核通过；待人工签署,R3 评估记录（自动）,2026-12-31,,G7-K120-v1,gn_governance.json#g7
+M5,原在线集成,原 M5 四专家 EWMA（R1 版本）,2026-12-31,retired（对照保留）,公共样本 MAE 0.552pp,M5-r1,已退役（只读对照）,—,2026-12-31,2026-12-31,—,model_panel.csv
+C1,同门篮子增强（COHORT_T）,G4/G5 + 同门篮子同日收益（QDII T 日净值 T+1 披露，同门 T 日 20:00 已披露）；W=20 LAG=2,2026-12-31,challenger（影子）,G4 0.504→0.481 / G5 0.547→0.504；DM p=0.050/0.020；仅影子，不替换 G4,C1-v1,影子观察（未审批为 champion）,—,—,,G4-v1,r4_cohort_mr6.json

@@ -1,0 +1,16 @@
+{
+  "valuation_date": "2026-12-31",
+  "expected_nav_date": "2026-12-31",
+  "expected_disclosure_date": "2027-01-04",
+  "status": "overnight_wait",
+  "reason": "awaiting_expected_disclosure_day",
+  "first_checked_at": "2027-01-01T10:36:11+08:00",
+  "last_checked_at": "2027-01-01T10:36:11+08:00",
+  "retries": 0,
+  "next_retry_at": "2027-01-04T19:30:00+08:00",
+  "anchor_nav_date": "2026-12-30",
+  "anchor_nav": 3.1786,
+  "pending_gap_trading_days": 1,
+  "gate": "degraded",
+  "label_available_at": ""
+}

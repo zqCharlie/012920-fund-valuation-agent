@@ -1,0 +1,258 @@
+{
+  "run_id": "20270101T100749",
+  "steps": {
+    "gn_models": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:00",
+      "seconds": 3.0,
+      "desc": "G3/G4/G5 + 公共样本 PK + 实时估算",
+      "optional": false,
+      "tail": [
+        "}"
+      ]
+    },
+    "manager": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:00",
+      "seconds": 0.37,
+      "desc": "MR1/MR4/MR5 经理研究数据",
+      "optional": false,
+      "tail": [
+        "manager_master/outlook/style written"
+      ]
+    },
+    "governance": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:03",
+      "seconds": 2.56,
+      "desc": "G6/G7 + 监控 + 登记 + lockbox + 复盘",
+      "optional": false,
+      "tail": [
+        "}"
+      ]
+    },
+    "site_data": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:20",
+      "seconds": 3.21,
+      "desc": "汇总站点数据",
+      "optional": false,
+      "tail": [
+        "live: {'m1': 0.16, 'm2': -0.32, 'm3': -0.14, 'm4': -0.12, 'w30': -0.0, 'w60': -0.12, 'w120': 0.2, 'm5': -0.09} weights [25.1, 38.9, 26.6, 9.4]"
+      ]
+    },
+    "site": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:21",
+      "seconds": 0.27,
+      "desc": "生成单文件 HTML",
+      "optional": false,
+      "tail": [
+        "embedded realtime snapshot: 2027-01-01T10:08:07+08:00 vd=2027-01-04 phase=休市 · 下一官方净值日 2027-01-04"
+      ]
+    },
+    "features": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:52",
+      "seconds": 0.49,
+      "desc": "特征表 / 报告事件 / 季报前十大",
+      "optional": false,
+      "tail": [
+        "NaN check: {'ret': 1, 'r_SOX': 1, 'r_NDX': 1, 'r_SPX': 1, 'r_IXIC': 1, 'r_ACWI': 1, 'r_HSTECH': 1, 'r_HSI': 1, 'r_CSI800': 1, 'r_CYB': 1, 'r_CBOND': 1, 'fx_usd': 1, 'fx_hkd': 1, 'r_ACWI_cny': 1, 'r_HSI_cny': 1, 'r_SOX_cny': 1, 'bench_ret': 1}"
+      ]
+    },
+    "disclosure": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:54",
+      "seconds": 0.34,
+      "desc": "D3 分层披露事件时间线",
+      "optional": false,
+      "tail": [
+        "        季报        2026Q3  2026-09-30 2026-10-27     2026-10-28             False"
+      ]
+    },
+    "full_holdings": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:54",
+      "seconds": 0.53,
+      "desc": "D5 全持仓勾稽 + 页码/置信度/行业表",
+      "optional": false,
+      "tail": [
+        " 2026-06-30        62        91.72              91.74    -0.02  True             91.73           False"
+      ]
+    },
+    "security_master": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:55",
+      "seconds": 0.55,
+      "desc": "D4 证券主数据（多市场/类型/时区/别名）",
+      "optional": false,
+      "tail": [
+        "    JP:285A 285A      285A KIOXIA（铠侠）      铠侠 KIOXIA Holdings     JP      TSE      JPY Asia/Tokyo      日本      stock 285A|KIOXIA|KIOXIA（铠侠）|Kioxia Holdings Corp|铠侠控股 株式会社 holdings_full|holdings_top10|manual: TSE 285A 2027-01-01"
+      ]
+    },
+    "price_data": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:55",
+      "seconds": 0.7,
+      "desc": "D7 原始/复权分离 + 拆股核查 + 日历 + 汇率双轨",
+      "optional": false,
+      "tail": [
+        "fx overlap: 679 TWD missing"
+      ]
+    },
+    "asset_bridge": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:56",
+      "seconds": 0.36,
+      "desc": "D6 资产类别桥 + 份额费率版本",
+      "optional": false,
+      "tail": [
+        "          T    销售服务费       0.0040     2027-01-01"
+      ]
+    },
+    "data_quality": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:57",
+      "seconds": 1.12,
+      "desc": "D2 分市场新鲜度与门控",
+      "optional": false,
+      "tail": [
+        "   {'market': 'DE', 'has_local_price': False, 'n_series': 0, 'last_successful_market_date': None, 'lag_trading_days': None, 'latest_holding_weight_pct': 0.15, 'proxy_only_weight_pct': 0.15, 'status': 'info', 'note': '无本地行情，最新全持仓权重 0.15% 全部走代理（proxy_map.csv）'}"
+      ]
+    },
+    "daily_predict": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:05",
+      "seconds": 2.73,
+      "desc": "D1 实时预测（G4 主推 + 区间/置信 + 台账）",
+      "optional": false,
+      "tail": [
+        "}"
+      ]
+    },
+    "daily_learn": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:06",
+      "seconds": 0.61,
+      "desc": "D1 按目标日学习并重建学习日志",
+      "optional": false,
+      "tail": [
+        "[learn] 日志 → /home/user/Doubao/chats/38462970991738626/fund_valuation_agent/output/agent_learning_log.csv"
+      ]
+    },
+    "ledger_learn": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:06",
+      "seconds": 0.35,
+      "desc": "D1 台账幂等回填（二次保护）",
+      "optional": false,
+      "tail": [
+        "[ledger] 回填 0 条；待回填 1 条：2026-12-31"
+      ]
+    },
+    "backtest": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:10",
+      "seconds": 0.46,
+      "desc": "E3 历史滚动验证指标",
+      "optional": false,
+      "tail": [
+        "  M5 在线自适应集成 vs M1: 53.3%"
+      ]
+    },
+    "siblings_fetch": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:10",
+      "seconds": 0.07,
+      "desc": "可选：同门/香港公开数据刷新（<20h 缓存跳过，失败不阻断）",
+      "optional": true,
+      "tail": [
+        "skip fetch_siblings_r5.py: cache announcements.json <20h"
+      ]
+    },
+    "r4": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:13",
+      "seconds": 3.37,
+      "desc": "R4 同门/香港影子/MR6 消融（读本地缓存）",
+      "optional": false,
+      "tail": [
+        "}"
+      ]
+    },
+    "r5": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:17",
+      "seconds": 4.02,
+      "desc": "R5 公告日/全持仓/汇率/披露频率/剩余消融（读本地缓存）",
+      "optional": false,
+      "tail": [
+        "}"
+      ]
+    },
+    "models": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:53",
+      "seconds": 1.62,
+      "desc": "M1–M5 基线面板（供 gn_models 公共样本 PK）",
+      "optional": false,
+      "tail": [
+        "saved data/model_panel.csv"
+      ]
+    },
+    "nav_status": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:07",
+      "seconds": 0.35,
+      "desc": "S1 净值状态（published/待披露/隔夜等待/阻塞）",
+      "optional": false,
+      "tail": [
+        "[nav_status] 2026-12-31 overnight_wait (not_published_yet) anchor=2026-12-30 gap=1"
+      ]
+    },
+    "fetch_data": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:07:51",
+      "seconds": 1.93,
+      "desc": "可选：公开行情/NAV 增量抓取（网络不可用时不阻断）",
+      "optional": true,
+      "tail": [
+        "[stocks] ok 77 fail 1 [('285A', 'unparsed')]"
+      ]
+    },
+    "realtime": {
+      "status": "ok",
+      "run_id": "20270101T100749",
+      "finished_at": "2027-01-01T10:08:09",
+      "seconds": 2.45,
+      "desc": "R7 今日实时/上日收盘快照 + EOD 冻结（公开行情）",
+      "optional": true,
+      "tail": [
+        "{\"ok\": true, \"out\": \"/home/user/Doubao/chats/38462970991738626/fund_valuation_agent/output/realtime/live_now.json\", \"valuation_date\": \"2027-01-04\", \"phase\": \"closed\", \"phase_label\": \"休市 · 下一官方净值日 2027-01-04\", \"today_g4_pct\": 0.145, \"today_est_nav_g4\": 3.1706, \"prev_close_date\": \"2026-12-31\", \"prev_close_g4_pct\": -0.398, \"prev_close_est_nav_g4\": 3.166, \"quality\": \"good\"}"
+      ]
+    }
+  }
+}

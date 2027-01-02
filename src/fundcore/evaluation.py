@@ -131,10 +131,19 @@ def _window_metrics(pred: pd.Series, actual: pd.Series) -> Optional[dict]:
         return None
     p, a = p[ok].to_numpy(float), a[ok].to_numpy(float)
     err = p - a
-    return {"n": n, "mae": round(float(np.abs(err).mean()), 4),
+    abs_err = np.abs(err)
+    corr = None
+    if n > 1 and float(np.std(p)) > 0 and float(np.std(a)) > 0:
+        corr = round(float(np.corrcoef(p, a)[0, 1]), 4)
+    return {"n": n, "mae": round(float(abs_err.mean()), 4),
             "rmse": round(float(math.sqrt(float((err ** 2).mean()))), 4),
             "bias": round(float(err.mean()), 4),
-            "hit": round(float(((p * a) >= 0).mean()), 4)}
+            "hit": round(float(((p * a) >= 0).mean()), 4),
+            "corr": corr,
+            "within_0.5pp": round(float((abs_err <= 0.5).mean()), 4),
+            "within_1pp": round(float((abs_err <= 1.0).mean()), 4),
+            "p95_abs": round(float(np.percentile(abs_err, 95)), 3),
+            "max_abs": round(float(abs_err.max()), 3)}
 
 
 def champion_key(metrics_doc: dict, champion: str) -> str:
@@ -289,6 +298,14 @@ def compute_ranking(code: str, metrics_doc: dict, root: Optional[Path] = None,
         "selection_window": sel_win,
         "reporting_window": report_win,
         "n_days": int(len(wf)),
+        "window": {
+            "start": report_win[0] if report_win else None,
+            "end": report_win[1] if report_win else None,
+            "n": int(len(wf)),
+            "label": (str(report_win[0])[:4] + " 独立汇报窗口（walk-forward）") if report_win and len(str(report_win[0])) >= 4 else "独立汇报窗口（walk-forward）",
+            "short_label": (str(report_win[0])[:4] + " 汇报窗口") if report_win and len(str(report_win[0])) >= 4 else "汇报窗口",
+            "source": "evaluation_protocol",
+        },
         "window_rule": "selection.end < reporting.start（两窗口无交集）",
         "note": "排名由独立汇报窗口的 panel 重算；不改变已锁定主推，不构成投资建议",
     }
@@ -313,6 +330,9 @@ def _fund_protocol_doc(code: str, root: Path, protocol: dict) -> dict:
                               validation_window=[protocol["selection"]["start"], protocol["selection"]["end"]])
     rstart, rend = (dates[0], dates[-1]) if dates else (rs, re_)
     ranking["reporting_window"] = [rstart, rend]
+    if isinstance(ranking.get("window"), dict):
+        ranking["window"].update({"start": rstart, "end": rend, "n": len(dates) if dates else ranking.get("n_days"),
+                                  "short_label": (rstart[:4] + " 汇报窗口") if len(str(rstart)) >= 4 else "汇报窗口"})
     lockbox_review = None
     if rend:
         lb_start = protocol["lockbox_review"]["start"]

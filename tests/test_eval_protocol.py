@@ -44,5 +44,19 @@ class EvalProtocolTest(unittest.TestCase):
                 self.assertIn("dm_p_value", rk["significance"], code)
 
 
+    def test_ranking_window_and_metric_fields(self):
+        from fundcore.evaluation import compute_ranking
+        for code, champ in (("012920", "G4"), ("539002", "M2"), ("002891", "G4")):
+            pk = json.loads((ROOT / "output" / "funds" / code / "gn_pk_metrics.json").read_text(encoding="utf-8"))
+            rk = compute_ranking(code, pk, root=ROOT, champion=champ)
+            self.assertEqual(rk["window"]["start"], "2026-01-05", code)
+            self.assertEqual(rk["window"]["end"], "2026-12-30", code)
+            self.assertEqual(rk["window"]["n"], rk["n_days"], code)
+            self.assertIn("汇报窗口", rk["window"]["short_label"], code)
+            cand = {c["key"]: c for c in rk["candidates"]}[rk["champion"]]
+            for field in ("mae", "rmse", "hit", "corr", "within_0.5pp", "within_1pp", "p95_abs", "max_abs"):
+                self.assertIn(field, cand, code)
+
+
 if __name__ == "__main__":
     unittest.main()

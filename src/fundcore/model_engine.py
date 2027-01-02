@@ -599,6 +599,12 @@ def fit_fund(ctx: FundContext, write: bool = True, force_refit: bool = False) ->
         "g6": d["g6_pct"], "main": d["pred_main_pct"],
     }
     all_metrics = {k: _metrics(v[d["date"] >= eval_start], d.loc[d["date"] >= eval_start, "ret_pct"]) for k, v in models_eval.items()}
+    _eval_dates = d.loc[d["date"] >= eval_start, "date"].astype(str).tolist()
+    for _mv in all_metrics.values():
+        if isinstance(_mv, dict) and _mv.get("n"):
+            _n = int(_mv["n"])
+            _mv["window"] = {"start": _eval_dates[-_n] if 0 < _n <= len(_eval_dates) else eval_start,
+                             "end": _eval_dates[-1] if _eval_dates else None, "n": _n, "label": "全量验证窗口"}
     by_year = {}
     for y in sorted(d["date"].str.slice(0, 4).unique()):
         if y < "2024": continue
@@ -713,6 +719,8 @@ def fit_fund(ctx: FundContext, write: bool = True, force_refit: bool = False) ->
                       "p_value": round(float(2 * (1 - 0.5 * (1 + math.erf(abs(dloss.mean() / (dloss.std(ddof=1) / math.sqrt(len(dloss)) + 1e-12)) / math.sqrt(2))))), 4),
                       "n": int(ok.sum())}
             cov80 = g7_cov.get("0.8") or {}; cov95 = g7_cov.get("0.95") or {}
+            cov_block = dict(g7_cov) if g7_cov else {"0.8": cov80, "0.95": cov95}
+            cov_block.setdefault("K", 120)
             g7_live = {
                 "valuation_date": str(last.get("date")), "point_pct": round(float(last.get("pred_main_pct")), 3) if pd.notna(last.get("pred_main_pct")) else None,
                 "half_width_80": round(float(last.get("g7_hi80_pct") - last.get("pred_main_pct")), 3) if pd.notna(last.get("g7_hi80_pct")) else None,
@@ -728,7 +736,7 @@ def fit_fund(ctx: FundContext, write: bool = True, force_refit: bool = False) ->
                 "g6": {"metrics": g6_metrics, "significance": {f"G6_vs_{champion}": {"dm": dm, "boot": {}}},
                        "weights_last": w6_last, "weights_series": [[r["date"]] + [r.get(k) for k in sorted([k for k in r if k != "date"])] for r in suite.get("weights_g6", [])],
                        "dates": d["date"].astype(str).tolist(), "pred": g6_series},
-                "g7": {"live": g7_live, "coverage": {"0.8": cov80, "0.95": cov95}, "K": 120},
+                "g7": {"live": g7_live, "coverage": cov_block, "K": 120},
                 "monitor": {"as_of": str(last.get("date")), "model": champion,
                             "rolling20_mae_pp": metrics_doc["recent"].get("20", {}).get("main", {}).get("mae"),
                             "rolling20_bias_pp": metrics_doc["recent"].get("20", {}).get("main", {}).get("bias"),
@@ -747,6 +755,13 @@ def fit_fund(ctx: FundContext, write: bool = True, force_refit: bool = False) ->
                 "key_events": old_gov.get("key_events", []),
                 "alert_config": old_gov.get("alert_config", {}),
             }
+            try:
+                _ap = ctx.root / "output" / f"g7_conditional_{ctx.code}.json"
+                if _ap.exists():
+                    from .g7_conditional import conditional_status
+                    gov["g7"]["conditional"] = conditional_status(json.loads(_ap.read_text(encoding="utf-8")))
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
+                pass
             gov_path.write_text(json.dumps(gov, ensure_ascii=False, indent=2), encoding="utf-8")
         lock_text = json.dumps(lock, ensure_ascii=False, indent=2)
         (ctx.data_dir / "lockbox.json").write_text(lock_text, encoding="utf-8")

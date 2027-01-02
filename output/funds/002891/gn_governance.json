@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T12:56:43+08:00",
+  "generated_at": "2027-01-02T16:55:04+08:00",
   "fund_code": "002891",
   "g6": {
     "metrics": {
@@ -11349,19 +11349,367 @@
     },
     "coverage": {
       "0.8": {
-        "n": 542,
-        "empirical": 0.797,
         "nominal": 0.8,
-        "dev_pp": -0.3
+        "empirical": 0.7951,
+        "n": 527,
+        "dev_pp": -0.49,
+        "rolling60_median_dev_pp": 11.67,
+        "monthly": [
+          {
+            "month": "2024-11",
+            "cov": 0.619,
+            "n": 21
+          },
+          {
+            "month": "2024-12",
+            "cov": 0.8636,
+            "n": 22
+          },
+          {
+            "month": "2025-01",
+            "cov": 0.8889,
+            "n": 18
+          },
+          {
+            "month": "2025-02",
+            "cov": 0.9444,
+            "n": 18
+          },
+          {
+            "month": "2025-03",
+            "cov": 1.0,
+            "n": 21
+          },
+          {
+            "month": "2025-04",
+            "cov": 0.8095,
+            "n": 21
+          },
+          {
+            "month": "2025-05",
+            "cov": 0.9474,
+            "n": 19
+          },
+          {
+            "month": "2025-06",
+            "cov": 1.0,
+            "n": 20
+          },
+          {
+            "month": "2025-07",
+            "cov": 0.8261,
+            "n": 23
+          },
+          {
+            "month": "2025-08",
+            "cov": 0.7143,
+            "n": 21
+          },
+          {
+            "month": "2025-09",
+            "cov": 0.4545,
+            "n": 22
+          },
+          {
+            "month": "2025-10",
+            "cov": 0.5294,
+            "n": 17
+          },
+          {
+            "month": "2025-11",
+            "cov": 0.55,
+            "n": 20
+          },
+          {
+            "month": "2025-12",
+            "cov": 0.6957,
+            "n": 23
+          },
+          {
+            "month": "2026-01",
+            "cov": 0.8,
+            "n": 20
+          },
+          {
+            "month": "2026-02",
+            "cov": 0.7143,
+            "n": 14
+          },
+          {
+            "month": "2026-03",
+            "cov": 0.8636,
+            "n": 22
+          },
+          {
+            "month": "2026-04",
+            "cov": 0.6667,
+            "n": 21
+          },
+          {
+            "month": "2026-05",
+            "cov": 0.7778,
+            "n": 18
+          },
+          {
+            "month": "2026-06",
+            "cov": 0.7143,
+            "n": 21
+          },
+          {
+            "month": "2026-07",
+            "cov": 0.5652,
+            "n": 23
+          },
+          {
+            "month": "2026-08",
+            "cov": 0.9524,
+            "n": 21
+          },
+          {
+            "month": "2026-09",
+            "cov": 0.9524,
+            "n": 21
+          },
+          {
+            "month": "2026-10",
+            "cov": 1.0,
+            "n": 17
+          },
+          {
+            "month": "2026-11",
+            "cov": 0.9048,
+            "n": 21
+          },
+          {
+            "month": "2026-12",
+            "cov": 0.9545,
+            "n": 22
+          }
+        ],
+        "conditional_vol": {
+          "low": {
+            "n": 176,
+            "empirical": 0.7955,
+            "dev_pp": -0.45
+          },
+          "mid": {
+            "n": 175,
+            "empirical": 0.8114,
+            "dev_pp": 1.14
+          },
+          "high": {
+            "n": 176,
+            "empirical": 0.7784,
+            "dev_pp": -2.16
+          }
+        }
       },
       "0.95": {
-        "n": 542,
-        "empirical": 0.9317,
         "nominal": 0.95,
-        "dev_pp": -1.83
-      }
+        "empirical": 0.9298,
+        "n": 527,
+        "dev_pp": -2.02,
+        "rolling60_median_dev_pp": 3.33,
+        "monthly": [
+          {
+            "month": "2024-11",
+            "cov": 0.8095,
+            "n": 21
+          },
+          {
+            "month": "2024-12",
+            "cov": 0.9545,
+            "n": 22
+          },
+          {
+            "month": "2025-01",
+            "cov": 0.9444,
+            "n": 18
+          },
+          {
+            "month": "2025-02",
+            "cov": 0.9444,
+            "n": 18
+          },
+          {
+            "month": "2025-03",
+            "cov": 1.0,
+            "n": 21
+          },
+          {
+            "month": "2025-04",
+            "cov": 0.9048,
+            "n": 21
+          },
+          {
+            "month": "2025-05",
+            "cov": 1.0,
+            "n": 19
+          },
+          {
+            "month": "2025-06",
+            "cov": 1.0,
+            "n": 20
+          },
+          {
+            "month": "2025-07",
+            "cov": 0.9565,
+            "n": 23
+          },
+          {
+            "month": "2025-08",
+            "cov": 0.9048,
+            "n": 21
+          },
+          {
+            "month": "2025-09",
+            "cov": 0.8182,
+            "n": 22
+          },
+          {
+            "month": "2025-10",
+            "cov": 0.8824,
+            "n": 17
+          },
+          {
+            "month": "2025-11",
+            "cov": 0.8,
+            "n": 20
+          },
+          {
+            "month": "2025-12",
+            "cov": 0.9565,
+            "n": 23
+          },
+          {
+            "month": "2026-01",
+            "cov": 0.95,
+            "n": 20
+          },
+          {
+            "month": "2026-02",
+            "cov": 0.9286,
+            "n": 14
+          },
+          {
+            "month": "2026-03",
+            "cov": 0.9091,
+            "n": 22
+          },
+          {
+            "month": "2026-04",
+            "cov": 0.9524,
+            "n": 21
+          },
+          {
+            "month": "2026-05",
+            "cov": 0.9444,
+            "n": 18
+          },
+          {
+            "month": "2026-06",
+            "cov": 0.8571,
+            "n": 21
+          },
+          {
+            "month": "2026-07",
+            "cov": 0.8261,
+            "n": 23
+          },
+          {
+            "month": "2026-08",
+            "cov": 1.0,
+            "n": 21
+          },
+          {
+            "month": "2026-09",
+            "cov": 1.0,
+            "n": 21
+          },
+          {
+            "month": "2026-10",
+            "cov": 1.0,
+            "n": 17
+          },
+          {
+            "month": "2026-11",
+            "cov": 0.9524,
+            "n": 21
+          },
+          {
+            "month": "2026-12",
+            "cov": 1.0,
+            "n": 22
+          }
+        ],
+        "conditional_vol": {
+          "low": {
+            "n": 176,
+            "empirical": 0.9205,
+            "dev_pp": -2.95
+          },
+          "mid": {
+            "n": 175,
+            "empirical": 0.9371,
+            "dev_pp": -1.29
+          },
+          "high": {
+            "n": 176,
+            "empirical": 0.9318,
+            "dev_pp": -1.82
+          }
+        }
+      },
+      "K": 120,
+      "window": {
+        "start": "2024-11-01",
+        "end": "2026-12-30"
+      },
+      "baseline": "existing_g7_marginal",
+      "monthly_note": "旧基线口径与生产 G7 边际区间一致（K=120、LAG=2，同一 FULL 窗口）；条件覆盖试验单独见 checks / experiment，不替换线上区间。",
+      "pass_overall": true
     },
-    "K": 120
+    "K": 120,
+    "conditional": {
+      "schema": "g7_conditional.status.v1",
+      "fund_code": "002891",
+      "status": "reject",
+      "label": "不采用条件覆盖、保留现有 G7 边际区间",
+      "adopt": false,
+      "overall": false,
+      "coverage_overall": false,
+      "failed_checks": [
+        "monthly_sd_le_0_095",
+        "monthly_min_ge_0_60",
+        "consecutive_below_0_68_eq_0"
+      ],
+      "checks": {
+        "by_champion": true,
+        "sigma_shift_ge_lag": true,
+        "marginal_80_within_2sigma": true,
+        "marginal_95_within_2sigma": true,
+        "monthly_sd_le_0_095": false,
+        "monthly_min_ge_0_60": false,
+        "consecutive_below_0_68_eq_0": false,
+        "pinball_not_worse_80": true,
+        "pinball_not_worse_95": true,
+        "coverage_overall": false,
+        "overall": false
+      },
+      "experiment": {
+        "rounds": 1,
+        "grid_size": 216,
+        "status": "completed",
+        "budget": "一轮有限网格（a×b×c=6×6×6=216 组，训练期选择、留出期评估）；不再追加轮次",
+        "note": "若硬约束未全部通过，则明确不采用条件覆盖，保留现有 G7 边际区间。"
+      },
+      "baseline_window": {
+        "start": "2024-11-01",
+        "end": "2026-12-30"
+      },
+      "baseline_label": "现有 G7 边际区间（K=120、LAG=2）",
+      "as_of": "2026-12-30"
+    }
   },
   "monitor": {
     "as_of": "2026-12-30",

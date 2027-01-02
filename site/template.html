@@ -85,8 +85,31 @@ __CSS_INLINE__
     <footer class="foot v3-foot" id="foot"></footer>
   </div>
 </div>
-<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-<script>if(!window.echarts){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');}</script>
+<script>
+/* ECharts 异步加载 + 超时降级：离线时不阻塞页面，图表位自动显示数据表/占位 */
+(function () {
+  var urls = ['https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js'];
+  var i = 0, done = false, timer = null;
+  function finish(ok) {
+    if (done) return; done = true; if (timer) clearTimeout(timer);
+    window.__ECHARTS_SETTLED__ = true; window.__ECHARTS_LOADED__ = !!window.echarts;
+    if (ok && document.querySelector('.chart-fallback') && window.__ConsoleCore && window.__ConsoleCore.ready) {
+      try { window.__ConsoleCore.render(); } catch (e) {}
+    }
+    try { if (typeof window.__onEchartsSettled === 'function') window.__onEchartsSettled(!!window.echarts); } catch (e) {}
+  }
+  function next() {
+    if (done) return;
+    if (window.echarts || i >= urls.length) { finish(!!window.echarts); return; }
+    var s = document.createElement('script'); s.async = true; s.src = urls[i++];
+    s.onload = function () { finish(!!window.echarts); };
+    s.onerror = function () { if (i < urls.length) next(); else finish(false); };
+    document.head.appendChild(s);
+  }
+  timer = setTimeout(function () { finish(!!window.echarts); }, 4000);
+  next();
+})();
+</script>
 <script>window.__DATA_GZ__="__DATA_GZ_B64__";</script>
 <script>window.__RT__=__RT_INLINE__;</script>
 <script>

@@ -10,6 +10,7 @@ build_site.py — 把 site/template.html + styles.css + app.js + site_data.json 
 
 用法：python src/build_site.py
 """
+import argparse
 import base64
 import gzip
 import hashlib
@@ -31,11 +32,23 @@ OUT = ROOT / "valuation-console.html"
 RT_JSON = ROOT / "output" / "realtime" / "live_now.json"
 SITE_HASH = ROOT / "output" / "site_hash.txt"
 EMBEDDED_RT = ROOT / "output" / "realtime" / "embedded_rt_time.json"
-MAX_HTML_GZIP_BYTES = 420_000  # 真实传输体积护栏（gzip -9），不再用字符数作为硬门禁
+MAX_HTML_GZIP_BYTES = 425_000  # terser 路径预算（较当前产物保留约 4% 余量）
+MAX_HTML_GZIP_BYTES_LIGHT = 440_000  # 无 terser 时轻压缩路径预算（干净克隆可独立构建）
 BUILD_REPORT = ROOT / "output" / "build_report.json"
+BUILD_FAILURE = ROOT / "output" / "build_failure.json"
 BJ = ZoneInfo("Asia/Shanghai")
 _VOLATILE_KEYS = {"generated_at", "last_checked_at", "first_checked_at", "fetched_at",
                   "mtime", "retries", "gen", "fetched", "as_of", "built_at", "embedded_at"}
+
+
+def _is_volatile_key(k: str) -> bool:
+    """时间戳/抓取/重试类键不属于语义内容；按规则覆盖 *_at、*_time、fetched*、checked*、retry*。"""
+    if k in _VOLATILE_KEYS:
+        return True
+    low = k.lower()
+    if low.endswith("_at") or low.endswith("_time"):
+        return True
+    return low.startswith(("fetched", "checked", "retry"))
 
 
 def _strip_volatile(obj, path=()):
@@ -43,7 +56,7 @@ def _strip_volatile(obj, path=()):
     if isinstance(obj, dict):
         out = {}
         for k, v in obj.items():
-            if k in _VOLATILE_KEYS:
+            if _is_volatile_key(k):
                 continue
             if path == ("meta",) and k == "snapshot":
                 continue
@@ -54,18 +67,39 @@ def _strip_volatile(obj, path=()):
     return obj
 
 
-def compute_site_hash(data_obj, rt, extra=None) -> str:
-    """对 site_data（去时间戳）、内嵌 RT（去 gen/fetched/curve 时间点）与多基金包做语义哈希。"""
+def _semantic_trees(data_obj, rt, extra=None):
     rt_sem = dict(rt or {})
     rt_sem.pop("gen", None)
     if isinstance(rt_sem.get("q"), dict):
         rt_sem["q"] = {k: v for k, v in rt_sem["q"].items() if k != "fetched"}
     rt_sem.pop("curve", None)
-    payload = {"site": _strip_volatile(data_obj), "rt": _strip_volatile(rt_sem)}
+    trees = {"site": _strip_volatile(data_obj), "rt": _strip_volatile(rt_sem)}
     if extra is not None:
-        payload["multi"] = _strip_volatile(extra)
-    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        trees["multi"] = _strip_volatile(extra)
+    return trees
+
+
+def _canonical_hash(obj) -> str:
+    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def compute_site_hash(data_obj, rt, extra=None) -> str:
+    """对 site_data（去时间戳）、内嵌 RT（去 gen/fetched/curve 时间点）与多基金包做语义哈希。"""
+    return _canonical_hash(_semantic_trees(data_obj, rt, extra))
+
+
+def compute_hash_inputs_digest(data_obj, rt, extra=None) -> dict:
+    """输出各语义子树摘要，便于定位哈希漂移来源。"""
+    trees = _semantic_trees(data_obj, rt, extra)
+    out = {k: _canonical_hash(v) for k, v in trees.items()}
+    if isinstance(extra, dict):
+        if "manifest" in extra:
+            out["multi.manifest"] = _canonical_hash(_strip_volatile(extra["manifest"]))
+        if isinstance(extra.get("funds"), dict):
+            for code, payload in extra["funds"].items():
+                out["multi.funds.%s" % code] = _canonical_hash(_strip_volatile(payload))
+    return out
 
 
 def atomic_write_text(path: Path, text: str) -> None:
@@ -424,16 +458,7 @@ def _find_terser():
     local = ROOT / "node_modules" / ".bin" / "terser"
     if local.exists():
         return str(local)
-    exe = shutil.which("terser")
-    if exe:
-        return exe
-    import glob
-    for pat in ("/runtime/cache/npm/_npx/*/node_modules/.bin/terser",
-                str(Path.home() / ".npm/_npx/*/node_modules/.bin/terser")):
-        found = sorted(glob.glob(pat))
-        if found:
-            return found[-1]
-    return None
+    return shutil.which("terser")
 
 
 def _light_min_js(text):
@@ -447,18 +472,22 @@ def _light_min_js(text):
     return text
 
 
-def _minify_js(text):
-    """用 terser 压缩并混淆局部变量；不可用时回退到去注释/缩进。"""
+def _minify_js(text, require_terser=False):
+    """用 terser 压缩并混淆局部变量；不可用时回退到去注释/缩进，返回 (text, minifier)。"""
     exe = _find_terser()
     if exe:
         try:
             r = subprocess.run([exe, "--compress", "passes=2", "--mangle"], input=text,
                                text=True, capture_output=True, timeout=90)
             if r.returncode == 0 and r.stdout.strip():
-                return r.stdout.strip()
-        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
-            pass
-    return _light_min_js(text)
+                return r.stdout.strip(), "terser"
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as exc:
+            if require_terser:
+                raise RuntimeError(f"terser failed: {exc}") from exc
+    if require_terser:
+        raise RuntimeError("terser is required but not found; install with `npm ci` or drop --require-terser")
+    print("[build_site] WARNING: terser not found; using light minifier (larger gzip output)", file=sys.stderr)
+    return _light_min_js(text), "light"
 
 
 def _trim_embedded_factors(data_obj, keep=340):
@@ -473,30 +502,44 @@ def _trim_embedded_factors(data_obj, keep=340):
     return data_obj
 
 
-def main():
+def _write_failure_report(exc):
+    """失败报告必须原子覆盖，禁止把旧成功指标与 failure 合并造成自相矛盾。"""
+    msg = str(exc)
+    fail = {
+        "ok": False,
+        "error": msg,
+        "error_type": type(exc).__name__,
+        "failed_at": datetime.now(tz=BJ).isoformat(timespec="seconds"),
+        "budget": {
+            "terser_max": MAX_HTML_GZIP_BYTES,
+            "light_max": MAX_HTML_GZIP_BYTES_LIGHT,
+        },
+    }
+    atomic_write_text(BUILD_FAILURE, json.dumps(fail, ensure_ascii=False, indent=2))
+    atomic_write_text(BUILD_REPORT, json.dumps(fail, ensure_ascii=False, indent=2))
+
+
+def main(argv=None):
     from fundcore.logging_setup import configure_logging, record_failure
     configure_logging(ROOT, "build_site")
+    require_terser = False
+    if argv is not None:
+        ap = argparse.ArgumentParser(description="构建多基金单文件观测台")
+        ap.add_argument("--require-terser", action="store_true", help="缺少 terser 时构建失败（CI 用）")
+        args = ap.parse_args(argv)
+        require_terser = bool(args.require_terser)
     try:
-        return _main_impl()
+        return _main_impl(require_terser=require_terser)
     except (Exception, SystemExit) as exc:
-        msg = str(exc)
         record_failure("build_site", exc, root=ROOT)
         try:
-            fail = {"ok": False, "error": msg, "error_type": type(exc).__name__,
-                    "failed_at": datetime.now(tz=BJ).isoformat(timespec="seconds")}
-            atomic_write_text(ROOT / "output" / "build_failure.json", json.dumps(fail, ensure_ascii=False, indent=2))
-            old = {}
-            if BUILD_REPORT.exists():
-                old = json.loads(BUILD_REPORT.read_text(encoding="utf-8"))
-            if isinstance(old, dict):
-                old.update(fail)
-                atomic_write_text(BUILD_REPORT, json.dumps(old, ensure_ascii=False, indent=2))
+            _write_failure_report(exc)
         except OSError as inner:
             print(f"[build_site] 写失败记录失败: {inner}", file=sys.stderr)
         raise
 
 
-def _main_impl():
+def _main_impl(require_terser=False):
     tpl = (SITE / "template.html").read_text(encoding="utf-8")
     css = (SITE / "styles.css").read_text(encoding="utf-8")
     from fundcore.console_adapter import build_all_console_data
@@ -512,10 +555,11 @@ def _main_impl():
     payloads = _clean(payloads)
     payloads = {code: build_v1_payload(code, p) for code, p in payloads.items()}
     # 去注释并压缩 JS（terser 不改名），CSS 紧凑压缩，控制单文件体积便于手机加载
-    js = _minify_js(js)
+    js, js_minifier = _minify_js(js, require_terser=require_terser)
     css = _compact_css(css)
     v3_css = _compact_css(v3_css)
-    v3_js = _minify_js(v3_js)
+    v3_js, v3_minifier = _minify_js(v3_js, require_terser=require_terser)
+    minifier = "terser" if (js_minifier == "terser" and v3_minifier == "terser") else "light"
     tpl = "\n".join(l.strip() for l in tpl.splitlines() if l.strip())
 
     rt = build_rt_data()
@@ -550,8 +594,10 @@ def _main_impl():
     payload_gzip_bytes = {"012920": len(base64.b64decode(data_gz))}
     for code, b64 in v3_gz.items():
         payload_gzip_bytes[code] = len(base64.b64decode(b64))
+    gzip_limit = MAX_HTML_GZIP_BYTES if minifier == "terser" else MAX_HTML_GZIP_BYTES_LIGHT
     report = {
         "ok": True,
+        "minifier": minifier,
         "html_chars": len(html),
         "html_bytes": len(html.encode("utf-8")),
         "html_gzip_bytes": html_gzip_bytes,
@@ -559,14 +605,21 @@ def _main_impl():
         "payload_gzip_bytes": payload_gzip_bytes,
         "payload_gzip_total_bytes": sum(payload_gzip_bytes.values()),
         "first_screen_js_bytes": len(js.encode("utf-8")),
-        "budget": {"html_gzip_bytes_max": MAX_HTML_GZIP_BYTES},
+        "budget": {
+            "path": minifier,
+            "html_gzip_bytes_max": gzip_limit,
+            "terser_max": MAX_HTML_GZIP_BYTES,
+            "light_max": MAX_HTML_GZIP_BYTES_LIGHT,
+        },
     }
-    if html_gzip_bytes > MAX_HTML_GZIP_BYTES:
-        raise SystemExit(f"HTML gzip too large: {html_gzip_bytes} > {MAX_HTML_GZIP_BYTES}; trim payloads or assets")
+    if html_gzip_bytes > gzip_limit:
+        raise SystemExit(f"HTML gzip too large ({minifier}): {html_gzip_bytes} > {gzip_limit}; trim payloads or assets")
     atomic_write_text(OUT, html)
     # GitHub Pages 入口 index.html 与单人入口保持同一份内容（文件名/路径不变）
     atomic_write_text(ROOT / "index.html", html)
-    report["site_hash"] = compute_site_hash(data_obj, rt, extra={"manifest": manifest, "funds": payloads})
+    hash_extra = {"manifest": manifest, "funds": payloads}
+    report["site_hash"] = compute_site_hash(data_obj, rt, extra=hash_extra)
+    report["hash_inputs_digest"] = compute_hash_inputs_digest(data_obj, rt, extra=hash_extra)
     atomic_write_text(BUILD_REPORT, json.dumps(report, ensure_ascii=False, indent=2))
     site_hash = report["site_hash"]
     atomic_write_text(SITE_HASH, site_hash + "\n")
@@ -587,10 +640,10 @@ def _main_impl():
             "rt_valuation_date": rt_.get("valuation_date"), "rt_phase": rt_.get("phase"),
             "site_hash": site_hash, "html": OUT.name,
         }, ensure_ascii=False, indent=2))
-    print(f"built: {OUT.relative_to(ROOT)} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB, gzip={html_gzip_bytes / 1024:.0f} KB; payload_gzip={report['payload_gzip_total_bytes'] / 1024:.0f} KB; rt={len(_safe_json(rt))} chars)")
+    print(f"built: {OUT.relative_to(ROOT)} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB, gzip={html_gzip_bytes / 1024:.0f} KB; minifier={minifier}; payload_gzip={report['payload_gzip_total_bytes'] / 1024:.0f} KB; rt={len(_safe_json(rt))} chars)")
     if RT_JSON.exists():
         print(f"embedded realtime snapshot: {rt.get('gen')} vd={rt.get('vd')} phase={rt.get('phl')}")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

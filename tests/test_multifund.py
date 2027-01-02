@@ -254,7 +254,9 @@ class MultiFundV3Test(unittest.TestCase):
         """V3.1 单壳产物：体积合规、三基金同壳与八视图、嵌入数据包。"""
         html = (ROOT / "valuation-console.html").read_text(encoding="utf-8")
         gz = len(gzip.compress(html.encode("utf-8"), compresslevel=9))
-        self.assertLessEqual(gz, 420000, f"HTML gzip {gz} 超出 420000 传输预算")
+        rep = json.loads((ROOT / "output" / "build_report.json").read_text(encoding="utf-8"))
+        budget = (rep.get("budget") or {}).get("html_gzip_bytes_max") or 425000
+        self.assertLessEqual(gz, budget, f"HTML gzip {gz} 超出 {budget} 传输预算")
         self.assertIn("window.__V3_MANIFEST__=", html)
         self.assertIn("window.__V3_GZ__=", html)
         self.assertIn("v3-app", html)

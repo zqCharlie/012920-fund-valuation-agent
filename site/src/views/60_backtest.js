@@ -37,7 +37,7 @@
     var mrows = ms.map(function (x) {
       var rel = (has(x.mae) && has(m1m.mae) && m1m.mae) ? 1 - x.mae / m1m.mae : null;
       return '<tr class="' + (x.k === CHAMP ? 'hl' : '') + '">'
-        + '<td class="l t"><span class="tag" style="background:' + MC[x.k] + '">' + MS[x.k] + '</span>' + MSUB[x.k] + '</td>'
+        + '<td class="l t"><span class="tag" style="' + tagStyle(MC[x.k]) + '">' + MS[x.k] + '</span>' + MSUB[x.k] + '</td>'
         + '<td class="' + (x.mae === best.mae ? 'best' : '') + '">' + fn(x.mae, 3) + '</td>'
         + '<td class="' + (x.rmse === best.rmse ? 'best' : '') + '">' + fn(x.rmse, 3) + '</td>'
         + '<td class="' + (x.hit === best.hit ? 'best' : '') + '">' + fn(x.hit * 100, 1) + '%</td>'
@@ -91,8 +91,8 @@
     var html = ''
       + '<div class="toolbar">'
       + '  <div class="seg" id="bt-presets">' + presetBtns + '</div>'
-      + '  <span class="tl">区间</span><input type="date" id="bt-from" value="' + bt.from + '" min="' + P.dates[0] + '" max="' + P.dates[N - 1] + '">'
-      + '  <span class="tl">至</span><input type="date" id="bt-to" value="' + bt.to + '" min="' + P.dates[0] + '" max="' + P.dates[N - 1] + '">'
+      + '  <span class="tl">区间</span><input type="date" id="bt-from" aria-label="回测区间起始日期" value="' + bt.from + '" min="' + P.dates[0] + '" max="' + P.dates[N - 1] + '">'
+      + '  <span class="tl">至</span><input type="date" id="bt-to" aria-label="回测区间结束日期" value="' + bt.to + '" min="' + P.dates[0] + '" max="' + P.dates[N - 1] + '">'
       + '  <span class="sp"></span>'
       + '  <span class="tl">模型</span><div class="chips" id="bt-models" style="justify-content:flex-start">' + toggles + '</div>'
       + '  <label class="tl">散点 / 直方图 <select id="bt-focus">' + focusOpts + '</select></label>'

@@ -53,6 +53,34 @@ class TestG7Conditional(unittest.TestCase):
             self.assertLess(new["monthly_sd"], old["monthly_sd"])
             self.assertGreater(new["monthly_min"], old["monthly_min"])
 
+    def test_governance_coverage_unified_with_conditional_baseline(self):
+        for code in FUNDS:
+            a = json.loads((ROOT / "output" / f"g7_conditional_{code}.json").read_text(encoding="utf-8"))
+            g = json.loads((ROOT / "output" / "funds" / code / "gn_governance.json").read_text(encoding="utf-8"))
+            cov = g["g7"]["coverage"]
+            self.assertEqual(cov.get("baseline"), "existing_g7_marginal")
+            self.assertEqual(cov.get("window", {}).get("start"), "2024-11-01")
+            for lev in ("0.8", "0.95"):
+                old = a["metrics"]["full"][lev]["old"]
+                base = a["baseline_coverage"][lev]
+                self.assertEqual(cov[lev]["n"], old["n"])
+                self.assertEqual(cov[lev]["n"], base["n"])
+                self.assertEqual(cov[lev]["empirical"], old["empirical"])
+                self.assertEqual(cov[lev]["empirical"], base["empirical"])
+                self.assertTrue(cov[lev].get("monthly"), f"{code} {lev} monthly missing")
+            cond = g["g7"]["conditional"]
+            dec = a["decision"]
+            self.assertEqual(cond["status"], dec["status"])
+            if dec["overall"]:
+                self.assertTrue(dec["adopt"])
+            else:
+                self.assertFalse(dec["adopt"])
+                self.assertEqual(dec["label"], "不采用条件覆盖、保留现有 G7 边际区间")
+            exp = cond["experiment"]
+            self.assertEqual(exp["rounds"], 1)
+            self.assertEqual(exp["grid_size"], 216)
+            self.assertEqual(exp["status"], "completed")
+
     def test_no_lookahead_halfwidth_invariant(self):
         rng = np.random.default_rng(7)
         n = 150

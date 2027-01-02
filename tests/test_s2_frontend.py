@@ -13,9 +13,11 @@ ALLOWED_BP = {"1023", "640", "380"}
 class S2FrontendTest(unittest.TestCase):
     def test_breakpoints_three(self):
         css = "\n".join(p.read_text(encoding="utf-8") for p in SITE.glob("*.css"))
-        found = set(re.findall(r"@media \(max-width:\s*(\d+)px\)", css))
+        found = set(re.findall(r"@media\s*\(\s*max-width:\s*(\d+)px\s*\)", css))
         self.assertTrue(found.issubset(ALLOWED_BP), found)
         self.assertEqual(found, ALLOWED_BP)
+        self.assertNotIn("900", found)
+        self.assertEqual(re.findall(r"@media\s*\(\s*max-width:\s*900px\s*\)", css), [])
         js = "\n".join(p.read_text(encoding="utf-8") for p in SITE.glob("*.js"))
         self.assertNotIn("1020", js)
         self.assertIn("BP_TABLET = 1023", js)
@@ -88,7 +90,11 @@ class S2FrontendTest(unittest.TestCase):
         if not p.exists():
             self.skipTest("build_report missing")
         r = json.loads(p.read_text(encoding="utf-8"))
-        self.assertLessEqual(r["html_gzip_bytes"], 420000)
+        self.assertEqual(r.get("budget", {}).get("terser_max"), 425000)
+        self.assertEqual(r.get("budget", {}).get("light_max"), 440000)
+        self.assertIn(r.get("minifier"), ("terser", "light"))
+        self.assertEqual(r["budget"]["path"], r["minifier"])
+        self.assertLessEqual(r["html_gzip_bytes"], r["budget"]["html_gzip_bytes_max"])
         self.assertGreater(r.get("pako_inline_bytes", 0), 40000)
 
 

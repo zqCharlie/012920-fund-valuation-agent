@@ -1,0 +1,94 @@
+{
+  "generated_at": "2027-01-02T20:51:58+08:00",
+  "url": "index.html (local build)",
+  "chromium": "chromium",
+  "routes_checked": 27,
+  "route_list": [
+    "#/funds",
+    "#/settings",
+    "#/settings/theme",
+    "#/fund/012920/overview",
+    "#/fund/012920/today",
+    "#/fund/012920/live",
+    "#/fund/012920/manager",
+    "#/fund/012920/backtest",
+    "#/fund/012920/adjust",
+    "#/fund/012920/fund",
+    "#/fund/012920/rules",
+    "#/fund/539002/overview",
+    "#/fund/539002/today",
+    "#/fund/539002/live",
+    "#/fund/539002/manager",
+    "#/fund/539002/backtest",
+    "#/fund/539002/adjust",
+    "#/fund/539002/fund",
+    "#/fund/539002/rules",
+    "#/fund/002891/overview",
+    "#/fund/002891/today",
+    "#/fund/002891/live",
+    "#/fund/002891/manager",
+    "#/fund/002891/backtest",
+    "#/fund/002891/adjust",
+    "#/fund/002891/fund",
+    "#/fund/002891/rules"
+  ],
+  "responsive_320": {
+    "pageerrors": 0,
+    "overflow_or_font_bad": 0,
+    "route_mismatch": 0
+  },
+  "responsive_390": {
+    "pageerrors": 0,
+    "overflow_or_font_bad": 0,
+    "route_mismatch": 0
+  },
+  "responsive_768": {
+    "pageerrors": 0,
+    "overflow_or_font_bad": 0,
+    "route_mismatch": 0
+  },
+  "responsive_1280": {
+    "pageerrors": 0,
+    "overflow_or_font_bad": 0,
+    "route_mismatch": 0
+  },
+  "axe_desktop_1280": {
+    "checked": 27,
+    "routes_with_critical_serious": 0,
+    "violations": {}
+  },
+  "axe_mobile_390": {
+    "checked": 10,
+    "routes_with_critical_serious": 0,
+    "violations": {}
+  },
+  "touch_390": {
+    "routes_with_small_targets": 0,
+    "small_targets": {},
+    "overflow": []
+  },
+  "drawer_keyboard": {
+    "role": "dialog",
+    "trap": true,
+    "closed": true,
+    "focus": "rail-open"
+  },
+  "modal_esc": {
+    "opened": true,
+    "closed": true
+  },
+  "pako_lazy": {
+    "pageerrors": 0,
+    "view_chars": 868
+  },
+  "offline_echarts": {
+    "pageerrors": 0,
+    "fallback": 4,
+    "data_tables": 3,
+    "async_scripts": true,
+    "settled_fast": false
+  },
+  "scheme_dark": "midnight",
+  "scheme_light": "glacier",
+  "failures": []
+}

@@ -3,8 +3,8 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11-3776AB.svg?logo=python&logoColor=white)](requirements.txt)
 [![Version](https://img.shields.io/badge/version-V3.3.4-2ea44f.svg)](docs/05_reports/RPT-005_S3工程治理整改验收报告_20270102.md)
-[![Tests](https://img.shields.io/badge/tests-204%20passing-brightgreen.svg)](tests/)
-[![HTML gzip](https://img.shields.io/badge/html%20gzip-405%20KB-9cf.svg)](output/build_report.json)
+[![Tests](https://img.shields.io/badge/tests-212%20passing-brightgreen.svg)](tests/)
+[![HTML gzip](https://img.shields.io/badge/html%20gzip-413%20KB-9cf.svg)](output/build_report.json)
 
 **公开可复现的多基金 QDII 净值估值研究平台。** 以一只真实 QDII 基金为起点，抽取公共内核并扩展到三只基金：**012920 / 539002 / 002891**。每只基金拥有独立的数据、模型、锁盒（lockbox）、实时快照、EOD 冻结块与预测台账，同时复用同一套 `console_payload.v1` 契约和单文件观测台外壳。
 
@@ -39,7 +39,7 @@ QDII 基金的官方净值通常按 T+1/T+2 披露，且底层资产横跨 A 股
 - **数据层**：三只基金 2022–2026 年净值、定期报告持仓、前十大、季报参考、全持仓重建、费率/份额、行情/汇率/交易日历；
 - **模型层**：M0–M5 基线族、G3–G7 全持仓/校准/区间族、MR1–MR7 经理研究框架；
 - **实时层**：多市场交易日并集驱动、美股 23/5 延长时段、EOD 冻结、实时台账、质量门禁；
-- **产品层**：统一契约、单文件离线观测台、8 个视图、7 套主题、移动端抽屉；
+- **产品层**：统一契约、单文件离线数据观测台（离线可看数据与数据表；图表依赖在线 ECharts，不可用时自动降级为数据表/占位）、8 个视图、7 套主题、移动端抽屉；
 - **治理层**：lockbox 参数冻结、challenger 晋升门槛、不可变 012920 golden master、不伪造/不 0 回填；
 - **工程层**：pydantic/pandera 契约、结构化日志与失败落盘、模块化前端、仓库卫生测试、CI 语义哈希门禁。
 
@@ -49,9 +49,9 @@ QDII 基金的官方净值通常按 T+1/T+2 披露，且底层资产横跨 A 股
 - **多模型对照而非单一路径**：M0–M5、G3–G7 全部落盘；页面同时展示主推、对照模型、区间与排名，不隐藏“主推不是最优”的事实。
 - **区间与不确定性显式化**：G7 conformal 区间输出 80%/95% 区间、覆盖率、置信评分与解释原因。
 - **实时链路全基金统一**：`refresh_all_realtime.py` 一次刷新所有 active 基金；单基金失败隔离并保留上次成功快照，不写 0、不伪造行情。
-- **单文件离线观测台**：构建为 `index.html` / `valuation-console.html`，无运行时多文件依赖；内嵌 gzip+base64 payload，支持 ECharts 降级与 `pako` 兜底。
+- **单文件离线数据观测台**：构建为 `index.html` / `valuation-console.html`，无运行时多文件依赖，离线可看数据与数据表；内嵌 gzip+base64 payload 与 `pako` 兜底；图表依赖在线 ECharts（异步加载、双 CDN 回退、4s 超时），离线或加载失败自动降级为数据表/占位。
 - **七套主题 + 响应式**：森林、极夜、冰川、暖砂、极光、曜石、瑞士网格；桌面侧栏 / 手机抽屉、无横向溢出、键盘可操作。
-- **可复现工程**：204 项单元测试、E2E 浏览器审计、构建体积预算（HTML gzip ≤ 420,000 bytes）、语义哈希同源门禁。
+- **可复现工程**：212 项单元测试、E2E 浏览器审计（27 条显式路由 + axe WCAG 2A/AA + 390px 触控审计）、构建体积分档预算（terser 路径 HTML gzip ≤ 425,000 bytes；无 terser 轻压缩回退 ≤ 440,000 bytes；CI 以 `--require-terser` 强制 terser）、语义哈希同源门禁（忽略时间/抓取类易变字段，附 `hash_inputs_digest`）。
 
 ## 功能截图
 
@@ -182,17 +182,19 @@ flowchart TB
 
 | 基金 | 样本 n | 主推 | 主推 MAE | M2 MAE | M3 MAE | M4(W60) MAE | M5 MAE | G4 MAE | G6 MAE | G7 80% 覆盖 | G7 95% 覆盖 |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 012920 | 542 | G4 | 0.504 | 0.699 | 0.643 | 0.581 | 0.552 | 0.504 | 0.523（n=426） | 79.46% | 93.86% |
-| 539002 | 689 | M2 | 0.731 | 0.731 | 0.737 | 0.638 | 0.635 | 0.763 | 0.693 | 76.12%（n=515） | 93.01%（n=515） |
-| 002891 | 727 | G4 | 0.670 | 0.742 | 0.673 | 0.623 | 0.592 | 0.670 | 0.605 | 79.70%（n=542） | 93.17%（n=542） |
+| 012920 | 542 | G4 | 0.504 | 0.699 | 0.643 | 0.581 | 0.552 | 0.504 | 0.523（n=426） | 79.46%（n=521） | 93.86%（n=521） |
+| 539002 | 689 | M2 | 0.731 | 0.731 | 0.737 | 0.638 | 0.635 | 0.763 | 0.693 | 75.85%（n=501） | 93.21%（n=501） |
+| 002891 | 727 | G4 | 0.670 | 0.742 | 0.673 | 0.623 | 0.592 | 0.670 | 0.605 | 79.51%（n=527） | 92.98%（n=527） |
 
-> 指标为全量评估段结果；G7 覆盖率在公共样本（2024-10-11 → 2026-12-30）统计。G7 80% 覆盖率均低于名义 80%，作为 reference 如实披露，不通过调参遮掩。
+> 指标为全量评估段结果；G7 覆盖率统一按现有 G7 边际区间口径（K=120、LAG=2）在 FULL 窗口 **2024-11-01 → 2026-12-30** 统计，与 `gn_governance.g7.coverage`、`g7_conditional_*.json` 的旧基线完全一致。G7 80% 覆盖率在三只基金均低于名义 80%，作为 reference 如实披露，不通过调参遮掩。
+>
+> **S1-04 条件覆盖收口（2027-01-02）**：完成一轮有限网格条件覆盖试验（216 组参数，训练期选择/留出期评估）。三只基金硬约束 `overall` 均未通过（012920 仅 80%/95% pinball 劣于旧区间；539002 月度波动与 pinball 未过；002891 月度波动未过），结论明确为 **不采用条件覆盖、保留现有 G7 边际区间**；页面 G7 区块展示试验状态与未通过项，`gn_governance.g7.coverage` 与 `g7_conditional_*.json` 旧基线数值统一。
 
 **评估与防前视**
 
 - 选型窗口与汇报窗口硬隔离：selection `2024-04-01 → 2025-12-31`，reporting `2026-01-01 → 2026-12-30`，两窗口无交集；
 - 所有特征与训练标签使用 `t−LAG` 及以前已实现数据；`LAG=2`；
-- 公共样本固定 `2024-10-11 → 2026-12-30`，用于跨基金横比与 G7 覆盖率；
+- 公共样本固定 `2024-10-11 → 2026-12-30`，用于跨基金横比；G7 覆盖率旧基线统一使用同一 FULL 窗口 `2024-11-01 → 2026-12-30`；
 - 前瞻评估协议见 [`MOD-002`](docs/03_model_data/MOD-002_前瞻评估协议.md)，台账区分 `replay`、`live_freeze`、`official_backfill`。
 
 ### 数据与质量
@@ -221,7 +223,7 @@ flowchart TB
 
 - **Python 3.11**（推荐；需满足 `requirements.txt` 中 pandas / numpy / scipy / scikit-learn / pydantic / pandera 等版本）；
 - 运行时无需 Node.js；可选安装 Node.js + `npm ci` 使用 `terser` 进一步压缩前端（未安装时 `build_site.py` 自动使用内置轻量压缩回退）；
-- 可选：`playwright` + Chromium（仅 E2E 浏览器审计需要）；
+- 可选：`playwright` + Chromium（仅 E2E 浏览器审计需要；对应依赖见 `requirements-e2e.txt`）；
 - 首次安装依赖：
 
 ```bash
@@ -233,11 +235,11 @@ pip install -r requirements.txt
 ### 本地构建与预览
 
 ```bash
-# 1) 全量单元测试（204 tests）
+# 1) 全量单元测试（212 tests）
 PYTHONPATH=src python3 -m unittest discover -s tests -q
 
-# 2) 构建单文件观测台（生成 index.html 与 valuation-console.html）
-PYTHONPATH=src python3 src/build_site.py
+# 2) 构建单文件观测台（生成 index.html 与 valuation-console.html；CI 要求 terser）
+PYTHONPATH=src python3 src/build_site.py --require-terser
 
 # 3) 可选：检查前端语法
 node --check site/app.js && node --check site/v3.js
@@ -247,7 +249,7 @@ open index.html          # macOS
 # xdg-open index.html    # Linux
 ```
 
-构建输出位于 `output/build_report.json`（`ok`、`html_gzip_bytes`、`site_hash` 等）与 `output/site_hash.txt`。仓库根目录已提交最新构建产物，克隆后可直接打开 `index.html`。
+构建输出位于 `output/build_report.json`（`ok`、`minifier`、`html_gzip_bytes`、`budget`、`site_hash`、`hash_inputs_digest` 等）与 `output/site_hash.txt`。未安装 terser 时 `build_site.py` 自动回退轻压缩并记录 `minifier=light`；传入 `--require-terser` 时缺失 terser 将直接失败。仓库根目录已提交最新构建产物，克隆后可直接打开 `index.html`。
 
 ### Docker 部署（可选 HTTP 服务）
 
@@ -384,7 +386,7 @@ python3 tests/e2e/audit_console.py
 
 ```text
 fund-valuation-agent/
-├── index.html / valuation-console.html   # 构建产物：单文件离线观测台
+├── index.html / valuation-console.html   # 构建产物：单文件离线数据观测台
 ├── site/
 │   ├── src/                              # 前端模块源码（core / data / charts / views）
 │   ├── modules.json                      # 模块打包顺序
@@ -415,14 +417,14 @@ fund-valuation-agent/
 ## 测试与质量
 
 ```bash
-# 全量单元测试（当前 204 项）
+# 全量单元测试（当前 212 项）
 PYTHONPATH=src python3 -m unittest discover -s tests -q
 
 # 仓库卫生：断链 / 绝对链接 / 关键数据 / 个人路径 / 语义哈希
 PYTHONPATH=src python3 -m unittest tests.test_repo_hygiene -q
 
-# 构建（体积预算：HTML gzip ≤ 420,000 bytes）
-PYTHONPATH=src python3 src/build_site.py
+# 构建（体积预算：terser 路径 ≤ 425,000 bytes；light 回退 ≤ 440,000 bytes）
+PYTHONPATH=src python3 src/build_site.py --require-terser
 
 # E2E / axe（可选：Playwright + Chromium）
 python3 tests/e2e/audit_console.py
@@ -430,10 +432,10 @@ python3 tests/e2e/audit_console.py
 
 当前验收基线（2027-01-02）：
 
-- **单元测试**：204 tests OK；
-- **构建**：`ok=true`，`html_gzip_bytes=405,750`（预算 420,000），`site_hash=24b91103f26887479c900a498d59d342b05ee4ba77ac9565abee3069acf8dce9`；
-- **E2E**：320/390/768/1280 四视口 × 三基金 × 八视图无横向溢出、无页面错误；axe critical/serious = 0；抽屉键盘焦点回收、弹窗 Esc、pako 兜底、ECharts 降级与系统深浅色均通过；
-- **CI**：`.github/workflows/ci.yml` 在 push/PR 时执行单元测试、前端语法检查、站点构建，并以 `git diff --exit-code output/site_hash.txt` 做语义同源门禁。
+- **单元测试**：212 tests OK；
+- **构建**：`ok=true`，`minifier=terser`，`html_gzip_bytes=413,423`（terser 预算 425,000；light 回退预算 440,000），`site_hash=e125d857b4947dda39e52183e47356975a04ce6fd7d89a18aa2eadca03a4fcbf`；`hash_inputs_digest` 覆盖 site / rt / multi / manifest / 各基金子树；
+- **E2E**：27 条显式路由（`#/funds`、`#/settings`、`#/settings/theme` + 三基金 × 八视图）× 320/390/768/1280 四视口无横向溢出、无页面错误；axe 桌面 27 路由 + 移动 390 共 11 路由 critical/serious = 0；移动端触控目标 ≥44px；抽屉键盘、弹窗 Esc、pako 懒加载、断网 ECharts 降级与系统深浅色均通过，结果落盘 `output/ui_audit.json`；
+- **CI**：`.github/workflows/ci.yml` 在 push/PR 时安装 Node `npm ci`（terser）与 Python 依赖 + `requirements-e2e.txt` + Playwright Chromium，执行全量 unittest、`node --check site/app.js && node --check site/v3.js`、`refresh_all_realtime.py --check --structural-only --json`、`build_site.py --require-terser`、`git diff --exit-code output/site_hash.txt`、E2E 审计，并上传 `output/ui_audit.json` 工件。
 
 ## 文档
 
@@ -464,7 +466,7 @@ python3 tests/e2e/audit_console.py
 **如实披露的已知限制**
 
 - `539002` 公共样本 n=515，比另外两只少 27 天，原因是官方 NAV 在美/港休市日不发布；不插值、不前填；
-- G7 80% 区间覆盖率在三只基金均低于名义 80%（79.46% / 76.12% / 79.70%），作为 reference 区间披露，不据此调参；
+- G7 80% 区间覆盖率在三只基金均低于名义 80%（79.46% / 75.85% / 79.51%，统一 FULL 窗口 K=120 旧基线），作为 reference 区间披露，不据此调参；条件覆盖一轮 216 组有限试验三基金均未通过硬约束，结论为不采用条件覆盖、保留现有 G7 边际区间；
 - `002891` 同门全持仓仅 schema（MR2 partial），MR6 同门信号未过晋升门槛（`promote_to_challenger=false`）；`539002` 公共样本期无同门产品（MR2/MR4/MR6 为 `not_applicable`）；012920 MR3 为 partial（仅现有报告文本）；
 - 当前主推模型并非在所有指标上都是最优，页面和报告均公开模型排名与显著性，不隐藏差异；
 - 前端性能五指标与视觉回归基线尚未全量自动化入库；外部 PDF 采用 manifest + `hydrate_data.py` 校验恢复，而非 DVC/git-lfs；

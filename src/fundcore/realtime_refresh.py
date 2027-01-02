@@ -212,13 +212,19 @@ def validate_snapshot(data: Optional[dict], expected: Optional[dict] = None,
 
 
 def inspect_fund(root: Path, fund: dict, now: datetime,
-                 expected: Optional[dict] = None) -> dict:
+                 expected: Optional[dict] = None,
+                 structural_only: bool = False) -> dict:
     root = Path(root)
     p = fund_live_path(root, fund)
     data = _read_json(p)
     cal_error = None
-    if expected is not None:
+    if structural_only:
+        # 结构校验模式：不依赖交易日历、市场时段或新鲜度（CI / 离线构建门禁用）
+        exp = {}
+        ok, reason = validate_snapshot(data, None)
+    elif expected is not None:
         exp = expected
+        ok, reason = validate_snapshot(data, exp)
     else:
         try:
             exp = expected_state(fund, now)
@@ -234,10 +240,10 @@ def inspect_fund(root: Path, fund: dict, now: datetime,
             exp = {"target_date": None, "ref_date": None, "phase": None, "is_live": False,
                    "active_markets": [], "us_ext_post": False, "calendar_source": "missing",
                    "error": "calendar_unavailable", "detail": cal_error}
-    if cal_error:
-        ok, reason = False, "calendar_unavailable"
-    else:
-        ok, reason = validate_snapshot(data, exp)
+        if cal_error:
+            ok, reason = False, "calendar_unavailable"
+        else:
+            ok, reason = validate_snapshot(data, exp)
     facts = snapshot_facts(data)
     gen = parse_iso(facts.get("generated_at"))
     age = None
@@ -253,6 +259,7 @@ def inspect_fund(root: Path, fund: dict, now: datetime,
         "age_sec": round(age, 1) if age is not None else None,
         "expected": {k: exp.get(k) for k in ("target_date", "ref_date", "phase", "is_live",
                                                "active_markets", "calendar_source", "error", "detail") if k in exp},
+        "structural_only": bool(structural_only),
     }
     if cal_error:
         item["calendar_error"] = cal_error
@@ -261,19 +268,21 @@ def inspect_fund(root: Path, fund: dict, now: datetime,
     return item
 
 
-def inspect_all(root: Optional[Path] = None, now: Optional[datetime] = None) -> dict:
+def inspect_all(root: Optional[Path] = None, now: Optional[datetime] = None,
+                structural_only: bool = False) -> dict:
     root = Path(root or ROOT)
     now = now or now_bj()
     funds = active_funds(root)
     items = {}
     for fund in funds:
-        item = inspect_fund(root, fund, now)
+        item = inspect_fund(root, fund, now, structural_only=structural_only)
         item.pop("_data", None)
         items[fund["code"]] = item
     legacy = items.get("012920") or {}
     exp = legacy.get("expected") or {}
     return {
         "schema_version": 1, "checked_at": now.astimezone(BJ).isoformat(timespec="seconds"),
+        "mode": "structural" if structural_only else "freshness",
         "phase": legacy.get("phase") or exp.get("phase"),
         "target_date": legacy.get("target_date") or exp.get("target_date"),
         "fund_codes": [f["code"] for f in funds],

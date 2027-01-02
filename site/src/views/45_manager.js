@@ -451,10 +451,14 @@
     var rk = (M && M.ranking) || {};
     if (!rk.champion_rank || !rk.n_candidates) return '';
     var sig = rk.significance || {};
+    var win = rk.window || {};
+    var wShort = win.short_label || win.label || '汇报窗口';
+    var wn = has(win.n) ? win.n : rk.n_days;
     var sigTxt = sig.status === 'ok' ? '；DM p=' + fn(sig.dm_p_value, 3) + ' / bootstrap p=' + fn(sig.bootstrap_p_value, 3) : '';
     var txt = '主推 ' + rk.champion + ' 排名 ' + rk.champion_rank + '/' + rk.n_candidates
+      + '（' + wShort + (has(wn) ? ' · n=' + wn : '') + '）'
       + (rk.champion_is_best ? ' · 汇报窗口最佳' : (' · 落后最佳 ' + (rk.best || '—') + ' ' + fn(rk.delta_mae_pp, 3) + 'pp'));
-    return '<span class="v3-badge v3-eval-badge" title="独立汇报窗口（walk-forward，选型期之后）' + sigTxt + '">' + txt + '</span>';
+    return '<span class="v3-badge v3-eval-badge" title="' + (win.label || '独立汇报窗口（walk-forward，选型期之后）') + sigTxt + '">' + txt + '</span>';
   }
   function evalProtocolHtml() {
     var ep = (M && M.evaluation_protocol) || {};
@@ -473,7 +477,7 @@
       + '<div class="sec-h"><h3>评估口径与候选排名</h3><span class="meta">' + (ep.reporting_label || '独立汇报窗口（walk-forward）') + '</span></div>'
       + '<ul class="bullets">'
       + '<li><b>选型窗口</b>：' + ((ep.selection_window || [])[0] || '—') + ' → ' + ((ep.selection_window || [])[1] || '—') + '；'
-      + '<b>汇报窗口</b>：' + ((ep.reporting_window || [])[0] || '—') + ' → ' + ((ep.reporting_window || [])[1] || '—') + '（选型期之后，两窗口无交集）。</li>'
+      + '<b>汇报窗口</b>：' + ((ep.reporting_window || [])[0] || '—') + ' → ' + ((ep.reporting_window || [])[1] || '—') + '（n=' + ((rk.window || {}).n || '—') + '；选型期之后，两窗口无交集）。</li>'
       + '<li><b>主推排名</b>：' + rk.champion + ' 的汇报窗口 MAE=' + fn(rk.champion_mae, 3) + 'pp，排名 ' + rk.champion_rank + '/' + rk.n_candidates
       + '；窗口内最佳 ' + (rk.best || '—') + '（MAE=' + fn(rk.best_mae, 3) + 'pp，差 ' + fn(rk.delta_mae_pp, 3) + 'pp）。排名仅作披露，不改变已锁定主推。</li>'
       + sigHtml
@@ -491,8 +495,12 @@
     var mainEst = ov.est;
     var mainDate = ov.date;
     var champMetric = (GN.metrics || {})[KEY2CN_MAP[CHAMP] || 'G4_两段校准'] || MM[CHAMP] || MM.m5;
-    var g4m = champMetric;
-    var ms = metricSample(g4m) || GN.sample || {};
+    var fullM = champMetric;
+    var fullMs = M.metrics_window || metricSample(fullM) || GN.sample || {};
+    var repM = (M.reporting_metrics && has(M.reporting_metrics.mae)) ? M.reporting_metrics : fullM;
+    var g4m = repM;
+    var ms = (g4m.window && g4m.window.start) ? g4m.window : (metricSample(g4m) || fullMs);
+    var msShort = ms.short_label || ms.label || '汇报窗口';
     var nmain = mainPct;
     var mainKey = championShort();
     var ns = D.nav_status || {};
@@ -574,7 +582,7 @@
       + '    <div class="kv"><span>官方净值 · ' + String(M.nav_last_date || '').slice(5) + '</span><b class="' + cls(M.nav_last_ret) + '">' + fn(M.nav_last, 4) + ' · ' + pct(M.nav_last_ret) + '</b></div>'
       + '    <div class="kv"><span>' + mainKey + ' 80% 区间</span><b>' + rangeTxt + '</b></div>'
       + '    <div class="kv"><span>' + mainKey + ' 95% 区间</span><b>' + range95 + '</b></div>'
-      + '    <div class="kv"><span>验证期 MAE · n=' + (g4m.n || '—') + '</span><b>' + fn(g4m.mae, 3) + 'pp</b></div>'
+      + '    <div class="kv"><span>' + msShort + ' MAE · n=' + (g4m.n || '—') + '</span><b>' + fn(g4m.mae, 3) + 'pp</b></div>'
       + '    <div class="kv"><span>' + mainKey + ' 20 日滚动 MAE</span><b>' + fn(g4r, 3) + 'pp</b></div>'
       + '  </div>'
       + '</section>'
@@ -587,23 +595,23 @@
       + '  <div class="fig">'
       + '    <div class="fig-h"><span class="cap">近 6 个交易日核对</span><span class="note">' + mainKey + ' 预测 vs 实际 · 点击看归因</span></div>'
       + '    <table class="tbl tbl-fit"><thead><tr><th class="l">日期</th><th>实际</th><th>' + mainKey + ' 预测</th><th>偏差</th></tr></thead><tbody>' + recent + '</tbody></table>'
-      + '    <div class="note" style="margin-top:8px">评价期 ' + (ms.start || '—') + ' → ' + (ms.end || '—') + '（n=' + (ms.n || '—') + '），' + mainKey + ' MAE ' + fn(g4m.mae, 3) + 'pp。</div>'
+      + '    <div class="note" style="margin-top:8px">' + msShort + ' ' + (ms.start || '—') + ' → ' + (ms.end || '—') + '（n=' + (ms.n || '—') + '），' + mainKey + ' MAE ' + fn(g4m.mae, 3) + 'pp。</div>'
       + '  </div>'
       + '</div>'
 
       + '<div class="mt">' + statStrip([
-        { k: mainKey + ' · 方向命中', v: has(g4m.hit) ? fn(g4m.hit * 100, 1) + '%' : '—', s: 'walk-forward 回放 · n=' + (g4m.n || '—') + ' · ' + (has(g4m.hit) ? Math.round(g4m.hit * g4m.n) + ' / ' + g4m.n + ' 日' : '—') },
+        { k: mainKey + ' · 方向命中', v: has(g4m.hit) ? fn(g4m.hit * 100, 1) + '%' : '—', s: msShort + ' · n=' + (g4m.n || '—') + ' · ' + (has(g4m.hit) ? Math.round(g4m.hit * g4m.n) + ' / ' + g4m.n + ' 日' : '—') },
         { k: mainKey + ' · 预测与实际相关', v: fn(g4m.corr, 3), s: 'RMSE ' + fn(g4m.rmse, 3) + 'pp' },
         { k: mainKey + ' · RMSE', v: fn(g4m.rmse, 3) + '<span style="font-size:12px;font-weight:400;color:var(--ink-3)"> pp</span>', s: 'MAE ' + fn(g4m.mae, 3) + 'pp' },
         { k: '最新已核对偏差', v: epp(prevErr, 2), s: prevA.d + ' · ' + mainKey + ' ' + pct(predOf(prevA)) + ' vs 实际 ' + pct(prevA.y) }
       ]) + '</div>'
 
       + foldSec(IS_LEGACY ? '模型一览：M0–M5 与 G3–G5' : '模型一览：M0 与全部模型',
-        IS_LEGACY ? ('M0–M5 n=' + (MM.m5 && MM.m5.n || MM.m2 && MM.m2.n || '—') + ' · G3–G5 n=' + (GN.sample ? GN.sample.n : '—') + ' · 单位 pp') : ('M0–M5 与 G3–G6 同评价期 n=' + (ms.n || '—') + ' · 单位 pp'),
+        IS_LEGACY ? ('M0–M5 n=' + (MM.m5 && MM.m5.n || MM.m2 && MM.m2.n || '—') + ' · G3–G5 n=' + (GN.sample ? GN.sample.n : '—') + ' · 单位 pp') : ('M0–M5 与 G3–G6 全量验证期 n=' + (fullMs.n || '—') + ' · 单位 pp'),
         '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">'
         + '<thead><tr><th class="l">模型</th><th>MAE</th><th>RMSE</th><th>方向命中<small style="font-weight:400"> · walk-forward 回放</small></th><th>相关</th><th>≤1pp</th><th>n</th></tr></thead>'
         + '<tbody>' + mrows + '</tbody></table></div>'
-        + '<div class="tbl-foot">' + (IS_LEGACY ? 'M0–M5 为 2024-01-02 起全量验证；G3–G5 为同一公共样本（' + (GN.sample ? GN.sample.start + ' → ' + GN.sample.end : '—') + '），两组样本区间不同，不直接横比。高亮为主推 G4。' : '各模型共用评价期 ' + (ms.start || '—') + ' → ' + (ms.end || '—') + '（n=' + (ms.n || '—') + '）。M3 / M4 / M5 / G6 均已按统一口径建模；G6 为 challenger，G7 提供区间，不改变主推 ' + mainKey + '。') + '</div></div>', false);
+        + '<div class="tbl-foot">' + (IS_LEGACY ? 'M0–M5 为 2024-01-02 起全量验证；G3–G5 为同一公共样本（' + (GN.sample ? GN.sample.start + ' → ' + GN.sample.end : '—') + '），两组样本区间不同，不直接横比。高亮为主推 G4。' : '各模型共用全量验证期 ' + (fullMs.start || '—') + ' → ' + (fullMs.end || '—') + '（n=' + (fullMs.n || '—') + '）。M3 / M4 / M5 / G6 均已按统一口径建模；G6 为 challenger，G7 提供区间，不改变主推 ' + mainKey + '。主指标与排名见上方汇报窗口卡。') + '</div></div>', false);
 
     return { html: html, mount: function () { chartNav(); } };
   }
@@ -617,7 +625,7 @@
       var left = (v >= 0) ? 50 : 50 - w;
       var bg = v >= 0 ? 'var(--red)' : 'var(--green)';
       return '<div class="lad ' + (k === 'm5' ? 'focus' : '') + '">'
-        + '<span class="tag" style="background:' + MC[k] + '">' + MS[k] + '</span>'
+        + '<span class="tag" style="' + tagStyle(MC[k]) + '">' + MS[k] + '</span>'
         + '<span class="nm">' + MSUB[k] + '</span>'
         + '<span class="tr"><span class="bar" style="left:' + left + '%;width:' + w + '%;background:' + bg + '"></span></span>'
         + '<span class="v ' + cls(v) + '">' + pct(v) + '</span>'

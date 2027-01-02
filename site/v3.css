@@ -54,6 +54,7 @@ body.v3-home-mode .v3-topbar #v3-rail-open { display: inline-flex; }
 .v3-kv span { flex: 0 0 96px; color: var(--ink-3); }
 .v3-kv b { font-weight: 500; color: var(--ink); text-align: right; word-break: break-word; min-width: 0; }
 .v3-badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; padding: 2px 7px; font-size: 0.75rem; line-height: 1.5; background: var(--paper); color: var(--ink-3); border: 1px solid var(--line); white-space: nowrap; font-family: var(--sans); font-weight: 500; }
+.v3-badge.v3-eval-badge { white-space: normal; text-align: left; line-height: 1.55; max-width: 100%; }
 .v3-badge.v3-b-main { background: var(--green-soft); color: var(--green); border-color: #C3DCCC; }
 .v3-badge.v3-b-live { background: var(--green-soft); color: var(--green); border-color: #C3DCCC; }
 .v3-badge.v3-b-closed { background: var(--paper); color: var(--ink-3); }
@@ -266,9 +267,9 @@ html[data-theme="glacier"] {
   --paper: #EDF4FC; --paper-2: #E1ECF8; --surface: #FFFFFF; --surface-soft: #F4F8FE; --surface-tint: #F2F8FF;
   --ink: #0A1D36; --ink-2: #2C4562; --ink-3: #4F6A88; --ink-4: #7F97B3;
   --line: #D2E1F1; --line-2: #E6EFF9; --line-strong: #B8CFE6;
-  --green: #155EEF; --green-2: #2F7BF7; --green-soft: #E6F0FF;
+  --green: #0F4FD1; --green-2: #2F7BF7; --green-soft: #E6F0FF;
   --forest: #081D38; --forest-2: #0F305B;
-  --up: #C43D3D; --up-bg: #FDECEC; --down: #0E7E64; --down-bg: #E2F6F0;
+  --up: #B22E2E; --up-bg: #FDECEC; --down: #0E7E64; --down-bg: #E2F6F0;
   --amber: #A55F12; --amber-bg: #FFF1DB; --muted: #8EA5BF;
   --red: #D64545; --violet: #7C5CFC; --cyan: #0F9F8A; --red-bg: #FDECEC;
   --table-hl: #EEF6FF; --row-pend: #FFF9ED;
@@ -277,7 +278,7 @@ html[data-theme="glacier"] {
   --badge-bad-border: #F3C6C6; --badge-ok-border: #B9DFD3;
   --q-good-bg: #E4F5EF; --q-good-fg: #0E7E64; --q-good-border: #BFE2D6;
   --q-warn-bg: #FFF1DB; --q-warn-fg: #9A5A10; --q-warn-border: #F0D6AE;
-  --q-poor-bg: #FDECEC; --q-poor-fg: #C43D3D; --q-poor-border: #F0C5C5;
+  --q-poor-bg: #FDECEC; --q-poor-fg: #B22E2E; --q-poor-border: #F0C5C5;
   --chip-blue-bg: #E8F1FB; --chip-blue-fg: #24507D;
   --rail-bg: #081D38; --rail-bg-image: linear-gradient(180deg, #081D38, #0D2A50); --rail-border: #06162D;
   --rail-fg: #E6F1FF; --rail-title: #FFFFFF; --rail-muted: #9CBAD9; --rail-label: #6F91B3; --rail-link: #B7CFE8;
@@ -1770,7 +1771,7 @@ body.v3-home-mode .rail-open-btn { display: inline-flex; }
 }
 html[data-theme="forest"] { --bg: #F2F3EF; --surface: #FFFFFF; --ink: #17201B; --ink2: #3D4942; --ink3: #5D6861; --line: #DCE1DA; --green-2: #2C7A63; --up: #B84638; --down: #1C765A; --flat: #6B6E6A; --ok: #276D50; --warn: #8A5A12; --bad: #B43B30; --ok-bg: #E6F2EA; --warn-bg: #F7EFDF; --bad-bg: #F7E5E3; }
 html[data-theme="midnight"] { --bg: #070C14; --surface: #0F1A28; --ink: #E8F2FF; --ink2: #BACEE4; --ink3: #8299B5; --line: #1E3248; --green-2: #64F0E0; --up: #FF6B81; --down: #34D8A0; --flat: #5C7290; --ok: #5FE7BC; --warn: #F4C15A; --bad: #FF8598; --ok-bg: rgba(52,216,160,.13); --warn-bg: rgba(244,193,90,.13); --bad-bg: rgba(255,107,129,.13); }
-html[data-theme="glacier"] { --bg: #EDF4FC; --surface: #FFFFFF; --ink: #0A1D36; --ink2: #2C4562; --ink3: #4F6A88; --line: #D2E1F1; --green-2: #2F7BF7; --up: #C43D3D; --down: #0E7E64; --flat: #4F6A88; --ok: #0E7E64; --warn: #9A5A10; --bad: #C43D3D; --ok-bg: #E4F5EF; --warn-bg: #FFF1DB; --bad-bg: #FDECEC; }
+html[data-theme="glacier"] { --bg: #EDF4FC; --surface: #FFFFFF; --ink: #0A1D36; --ink2: #2C4562; --ink3: #4F6A88; --line: #D2E1F1; --green-2: #2F7BF7; --up: #B22E2E; --down: #0E7E64; --flat: #4F6A88; --ok: #0E7E64; --warn: #9A5A10; --bad: #B22E2E; --ok-bg: #E4F5EF; --warn-bg: #FFF1DB; --bad-bg: #FDECEC; }
 html[data-theme="ember"] { --bg: #F6EFE5; --surface: #FFFBF4; --ink: #2B1C13; --ink2: #574233; --ink3: #876D59; --line: #E7D7C5; --green-2: #D56A3F; --up: #C33E33; --down: #2E7D5B; --flat: #876D59; --ok: #276D50; --warn: #96600F; --bad: #B43B30; --ok-bg: #E6F2EA; --warn-bg: #FBEFD6; --bad-bg: #FAE6E1; }
 html[data-theme="aurora"] { --bg: #F3F0FB; --surface: #FFFFFF; --ink: #1B1534; --ink2: #45396A; --ink3: #706394; --line: #DDD4F2; --green-2: #8B6BFF; --up: #E04B6B; --down: #138E79; --flat: #706394; --ok: #0E7665; --warn: #956010; --bad: #C73E5E; --ok-bg: #E3F6F1; --warn-bg: #FBF0D8; --bad-bg: #FCE7EC; }
 html[data-theme="obsidian"] { --bg: #08090C; --surface: #12151C; --ink: #F2F4F8; --ink2: #C6CCD8; --ink3: #8B93A3; --line: #222833; --green-2: #E5FF7D; --up: #FF6B72; --down: #3ED9AD; --flat: #8B93A3; --ok: #63E7C0; --warn: #F1C35A; --bad: #FF8890; --ok-bg: rgba(62,217,173,.13); --warn-bg: rgba(241,195,90,.13); --bad-bg: rgba(255,107,114,.13); }
@@ -1839,3 +1840,21 @@ code.inline { font-size: 0.8125rem !important; }
 .rail .nav a, .brand-link, .rail-toggle, .rail-open-btn, .v3-sw-btn, .v3-sw-item, .theme-dot, .v3-theme-dot, .gn-close, .tab-btn { min-height: 44px; }
 .brand-link { display: flex; align-items: center; }
 .rail-toggle, .rail-open-btn { min-width: 44px; }
+
+/* ===== 移动端触控目标 ≥44px（390px 审计口径；正文内联链接白名单豁免） ===== */
+@media (max-width: 640px) {
+  button, .btn, select, textarea, summary, .chart-data summary, .tab-btn, .seg button, [role="button"], .toggle,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) { min-height: 44px; min-width: 44px; box-sizing: border-box; }
+  button, .btn, .tab-btn, .seg button, .chart-data summary, .skip-link { display: inline-flex; align-items: center; justify-content: center; }
+  .skip-link { min-height: 44px; min-width: 44px; }
+  .tbl a[href]:not(.inline-link), .tbl button:not(.inline-link) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .tbl tr.clickable { min-height: 44px; }
+  .tbl tr.clickable td { padding-top: 11px; padding-bottom: 11px; }
+  #bt-export { min-height: 44px; }
+  .seg button { padding-left: 10px; padding-right: 10px; }
+  .toggle { display: inline-flex; align-items: center; }
+  .p a, .v3-view p a, .v3-view li a:not(.btn):not(.tab-btn), .note a, .tbl-foot a, .src-list a, .mg-src a, a.inline-link, [data-tap-exempt] { min-height: 0; min-width: 0; display: inline; }
+}
+
+/* 对比度微调：默认冰川蓝主题下 12px 提示/涨跌色达到 WCAG AA */
+html[data-theme="glacier"] { --amber: #89500C; --down: #0A6652; }

@@ -1,18 +1,30 @@
 {
   "ok": true,
-  "html_chars": 847790,
-  "html_bytes": 889508,
-  "html_gzip_bytes": 405837,
+  "minifier": "terser",
+  "html_chars": 857332,
+  "html_bytes": 899542,
+  "html_gzip_bytes": 413423,
   "pako_inline_bytes": 46859,
   "payload_gzip_bytes": {
-    "012920": 116549,
-    "002891": 77126,
-    "539002": 70562
+    "012920": 116924,
+    "002891": 79077,
+    "539002": 72018
   },
-  "payload_gzip_total_bytes": 264237,
-  "first_screen_js_bytes": 254508,
+  "payload_gzip_total_bytes": 268019,
+  "first_screen_js_bytes": 257413,
   "budget": {
-    "html_gzip_bytes_max": 420000
+    "path": "terser",
+    "html_gzip_bytes_max": 425000,
+    "terser_max": 425000,
+    "light_max": 440000
   },
-  "site_hash": "24b91103f26887479c900a498d59d342b05ee4ba77ac9565abee3069acf8dce9"
+  "site_hash": "e125d857b4947dda39e52183e47356975a04ce6fd7d89a18aa2eadca03a4fcbf",
+  "hash_inputs_digest": {
+    "site": "e7455f778b2cd56b6443d1aaee622be69809eaabbb33bc322dbdca8868b4eaa8",
+    "rt": "485836ee19c80603731be2245ed90359a45847be450792d4b8e80798c4339890",
+    "multi": "2b54ba6a1248b7b5048022115b54bce5a885ad04175a1bd14ed1a839ef720ee7",
+    "multi.manifest": "8d6e229b8fae109d59c249c67eac42c2c05558aea5e3c029cbb75a8175b7e9da",
+    "multi.funds.002891": "d00475074d41d1e4dc4f07608d79de35336a412ac98ae9975d06a80897488e9a",
+    "multi.funds.539002": "9ab0c542f4f6001544e7388572300bd16f24a7b2b30e147c86c45f23cbfdbe98"
+  }
 }

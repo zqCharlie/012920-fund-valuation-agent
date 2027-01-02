@@ -190,6 +190,15 @@
       if (!wrap) continue;
       var hasCards = !!sc.querySelector('table.tbl.cards');
       var need = !hasCards && sc.scrollWidth > sc.clientWidth + 4;
+      if (need) {
+        sc.setAttribute('tabindex', '0');
+        sc.setAttribute('role', 'region');
+        if (!sc.getAttribute('aria-label')) sc.setAttribute('aria-label', '数据表格，可左右滑动查看');
+      } else {
+        sc.removeAttribute('tabindex');
+        sc.removeAttribute('role');
+        sc.removeAttribute('aria-label');
+      }
       var old = null;
       for (var k = 0; k < wrap.children.length; k++) { if (wrap.children[k].className === 'scroll-note') { old = wrap.children[k]; break; } }
       if (need && !old) {

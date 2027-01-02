@@ -23,7 +23,8 @@ class S3GovernanceTest(unittest.TestCase):
         text = (ROOT / "docs/05_reports/RPT-005_S3工程治理整改验收报告_20270102.md").read_text(encoding="utf-8")
         for key in ("S3-01", "S3-02", "S3-03", "S3-04", "S3-05", "S3-06", "S3-07", "S3-08", "已知限制"):
             self.assertIn(key, text)
-        self.assertIn("24b91103f26887479c900a498d59d342b05ee4ba77ac9565abee3069acf8dce9", text)
+        h = (ROOT / "output" / "site_hash.txt").read_text(encoding="utf-8").strip()
+        self.assertIn(h, text)
 
     def test_large_pdf_assets_externalized_with_manifest(self):
         manifest = json.loads((ROOT / "data_assets_manifest.json").read_text(encoding="utf-8"))

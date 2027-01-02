@@ -77,6 +77,28 @@ class TestRealtimeRefreshCore(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_structural_only_skips_calendar_and_freshness(self):
+        tmp = make_root()
+        try:
+            for code in ("012920", "539002", "002891"):
+                p = tmp / "output" / ("realtime/live_now.json" if code == "012920" else f"funds/{code}/realtime/live_now.json")
+                write_json(p, snap(dt("2020-01-01T09:00:00+08:00"), phase="live"))
+            with mock.patch.object(RR, "expected_state", side_effect=AssertionError("calendar must not be called")):
+                res = RR.inspect_all(tmp, now=dt("2027-01-02T12:00:00+08:00"), structural_only=True)
+            self.assertEqual(res["mode"], "structural")
+            self.assertTrue(res["all_valid"])
+            self.assertEqual(res["ok_count"], 3)
+            self.assertTrue(all(v["structural_only"] for v in res["funds"].values()))
+            # 缺核心字段仍会被结构校验拦下
+            bad = snap(dt("2027-01-02T12:00:00+08:00"))
+            bad["today_live"].pop("pred_main_pct", None); bad["today_live"].pop("main_pct", None); bad["today_live"].pop("g4_pct", None)
+            write_json(tmp / "output/realtime/live_now.json", bad)
+            res2 = RR.inspect_all(tmp, now=dt("2027-01-02T12:00:00+08:00"), structural_only=True)
+            self.assertFalse(res2["funds"]["012920"]["valid"])
+            self.assertEqual(res2["funds"]["012920"]["reason"], "today_live_missing_core")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_validate_snapshot_rules(self):
         now = dt("2027-01-04T10:00:00+08:00")
         exp = {"phase": "live", "target_date": "2027-01-04", "ref_date": "2026-12-31"}

@@ -372,7 +372,8 @@ def main():
             mon = pd.DataFrame({"date": np.array(m["date"])[ok], "cov": cv.astype(float)}).assign(month=lambda d: d["date"].str[:7])
             mo = mon.groupby("month")["cov"].agg(["mean", "count"]).reset_index()
             dev = (mo["mean"] - p).abs()
-            res[str(p)] = {"nominal": p, "empirical": round(float(cv.mean()), 4), "dev_pp": round(float(cv.mean() - p) * 100, 2),
+            res[str(p)] = {"nominal": p, "empirical": round(float(cv.mean()), 4), "n": int(ok.sum()),
+                           "dev_pp": round(float(cv.mean() - p) * 100, 2),
                            "monthly_max_dev_pp": round(float(dev.max()) * 100, 2), "monthly_mean_dev_pp": round(float(dev.mean()) * 100, 2),
                            "monthly": [{"month": r["month"], "cov": round(float(r["mean"]), 3), "n": int(r["count"])} for _, r in mo.iterrows()]}
         res["K"] = Kc
@@ -384,6 +385,8 @@ def main():
     K = G7_K
     qs = conformal_intervals(pred, y, K=K)
     cov = cov_tables[str(K)]
+    cov["window"] = {"start": "2024-11-01", "end": str(dates[-1])}
+    cov["baseline"] = "existing_g7_marginal"
     cov["k_status"] = "K=%d 于 2026-12-31 冻结；60/250 仅作覆盖对照，不在线重选。" % K
     cov["best_K_in_sample_audit"] = best[1]
     # 60 日滚动覆盖率（中位绝对偏差）、条件覆盖（波动率三分组）与年度覆盖
@@ -680,6 +683,13 @@ def main():
         "lockbox": lock, "key_events": kev,
         "alert_config": alert_cfg,
     }
+    try:
+        _ap = OUT / "g7_conditional_012920.json"
+        if _ap.exists():
+            from fundcore.g7_conditional import conditional_status
+            gov["g7"]["conditional"] = conditional_status(json.loads(_ap.read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
+        pass
     (OUT / "gn_governance.json").write_text(json.dumps(gov, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"g6": {k: met_g6[k] for k in ["n", "mae", "rmse", "bias", "hit"]}, "g6_sig": sig.get("G6_vs_G4", {}).get("dm"),
                       "wlast": gov["g6"]["weights_last"], "g7_K": K, "cov80": cov["0.8"]["empirical"], "cov95": cov["0.95"]["empirical"],

@@ -197,7 +197,7 @@
       var left = has(r.v) && r.v >= 0 ? 50 : 50 - w;
       var col = has(r.v) && r.v >= 0 ? 'var(--up)' : 'var(--down)';
       return '<div class="lad' + (r.k === 'g4' ? ' focus' : '') + '">'
-        + '<span class="tag" style="background:' + r.bg + '">' + r.tag + '</span>'
+        + '<span class="tag" style="' + tagStyle(r.bg) + '">' + r.tag + '</span>'
         + '<span class="nm">' + r.nm + '</span>'
         + '<span class="tr"><span class="bar" style="left:' + left + '%;width:' + w + '%;background:' + col + '"></span></span>'
         + '<span class="v ' + cls(r.v) + '">' + pct(r.v) + '</span></div>';

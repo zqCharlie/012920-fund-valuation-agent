@@ -327,14 +327,35 @@ def evaluate_suite(d: pd.DataFrame, start: str = "2024-10-11", end: str = "2026-
         "g5_w20": "g5_w20_pct", "g5_w60": "g5_w60_pct", "g5_w120": "g5_w120_pct", "g6": "g6_pct",
     }
     metrics = {k: _metrics(sub.get(c, pd.Series(dtype=float)), sub["ret_pct"]) for k, c in cols.items() if c in sub.columns}
-    # G7 覆盖率（实际落入区间）
+    # G7 覆盖率（实际落入区间）：统一使用 FULL 评估窗口 2024-11-01 → end，
+    # 与 g7_conditional_*.json 的旧基线（现有 G7 边际区间）完全同口径。
+    g7_start = max(str(start), "2024-11-01")
+    subg = d[(d["date"].astype(str) >= g7_start) & (d["date"].astype(str) <= end)]
+    dates_g = subg["date"].astype(str).reset_index(drop=True)
     g7 = {}
     for p, lcol, hcol in ((0.80, "g7_lo80_pct", "g7_hi80_pct"), (0.95, "g7_lo95_pct", "g7_hi95_pct")):
-        ok = sub[lcol].notna() & sub[hcol].notna() & sub["ret_pct"].notna()
+        ok = subg[lcol].notna() & subg[hcol].notna() & subg["ret_pct"].notna()
         if ok.any():
-            hit = (sub.loc[ok, "ret_pct"] >= sub.loc[ok, lcol]) & (sub.loc[ok, "ret_pct"] <= sub.loc[ok, hcol])
+            hit = (subg.loc[ok, "ret_pct"] >= subg.loc[ok, lcol]) & (subg.loc[ok, "ret_pct"] <= subg.loc[ok, hcol])
+            hit_full = pd.Series(np.nan, index=range(len(subg)))
+            hit_full.loc[ok] = hit.astype(float).to_numpy()
+            ser = pd.Series(np.nan, index=range(len(subg)))
+            ser.loc[ok] = hit.astype(float).to_numpy()
+            r60 = ser.rolling(60, min_periods=30).mean()
+            roll_dev = round(float((r60.dropna() - p).abs().median()) * 100, 2) if r60.notna().any() else None
+            mo = pd.DataFrame({"month": dates_g[ok.to_numpy()], "hit": hit.astype(float).to_numpy()})
+            mo["month"] = mo["month"].str.slice(0, 7)
+            by = mo.groupby("month")["hit"].agg(["mean", "count"])
+            monthly = [{"month": str(k), "cov": round(float(v["mean"]), 4), "n": int(v["count"])} for k, v in by.iterrows()]
             g7[f"{p}"] = {"n": int(ok.sum()), "empirical": round(float(hit.mean()), 4),
-                          "nominal": p, "dev_pp": round(float((hit.mean() - p) * 100), 2)}
+                          "nominal": p, "dev_pp": round(float((hit.mean() - p) * 100), 2),
+                          "rolling60_median_dev_pp": roll_dev, "monthly": monthly}
+    g7["K"] = 120
+    g7["window"] = {"start": g7_start, "end": end}
+    g7["baseline"] = "existing_g7_marginal"
+    g7["monthly_note"] = "旧基线口径与生产 G7 边际区间一致（K=120、LAG=2，同一 FULL 窗口）；条件覆盖试验单独见 g7.conditional。"
+    if "0.8" in g7 and "0.95" in g7:
+        g7["pass_overall"] = bool(abs(g7["0.8"]["dev_pp"]) <= 3.0 and abs(g7["0.95"]["dev_pp"]) <= 3.0)
     return {"start": start, "end": end, "n_dates": int(len(sub)), "metrics": metrics, "g7_coverage": g7}
 
 

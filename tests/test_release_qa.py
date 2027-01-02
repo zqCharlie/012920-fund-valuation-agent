@@ -71,10 +71,10 @@ class ReleaseQATest(unittest.TestCase):
                 calc = (tail[col] - tail["ret_pct"]).abs().mean()
                 stored = gn["metrics"][{"m2": "G2_M2前十大穿透", "g4": "G4_两段校准", "g6": "G6_在线专家集成"}[key]]["mae"]
                 self.assertAlmostEqual(calc, stored, places=3, msg=f"{code} {key}")
-        for token in ("metricSample((GN.metrics || {})[mainCn]", "M0–M5 与 G3–G6 同评价期 n=",
+        for token in ("metricSample((GN.metrics || {})[mainCn]", "M0–M5 与 G3–G6 全量验证期 n=",
                       "G6_在线专家集成", "M3 / M4 / M5 / G6 均已建模并纳入同口径对比", "M3 / M4 / M5 / G6 均已建模并纳入同口径验证"):
             self.assertIn(token, self.app, token)
-        self.assertIn("M0–M5 与 G3–G6 同评价期 n=' + (ms.n || '—')", self.app)
+        self.assertIn("M0–M5 与 G3–G6 全量验证期 n=' + (fullMs.n || '—')", self.app)
 
     def test_generic_live_freeze_models_and_waterfall(self):
         self.assertIn("function chartFactorWaterfallGeneric(pc)", self.app)

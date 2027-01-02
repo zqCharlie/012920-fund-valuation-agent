@@ -52,7 +52,7 @@
       + foldSec('无前视纪律', '回测可信的前提', '<ul class="bullets">'
         + '<li><b>预测与训练分离</b>：t 日参数只用到 t−1 及之前的样本；G4 用 [t−W−LAG, t−LAG]，LAG=' + (mp.LAG || mp.lag || 2) + '。</li>'
         + '<li><b>报告滞后生效</b>：持仓快照只在公告日 pub_date 之后生效，公告前沿用旧快照。</li>'
-        + '<li><b>验证期固定</b>：评价期自 ' + (msR.start || '2024-01-01') + ' 起固定，不因新增数据回改。</li>'
+        + '<li><b>全量验证期固定</b>：评价期自 ' + (msR.start || '2024-01-01') + ' 起固定，不因新增数据回改。</li>'
         + '<li><b>lockbox 冻结</b>：2027 lockbox 起始 ' + (R.lockbox_start || (mp.lockbox_start || '—')) + '，期内不改参数、不改主推。</li>'
         + '</ul>', false);
 
@@ -72,7 +72,7 @@
       ['汇率取估值日中间价', '用 SAFE 人民币兑美元、港元等中间价逐日折算'],
       ['管理费 + 托管费每日计提', fn((R.fee_annual || 0) * 100, 2) + '%/年 × 自然日间隔 / 365 逐日扣减（A 类口径，未计申赎费）'],
       ['报告披露时滞 ≤ 15 个工作日', '持仓只能使用 pub_date 之后生效的定期报告快照，公告日之前继续用旧快照'],
-      ['净值 4 位小数；差错阈值 0.25% / 0.5%', championLabel() + ' 评价期 MAE ' + fn(chM.mae, 3) + 'pp（n=' + (msR.n || '—') + '）：仅作估算与异常提示，不能用于正式估值核算'],
+      ['净值 4 位小数；差错阈值 0.25% / 0.5%', championLabel() + ' 全量验证期 MAE ' + fn(chM.mae, 3) + 'pp（n=' + (msR.n || '—') + '）：仅作估算与异常提示，不能用于正式估值核算'],
       ['侧袋 / 摆动定价机制', '一旦触发，作为事件写入知识库并暂停模型比较，转人工复核']
     ].map(function (r) { return '<tr><td class="l t">' + r[0] + '</td><td class="l t">' + r[1] + '</td></tr>'; }).join('');
     var rulesRows = [
@@ -90,10 +90,16 @@
       + foldSec('监管规则清单', '证监会公告 · 中基协指引', '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl tbl-keep"><thead><tr><th class="l">规则</th><th>发布 / 施行</th><th class="l">与本项目相关的要点</th></tr></thead><tbody>' + rulesRows + '</tbody></table></div>'
         + '<div class="tbl-foot">本基金为 QDII 基金，持仓按定期报告披露的市场及活跃市场报价估值；具体持仓结构见「基金档案」。</div></div>', false)
       + foldSec('局限与风险', '必须同时读的一页', '<ul class="bullets">'
-        + '<li><b>极端行情幅度偏差</b>：' + championLabel() + ' 验证期 MAE ' + fn(chM.mae, 2) + 'pp、最大单日绝对偏差 ' + fn(chM.max_abs, 2) + 'pp，线性因子结构对极端单日行情外推不足。</li>'
+        + '<li><b>极端行情幅度偏差</b>：' + championLabel() + ' 全量验证期 MAE ' + fn(chM.mae, 2) + 'pp、最大单日绝对偏差 ' + fn(chM.max_abs, 2) + 'pp，线性因子结构对极端单日行情外推不足。</li>'
         + '<li><b>结构漂移</b>：季报公布前 M2 / G3 只能沿用旧持仓快照 + 净值漂移；定期报告披露频率与解析质量影响模型。</li>'
         + '<li><b>披露时滞</b>：持仓信息最多滞后一个季度，季报仅前十大。</li>'
         + '<li><b>代理行情</b>：本地行情缺失的市场使用代理 ETF / 指数，代理误差单列在实时质量指标中。</li>'
+        + '<li><b>G7 条件覆盖试验</b>：' + (function () {
+          var c = GN.gov && GN.gov.g7 && GN.gov.g7.conditional;
+          if (!c) return '暂无试验记录；当前沿用生产 G7 边际区间。';
+          var e = c.experiment || {};
+          return (c.label || '不采用条件覆盖') + '（' + (e.status === 'completed' ? '已完成' : (e.status || '—')) + ' · 第 ' + (e.rounds || 1) + ' 轮有限网格 ' + (e.grid_size || '—') + ' 组 · overall=' + (c.overall ? 'true' : 'false') + '）。';
+        })() + '</li>'
         + '<li><b>用途边界</b>：输出为净值涨跌幅的统计估算，不是官方净值，不能用于估值核算、申赎定价或投资建议。</li>'
         + '</ul>', false);
 

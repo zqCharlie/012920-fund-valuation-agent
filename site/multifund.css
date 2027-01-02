@@ -102,7 +102,7 @@ body.mf-open .app,body.mf-open .skip-link,body.mf-open .rail-veil{display:none!i
 .mf-fund .mf-btn{margin-top:13px;align-self:flex-start}
 .mf-metric-row{display:flex;gap:14px;flex-wrap:wrap;font-size: 0.75rem;color:#657269;margin-top:6px}
 .mf-metric-row b{font-family:"IBM Plex Mono",monospace;color:#2b3a31;font-weight:600}
-@media(max-width:900px){
+@media (max-width: 1023px){
   .mf-hero{grid-template-columns:minmax(0,1fr)}
   .mf-hero-side{flex-direction:row}
   .mf-hero-side .mf-quote{min-height:150px}

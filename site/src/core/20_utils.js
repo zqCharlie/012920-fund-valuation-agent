@@ -16,6 +16,31 @@
   function cls(v) { return !has(v) ? 'flat' : (v > 0.0005 ? 'up' : (v < -0.0005 ? 'down' : 'flat')); }
   function mini(v, d) { return (!has(v)) ? '—' : (Math.abs(v) < 0.001 ? '0.00' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d || 2)); }
 
+  function _tagLum(hex) {
+    var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    var h = m[1]; if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+    function lin(x) { return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  }
+  function _tagResolveColor(bg) {
+    var s = String(bg || '').trim();
+    var m = /var\(\s*(--[\w-]+)\s*\)/.exec(s);
+    if (m) { try { var cv = getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim(); if (cv) return cv; } catch (e) { /* ignore */ } }
+    return s;
+  }
+  function tagStyle(bg) {
+    if (!bg) return '';
+    if (String(bg).indexOf('color:') >= 0) return bg;
+    var lum = _tagLum(_tagResolveColor(bg));
+    var fg = '#fff';
+    if (lum !== null) {
+      var whiteC = 1.05 / (lum + 0.05), blackC = (lum + 0.05) / 0.05;
+      fg = blackC >= whiteC ? '#000' : '#fff';
+    }
+    return 'background:' + bg + ';color:' + fg;
+  }
   function foldSec(title, meta, body, open) {
     return '<details class="fold"' + (open ? ' open' : '') + '><summary><span class="fold-title">' + title + '</span>' + (meta ? '<span class="fold-meta">' + meta + '</span>' : '') + '</summary><div class="fold-body">' + body + '</div></details>';
   }

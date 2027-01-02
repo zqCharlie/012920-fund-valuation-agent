@@ -39,6 +39,33 @@ class V34ContractTest(unittest.TestCase):
         self.assertEqual(v1_legacy["fund"]["code"], "012920")
         self.assertEqual(v1_legacy["fund"]["inception_date"], "2022-01-11")
 
+    def test_metric_and_ranking_window_metadata(self):
+        expected = {"539002": (689, 231, "M2", 9), "002891": (727, 241, "G4", 1)}
+        for code, (full_n, rep_n, model, rank) in expected.items():
+            v1 = build_v1_payload(code, self.payloads[code])
+            meta = v1["meta"]
+            self.assertEqual(meta["metrics_window"]["n"], full_n, code)
+            self.assertEqual(meta["metrics_window"]["start"], "2024-01-02", code)
+            self.assertEqual(meta["metrics_window"]["end"], "2026-12-30", code)
+            rk = meta["ranking"]
+            self.assertEqual(rk["window"]["start"], "2026-01-05", code)
+            self.assertEqual(rk["window"]["end"], "2026-12-30", code)
+            self.assertEqual(rk["window"]["n"], rep_n, code)
+            self.assertIn("2026", rk["window"]["short_label"], code)
+            rm = meta["reporting_metrics"]
+            self.assertEqual(rm["model"], model, code)
+            self.assertEqual(rm["n"], rep_n, code)
+            self.assertEqual(rm["rank"], rank, code)
+            for field in ("mae", "rmse", "hit", "corr", "within_1pp"):
+                self.assertIsNotNone(rm.get(field), f"{code} {field}")
+            for mk, mv in v1["gn"]["metrics"].items():
+                if isinstance(mv, dict) and mv.get("n"):
+                    self.assertEqual(mv["window"]["n"], full_n, f"{code} {mk}")
+        legacy = build_v1_payload("012920", json.loads((ROOT / "site" / "site_data.json").read_text(encoding="utf-8")), None)
+        self.assertEqual(legacy["meta"]["metrics_window"]["n"], 542)
+        self.assertEqual(legacy["meta"]["reporting_metrics"]["n"], 241)
+        self.assertEqual(legacy["meta"]["reporting_metrics"]["model"], "G4")
+
     def test_contract_rejects_missing_key(self):
         v1 = build_v1_payload("539002", self.payloads["539002"])
         broken = dict(v1)

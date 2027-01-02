@@ -15,7 +15,7 @@
     var regRows = reg.map(function (r) {
       var st = r.status || '';
       var col = st.indexOf('champion') === 0 ? 'var(--q-good-bg);color:var(--q-good-fg)' : (st.indexOf('challenger') === 0 ? 'var(--q-warn-bg);color:var(--q-warn-fg)' : 'var(--paper-2);color:var(--ink-2)');
-      return '<tr><td class="l t"><b>' + r.model + '</b> ' + r.name + ' <span class="sm">' + r.params + '</span></td><td class="l sm">' + r.effective_from + ' · ' + (r.version || '') + '</td><td><span class="tag" style="background:' + col + '">' + st + '</span></td><td class="l sm">' + (r.approval_status || r.note || '') + (r.evidence ? ' · 依据：' + r.evidence : '') + '</td></tr>';
+      return '<tr><td class="l t"><b>' + r.model + '</b> ' + r.name + ' <span class="sm">' + r.params + '</span></td><td class="l sm">' + r.effective_from + ' · ' + (r.version || '') + '</td><td><span class="tag" style="' + tagStyle(col) + '">' + st + '</span></td><td class="l sm">' + (r.approval_status || r.note || '') + (r.evidence ? ' · 依据：' + r.evidence : '') + '</td></tr>';
     }).join('');
     var ms = mon.status || {};
     var dot = function (x) { return x === 'red' ? 'var(--up)' : (x === 'yellow' ? 'var(--amber)' : 'var(--green)'); };
@@ -227,11 +227,11 @@
     }).join('');
 
     var expRows = eStats.map(function (e) {
-      return '<tr><td class="l t"><span class="tag" style="background:' + e.color + '">' + (e.name.indexOf('M2') === 0 ? 'M2' : 'M4') + '</span>' + e.name + '<span class="sm">' + e.desc + '</span></td>'
+      return '<tr><td class="l t"><span class="tag" style="' + tagStyle(e.color) + '">' + (e.name.indexOf('M2') === 0 ? 'M2' : 'M4') + '</span>' + e.name + '<span class="sm">' + e.desc + '</span></td>'
         + '<td>' + fn(e.w, 1) + '%</td><td>' + fn(e.prev, 1) + '%</td><td class="' + cls(e.d) + '">' + sg(e.d, 1) + 'pp</td>'
         + '<td>' + fn(e.mae20, 3) + '</td><td>' + fn(e.mae60, 3) + '</td></tr>';
     }).join('');
-    expRows += '<tr class="hl"><td class="l t"><span class="tag" style="background:' + C.navy + '">M5</span>M5 在线集成（合成）<span class="sm">4 专家加权结果</span></td><td>100%</td><td>—</td><td>—</td><td>' + fn(m5_20.mae, 3) + '</td><td>' + fn(m5_60.mae, 3) + '</td></tr>';
+    expRows += '<tr class="hl"><td class="l t"><span class="tag" style="' + tagStyle(C.navy) + '">M5</span>M5 在线集成（合成）<span class="sm">4 专家加权结果</span></td><td>100%</td><td>—</td><td>—</td><td>' + fn(m5_20.mae, 3) + '</td><td>' + fn(m5_60.mae, 3) + '</td></tr>';
 
     var w10 = [];
     for (var i = N - 10; i < N; i++) {

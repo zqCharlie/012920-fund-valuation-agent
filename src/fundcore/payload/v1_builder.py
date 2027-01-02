@@ -121,6 +121,29 @@ def build_v1_payload(code: str, raw: Dict[str, Any], rt: Dict[str, Any] | None =
         "capabilities": {"models": caps_models, "research": research_caps},
     })
     # ---- 评估协议、候选排名与显著性（S1-01/S1-02；只读，不改变已锁定主推）
+    # 统一口径：主指标/排名展示使用独立汇报窗口（2026）；模型 PK 明细仍保留全量验证窗口。
+    _g_metrics = gn.get("metrics") or {}
+    _mn = None
+    for _mv in _g_metrics.values():
+        if isinstance(_mv, dict) and _mv.get("n"):
+            _mn = int(_mv["n"]); break
+    if not _mn and dates:
+        _mn = len(dates)
+    _mstart = dates[-_mn] if (_mn and 0 < _mn <= len(dates)) else full.get("start")
+    metrics_window = {
+        "start": _mstart,
+        "end": full.get("end"),
+        "n": _mn,
+        "label": "全量验证窗口",
+        "short_label": "全量窗口",
+    }
+    for _mk, _mv in _g_metrics.items():
+        if not isinstance(_mv, dict) or not _mv.get("n"):
+            continue
+        _n = int(_mv["n"])
+        _st = dates[-_n] if 0 < _n <= len(dates) else full.get("start")
+        _mv["window"] = {"start": _st, "end": full.get("end"), "n": _n, "label": "全量验证窗口"}
+    meta["metrics_window"] = metrics_window
     try:
         from ..evaluation import compute_ranking
         eval_doc = _rj(root / "output" / f"eval_protocol_{code}.json", {}) or {}
@@ -128,14 +151,31 @@ def build_v1_payload(code: str, raw: Dict[str, Any], rt: Dict[str, Any] | None =
         rk = compute_ranking(code, pk, root=root, champion=str(champ), reporting_start=str(rstart))
         if eval_doc.get("reporting_window"):
             rk["reporting_window"] = eval_doc["reporting_window"]
+        _rwin = rk.get("reporting_window") or [rstart, full.get("end")]
+        _rwin_start, _rwin_end = str(_rwin[0] or ""), str(_rwin[1] or "")
+        _ryear = _rwin_start[:4] if len(_rwin_start) >= 4 else ""
+        _rlabel = ((_ryear + " 独立汇报窗口") if _ryear else "独立汇报窗口") + "（walk-forward）"
+        rk["window"] = {
+            "start": _rwin_start or None,
+            "end": _rwin_end or None,
+            "n": rk.get("n_days"),
+            "label": _rlabel,
+            "short_label": ((_ryear + " 汇报窗口") if _ryear else "汇报窗口"),
+            "source": "evaluation_protocol",
+        }
         meta["ranking"] = rk
         meta["evaluation_protocol"] = {
             "version": eval_doc.get("protocol_version") or "1.0",
             "selection_window": eval_doc.get("selection_window") or ["2024-04-01", "2025-12-31"],
             "reporting_window": eval_doc.get("reporting_window") or [rstart, full.get("end")],
-            "reporting_label": eval_doc.get("reporting_label") or "全样本回顾（含选型期）",
+            "reporting_label": eval_doc.get("reporting_label") or _rlabel,
             "overlap_with_selection": eval_doc.get("overlap_with_selection", True),
         }
+        _cand = next((c for c in (rk.get("candidates") or []) if c.get("key") == rk.get("champion")), None)
+        if _cand:
+            _rm = {kk: _cand.get(kk) for kk in ("mae", "rmse", "bias", "hit", "corr", "within_0.5pp", "within_1pp", "p95_abs", "max_abs", "n", "rank", "source") if kk in _cand}
+            _rm.update({"model": rk.get("champion"), "window": rk["window"], "source": "evaluation_protocol.ranking"})
+            meta["reporting_metrics"] = _rm
     except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:  # 评估附加信息不得阻断页面构建
         meta["ranking"] = {"status": "unavailable", "reason": f"{type(e).__name__}: {e}"}
     p["meta"] = meta

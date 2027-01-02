@@ -34,6 +34,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="多基金实时刷新统一入口")
     ap.add_argument("--once", action="store_true", help="刷新全部基金实时快照（默认动作）")
     ap.add_argument("--check", action="store_true", help="只读检查全部基金快照，不刷新")
+    ap.add_argument("--structural-only", action="store_true", help="仅校验快照结构（不走交易日历/新鲜度，CI 门禁用）")
     ap.add_argument("--eod", default="", help="全基金冻结指定日期 EOD（YYYY-MM-DD）")
     ap.add_argument("--now", default="", help="调试用：指定 ISO 时间（默认当前北京时间）")
     ap.add_argument("--json", action="store_true", help="输出完整 JSON（默认也输出摘要 JSON）")
@@ -52,7 +53,7 @@ def main(argv=None) -> int:
         return 2
     try:
         if args.check:
-            res = RR.inspect_all(root, now)
+            res = RR.inspect_all(root, now, structural_only=args.structural_only)
             logger.info("check done all_valid=%s run_id=%s", res.get("all_valid"), run_id)
             res["run_id"] = run_id
             print(json.dumps(res, ensure_ascii=False))

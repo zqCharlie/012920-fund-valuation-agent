@@ -1,10 +1,10 @@
 # fund-valuation-agent · 多基金 QDII 估值观测台
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.11-3776AB.svg?logo=python&logoColor=white)](requirements.txt)
+[![Python](https://img.shields.io/badge/python-3.11.9-3776AB.svg?logo=python&logoColor=white)](requirements.lock)
 [![Version](https://img.shields.io/badge/version-V3.3.4-2ea44f.svg)](docs/05_reports/RPT-005_S3工程治理整改验收报告_20270102.md)
-[![Tests](https://img.shields.io/badge/tests-212%20passing-brightgreen.svg)](tests/)
-[![HTML gzip](https://img.shields.io/badge/html%20gzip-413%20KB-9cf.svg)](output/build_report.json)
+[![Tests](https://img.shields.io/badge/tests-220%20passing-brightgreen.svg)](tests/)
+[![HTML gzip](https://img.shields.io/badge/html%20gzip-594%20KB-9cf.svg)](output/build_report.json)
 
 **公开可复现的多基金 QDII 净值估值研究平台。** 以一只真实 QDII 基金为起点，抽取公共内核并扩展到三只基金：**012920 / 539002 / 002891**。每只基金拥有独立的数据、模型、锁盒（lockbox）、实时快照、EOD 冻结块与预测台账，同时复用同一套 `console_payload.v1` 契约和单文件观测台外壳。
 
@@ -39,7 +39,8 @@ QDII 基金的官方净值通常按 T+1/T+2 披露，且底层资产横跨 A 股
 - **数据层**：三只基金 2022–2026 年净值、定期报告持仓、前十大、季报参考、全持仓重建、费率/份额、行情/汇率/交易日历；
 - **模型层**：M0–M5 基线族、G3–G7 全持仓/校准/区间族、MR1–MR7 经理研究框架；
 - **实时层**：多市场交易日并集驱动、美股 23/5 延长时段、EOD 冻结、实时台账、质量门禁；
-- **产品层**：统一契约、单文件离线数据观测台（离线可看数据与数据表；图表依赖在线 ECharts，不可用时自动降级为数据表/占位）、8 个视图、7 套主题、移动端抽屉；
+- **产品层**：统一契约、单文件离线数据观测台（离线可看数据与图表；ECharts 5.6.0 精简构建本地内联，极端失败时自动降级为数据表/占位）、8 个视图、7 套主题、移动端抽屉；
+- **模型治理层**：主推模型健康度只读检查（`model_health.json`）与复核触发（连续两月后 1/3 + 合并窗口 DM p<0.01），默认不自动切换主推；
 - **治理层**：lockbox 参数冻结、challenger 晋升门槛、不可变 012920 golden master、不伪造/不 0 回填；
 - **工程层**：pydantic/pandera 契约、结构化日志与失败落盘、模块化前端、仓库卫生测试、CI 语义哈希门禁。
 
@@ -49,9 +50,10 @@ QDII 基金的官方净值通常按 T+1/T+2 披露，且底层资产横跨 A 股
 - **多模型对照而非单一路径**：M0–M5、G3–G7 全部落盘；页面同时展示主推、对照模型、区间与排名，不隐藏“主推不是最优”的事实。
 - **区间与不确定性显式化**：G7 conformal 区间输出 80%/95% 区间、覆盖率、置信评分与解释原因。
 - **实时链路全基金统一**：`refresh_all_realtime.py` 一次刷新所有 active 基金；单基金失败隔离并保留上次成功快照，不写 0、不伪造行情。
-- **单文件离线数据观测台**：构建为 `index.html` / `valuation-console.html`，无运行时多文件依赖，离线可看数据与数据表；内嵌 gzip+base64 payload 与 `pako` 兜底；图表依赖在线 ECharts（异步加载、双 CDN 回退、4s 超时），离线或加载失败自动降级为数据表/占位。
+- **单文件离线数据观测台**：构建为 `index.html` / `valuation-console.html`，无运行时多文件依赖，离线可看数据与图表；内嵌 gzip+base64 payload 与 `pako` 兜底；ECharts 5.6.0 按实际图表类型 tree-shaking 后本地内联（无 CDN 请求），加载异常时自动降级为数据表/占位。
+- **主推健康度治理**：三基金均输出 `output/funds/<code>/model_health.json`，按月检查主推排名与 DM 显著性；539002 主推 M2 触发“需复核”，页面总览与规则页展示触发项，`auto_switch=false`，不改变冻结主推与 lockbox。
 - **七套主题 + 响应式**：森林、极夜、冰川、暖砂、极光、曜石、瑞士网格；桌面侧栏 / 手机抽屉、无横向溢出、键盘可操作。
-- **可复现工程**：212 项单元测试、E2E 浏览器审计（27 条显式路由 + axe WCAG 2A/AA + 390px 触控审计）、构建体积分档预算（terser 路径 HTML gzip ≤ 425,000 bytes；无 terser 轻压缩回退 ≤ 440,000 bytes；CI 以 `--require-terser` 强制 terser）、语义哈希同源门禁（忽略时间/抓取类易变字段，附 `hash_inputs_digest`）。
+- **可复现工程**：220 项单元测试、E2E 浏览器审计（27 条显式路由 + axe WCAG 2A/AA + 390px 触控审计）、构建体积分档预算（页面壳 gzip ≤ 425,000 bytes + ECharts 内联 ≤ 205,000 bytes，总计 ≤ 630,000 bytes；CI 以 `--require-terser` 强制 terser）、语义哈希同源门禁（忽略时间/抓取类易变字段，附 `hash_inputs_digest`）；Python 3.11.9 / Node 22 锁定，`requirements.lock` 与 `requirements-e2e.lock` 全量哈希安装。
 
 ## 功能截图
 
@@ -221,21 +223,24 @@ flowchart TB
 
 ### 环境要求
 
-- **Python 3.11**（推荐；需满足 `requirements.txt` 中 pandas / numpy / scipy / scikit-learn / pydantic / pandera 等版本）；
-- 运行时无需 Node.js；可选安装 Node.js + `npm ci` 使用 `terser` 进一步压缩前端（未安装时 `build_site.py` 自动使用内置轻量压缩回退）；
-- 可选：`playwright` + Chromium（仅 E2E 浏览器审计需要；对应依赖见 `requirements-e2e.txt`）；
+- **Python 3.11.9**（`requirements.lock` 按 Python 3.11.9 生成并带全量 sha256 哈希；需满足 akshare ≥3.11.5 的版本要求）；
+- 运行时无需 Node.js；构建完整站点需 Node.js 22 + `npm ci`（`terser` 压缩 + ECharts 精简构建校验；`site/vendor/echarts.custom.min.js` 已入库，仅重建时需 `npm run build:echarts`）；
+- 可选：`playwright` + Chromium（仅 E2E 浏览器审计需要；对应锁文件 `requirements-e2e.lock`）；
 - 首次安装依赖：
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.lock
+# 需要跑 E2E 时追加：pip install --require-hashes -r requirements-e2e.lock
+# Node 构建依赖（terser + ECharts 重建校验）
+npm ci
 ```
 
 ### 本地构建与预览
 
 ```bash
-# 1) 全量单元测试（212 tests）
+# 1) 全量单元测试（220 tests）
 PYTHONPATH=src python3 -m unittest discover -s tests -q
 
 # 2) 构建单文件观测台（生成 index.html 与 valuation-console.html；CI 要求 terser）
@@ -249,7 +254,7 @@ open index.html          # macOS
 # xdg-open index.html    # Linux
 ```
 
-构建输出位于 `output/build_report.json`（`ok`、`minifier`、`html_gzip_bytes`、`budget`、`site_hash`、`hash_inputs_digest` 等）与 `output/site_hash.txt`。未安装 terser 时 `build_site.py` 自动回退轻压缩并记录 `minifier=light`；传入 `--require-terser` 时缺失 terser 将直接失败。仓库根目录已提交最新构建产物，克隆后可直接打开 `index.html`。
+构建输出位于 `output/build_report.json`（`ok`、`minifier`、`html_gzip_bytes`、`shell_gzip_bytes`、`echarts_gzip_bytes`、`budget`、`site_hash`、`hash_inputs_digest` 等）与 `output/site_hash.txt`。页面壳与内联 ECharts 分账计量：壳 gzip ≤ 425,000、ECharts ≤ 205,000（light 回退壳 ≤ 440,000）；未安装 terser 时 `build_site.py` 自动回退轻压缩并记录 `minifier=light`，传入 `--require-terser` 时缺失 terser 将直接失败。仓库根目录已提交最新构建产物，克隆后可直接打开 `index.html`。
 
 ### Docker 部署（可选 HTTP 服务）
 
@@ -341,7 +346,7 @@ python3 scripts/hydrate_data.py --tarball assets.tar.gz   # 或从离线压缩�
 2. 右上角“切换基金”可在三只基金间切换并保留当前视图；
 3. 左侧栏在桌面端可折叠；手机端使用顶部按钮打开抽屉，`Esc` 关闭并归还焦点；
 4. 主题在“设置 → 主题”中切换，立即生效且刷新后保持；
-5. 图表支持数据表/空态降级；ECharts 被阻断时仍可查看数据表。
+5. 图表已本地内联，离线可直接渲染；极端加载失败时仍可查看数据表/空态降级。
 
 ### 常用命令
 
@@ -380,6 +385,7 @@ python3 tests/e2e/audit_console.py
 | `output/funds/<code>/realtime/eod_YYYYMMDD.json` | 指定日期 EOD 冻结块（只写一次） |
 | `output/funds/<code>/predictions_ledger.csv` | 预测台账（replay / live_freeze / official_backfill） |
 | `output/funds/<code>/gn_pk_metrics.json`、`gn_governance.json` | 模型指标、角色与治理记录 |
+| `output/funds/<code>/model_health.json`、`decision_log.json` | 主推模型健康度只读检查结果与决策日志（默认无决策） |
 | `output/logs/run_<run_id>.log`、`output/logs/failures.jsonl` | 运行日志与失败落盘（运行时生成，不入 git） |
 
 ## 项目结构
@@ -408,7 +414,9 @@ fund-valuation-agent/
 ├── tests/                                # 单元、契约、仓库卫生、S3 治理与 E2E
 ├── docs/                                 # 12 篇现行文档（历史归档合并）
 ├── Dockerfile、docker-compose.yml
-├── requirements.txt
+├── requirements.txt、requirements.lock、requirements-e2e.lock
+├── scripts/build_echarts.mjs             # ECharts 精简构建（产物入库 site/vendor/）
+├── config/champion_policy.json           # 主推健康度与复核阈值（auto_switch=false）
 ├── data_assets_manifest.json             # 外部大文件（PDF）清单
 ├── LICENSE、NOTICE.md
 └── README.md
@@ -417,25 +425,26 @@ fund-valuation-agent/
 ## 测试与质量
 
 ```bash
-# 全量单元测试（当前 212 项）
+# 全量单元测试（当前 220 项）
 PYTHONPATH=src python3 -m unittest discover -s tests -q
 
 # 仓库卫生：断链 / 绝对链接 / 关键数据 / 个人路径 / 语义哈希
 PYTHONPATH=src python3 -m unittest tests.test_repo_hygiene -q
 
-# 构建（体积预算：terser 路径 ≤ 425,000 bytes；light 回退 ≤ 440,000 bytes）
+# 构建（体积预算：页面壳 terser ≤ 425,000 bytes、light ≤ 440,000 bytes；ECharts 内联 ≤ 205,000 bytes）
 PYTHONPATH=src python3 src/build_site.py --require-terser
 
 # E2E / axe（可选：Playwright + Chromium）
 python3 tests/e2e/audit_console.py
 ```
 
-当前验收基线（2027-01-02）：
+当前验收基线（2027-01-02 增量整改后）：
 
-- **单元测试**：212 tests OK；
-- **构建**：`ok=true`，`minifier=terser`，`html_gzip_bytes=413,423`（terser 预算 425,000；light 回退预算 440,000），`site_hash=e125d857b4947dda39e52183e47356975a04ce6fd7d89a18aa2eadca03a4fcbf`；`hash_inputs_digest` 覆盖 site / rt / multi / manifest / 各基金子树；
-- **E2E**：27 条显式路由（`#/funds`、`#/settings`、`#/settings/theme` + 三基金 × 八视图）× 320/390/768/1280 四视口无横向溢出、无页面错误；axe 桌面 27 路由 + 移动 390 共 11 路由 critical/serious = 0；移动端触控目标 ≥44px；抽屉键盘、弹窗 Esc、pako 懒加载、断网 ECharts 降级与系统深浅色均通过，结果落盘 `output/ui_audit.json`；
-- **CI**：`.github/workflows/ci.yml` 在 push/PR 时安装 Node `npm ci`（terser）与 Python 依赖 + `requirements-e2e.txt` + Playwright Chromium，执行全量 unittest、`node --check site/app.js && node --check site/v3.js`、`refresh_all_realtime.py --check --structural-only --json`、`build_site.py --require-terser`、`git diff --exit-code output/site_hash.txt`、E2E 审计，并上传 `output/ui_audit.json` 工件。
+- **单元测试**：220 tests OK；
+- **构建**：`ok=true`，`minifier=terser`，`html_gzip_bytes=608,042`（页面壳 416,139 ≤ 425,000 + 内联 ECharts 191,364 ≤ 205,000；总计预算 630,000），`echarts_mode=local-inline`，`site_hash=80a308a589a8…f97999e30f24`；`hash_inputs_digest` 覆盖 site / rt / multi / manifest / 各基金子树；
+- **模型健康度**：`012920=healthy`、`539002=review_required`（11 月/12 月均 9/12，合并窗口 DM p=0.0084）、`002891=healthy`；`auto_switch=false`，012920 lockbox 前缀 `0b93b2e76e38d497` 不变；
+- **E2E**：27 条显式路由（`#/funds`、`#/settings`、`#/settings/theme` + 三基金 × 八视图）× 320/390/768/1280 四视口无横向溢出、无页面错误；axe 桌面 27 路由 + 移动 390 共 10 路由 critical/serious = 0；移动端触控目标 ≥44px；抽屉键盘、弹窗 Esc、pako 懒加载、断网本地 ECharts 渲染（loaded=true / canvases=4 / fallback=0）与强制降级（fallback=4 / data_tables=3）、系统深浅色均通过，结果落盘 `output/ui_audit.json`；
+- **CI**：`.github/workflows/ci.yml` 在 push/PR 时安装 Node 22 `npm ci`（terser + ECharts）并校验 `npm run build:echarts` 重建一致，按 `requirements.lock` + `requirements-e2e.lock` 全量哈希安装 Python 依赖并通过 `scripts/check_env.py --strict`，执行全量 unittest、`node --check site/app.js && node --check site/v3.js`、`refresh_all_realtime.py --check --structural-only --json`、`build_site.py --require-terser`、`git diff --exit-code output/site_hash.txt`、E2E 审计，并上传 `output/ui_audit.json` 工件。
 
 ## 文档
 

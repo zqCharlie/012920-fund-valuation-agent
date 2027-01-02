@@ -58,6 +58,12 @@ body.v3-home-mode .v3-topbar #v3-rail-open { display: inline-flex; }
 .v3-badge.v3-b-main { background: var(--green-soft); color: var(--green); border-color: #C3DCCC; }
 .v3-badge.v3-b-live { background: var(--green-soft); color: var(--green); border-color: #C3DCCC; }
 .v3-badge.v3-b-closed { background: var(--paper); color: var(--ink-3); }
+.v3-badge.v3-health-badge { margin-left: 4px; white-space: normal; text-align: left; line-height: 1.55; max-width: 100%; }
+.v3-badge.v3-health-healthy { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+.v3-badge.v3-health-watch { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+.v3-badge.v3-health-review { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+.v3-badge.v3-health-unknown { background: var(--paper); color: var(--ink-3); border-color: var(--line); }
+@media (max-width: 640px) { .v3-badge.v3-health-badge { margin-left: 0; margin-top: 4px; } }
 .v3-q-good { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
 .v3-q-warning { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
 .v3-q-poor { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }

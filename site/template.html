@@ -86,28 +86,20 @@ __CSS_INLINE__
   </div>
 </div>
 <script>
-/* ECharts 异步加载 + 超时降级：离线时不阻塞页面，图表位自动显示数据表/占位 */
+/* ECharts 本地内联（离线可用）+ 失败降级：断网不阻塞页面，极端失败时图表位显示数据表/占位 */
 (function () {
-  var urls = ['https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js'];
-  var i = 0, done = false, timer = null;
-  function finish(ok) {
+  var done = false, timer = null;
+  window.__ECHARTS_SETTLED__ = false; window.__ECHARTS_LOADED__ = false;
+  window.__markEchartsSettled = function (ok) {
     if (done) return; done = true; if (timer) clearTimeout(timer);
     window.__ECHARTS_SETTLED__ = true; window.__ECHARTS_LOADED__ = !!window.echarts;
     if (ok && document.querySelector('.chart-fallback') && window.__ConsoleCore && window.__ConsoleCore.ready) {
       try { window.__ConsoleCore.render(); } catch (e) {}
     }
     try { if (typeof window.__onEchartsSettled === 'function') window.__onEchartsSettled(!!window.echarts); } catch (e) {}
-  }
-  function next() {
-    if (done) return;
-    if (window.echarts || i >= urls.length) { finish(!!window.echarts); return; }
-    var s = document.createElement('script'); s.async = true; s.src = urls[i++];
-    s.onload = function () { finish(!!window.echarts); };
-    s.onerror = function () { if (i < urls.length) next(); else finish(false); };
-    document.head.appendChild(s);
-  }
-  timer = setTimeout(function () { finish(!!window.echarts); }, 4000);
-  next();
+  };
+  if (window.__FORCE_NO_ECHARTS__) { window.__markEchartsSettled(false); return; }
+  timer = setTimeout(function () { window.__markEchartsSettled(!!window.echarts); }, 4000);
 })();
 </script>
 <script>window.__DATA_GZ__="__DATA_GZ_B64__";</script>
@@ -119,6 +111,12 @@ __JS_INLINE__
 </script>
 <script>
 __PAKO_JS__
+</script>
+<script>
+__ECHARTS_JS__
+</script>
+<script>
+if (!window.__FORCE_NO_ECHARTS__) { window.__markEchartsSettled(!!window.echarts); }
 </script>
 <script>
 __BOOT_SCRIPT__

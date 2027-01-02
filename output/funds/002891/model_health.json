@@ -1,0 +1,135 @@
+{
+  "schema": "model_health.v1",
+  "fund_code": "002891",
+  "generated_for": "governance",
+  "champion": "G4",
+  "status": "healthy",
+  "status_label": "主推健康",
+  "auto_switch": false,
+  "champion_changed": false,
+  "policy": {
+    "version": "1.0.0",
+    "auto_switch": false,
+    "require_explicit_approval": true,
+    "window_months": 2,
+    "min_month_n": 10,
+    "review_dm_p_max": 0.01,
+    "watch_dm_p_max": 0.05,
+    "dm_bootstrap_n": 1000
+  },
+  "current": {
+    "window": {
+      "start": "2026-01-05",
+      "end": "2026-12-30",
+      "n_days": 241
+    },
+    "champion_rank": 1,
+    "n_candidates": 12,
+    "best": "G4",
+    "champion_mae": 0.7261,
+    "best_mae": 0.7261,
+    "delta_mae_pp": 0.0,
+    "dm_p_value": null,
+    "bootstrap_ci95": null,
+    "significant_5pct": false,
+    "bottom_third": false
+  },
+  "monthly": {
+    "months": [
+      {
+        "n": 21,
+        "champion_rank": 1,
+        "n_candidates": 12,
+        "best": "G4",
+        "best_mae": 0.6611,
+        "champion_mae": 0.6611,
+        "bottom_third": false,
+        "top": [
+          {
+            "key": "G4",
+            "mae": 0.6611
+          },
+          {
+            "key": "M2",
+            "mae": 0.8201
+          },
+          {
+            "key": "G3",
+            "mae": 0.8354
+          },
+          {
+            "key": "G6",
+            "mae": 0.8949
+          },
+          {
+            "key": "M4_W30",
+            "mae": 1.0365
+          }
+        ],
+        "month": "2026-11",
+        "insufficient": false
+      },
+      {
+        "n": 22,
+        "champion_rank": 2,
+        "n_candidates": 12,
+        "best": "G5",
+        "best_mae": 0.4254,
+        "champion_mae": 0.4749,
+        "bottom_third": false,
+        "top": [
+          {
+            "key": "G5",
+            "mae": 0.4254
+          },
+          {
+            "key": "G4",
+            "mae": 0.4749
+          },
+          {
+            "key": "G6",
+            "mae": 0.5199
+          },
+          {
+            "key": "M4_W30",
+            "mae": 0.5263
+          },
+          {
+            "key": "M1",
+            "mae": 0.6991
+          }
+        ],
+        "month": "2026-12",
+        "insufficient": false
+      }
+    ],
+    "both_bottom_third": false,
+    "combined": {
+      "n": 43,
+      "champion_rank": 1,
+      "n_candidates": 12,
+      "best": "G4",
+      "champion_mae": 0.5658,
+      "best_mae": 0.5658,
+      "bottom_third": false
+    },
+    "combined_dm": {
+      "p_value": null,
+      "significant_1pct": false,
+      "status": "not_applicable"
+    }
+  },
+  "signals": {
+    "has_ranking": true,
+    "current_bottom_third": false,
+    "any_month_bottom_third": false,
+    "bottom_third_two_months": false,
+    "combined_dm_significant_1pct": false,
+    "g7_coverage_pass": true,
+    "live_freeze_samples": 1
+  },
+  "triggers": [],
+  "recommended_action": "无需动作；保持主推与 lockbox 不变。",
+  "decision_log": "output/funds/002891/decision_log.json",
+  "note": "只读健康检查；不改变冻结主推、lockbox 或前瞻台账。"
+}

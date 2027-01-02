@@ -1,8 +1,17 @@
 {
   "name": "fund-valuation-agent-site",
   "private": true,
-  "description": "Build-time JS minifier for the single-file console (not required at runtime).",
+  "description": "Build-time JS minifier and ECharts custom bundle for the single-file console (not required at runtime).",
   "devDependencies": {
+    "echarts": "5.6.0",
+    "esbuild": "0.25.12",
     "terser": "^5.44.0"
+  },
+  "scripts": {
+    "build:echarts": "node scripts/build_echarts.mjs",
+    "build:site": "python3 src/build_site.py --require-terser"
+  },
+  "engines": {
+    "node": ">=22 <23"
   }
 }

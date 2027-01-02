@@ -1,0 +1,14 @@
+{
+  "schema": "champion_policy.v1",
+  "version": "1.0.0",
+  "description": "主推模型健康度检查与复核策略：只读监测，不自动切换主推；切换必须显式修改配置并记录 decision_log。",
+  "auto_switch": false,
+  "require_explicit_approval": true,
+  "window_months": 2,
+  "min_month_n": 10,
+  "bottom_third": "rank > 2/3 * n_candidates",
+  "review_dm_p_max": 0.01,
+  "watch_dm_p_max": 0.05,
+  "dm_bootstrap_n": 1000,
+  "dm_seed": 20270102
+}

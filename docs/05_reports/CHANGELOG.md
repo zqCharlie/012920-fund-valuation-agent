@@ -14,6 +14,12 @@
 - S3-03 宽捕获预算已降至全仓 ≤5 处（均为边界隔离），但第三方库/CLI 层仍可能抛出未列举异常；S3-04 远程仓库历史若曾提交大文件需 force-push 重建历史后才能缩短旧 clone（本轮本地树已瘦身并验证新 clone 预算）。
 - 本地环境项目根无 `.git`，本轮未向 GitHub 强制推送/重写历史。
 
+## 2027-01-02 增量整改（Top 10 后续：第 1 / 3 / 4 条）
+
+- **真离线图表**：`site/template.html` 改用本地内联 ECharts 5.6.0 精简构建（`site/vendor/echarts.custom.min.js`，由 `scripts/build_echarts.mjs` 生成）；跨域 CDN 请求清零；E2E 断网时 `loaded=true / canvases=4 / fallback=0`，强制禁用时 `fallback=4 / data_tables=3`；构建报告新增 `shell_gzip_bytes / echarts_gzip_bytes / echarts_sha256`，壳预算 425,000 + 图表预算 205,000 分账。
+- **主推模型健康度治理**：新增 `config/champion_policy.json`、`src/fundcore/model_health.py`、`output/funds/<code>/model_health.json` 与 `decision_log.json`；539002 触发 `review_required`（2026-11、2026-12 均 9/12，合并窗口 DM p=0.0084<0.01），012920 / 002891 为 `healthy`；页面总览与规则页展示触发项；`auto_switch=false`，012920 红线文件不变。
+- **环境锁定**：`.python-version=3.11.9`、`.nvmrc=22`，新增带 sha256 哈希的 `requirements.lock` / `requirements-e2e.lock`、`scripts/check_env.py`；CI 与 Docker 统一用锁文件，CI 校验 ECharts 重建一致；全量单测 220 项。
+
 ---
 
 # RPT-001 V3.3.0–V3.3.4 实施报告（20270102）

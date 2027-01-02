@@ -32,8 +32,10 @@ OUT = ROOT / "valuation-console.html"
 RT_JSON = ROOT / "output" / "realtime" / "live_now.json"
 SITE_HASH = ROOT / "output" / "site_hash.txt"
 EMBEDDED_RT = ROOT / "output" / "realtime" / "embedded_rt_time.json"
-MAX_HTML_GZIP_BYTES = 425_000  # terser 路径预算（较当前产物保留约 4% 余量）
-MAX_HTML_GZIP_BYTES_LIGHT = 440_000  # 无 terser 时轻压缩路径预算（干净克隆可独立构建）
+MAX_HTML_GZIP_BYTES = 425_000  # 页面壳 gzip 预算（terser 路径；单独计量，不含内联 ECharts）
+MAX_HTML_GZIP_BYTES_LIGHT = 440_000  # 页面壳 gzip 预算（无 terser 的轻压缩路径）
+MAX_ECHARTS_GZIP_BYTES = 205_000  # 本地 ECharts 精简构建 gzip 预算（与页面壳分开计量）
+ECHARTS_VENDOR = SITE / "vendor" / "echarts.custom.min.js"
 BUILD_REPORT = ROOT / "output" / "build_report.json"
 BUILD_FAILURE = ROOT / "output" / "build_failure.json"
 BJ = ZoneInfo("Asia/Shanghai")
@@ -544,7 +546,12 @@ def _main_impl(require_terser=False):
     css = (SITE / "styles.css").read_text(encoding="utf-8")
     from fundcore.console_adapter import build_all_console_data
     from fundcore.payload.v1_builder import build_v1_payload
+    from fundcore.model_health import write_model_health
     from version import __version__ as APP_VERSION
+    try:
+        write_model_health()
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+        print(f"[build_site] WARNING: model_health generation failed: {type(_e).__name__}: {_e}", file=sys.stderr)
     core_js = "\n".join((SITE / "core" / f).read_text(encoding="utf-8") for f in ("fv_core.js", "manager.js"))
     from bundle_site_js import bundle_app_js
     app_js = bundle_app_js(SITE, check=False)
@@ -581,6 +588,11 @@ def _main_impl(require_terser=False):
     html = html.replace("__DATA_GZ_B64__", data_gz)
     pako_js = (SITE / "vendor" / "pako.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
     html = html.replace("__PAKO_JS__", pako_js)
+    if not ECHARTS_VENDOR.exists():
+        raise SystemExit("missing site/vendor/echarts.custom.min.js; run `npm run build:echarts` first")
+    echarts_raw = ECHARTS_VENDOR.read_text(encoding="utf-8")
+    echarts_js = "if (!window.__FORCE_NO_ECHARTS__) {\n" + echarts_raw.replace("</script", "<\\/script") + "\n}"
+    html = html.replace("__ECHARTS_JS__", echarts_js)
     html = html.replace("__BOOT_SCRIPT__", BOOT_SCRIPT)
     # V3 多基金：保留原 012920 应用与数据完全不动；追加新基金数据包、路由/8 视图 V3 脚本
     v3_data_js = ("<script>window.__APP_VERSION__=" + _safe_json(APP_VERSION) + ";</script>\n"
@@ -588,32 +600,48 @@ def _main_impl(require_terser=False):
                   "<script>window.__V3_GZ__=" + _safe_json(v3_gz) + ";</script>\n"
                   "<script>\n" + v3_js + "\n</script>\n")
     html = html.replace("</body>", v3_data_js + "</body>")
-    for ph in ("__CSS_INLINE__", "__JS_INLINE__", "__RT_INLINE__", "__DATA_GZ_B64__", "__BOOT_SCRIPT__", "__DATA_INLINE__", "__PAKO_JS__"):
+    for ph in ("__CSS_INLINE__", "__JS_INLINE__", "__RT_INLINE__", "__DATA_GZ_B64__", "__BOOT_SCRIPT__", "__DATA_INLINE__", "__PAKO_JS__", "__ECHARTS_JS__"):
         assert ph not in html, f"placeholder left: {ph}"
     html_gzip_bytes = len(gzip.compress(html.encode("utf-8"), compresslevel=9))
+    echarts_inline_bytes = len(echarts_js.encode("utf-8"))
+    echarts_gzip_bytes = len(gzip.compress(echarts_js.encode("utf-8"), compresslevel=9))
+    shell_html = html.replace(echarts_js, "")
+    shell_gzip_bytes = len(gzip.compress(shell_html.encode("utf-8"), compresslevel=9))
     payload_gzip_bytes = {"012920": len(base64.b64decode(data_gz))}
     for code, b64 in v3_gz.items():
         payload_gzip_bytes[code] = len(base64.b64decode(b64))
-    gzip_limit = MAX_HTML_GZIP_BYTES if minifier == "terser" else MAX_HTML_GZIP_BYTES_LIGHT
+    shell_limit = MAX_HTML_GZIP_BYTES if minifier == "terser" else MAX_HTML_GZIP_BYTES_LIGHT
+    total_limit = shell_limit + MAX_ECHARTS_GZIP_BYTES
     report = {
         "ok": True,
         "minifier": minifier,
         "html_chars": len(html),
         "html_bytes": len(html.encode("utf-8")),
         "html_gzip_bytes": html_gzip_bytes,
+        "shell_gzip_bytes": shell_gzip_bytes,
+        "echarts_inline_bytes": echarts_inline_bytes,
+        "echarts_gzip_bytes": echarts_gzip_bytes,
+        "echarts_sha256": hashlib.sha256(echarts_raw.encode("utf-8")).hexdigest(),
+        "echarts_mode": "local-inline",
         "pako_inline_bytes": len(pako_js.encode("utf-8")),
         "payload_gzip_bytes": payload_gzip_bytes,
         "payload_gzip_total_bytes": sum(payload_gzip_bytes.values()),
         "first_screen_js_bytes": len(js.encode("utf-8")),
         "budget": {
             "path": minifier,
-            "html_gzip_bytes_max": gzip_limit,
+            "html_gzip_bytes_max": total_limit,
+            "shell_gzip_bytes_max": shell_limit,
+            "chart_gzip_bytes_max": MAX_ECHARTS_GZIP_BYTES,
             "terser_max": MAX_HTML_GZIP_BYTES,
             "light_max": MAX_HTML_GZIP_BYTES_LIGHT,
         },
     }
-    if html_gzip_bytes > gzip_limit:
-        raise SystemExit(f"HTML gzip too large ({minifier}): {html_gzip_bytes} > {gzip_limit}; trim payloads or assets")
+    if shell_gzip_bytes > shell_limit:
+        raise SystemExit(f"HTML shell gzip too large ({minifier}): {shell_gzip_bytes} > {shell_limit}; trim payloads or assets")
+    if echarts_gzip_bytes > MAX_ECHARTS_GZIP_BYTES:
+        raise SystemExit(f"ECharts bundle gzip too large: {echarts_gzip_bytes} > {MAX_ECHARTS_GZIP_BYTES}; slim ECharts components")
+    if html_gzip_bytes > total_limit:
+        raise SystemExit(f"HTML total gzip too large ({minifier}): {html_gzip_bytes} > {total_limit}; trim payloads or assets")
     atomic_write_text(OUT, html)
     # GitHub Pages 入口 index.html 与单人入口保持同一份内容（文件名/路径不变）
     atomic_write_text(ROOT / "index.html", html)
@@ -640,7 +668,7 @@ def _main_impl(require_terser=False):
             "rt_valuation_date": rt_.get("valuation_date"), "rt_phase": rt_.get("phase"),
             "site_hash": site_hash, "html": OUT.name,
         }, ensure_ascii=False, indent=2))
-    print(f"built: {OUT.relative_to(ROOT)} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB, gzip={html_gzip_bytes / 1024:.0f} KB; minifier={minifier}; payload_gzip={report['payload_gzip_total_bytes'] / 1024:.0f} KB; rt={len(_safe_json(rt))} chars)")
+    print(f"built: {OUT.relative_to(ROOT)} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB, gzip={html_gzip_bytes / 1024:.0f} KB = shell {shell_gzip_bytes / 1024:.0f} + echarts {echarts_gzip_bytes / 1024:.0f}; minifier={minifier}; payload_gzip={report['payload_gzip_total_bytes'] / 1024:.0f} KB; rt={len(_safe_json(rt))} chars)")
     if RT_JSON.exists():
         print(f"embedded realtime snapshot: {rt.get('gen')} vd={rt.get('vd')} phase={rt.get('phl')}")
 

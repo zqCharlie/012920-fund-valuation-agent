@@ -164,6 +164,13 @@ def build_v1_payload(code: str, raw: Dict[str, Any], rt: Dict[str, Any] | None =
             "source": "evaluation_protocol",
         }
         meta["ranking"] = rk
+        try:
+            from ..model_health import load_model_health
+            _mh = load_model_health(code, root=root)
+            if _mh:
+                meta["model_health"] = _mh
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _mh_e:
+            meta["model_health"] = {"status": "unavailable", "reason": f"{type(_mh_e).__name__}: {_mh_e}"}
         meta["evaluation_protocol"] = {
             "version": eval_doc.get("protocol_version") or "1.0",
             "selection_window": eval_doc.get("selection_window") or ["2024-04-01", "2025-12-31"],

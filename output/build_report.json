@@ -1,30 +1,37 @@
 {
   "ok": true,
   "minifier": "terser",
-  "html_chars": 857332,
-  "html_bytes": 899542,
-  "html_gzip_bytes": 413423,
+  "html_chars": 1438549,
+  "html_bytes": 1481014,
+  "html_gzip_bytes": 608054,
+  "shell_gzip_bytes": 416152,
+  "echarts_inline_bytes": 576077,
+  "echarts_gzip_bytes": 191364,
+  "echarts_sha256": "de5637896e91178bb0143fcaa8f6c808cdcd02a36a583640f1a3c5290d6c913b",
+  "echarts_mode": "local-inline",
   "pako_inline_bytes": 46859,
   "payload_gzip_bytes": {
-    "012920": 116924,
-    "002891": 79077,
-    "539002": 72018
+    "012920": 117489,
+    "002891": 79777,
+    "539002": 73079
   },
-  "payload_gzip_total_bytes": 268019,
-  "first_screen_js_bytes": 257413,
+  "payload_gzip_total_bytes": 270345,
+  "first_screen_js_bytes": 259303,
   "budget": {
     "path": "terser",
-    "html_gzip_bytes_max": 425000,
+    "html_gzip_bytes_max": 630000,
+    "shell_gzip_bytes_max": 425000,
+    "chart_gzip_bytes_max": 205000,
     "terser_max": 425000,
     "light_max": 440000
   },
-  "site_hash": "e125d857b4947dda39e52183e47356975a04ce6fd7d89a18aa2eadca03a4fcbf",
+  "site_hash": "80a308a589aae134a23d7cb7f0deb1949a75242fff1f2cd7e0edf97999e30f24",
   "hash_inputs_digest": {
-    "site": "e7455f778b2cd56b6443d1aaee622be69809eaabbb33bc322dbdca8868b4eaa8",
+    "site": "de9b22f82e0980325dbf1f055c82c16ee602aa48e6a0700d9adcc5cbc745db94",
     "rt": "485836ee19c80603731be2245ed90359a45847be450792d4b8e80798c4339890",
-    "multi": "2b54ba6a1248b7b5048022115b54bce5a885ad04175a1bd14ed1a839ef720ee7",
+    "multi": "4fbc946dd86ce9afb0bdc30b940d59a53c13fb96353640e774e418ecdfb99d30",
     "multi.manifest": "8d6e229b8fae109d59c249c67eac42c2c05558aea5e3c029cbb75a8175b7e9da",
-    "multi.funds.002891": "d00475074d41d1e4dc4f07608d79de35336a412ac98ae9975d06a80897488e9a",
-    "multi.funds.539002": "9ab0c542f4f6001544e7388572300bd16f24a7b2b30e147c86c45f23cbfdbe98"
+    "multi.funds.002891": "7736897ea9bee7ba13ec84c8b567f48e5e509cdd44335e2cb69e8c8ec87e9261",
+    "multi.funds.539002": "f74dc235285a67ae5cd58dc4bbdb6130b782556e9239cc1baeb57566d03867bd"
   }
 }

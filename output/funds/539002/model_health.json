@@ -1,0 +1,163 @@
+{
+  "schema": "model_health.v1",
+  "fund_code": "539002",
+  "generated_for": "governance",
+  "champion": "M2",
+  "status": "review_required",
+  "status_label": "主推需复核",
+  "auto_switch": false,
+  "champion_changed": false,
+  "policy": {
+    "version": "1.0.0",
+    "auto_switch": false,
+    "require_explicit_approval": true,
+    "window_months": 2,
+    "min_month_n": 10,
+    "review_dm_p_max": 0.01,
+    "watch_dm_p_max": 0.05,
+    "dm_bootstrap_n": 1000
+  },
+  "current": {
+    "window": {
+      "start": "2026-01-05",
+      "end": "2026-12-30",
+      "n_days": 231
+    },
+    "champion_rank": 9,
+    "n_candidates": 12,
+    "best": "M4_W120",
+    "champion_mae": 0.9845,
+    "best_mae": 0.8145,
+    "delta_mae_pp": 0.17,
+    "dm_p_value": 0.000404,
+    "bootstrap_ci95": [
+      0.0699,
+      0.2613
+    ],
+    "significant_5pct": true,
+    "bottom_third": true
+  },
+  "monthly": {
+    "months": [
+      {
+        "n": 20,
+        "champion_rank": 9,
+        "n_candidates": 12,
+        "best": "M4_W120",
+        "best_mae": 1.1946,
+        "champion_mae": 1.5927,
+        "bottom_third": true,
+        "top": [
+          {
+            "key": "M4_W120",
+            "mae": 1.1946
+          },
+          {
+            "key": "M5",
+            "mae": 1.3936
+          },
+          {
+            "key": "M4",
+            "mae": 1.4044
+          },
+          {
+            "key": "M4_W60",
+            "mae": 1.4044
+          },
+          {
+            "key": "M4_W30",
+            "mae": 1.4406
+          }
+        ],
+        "month": "2026-11",
+        "insufficient": false
+      },
+      {
+        "n": 21,
+        "champion_rank": 9,
+        "n_candidates": 12,
+        "best": "M4_W120",
+        "best_mae": 0.5964,
+        "champion_mae": 0.8625,
+        "bottom_third": true,
+        "top": [
+          {
+            "key": "M4_W120",
+            "mae": 0.5964
+          },
+          {
+            "key": "M4",
+            "mae": 0.6236
+          },
+          {
+            "key": "M4_W60",
+            "mae": 0.6236
+          },
+          {
+            "key": "M4_W30",
+            "mae": 0.6375
+          },
+          {
+            "key": "M5",
+            "mae": 0.6386
+          }
+        ],
+        "month": "2026-12",
+        "insufficient": false
+      }
+    ],
+    "both_bottom_third": true,
+    "combined": {
+      "n": 41,
+      "champion_rank": 9,
+      "n_candidates": 12,
+      "best": "M4_W120",
+      "champion_mae": 1.2187,
+      "best_mae": 0.8882,
+      "bottom_third": true
+    },
+    "combined_dm": {
+      "p_value": 0.008413,
+      "significant_1pct": true,
+      "status": "ok"
+    }
+  },
+  "signals": {
+    "has_ranking": true,
+    "current_bottom_third": true,
+    "any_month_bottom_third": true,
+    "bottom_third_two_months": true,
+    "combined_dm_significant_1pct": true,
+    "g7_coverage_pass": false,
+    "live_freeze_samples": 1
+  },
+  "triggers": [
+    {
+      "id": "bottom_third_two_months",
+      "severity": "review",
+      "met": true,
+      "text": "最近两个完整月（2026-11、2026-12）主推均处于后 1/3（9/12、9/12）"
+    },
+    {
+      "id": "combined_dm_significant_1pct",
+      "severity": "review",
+      "met": true,
+      "text": "两月合并窗口主推显著落后最佳 M4_W120（DM p=0.0084 < 0.01）"
+    },
+    {
+      "id": "current_window_significant",
+      "severity": "watch",
+      "met": true,
+      "text": "当前汇报窗口主推处于后 1/3 且 DM 显著（p=0.0004）"
+    },
+    {
+      "id": "g7_coverage_watch",
+      "severity": "watch",
+      "met": true,
+      "text": "G7 区间覆盖率整体检查未通过，需持续观察"
+    }
+  ],
+  "recommended_action": "启动主推复核：保持冻结主推不变，复核挑战者样本外稳定性与切换门槛；如需切换，须人工审批并记录 decision_log。",
+  "decision_log": "output/funds/539002/decision_log.json",
+  "note": "只读健康检查；不改变冻结主推、lockbox 或前瞻台账。"
+}

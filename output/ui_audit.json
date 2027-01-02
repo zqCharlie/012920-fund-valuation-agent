@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T21:00:31+08:00",
+  "generated_at": "2027-01-02T21:47:28+08:00",
   "url": "index.html (local build)",
   "chromium": "chromium",
   "routes_checked": 27,
@@ -79,14 +79,24 @@
   },
   "pako_lazy": {
     "pageerrors": 0,
-    "view_chars": 868
+    "view_chars": 855
   },
   "offline_echarts": {
+    "mode": "local-inline",
+    "pageerrors": 0,
+    "loaded": true,
+    "version": "5.6.0",
+    "fallback": 0,
+    "canvases": 4,
+    "data_tables": 3,
+    "external_scripts": [],
+    "settled_fast": true
+  },
+  "forced_echarts_fallback": {
     "pageerrors": 0,
     "fallback": 4,
     "data_tables": 3,
-    "async_scripts": true,
-    "settled_fast": true
+    "canvases": 0
   },
   "scheme_dark": "midnight",
   "scheme_light": "glacier",

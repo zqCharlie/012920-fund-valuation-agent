@@ -9,7 +9,7 @@
 5) 抽屉键盘：role=dialog、Tab 焦点不逃逸、Esc 关闭并归还焦点；
 6) 全持仓弹窗 Esc 关闭；
 7) 删除 DecompressionStream 后 pako 兜底 + 新基金懒解压；
-8) 完全断网（屏蔽全部 http/https）后图表降级占位与数据表可用、无未捕获异常；
+8) 完全断网（屏蔽全部 http/https）后本地内联 ECharts 仍可渲染图表；强制禁用 ECharts 时降级为占位与数据表、无未捕获异常；
 9) 系统深浅色跟随（light→glacier、dark→midnight）与手动主题优先。
 
 用法：python3 tests/e2e/audit_console.py（CI 中需先 playwright install chromium；本地可用 CHROMIUM_BIN 指定）
@@ -270,23 +270,45 @@ def main():
             failures.append(["pako_lazy", report["pako_lazy"], errs[:3]])
         ctx.close()
 
-        # 7) 完全断网：ECharts 降级占位 + 数据表可用；异步加载不阻塞
+        # 7) 完全断网：本地内联 ECharts 仍可渲染图表（真离线），无外部脚本依赖
         ctx = b.new_context(viewport={"width": 390, "height": 844})
         _block_network(ctx)
         pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(URL + "#/fund/539002/backtest", wait_until="domcontentloaded")
         try:
-            pg.wait_for_function("() => document.querySelectorAll('.chart-fallback').length > 0 && document.querySelectorAll('.chart-data').length > 0", timeout=8000)
+            pg.wait_for_function("() => window.__ECHARTS_SETTLED__ === true && document.querySelectorAll('canvas').length > 0", timeout=8000)
         except Exception:
             pass
         pg.wait_for_timeout(400)
         fb = pg.locator(".chart-fallback").count(); dt = pg.locator(".chart-data").count()
-        async_ok = pg.evaluate("""() => { const ss = [...document.querySelectorAll('script[src*="echarts"]')]; return ss.every(s => s.async); }""")
+        cv = pg.locator("canvas").count()
+        ext = pg.evaluate("""() => [...document.querySelectorAll('script[src]')].map(s => s.src).filter(Boolean)""")
+        loaded = pg.evaluate("!!window.__ECHARTS_LOADED__")
+        ver = pg.evaluate("(window.echarts && window.echarts.version) || ''")
         settled = pg.evaluate("!!window.__ECHARTS_SETTLED__")
-        report["offline_echarts"] = {"pageerrors": len(errs), "fallback": fb, "data_tables": dt,
-                                     "async_scripts": async_ok, "settled_fast": settled}
-        if errs or fb == 0 or dt == 0 or not async_ok:
+        report["offline_echarts"] = {"mode": "local-inline", "pageerrors": len(errs), "loaded": loaded,
+                                     "version": ver, "fallback": fb, "canvases": cv, "data_tables": dt,
+                                     "external_scripts": ext, "settled_fast": settled}
+        if errs or not loaded or fb != 0 or cv == 0 or ext or not settled:
             failures.append(["offline_echarts", report["offline_echarts"], errs[:3]])
+        ctx.close()
+
+        # 7b) 强制禁用 ECharts：降级占位 + 数据表仍可用（测试钩子 window.__FORCE_NO_ECHARTS__）
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        _block_network(ctx)
+        pg = ctx.new_page(); pg.add_init_script("window.__FORCE_NO_ECHARTS__=true;")
+        errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(URL + "#/fund/539002/backtest", wait_until="domcontentloaded")
+        try:
+            pg.wait_for_function("() => document.querySelectorAll('.chart-fallback').length > 0 && document.querySelectorAll('.chart-data').length > 0", timeout=8000)
+        except Exception:
+            pass
+        pg.wait_for_timeout(300)
+        fb2 = pg.locator(".chart-fallback").count(); dt2 = pg.locator(".chart-data").count()
+        cv2 = pg.locator("canvas").count()
+        report["forced_echarts_fallback"] = {"pageerrors": len(errs), "fallback": fb2, "data_tables": dt2, "canvases": cv2}
+        if errs or fb2 == 0 or dt2 == 0 or cv2 != 0:
+            failures.append(["forced_echarts_fallback", report["forced_echarts_fallback"], errs[:3]])
         ctx.close()
 
         # 8) system scheme

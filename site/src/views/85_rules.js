@@ -100,6 +100,13 @@
           var e = c.experiment || {};
           return (c.label || '不采用条件覆盖') + '（' + (e.status === 'completed' ? '已完成' : (e.status || '—')) + ' · 第 ' + (e.rounds || 1) + ' 轮有限网格 ' + (e.grid_size || '—') + ' 组 · overall=' + (c.overall ? 'true' : 'false') + '）。';
         })() + '</li>'
+        + (M && M.model_health && M.model_health.status ? '<li><b>主推健康度</b>：' + (function () {
+          var h = M.model_health, cur = h.current || {};
+          var lbl = h.status === 'review_required' ? '需复核' : (h.status === 'watch' ? '观察' : (h.status === 'healthy' ? '正常' : '数据不足'));
+          var tips = (h.triggers || []).map(function (t) { return t.text || ''; }).filter(Boolean);
+          return h.status_label + '（' + (h.champion || '—') + (cur.champion_rank ? ' 排名 ' + cur.champion_rank + '/' + (cur.n_candidates || '—') : '') + '）'
+            + (tips.length ? '：' + tips.join('；') : '：未触发复核阈值') + '；自动切换关闭，不改变冻结主推与 lockbox。';
+        })() + '</li>' : '')
         + '<li><b>用途边界</b>：输出为净值涨跌幅的统计估算，不是官方净值，不能用于估值核算、申赎定价或投资建议。</li>'
         + '</ul>', false);
 

@@ -460,6 +460,27 @@
       + (rk.champion_is_best ? ' · 汇报窗口最佳' : (' · 落后最佳 ' + (rk.best || '—') + ' ' + fn(rk.delta_mae_pp, 3) + 'pp'));
     return '<span class="v3-badge v3-eval-badge" title="' + (win.label || '独立汇报窗口（walk-forward，选型期之后）') + sigTxt + '">' + txt + '</span>';
   }
+  function modelHealthBadgeHtml() {
+    var h = (M && M.model_health) || {};
+    if (!h.status) return '';
+    var st = h.status === 'review_required' ? 'review' : (h.status === 'watch' ? 'watch' : (h.status === 'healthy' ? 'healthy' : 'unknown'));
+    var lbl = h.status === 'review_required' ? '需复核' : (h.status === 'watch' ? '观察' : (h.status === 'healthy' ? '正常' : '数据不足'));
+    var cur = h.current || {};
+    var rank = cur.champion_rank ? (' · ' + (h.champion || '') + ' ' + cur.champion_rank + '/' + (cur.n_candidates || '—')) : '';
+    var tips = (h.triggers || []).map(function (t) { return t.text || ''; }).filter(Boolean).join('；');
+    if (!tips) tips = '最近两个完整月与当前汇报窗口未触发复核阈值；自动切换关闭。';
+    return '<span class="v3-badge v3-health-badge v3-health-' + st + '" title="' + String(tips + ' ' + (h.recommended_action || '')).replace(/"/g, '&quot;') + '">主推健康：' + lbl + rank + '</span>';
+  }
+  function modelHealthDetailText() {
+    var h = (M && M.model_health) || {};
+    if (!h.status) return '';
+    var cur = h.current || {};
+    var head = '<b>' + (h.status_label || h.status) + '</b>：主推 ' + (h.champion || '—')
+      + (cur.champion_rank ? ' 排名 ' + cur.champion_rank + '/' + (cur.n_candidates || '—') : '')
+      + (cur.window && cur.window.start ? '（' + cur.window.start + ' → ' + cur.window.end + '，n=' + (cur.window.n_days || '—') + '）' : '') + '；自动切换关闭';
+    var tips = (h.triggers || []).map(function (t) { return t.text || ''; }).filter(Boolean);
+    return head + (tips.length ? '。触发项：' + tips.join('；') + '。' : '。') + (h.recommended_action ? ' ' + h.recommended_action : '');
+  }
   function evalProtocolHtml() {
     var ep = (M && M.evaluation_protocol) || {};
     var rk = (M && M.ranking) || {};
@@ -481,6 +502,7 @@
       + '<li><b>主推排名</b>：' + rk.champion + ' 的汇报窗口 MAE=' + fn(rk.champion_mae, 3) + 'pp，排名 ' + rk.champion_rank + '/' + rk.n_candidates
       + '；窗口内最佳 ' + (rk.best || '—') + '（MAE=' + fn(rk.best_mae, 3) + 'pp，差 ' + fn(rk.delta_mae_pp, 3) + 'pp）。排名仅作披露，不改变已锁定主推。</li>'
       + sigHtml
+      + (M && M.model_health && M.model_health.status ? '<li><b>主推健康度</b>：' + modelHealthDetailText() + '</li>' : '')
       + '</ul>'
       + (rows ? '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>排名</th><th class="l">候选模型</th><th>MAE（pp）</th><th>n</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' : '')
       + '</section>';
@@ -572,7 +594,7 @@
       + '      <div class="headline-sub"><b>' + (mainEst != null ? fn(mainEst, 4) : '—') + '</b><span>' + mainKey + ' 估算净值 · ' + mainDate + '</span></div>'
       + '    </div>'
       + '    <p class="summary-desc">' + statusLine + ' 当前主推：' + championLabel() + (IS_LEGACY ? '；G3 / G4 / G5 为对照模型，区间为历史残差 80% / 95% 分位。' : '；其余候选模型（含 M3 / M4 / M5 / G6）仅作对照，区间为历史残差 80% / 95% 分位。') + '</p>'
-      + '    <div class="summary-rank" style="margin:6px 0 2px">' + rankingBadgeHtml() + '</div>'
+      + '    <div class="summary-rank" style="margin:6px 0 2px">' + rankingBadgeHtml() + modelHealthBadgeHtml() + '</div>'
       + '    <div class="summary-actions">'
       + '      <a class="btn primary" href="' + hrefFor('live') + '">查看归因</a>'
       + '      <a class="btn" href="' + hrefFor('today') + '">今日实时</a>'

@@ -102,10 +102,7 @@
         })() + '</li>'
         + (M && M.model_health && M.model_health.status ? '<li><b>主推健康度</b>：' + (function () {
           var h = M.model_health, cur = h.current || {};
-          var lbl = h.status === 'review_required' ? '需复核' : (h.status === 'watch' ? '观察' : (h.status === 'healthy' ? '正常' : '数据不足'));
-          var tips = (h.triggers || []).map(function (t) { return t.text || ''; }).filter(Boolean);
-          return h.status_label + '（' + (h.champion || '—') + (cur.champion_rank ? ' 排名 ' + cur.champion_rank + '/' + (cur.n_candidates || '—') : '') + '）'
-            + (tips.length ? '：' + tips.join('；') : '：未触发复核阈值') + '；自动切换关闭，不改变冻结主推与 lockbox。';
+          return '当前 <a class="inline-link" href="' + hrefFor('adjust') + '?section=health">' + h.status_label + '（' + (h.champion || '—') + (cur.champion_rank ? ' 排名 ' + cur.champion_rank + '/' + (cur.n_candidates || '—') : '') + '）→ 查看详细健康度与候选切换</a>' + '；自动切换关闭，不改变冻结主推与 lockbox。';
         })() + '</li>' : '')
         + '<li><b>用途边界</b>：输出为净值涨跌幅的统计估算，不是官方净值，不能用于估值核算、申赎定价或投资建议。</li>'
         + '</ul>', false);
@@ -126,7 +123,7 @@
       + foldSec('方法与数据来源', '基金合同 · 定期报告 · 公开行情', '<ul class="bullets">' + (srcList.map(function (s) { return '<li>' + s + '</li>'; }).join('') || '<li>基金合同、定期报告、公开行情与基金公司官网。</li>') + '</ul>', false)
       + foldSec('统一口径说明', '新基金与 012920 统一口径', '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl tbl-keep"><thead><tr><th class="l">项目</th><th class="l">当前口径</th><th class="l">说明</th></tr></thead><tbody>' + chgRows + '</tbody></table></div></div>', false);
 
-    var html = evalProtocolHtml() + tabSet('rules-tabs', [
+    var html = tabSet('rules-tabs', [
       { label: '流程与公式', html: flow },
       { label: '因子与数据', html: tabData },
       { label: '监管约束', html: tabGov },
@@ -274,7 +271,7 @@
         + '<tr><td class="l t">学习日志读取 model_panel 最后一行</td><td class="l t">预测台账按估值日精确回填，更正写入台账修订记录</td><td class="l t sm">避免把面板最新行误当成当日预测；重复 learn 幂等。</td></tr>'
         + '</tbody></table></div></div>', false);
 
-    var html = evalProtocolHtml() + tabSet('rules-tabs', [
+    var html = tabSet('rules-tabs', [
       { label: '流程与公式', html: tabFlow },
       { label: '因子与数据', html: tabData },
       { label: '监管约束', html: tabGov },

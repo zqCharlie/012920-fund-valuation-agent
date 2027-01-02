@@ -14,7 +14,8 @@
 
   var state = {
     liveDate: '',
-    bt: { from: '2024-01-01', to: '', models: ['m1', 'm2', 'm3', 'm4', 'm5'], focus: 'm5', page: 0, flag: false, sort: 'date' }
+    bt: { from: '2024-01-01', to: '', models: ['m1', 'm2', 'm3', 'm4', 'm5'], focus: 'm5', page: 0, flag: false, sort: 'date' },
+    health: { model: '' }
   };
 
   var VIEWS = { overview: viewOverview, today: viewRealtime, live: viewLive, backtest: viewBacktest, adjust: viewAdjust, fund: viewFund, rules: viewRules, manager: viewManager };
@@ -91,7 +92,7 @@
       ft.innerHTML = '<b>基金估值观测台 · ' + CUR_CODE + '</b> · 研究估算，<b>不是官方净值</b>，不构成投资建议；官方净值以基金管理人披露为准。<br>'
         + '数据：基金合同与定期报告、东方财富 / 新浪行情、中债、国家外汇管理局。快照 ' + String(M.snapshot || '').slice(5, 16)
         + ' · 数据状态：' + ({ ok: '全部最新', info: '正常时滞', warn: '有待更新项' }[M.freshness_overall] || '—')
-        + ' · 版本 ' + (window.__APP_VERSION__ || 'V3.3.4')
+        + ' · 版本 ' + (window.__APP_VERSION__ || 'V3.3.5')
         + (issues.length ? '（' + issues.join('；') + '）' : '');
     }
   }

@@ -480,7 +480,7 @@
     document.getElementById('chips').innerHTML = '<span class="tb-status"><span class="dot"></span>' + MANIFEST.length + ' 只基金<span class="sep"></span>净值 ' + esc(latestBuilt || '—') + '<span class="sep"></span>' + esc(phaseSet.length === 1 ? phaseSet[0] : '时段不同') + '</span>';
     document.getElementById('rail-foot').innerHTML = '<div><span class="dot" style="background:var(--green-2)"></span>' + MANIFEST.length + ' 只基金 · 8 个视图</div><div>点击卡片进入基金</div><div>净值最新 ' + esc(latestBuilt || '—') + '</div><div>主题 ' + esc(currentThemeMeta().name) + '</div>';
     document.getElementById('view').innerHTML = viewFundsHome();
-    document.getElementById('foot').innerHTML = '<b>基金估值观测台</b> · 研究估算，<b>不是官方净值</b>，不构成投资建议；官方净值以基金管理人披露为准。<br>数据：基金合同与定期报告、东方财富 / 新浪行情、国家外汇管理局。版本 ' + (window.__APP_VERSION__ || 'V3.3.4') + '';
+    document.getElementById('foot').innerHTML = '<b>基金估值观测台</b> · 研究估算，<b>不是官方净值</b>，不构成投资建议；官方净值以基金管理人披露为准。<br>数据：基金合同与定期报告、东方财富 / 新浪行情、国家外汇管理局。版本 ' + (window.__APP_VERSION__ || 'V3.3.5') + '';
     applyRailCollapse();
     if (lastKey !== 'funds') { lastKey = 'funds'; window.scrollTo(0, 0); playViewEnter(document.getElementById('view')); }
   }
@@ -499,7 +499,7 @@
     view.innerHTML = isTheme ? viewThemeSettings() : viewSettings();
     if (isTheme) bindThemeSettings(view);
     document.getElementById('rail-foot').innerHTML = '<div><span class="dot" style="background:var(--green-2)"></span>本地设置 · 自动保存</div><div>主题 ' + esc(currentThemeMeta().name) + '</div>';
-    document.getElementById('foot').innerHTML = '<b>基金估值观测台</b> · 研究估算，<b>不是官方净值</b>，不构成投资建议；官方净值以基金管理人披露为准。<br>数据：基金合同与定期报告、东方财富 / 新浪行情、国家外汇管理局。版本 ' + (window.__APP_VERSION__ || 'V3.3.4') + '';
+    document.getElementById('foot').innerHTML = '<b>基金估值观测台</b> · 研究估算，<b>不是官方净值</b>，不构成投资建议；官方净值以基金管理人披露为准。<br>数据：基金合同与定期报告、东方财富 / 新浪行情、国家外汇管理局。版本 ' + (window.__APP_VERSION__ || 'V3.3.5') + '';
     setSiteMeta((isTheme ? '主题样式 · 设置' : '设置') + ' · 基金估值观测台', '基金估值观测台设置：调整界面主题样式与视觉风格，共 ' + THEMES.length + ' 套主题。', '基金估值观测台');
     applyRailCollapse();
     var sk = 'settings:' + r.page;

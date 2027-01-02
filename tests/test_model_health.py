@@ -73,9 +73,39 @@ class ModelHealthTest(unittest.TestCase):
             p = ROOT / "output" / "funds" / code / "model_health.json"
             self.assertTrue(p.exists(), str(p))
             d = json.loads(p.read_text(encoding="utf-8"))
-            self.assertEqual(d.get("schema"), "model_health.v1")
+            self.assertEqual(d.get("schema"), "model_health.v2")
             self.assertIn(d.get("status"), ("healthy", "watch", "review_required", "insufficient_data"))
             self.assertFalse(d.get("auto_switch"))
+            self.assertTrue(d.get("as_of"))
+            self.assertIsInstance(d.get("policy_text"), dict)
+            self.assertEqual(len(d.get("checks") or []), 8)
+            self.assertEqual(len((d.get("monthly") or {}).get("trend") or []), 6)
+            self.assertEqual(len(d.get("candidates") or []), d["current"]["n_candidates"])
+            self.assertTrue(any(c.get("is_champion") for c in d["candidates"]))
+            for c in d["candidates"]:
+                self.assertEqual(len(c.get("monthly") or []), 6)
+                self.assertIn("combined", c)
+                self.assertIn("dm_vs_champion", c)
+            self.assertIn("decision_summary", d)
+            self.assertIn("lockbox", d)
+
+    def test_v2_candidate_ranking_and_switch_view(self):
+        h = evaluate_model_health("539002")
+        self.assertEqual(h["schema"], "model_health.v2")
+        self.assertEqual(len(h["candidates"]), 12)
+        best = min(h["candidates"], key=lambda c: c["rank"])
+        self.assertEqual(best["rank"], 1)
+        self.assertTrue(best["is_best"])
+        self.assertFalse(best["is_champion"])
+        self.assertTrue(best["beats_champion"])
+        self.assertLess(best["mae_vs_champion_pp"], 0)
+        self.assertLess(best["dm_vs_champion"]["dm_p_value"], 0.01)
+        champion = next(c for c in h["candidates"] if c["is_champion"])
+        self.assertEqual(champion["key"], "M2")
+        self.assertEqual(champion["mae_vs_champion_pp"], 0)
+        self.assertIsNone(champion["dm_vs_champion"])
+        # 每个候选都带有近 6 个月排名轨迹，供前端切换查看
+        self.assertTrue(all(len(c["monthly"]) == 6 for c in h["candidates"]))
 
 
 if __name__ == "__main__":

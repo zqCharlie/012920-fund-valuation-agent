@@ -46,7 +46,7 @@ def main() -> int:
     wanted = [c.strip() for c in args.codes.split(",") if c.strip()]
     state_path = ROOT / "output" / "common" / "multifund_state.json"
     state_path.parent.mkdir(parents=True, exist_ok=True)
-    state = {"version": "V3.3.4", "started_at": now_iso(), "codes": {}, "ok": True}
+    state = {"version": "V3.3.5", "started_at": now_iso(), "codes": {}, "ok": True}
     if state_path.exists():
         try:
             state["last_run"] = json.loads(state_path.read_text(encoding="utf-8")).get("started_at")

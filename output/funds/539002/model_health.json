@@ -1,10 +1,13 @@
 {
-  "schema": "model_health.v1",
+  "schema": "model_health.v2",
   "fund_code": "539002",
   "generated_for": "governance",
+  "as_of": "2026-12-30",
   "champion": "M2",
+  "champion_label": "M2 持仓穿透",
   "status": "review_required",
   "status_label": "主推需复核",
+  "summary": "连续两个完整月排名处于后 1/3，且两月合并窗口显著落后最佳候选；建议启动人工复核，不自动切换。",
   "auto_switch": false,
   "champion_changed": false,
   "policy": {
@@ -15,7 +18,15 @@
     "min_month_n": 10,
     "review_dm_p_max": 0.01,
     "watch_dm_p_max": 0.05,
-    "dm_bootstrap_n": 1000
+    "dm_bootstrap_n": 1000,
+    "dm_seed": 20270102,
+    "bottom_third": "rank > 2/3 * n_candidates"
+  },
+  "policy_text": {
+    "review": "连续两个完整自然月主推排名均处后 1/3，且两月合并窗口 DM p < 0.01",
+    "watch": "任一完整月排名后 1/3；或当前汇报窗口后 1/3 且 DM p < 0.05；或 G7 覆盖率未通过",
+    "healthy": "以上均未触发",
+    "switch": "不自动切换主推；人工切换需满足 ≥60 个有效前瞻/影子交易日、DM p<0.05 且 bootstrap 95% CI 不跨 0，并完成人工审批与 decision_log 记录。"
   },
   "current": {
     "window": {
@@ -26,6 +37,7 @@
     "champion_rank": 9,
     "n_candidates": 12,
     "best": "M4_W120",
+    "best_label": "M4 · 120日窗口",
     "champion_mae": 0.9845,
     "best_mae": 0.8145,
     "delta_mae_pp": 0.17,
@@ -34,75 +46,109 @@
       0.0699,
       0.2613
     ],
+    "bootstrap_p_value": 0.001998,
+    "dm_stat": 3.5375,
     "significant_5pct": true,
     "bottom_third": true
   },
   "monthly": {
     "months": [
       {
+        "month": "2026-11",
         "n": 20,
         "champion_rank": 9,
         "n_candidates": 12,
         "best": "M4_W120",
+        "best_label": "M4 · 120日窗口",
         "best_mae": 1.1946,
         "champion_mae": 1.5927,
         "bottom_third": true,
-        "top": [
-          {
-            "key": "M4_W120",
-            "mae": 1.1946
-          },
-          {
-            "key": "M5",
-            "mae": 1.3936
-          },
-          {
-            "key": "M4",
-            "mae": 1.4044
-          },
-          {
-            "key": "M4_W60",
-            "mae": 1.4044
-          },
-          {
-            "key": "M4_W30",
-            "mae": 1.4406
-          }
-        ],
-        "month": "2026-11",
         "insufficient": false
       },
       {
+        "month": "2026-12",
         "n": 21,
         "champion_rank": 9,
         "n_candidates": 12,
         "best": "M4_W120",
+        "best_label": "M4 · 120日窗口",
         "best_mae": 0.5964,
         "champion_mae": 0.8625,
         "bottom_third": true,
-        "top": [
-          {
-            "key": "M4_W120",
-            "mae": 0.5964
-          },
-          {
-            "key": "M4",
-            "mae": 0.6236
-          },
-          {
-            "key": "M4_W60",
-            "mae": 0.6236
-          },
-          {
-            "key": "M4_W30",
-            "mae": 0.6375
-          },
-          {
-            "key": "M5",
-            "mae": 0.6386
-          }
-        ],
+        "insufficient": false
+      }
+    ],
+    "trend": [
+      {
+        "month": "2026-07",
+        "n": 21,
+        "champion_rank": 11,
+        "n_candidates": 12,
+        "best": "M4",
+        "best_label": "M4 因子+信号",
+        "best_mae": 1.1336,
+        "champion_mae": 1.5831,
+        "bottom_third": true,
+        "insufficient": false
+      },
+      {
+        "month": "2026-08",
+        "n": 21,
+        "champion_rank": 1,
+        "n_candidates": 12,
+        "best": "M2",
+        "best_label": "M2 持仓穿透",
+        "best_mae": 0.7018,
+        "champion_mae": 0.7018,
+        "bottom_third": false,
+        "insufficient": false
+      },
+      {
+        "month": "2026-09",
+        "n": 20,
+        "champion_rank": 10,
+        "n_candidates": 12,
+        "best": "G4",
+        "best_label": "G4 两段校准",
+        "best_mae": 0.5025,
+        "champion_mae": 0.7238,
+        "bottom_third": true,
+        "insufficient": false
+      },
+      {
+        "month": "2026-10",
+        "n": 16,
+        "champion_rank": 10,
+        "n_candidates": 12,
+        "best": "G6",
+        "best_label": "G6 在线专家集成",
+        "best_mae": 0.6676,
+        "champion_mae": 0.8611,
+        "bottom_third": true,
+        "insufficient": false
+      },
+      {
+        "month": "2026-11",
+        "n": 20,
+        "champion_rank": 9,
+        "n_candidates": 12,
+        "best": "M4_W120",
+        "best_label": "M4 · 120日窗口",
+        "best_mae": 1.1946,
+        "champion_mae": 1.5927,
+        "bottom_third": true,
+        "insufficient": false
+      },
+      {
         "month": "2026-12",
+        "n": 21,
+        "champion_rank": 9,
+        "n_candidates": 12,
+        "best": "M4_W120",
+        "best_label": "M4 · 120日窗口",
+        "best_mae": 0.5964,
+        "champion_mae": 0.8625,
+        "bottom_third": true,
         "insufficient": false
       }
     ],
@@ -112,6 +158,7 @@
       "champion_rank": 9,
       "n_candidates": 12,
       "best": "M4_W120",
+      "best_label": "M4 · 120日窗口",
       "champion_mae": 1.2187,
       "best_mae": 0.8882,
       "bottom_third": true
@@ -122,6 +169,984 @@
       "status": "ok"
     }
   },
+  "candidates": [
+    {
+      "key": "M4_W120",
+      "label": "M4 · 120日窗口",
+      "short": "M4·120",
+      "name": "m4_w120",
+      "rank": 1,
+      "mae": 0.8145,
+      "rmse": 1.0843,
+      "bias": -0.0328,
+      "hit": 0.8874,
+      "corr": 0.9486,
+      "within_0.5pp": 0.4156,
+      "within_1pp": 0.697,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": true,
+      "role": "candidate",
+      "mae_vs_champion_pp": -0.17,
+      "beats_champion": true,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": 0.1699,
+        "dm_stat": 3.5375,
+        "dm_p_value": 0.000404,
+        "significant_5pct": true,
+        "candidate_significantly_better": true,
+        "interpretation": "候选显著优于主推"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 6,
+          "n": 21,
+          "mae": 1.2529,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 2,
+          "n": 21,
+          "mae": 0.7026,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 4,
+          "n": 20,
+          "mae": 0.5611,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 6,
+          "n": 16,
+          "mae": 0.7604,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 1,
+          "n": 20,
+          "mae": 1.1946,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 1,
+          "n": 21,
+          "mae": 0.5964,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 1,
+        "n": 41,
+        "mae": 0.8882,
+        "rmse": 1.1401,
+        "bias": 0.071,
+        "hit": 0.9512
+      }
+    },
+    {
+      "key": "M4",
+      "label": "M4 因子+信号",
+      "short": "M4",
+      "name": "m4",
+      "rank": 2,
+      "mae": 0.8276,
+      "rmse": 1.1324,
+      "bias": -0.0148,
+      "hit": 0.8961,
+      "corr": 0.9439,
+      "within_0.5pp": 0.4156,
+      "within_1pp": 0.7186,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": -0.1569,
+      "beats_champion": true,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": 0.1568,
+        "dm_stat": 3.0987,
+        "dm_p_value": 0.001943,
+        "significant_5pct": true,
+        "candidate_significantly_better": true,
+        "interpretation": "候选显著优于主推"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 1,
+          "n": 21,
+          "mae": 1.1336,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 5,
+          "n": 21,
+          "mae": 0.7616,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 6,
+          "n": 20,
+          "mae": 0.5697,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 2,
+          "n": 16,
+          "mae": 0.7107,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 3,
+          "n": 20,
+          "mae": 1.4044,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 2,
+          "n": 21,
+          "mae": 0.6236,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 2,
+        "n": 41,
+        "mae": 1.0045,
+        "rmse": 1.3564,
+        "bias": 0.1115,
+        "hit": 0.9512
+      }
+    },
+    {
+      "key": "M4_W60",
+      "label": "M4 · 60日窗口",
+      "short": "M4·60",
+      "name": "m4_w60",
+      "rank": 3,
+      "mae": 0.8276,
+      "rmse": 1.1324,
+      "bias": -0.0148,
+      "hit": 0.8961,
+      "corr": 0.9439,
+      "within_0.5pp": 0.4156,
+      "within_1pp": 0.7186,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": -0.1569,
+      "beats_champion": true,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": 0.1568,
+        "dm_stat": 3.0987,
+        "dm_p_value": 0.001943,
+        "significant_5pct": true,
+        "candidate_significantly_better": true,
+        "interpretation": "候选显著优于主推"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 2,
+          "n": 21,
+          "mae": 1.1336,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 6,
+          "n": 21,
+          "mae": 0.7616,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 7,
+          "n": 20,
+          "mae": 0.5697,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 3,
+          "n": 16,
+          "mae": 0.7107,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 4,
+          "n": 20,
+          "mae": 1.4044,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 3,
+          "n": 21,
+          "mae": 0.6236,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 3,
+        "n": 41,
+        "mae": 1.0045,
+        "rmse": 1.3564,
+        "bias": 0.1115,
+        "hit": 0.9512
+      }
+    },
+    {
+      "key": "M5",
+      "label": "M5 在线集成",
+      "short": "M5",
+      "name": "m5",
+      "rank": 4,
+      "mae": 0.8339,
+      "rmse": 1.1152,
+      "bias": -0.0284,
+      "hit": 0.8874,
+      "corr": 0.9478,
+      "within_0.5pp": 0.4113,
+      "within_1pp": 0.6797,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": -0.1506,
+      "beats_champion": true,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": 0.1505,
+        "dm_stat": 3.8236,
+        "dm_p_value": 0.000132,
+        "significant_5pct": true,
+        "candidate_significantly_better": true,
+        "interpretation": "候选显著优于主推"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 4,
+          "n": 21,
+          "mae": 1.2247,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 4,
+          "n": 21,
+          "mae": 0.7539,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 3,
+          "n": 20,
+          "mae": 0.5593,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 5,
+          "n": 16,
+          "mae": 0.7406,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 2,
+          "n": 20,
+          "mae": 1.3936,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 5,
+          "n": 21,
+          "mae": 0.6386,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 4,
+        "n": 41,
+        "mae": 1.0069,
+        "rmse": 1.2722,
+        "bias": 0.0573,
+        "hit": 0.9268
+      }
+    },
+    {
+      "key": "M4_W30",
+      "label": "M4 · 30日窗口",
+      "short": "M4·30",
+      "name": "m4_w30",
+      "rank": 5,
+      "mae": 0.8801,
+      "rmse": 1.1958,
+      "bias": -0.0175,
+      "hit": 0.8788,
+      "corr": 0.9376,
+      "within_0.5pp": 0.4113,
+      "within_1pp": 0.671,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": -0.1044,
+      "beats_champion": true,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": 0.1043,
+        "dm_stat": 2.0426,
+        "dm_p_value": 0.041093,
+        "significant_5pct": true,
+        "candidate_significantly_better": true,
+        "interpretation": "候选显著优于主推"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 5,
+          "n": 21,
+          "mae": 1.2457,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 7,
+          "n": 21,
+          "mae": 0.8846,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 2,
+          "n": 20,
+          "mae": 0.5345,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 11,
+          "n": 16,
+          "mae": 0.8706,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 5,
+          "n": 20,
+          "mae": 1.4406,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 4,
+          "n": 21,
+          "mae": 0.6375,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 5,
+        "n": 41,
+        "mae": 1.0293,
+        "rmse": 1.3466,
+        "bias": 0.022,
+        "hit": 0.9268
+      }
+    },
+    {
+      "key": "G3",
+      "label": "G3 全持仓核心",
+      "short": "G3",
+      "name": "g3",
+      "rank": 6,
+      "mae": 0.9286,
+      "rmse": 1.2603,
+      "bias": -0.0477,
+      "hit": 0.8831,
+      "corr": 0.9391,
+      "within_0.5pp": 0.3896,
+      "within_1pp": 0.6407,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": -0.0559,
+      "beats_champion": true,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": 0.0558,
+        "dm_stat": 4.3073,
+        "dm_p_value": 1.7e-05,
+        "significant_5pct": true,
+        "candidate_significantly_better": true,
+        "interpretation": "候选显著优于主推"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 9,
+          "n": 21,
+          "mae": 1.451,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 3,
+          "n": 21,
+          "mae": 0.7467,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 8,
+          "n": 20,
+          "mae": 0.6276,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 4,
+          "n": 16,
+          "mae": 0.7205,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 6,
+          "n": 20,
+          "mae": 1.5144,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 7,
+          "n": 21,
+          "mae": 0.8041,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 6,
+        "n": 41,
+        "mae": 1.1506,
+        "rmse": 1.4827,
+        "bias": 0.0265,
+        "hit": 0.9268
+      }
+    },
+    {
+      "key": "G6",
+      "label": "G6 在线专家集成",
+      "short": "G6",
+      "name": "g6",
+      "rank": 7,
+      "mae": 0.9365,
+      "rmse": 1.2676,
+      "bias": -0.0304,
+      "hit": 0.8701,
+      "corr": 0.9298,
+      "within_0.5pp": 0.3896,
+      "within_1pp": 0.6277,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "challenger",
+      "mae_vs_champion_pp": -0.048,
+      "beats_champion": true,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": 0.0479,
+        "dm_stat": 1.4931,
+        "dm_p_value": 0.135405,
+        "significant_5pct": false,
+        "candidate_significantly_better": false,
+        "interpretation": "与主推差异不显著"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 8,
+          "n": 21,
+          "mae": 1.2935,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 8,
+          "n": 21,
+          "mae": 0.9215,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 9,
+          "n": 20,
+          "mae": 0.6348,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 1,
+          "n": 16,
+          "mae": 0.6676,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 8,
+          "n": 20,
+          "mae": 1.5381,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 8,
+          "n": 21,
+          "mae": 0.8124,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 7,
+        "n": 41,
+        "mae": 1.1664,
+        "rmse": 1.4895,
+        "bias": -0.0674,
+        "hit": 0.9024
+      }
+    },
+    {
+      "key": "M3",
+      "label": "M3 纯因子",
+      "short": "M3",
+      "name": "m3",
+      "rank": 8,
+      "mae": 0.9775,
+      "rmse": 1.345,
+      "bias": -0.0076,
+      "hit": 0.8701,
+      "corr": 0.92,
+      "within_0.5pp": 0.368,
+      "within_1pp": 0.619,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": -0.007,
+      "beats_champion": true,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": 0.0069,
+        "dm_stat": 0.1155,
+        "dm_p_value": 0.908063,
+        "significant_5pct": false,
+        "candidate_significantly_better": false,
+        "interpretation": "与主推差异不显著"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 10,
+          "n": 21,
+          "mae": 1.4844,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 10,
+          "n": 21,
+          "mae": 1.0369,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 5,
+          "n": 20,
+          "mae": 0.5657,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 8,
+          "n": 16,
+          "mae": 0.8134,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 10,
+          "n": 20,
+          "mae": 1.6011,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 6,
+          "n": 21,
+          "mae": 0.7567,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 8,
+        "n": 41,
+        "mae": 1.1686,
+        "rmse": 1.5712,
+        "bias": 0.1803,
+        "hit": 0.9024
+      }
+    },
+    {
+      "key": "M2",
+      "label": "M2 持仓穿透",
+      "short": "M2",
+      "name": "m2",
+      "rank": 9,
+      "mae": 0.9845,
+      "rmse": 1.3447,
+      "bias": -0.0554,
+      "hit": 0.8874,
+      "corr": 0.9363,
+      "within_0.5pp": 0.3983,
+      "within_1pp": 0.619,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": true,
+      "is_best": false,
+      "role": "champion",
+      "mae_vs_champion_pp": 0.0,
+      "beats_champion": false,
+      "dm_vs_champion": null,
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 11,
+          "n": 21,
+          "mae": 1.5831,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 1,
+          "n": 21,
+          "mae": 0.7018,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 10,
+          "n": 20,
+          "mae": 0.7238,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 10,
+          "n": 16,
+          "mae": 0.8611,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 9,
+          "n": 20,
+          "mae": 1.5927,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 9,
+          "n": 21,
+          "mae": 0.8625,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 9,
+        "n": 41,
+        "mae": 1.2187,
+        "rmse": 1.6016,
+        "bias": 0.0488,
+        "hit": 0.9268
+      }
+    },
+    {
+      "key": "G4",
+      "label": "G4 两段校准",
+      "short": "G4",
+      "name": "g4",
+      "rank": 10,
+      "mae": 0.9919,
+      "rmse": 1.3798,
+      "bias": -0.052,
+      "hit": 0.8788,
+      "corr": 0.9159,
+      "within_0.5pp": 0.3766,
+      "within_1pp": 0.6494,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": 0.0074,
+      "beats_champion": false,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": -0.0074,
+        "dm_stat": -0.1529,
+        "dm_p_value": 0.878444,
+        "significant_5pct": false,
+        "candidate_significantly_better": false,
+        "interpretation": "与主推差异不显著"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 3,
+          "n": 21,
+          "mae": 1.1407,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 11,
+          "n": 21,
+          "mae": 1.1029,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 1,
+          "n": 20,
+          "mae": 0.5025,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 7,
+          "n": 16,
+          "mae": 0.7972,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 7,
+          "n": 20,
+          "mae": 1.5325,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 11,
+          "n": 21,
+          "mae": 0.9645,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 10,
+        "n": 41,
+        "mae": 1.2415,
+        "rmse": 1.7351,
+        "bias": -0.1304,
+        "hit": 0.9024
+      }
+    },
+    {
+      "key": "G5",
+      "label": "G5 标准化岭",
+      "short": "G5",
+      "name": "g5",
+      "rank": 11,
+      "mae": 1.0428,
+      "rmse": 1.3879,
+      "bias": -0.0235,
+      "hit": 0.8571,
+      "corr": 0.9157,
+      "within_0.5pp": 0.316,
+      "within_1pp": 0.6104,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": 0.0583,
+      "beats_champion": false,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": -0.0583,
+        "dm_stat": -1.4955,
+        "dm_p_value": 0.134796,
+        "significant_5pct": false,
+        "candidate_significantly_better": false,
+        "interpretation": "与主推差异不显著"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 7,
+          "n": 21,
+          "mae": 1.2924,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 9,
+          "n": 21,
+          "mae": 1.0291,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 11,
+          "n": 20,
+          "mae": 0.8013,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 9,
+          "n": 16,
+          "mae": 0.842,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 11,
+          "n": 20,
+          "mae": 1.6862,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 10,
+          "n": 21,
+          "mae": 0.9101,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 11,
+        "n": 41,
+        "mae": 1.2887,
+        "rmse": 1.6049,
+        "bias": -0.0641,
+        "hit": 0.9024
+      }
+    },
+    {
+      "key": "M1",
+      "label": "M1 合同基准代理",
+      "short": "M1",
+      "name": "m1",
+      "rank": 12,
+      "mae": 1.6023,
+      "rmse": 2.1672,
+      "bias": -0.1384,
+      "hit": 0.7879,
+      "corr": 0.846,
+      "within_0.5pp": 0.2424,
+      "within_1pp": 0.4329,
+      "n": 231,
+      "source": "panel_reporting_window",
+      "is_champion": false,
+      "is_best": false,
+      "role": "candidate",
+      "mae_vs_champion_pp": 0.6178,
+      "beats_champion": false,
+      "dm_vs_champion": {
+        "n": 231,
+        "mean_loss_diff_pp": -0.6179,
+        "dm_stat": -8.8024,
+        "dm_p_value": 0.0,
+        "significant_5pct": true,
+        "candidate_significantly_better": false,
+        "interpretation": "候选显著劣于主推"
+      },
+      "monthly": [
+        {
+          "month": "2026-07",
+          "rank": 12,
+          "n": 21,
+          "mae": 2.6414,
+          "insufficient": false
+        },
+        {
+          "month": "2026-08",
+          "rank": 12,
+          "n": 21,
+          "mae": 1.3626,
+          "insufficient": false
+        },
+        {
+          "month": "2026-09",
+          "rank": 12,
+          "n": 20,
+          "mae": 1.107,
+          "insufficient": false
+        },
+        {
+          "month": "2026-10",
+          "rank": 12,
+          "n": 16,
+          "mae": 1.7153,
+          "insufficient": false
+        },
+        {
+          "month": "2026-11",
+          "rank": 12,
+          "n": 20,
+          "mae": 2.7152,
+          "insufficient": false
+        },
+        {
+          "month": "2026-12",
+          "rank": 12,
+          "n": 21,
+          "mae": 1.3596,
+          "insufficient": false
+        }
+      ],
+      "combined": {
+        "rank": 12,
+        "n": 41,
+        "mae": 2.0209,
+        "rmse": 2.7127,
+        "bias": 0.2107,
+        "hit": 0.878
+      }
+    }
+  ],
   "signals": {
     "has_ranking": true,
     "current_bottom_third": true,
@@ -131,6 +1156,80 @@
     "g7_coverage_pass": false,
     "live_freeze_samples": 1
   },
+  "checks": [
+    {
+      "id": "two_months_bottom_third",
+      "group": "需复核",
+      "label": "最近两个完整月主推排名均处后 1/3",
+      "threshold": "排名 > 2/3 × 候选数",
+      "actual": "2026-11 9/12；2026-12 9/12",
+      "met": true,
+      "state": "triggered"
+    },
+    {
+      "id": "combined_dm_significant",
+      "group": "需复核",
+      "label": "两月合并窗口显著落后最佳候选",
+      "threshold": "DM p < 0.01",
+      "actual": "p=0.0084",
+      "met": true,
+      "state": "triggered"
+    },
+    {
+      "id": "current_bottom_third",
+      "group": "观察",
+      "label": "当前汇报窗口主推排名处后 1/3",
+      "threshold": "排名 > 2/3 × 候选数",
+      "actual": "9/12",
+      "met": true,
+      "state": "triggered"
+    },
+    {
+      "id": "current_dm_significant",
+      "group": "观察",
+      "label": "当前汇报窗口与最佳候选差异显著",
+      "threshold": "DM p < 0.05",
+      "actual": "p=0.0004",
+      "met": true,
+      "state": "triggered"
+    },
+    {
+      "id": "g7_coverage",
+      "group": "观察",
+      "label": "G7 区间覆盖率整体检查",
+      "threshold": "pass_overall = true",
+      "actual": "未通过",
+      "met": false,
+      "state": "triggered"
+    },
+    {
+      "id": "auto_switch",
+      "group": "保护",
+      "label": "自动切换主推",
+      "threshold": "关闭，需人工审批",
+      "actual": "关闭",
+      "met": true,
+      "state": "guard"
+    },
+    {
+      "id": "lockbox",
+      "group": "保护",
+      "label": "2027 lockbox 冻结状态",
+      "threshold": "armed / 不改冻结参数",
+      "actual": "armed · 2027-01-04",
+      "met": true,
+      "state": "guard"
+    },
+    {
+      "id": "live_freeze",
+      "group": "前瞻",
+      "label": "真实前瞻冻结样本数",
+      "threshold": "独立披露，不纳入历史回放",
+      "actual": "1 条",
+      "met": null,
+      "state": "info"
+    }
+  ],
   "triggers": [
     {
       "id": "bottom_third_two_months",
@@ -142,7 +1241,7 @@
       "id": "combined_dm_significant_1pct",
       "severity": "review",
       "met": true,
-      "text": "两月合并窗口主推显著落后最佳 M4_W120（DM p=0.0084 < 0.01）"
+      "text": "两月合并窗口主推显著落后最佳 M4 · 120日窗口（DM p=0.0084 < 0.01）"
     },
     {
       "id": "current_window_significant",
@@ -157,6 +1256,18 @@
       "text": "G7 区间覆盖率整体检查未通过，需持续观察"
     }
   ],
+  "lockbox": {
+    "start": "2027-01-04",
+    "status": "armed",
+    "frozen_version": "V3 M2 / W=20 LAG=2",
+    "champion": "M2",
+    "first_valuation_date": "2027-01-04"
+  },
+  "decision_summary": {
+    "path": "output/funds/539002/decision_log.json",
+    "count": 0,
+    "latest": []
+  },
   "recommended_action": "启动主推复核：保持冻结主推不变，复核挑战者样本外稳定性与切换门槛；如需切换，须人工审批并记录 decision_log。",
   "decision_log": "output/funds/539002/decision_log.json",
   "note": "只读健康检查；不改变冻结主推、lockbox 或前瞻台账。"

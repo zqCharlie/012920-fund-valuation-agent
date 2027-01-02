@@ -27,10 +27,10 @@ class ReleaseQATest(unittest.TestCase):
 
     def test_version_single_source_and_built_html_clean(self):
         ver = (ROOT / "src" / "version.py").read_text(encoding="utf-8")
-        self.assertIn('__version__ = "V3.3.4"', ver)
-        self.assertIn('window.__APP_VERSION__="V3.3.4"', self.html)
-        self.assertIn('window.__APP_VERSION__ || \'V3.3.4\'', self.v3js)
-        self.assertGreaterEqual(self.app.count("window.__APP_VERSION__ || 'V3.3.4'"), 1)
+        self.assertIn('__version__ = "V3.3.5"', ver)
+        self.assertIn('window.__APP_VERSION__="V3.3.5"', self.html)
+        self.assertIn('window.__APP_VERSION__ || \'V3.3.5\'', self.v3js)
+        self.assertGreaterEqual(self.app.count("window.__APP_VERSION__ || 'V3.3.5'"), 1)
         self.assertIn("var THEME_KEY = 'fund_console_theme';", self.v3js)
         self.assertIn("localStorage.setItem(THEME_KEY", self.v3js)
         for stale in ("V3.1.0", "V3.0.0", "未建模", "待后续补齐", "尚未接入", "暂未建立", "M4 未建模"):
@@ -121,7 +121,7 @@ class ReleaseQATest(unittest.TestCase):
             self.assertFalse((panel[pred_col] == panel[target_col]).mean() > 0.99, code)
 
     def test_site_footer_and_no_legacy_list_placeholder(self):
-        self.assertIn("版本 ' + (window.__APP_VERSION__ || 'V3.3.4')", self.v3js)
+        self.assertIn("版本 ' + (window.__APP_VERSION__ || 'V3.3.5')", self.v3js)
         self.assertNotIn("版本 V3.1.0", self.v3js)
         self.assertNotIn(">未建模<", self.html)
 

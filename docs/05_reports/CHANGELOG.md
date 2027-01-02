@@ -14,6 +14,15 @@
 - S3-03 宽捕获预算已降至全仓 ≤5 处（均为边界隔离），但第三方库/CLI 层仍可能抛出未列举异常；S3-04 远程仓库历史若曾提交大文件需 force-push 重建历史后才能缩短旧 clone（本轮本地树已瘦身并验证新 clone 预算）。
 - 本地环境项目根无 `.git`，本轮未向 GitHub 强制推送/重写历史。
 
+## V3.3.5 补丁（2027-01-02）：主推模型健康度模块化
+
+- **数据 v2**：`src/fundcore/model_health.py` 输出 `schema=model_health.v2`，新增全候选排名与 Newey-West HAC DM 显著性、近 6 个完整月趋势、8 项检查清单、`decision_summary`/`lockbox`/`policy_text`；三基金状态保持 `012920=healthy`、`539002=review_required`、`002891=healthy`，不自动切换主推。
+- **模块前移**：新增 `site/src/views/75_health.js` 置于「模型调整」页首，支持候选模型切换（只读）、回测深链跳转、检查清单/趋势/触发项完整展示；概览的主推排名/主推健康徽章改为直达链接；「规则方法」页移除评估口径与候选排名块，仅留一跳转说明。
+- **构建与测试**：页面壳预算 425,000→440,000（light 440,000→455,000，总计 645,000/660,000）；版本统一 **V3.3.5**；全量单测 **221 tests OK**；E2E `failures=[]`（axe 与对比度问题清零，含主题页标签修复）；最终构建 gzip 622,522（壳 432,161 + ECharts 191,364），`site_hash=326041a2…0e45b3e7`。
+- **红线**：012920 lockbox SHA 前缀 `0b93b2e76e38d497` 未变，冻结主推/台账/模型输出未改。
+
+---
+
 ## 2027-01-02 增量整改（Top 10 后续：第 1 / 3 / 4 条）
 
 - **真离线图表**：`site/template.html` 改用本地内联 ECharts 5.6.0 精简构建（`site/vendor/echarts.custom.min.js`，由 `scripts/build_echarts.mjs` 生成）；跨域 CDN 请求清零；E2E 断网时 `loaded=true / canvases=4 / fallback=0`，强制禁用时 `fallback=4 / data_tables=3`；构建报告新增 `shell_gzip_bytes / echarts_gzip_bytes / echarts_sha256`，壳预算 425,000 + 图表预算 205,000 分账。

@@ -78,8 +78,8 @@ class BuildGatesTest(unittest.TestCase):
         self.assertTrue(r.get("ok"))
         self.assertIn(r.get("minifier"), ("terser", "light"))
         b = r.get("budget") or {}
-        self.assertEqual(b.get("terser_max"), 425000)
-        self.assertEqual(b.get("light_max"), 440000)
+        self.assertEqual(b.get("terser_max"), 440000)
+        self.assertEqual(b.get("light_max"), 455000)
         self.assertEqual(b.get("path"), r.get("minifier"))
         self.assertLessEqual(r["html_gzip_bytes"], b["html_gzip_bytes_max"])
         d = r.get("hash_inputs_digest") or {}

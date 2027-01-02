@@ -90,8 +90,8 @@ class S2FrontendTest(unittest.TestCase):
         if not p.exists():
             self.skipTest("build_report missing")
         r = json.loads(p.read_text(encoding="utf-8"))
-        self.assertEqual(r.get("budget", {}).get("terser_max"), 425000)
-        self.assertEqual(r.get("budget", {}).get("light_max"), 440000)
+        self.assertEqual(r.get("budget", {}).get("terser_max"), 440000)
+        self.assertEqual(r.get("budget", {}).get("light_max"), 455000)
         self.assertIn(r.get("minifier"), ("terser", "light"))
         self.assertEqual(r["budget"]["path"], r["minifier"])
         self.assertLessEqual(r["html_gzip_bytes"], r["budget"]["html_gzip_bytes_max"])

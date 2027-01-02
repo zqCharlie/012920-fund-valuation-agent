@@ -19,7 +19,27 @@
     return 0;
   }
 
+  function applyBacktestQuery() {
+    var q = healthQuery();
+    var hasQ = q.focus || q.from || q.to || q.models;
+    if (!hasQ) { state.bt._q = ''; return; }
+    var sig = [q.focus || '', q.from || '', q.to || '', q.models || ''].join('|');
+    if (state.bt._q === sig) return;
+    state.bt._q = sig;
+    if (q.from) state.bt.from = q.from;
+    if (q.to) state.bt.to = q.to;
+    if (q.from && q.to && q.from > q.to) { state.bt.from = q.to; state.bt.to = q.from; }
+    var f = String(q.focus || '').toLowerCase();
+    if (f && ORDER.indexOf(f) >= 0) state.bt.focus = f;
+    if (q.models === 'all') state.bt.models = ORDER.slice();
+    else if (q.models) {
+      var ms = q.models.split(',').filter(function (k) { return ORDER.indexOf(k) >= 0; });
+      if (ms.length) state.bt.models = ms;
+    }
+    state.bt.page = 0; state.bt.flag = false;
+  }
   function viewBacktest() {
+    applyBacktestQuery();
     var bt = state.bt;
     var i0 = idxGE(bt.from), i1 = idxLE(bt.to);
     if (i1 < i0) i1 = i0;

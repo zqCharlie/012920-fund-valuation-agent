@@ -26,9 +26,11 @@
     return null;
   }
   function bindConsoleData(data, code) {
+    var _prevCode = CUR_CODE;
     if (window.FV && window.FV.contract) data = window.FV.contract.normalize(data);
     D = data || {};
     CUR_CODE = code || D.code || (D.meta && D.meta.fund_code) || '012920';
+    if (state && _prevCode !== CUR_CODE) { state.health = { model: '' }; state.bt._q = ''; }
     IS_LEGACY = !!(D.caps && D.caps.legacy) || CUR_CODE === '012920';
     A = D.attr || [];
     P = D.panel || { dates: [], y: [], models: {}, windows: {} };

@@ -458,7 +458,7 @@
     var txt = '主推 ' + rk.champion + ' 排名 ' + rk.champion_rank + '/' + rk.n_candidates
       + '（' + wShort + (has(wn) ? ' · n=' + wn : '') + '）'
       + (rk.champion_is_best ? ' · 汇报窗口最佳' : (' · 落后最佳 ' + (rk.best || '—') + ' ' + fn(rk.delta_mae_pp, 3) + 'pp'));
-    return '<span class="v3-badge v3-eval-badge" title="' + (win.label || '独立汇报窗口（walk-forward，选型期之后）') + sigTxt + '">' + txt + '</span>';
+    return '<a class="v3-badge v3-eval-badge v3-link-badge" href="' + hrefFor('adjust') + '?section=health&model=' + encodeURIComponent(rk.champion || '') + '" title="' + (win.label || '独立汇报窗口（walk-forward，选型期之后）') + sigTxt + '">' + txt + ' <span class="v3-link-arrow">→</span></a>';
   }
   function modelHealthBadgeHtml() {
     var h = (M && M.model_health) || {};
@@ -469,45 +469,8 @@
     var rank = cur.champion_rank ? (' · ' + (h.champion || '') + ' ' + cur.champion_rank + '/' + (cur.n_candidates || '—')) : '';
     var tips = (h.triggers || []).map(function (t) { return t.text || ''; }).filter(Boolean).join('；');
     if (!tips) tips = '最近两个完整月与当前汇报窗口未触发复核阈值；自动切换关闭。';
-    return '<span class="v3-badge v3-health-badge v3-health-' + st + '" title="' + String(tips + ' ' + (h.recommended_action || '')).replace(/"/g, '&quot;') + '">主推健康：' + lbl + rank + '</span>';
+    return '<a class="v3-badge v3-health-badge v3-link-badge v3-health-' + st + '" href="' + hrefFor('adjust') + '?section=health&model=' + encodeURIComponent(h.champion || '') + '" title="' + String(tips + ' ' + (h.recommended_action || '')).replace(/"/g, '&quot;') + '">主推健康：' + lbl + rank + ' <span class="v3-link-arrow">→</span></a>';
   }
-  function modelHealthDetailText() {
-    var h = (M && M.model_health) || {};
-    if (!h.status) return '';
-    var cur = h.current || {};
-    var head = '<b>' + (h.status_label || h.status) + '</b>：主推 ' + (h.champion || '—')
-      + (cur.champion_rank ? ' 排名 ' + cur.champion_rank + '/' + (cur.n_candidates || '—') : '')
-      + (cur.window && cur.window.start ? '（' + cur.window.start + ' → ' + cur.window.end + '，n=' + (cur.window.n_days || '—') + '）' : '') + '；自动切换关闭';
-    var tips = (h.triggers || []).map(function (t) { return t.text || ''; }).filter(Boolean);
-    return head + (tips.length ? '。触发项：' + tips.join('；') + '。' : '。') + (h.recommended_action ? ' ' + h.recommended_action : '');
-  }
-  function evalProtocolHtml() {
-    var ep = (M && M.evaluation_protocol) || {};
-    var rk = (M && M.ranking) || {};
-    if (!rk.champion_rank) return '';
-    var sig = rk.significance || {};
-    var sigHtml = sig.status === 'ok'
-      ? ('<li><b>显著性（主推 vs 最佳 ' + (rk.best || '—') + '）</b>：DM 统计量 ' + fn(sig.dm_stat, 2) + '，DM p=' + fn(sig.dm_p_value, 4)
-        + '，bootstrap p=' + fn(sig.bootstrap_p_value, 4) + '，95% CI [' + fn((sig.bootstrap_ci95 || [])[0], 3) + ', ' + fn((sig.bootstrap_ci95 || [])[1], 3)
-        + ']；n=' + (sig.n || '—') + '，' + (sig.significant_5pct ? '差距在 5% 水平显著' : '差距在 5% 水平不显著') + '。</li>')
-      : ('<li><b>显著性</b>：主推即独立汇报窗口内 MAE 最佳候选，无需与自身做差异检验。</li>');
-    var rows = (rk.candidates || []).map(function (c) {
-      return '<tr' + (c.key === rk.champion ? ' class="hl"' : '') + '><td>' + c.rank + '</td><td class="l">' + c.key + '</td><td>' + fn(c.mae, 3) + '</td><td>' + (c.n || '—') + '</td></tr>';
-    }).join('');
-    return '<section class="sec eval-protocol" style="margin-top:0">'
-      + '<div class="sec-h"><h3>评估口径与候选排名</h3><span class="meta">' + (ep.reporting_label || '独立汇报窗口（walk-forward）') + '</span></div>'
-      + '<ul class="bullets">'
-      + '<li><b>选型窗口</b>：' + ((ep.selection_window || [])[0] || '—') + ' → ' + ((ep.selection_window || [])[1] || '—') + '；'
-      + '<b>汇报窗口</b>：' + ((ep.reporting_window || [])[0] || '—') + ' → ' + ((ep.reporting_window || [])[1] || '—') + '（n=' + ((rk.window || {}).n || '—') + '；选型期之后，两窗口无交集）。</li>'
-      + '<li><b>主推排名</b>：' + rk.champion + ' 的汇报窗口 MAE=' + fn(rk.champion_mae, 3) + 'pp，排名 ' + rk.champion_rank + '/' + rk.n_candidates
-      + '；窗口内最佳 ' + (rk.best || '—') + '（MAE=' + fn(rk.best_mae, 3) + 'pp，差 ' + fn(rk.delta_mae_pp, 3) + 'pp）。排名仅作披露，不改变已锁定主推。</li>'
-      + sigHtml
-      + (M && M.model_health && M.model_health.status ? '<li><b>主推健康度</b>：' + modelHealthDetailText() + '</li>' : '')
-      + '</ul>'
-      + (rows ? '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>排名</th><th class="l">候选模型</th><th>MAE（pp）</th><th>n</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' : '')
-      + '</section>';
-  }
-
   function viewOverview() {
     var la = latestA;
     var lv = liveVal();

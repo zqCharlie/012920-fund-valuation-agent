@@ -104,7 +104,7 @@ def refresh_once(out_path: Path = DEFAULT_JSON, heartbeat_path: Path = HEARTBEAT
 
 
 def refresh_all_once(heartbeat_path: Path = HEARTBEAT) -> dict:
-    """V3.3.4：服务模式同一轮刷新全部 active 基金（012920 + 新产品），再写心跳。"""
+    """V3.3.5：服务模式同一轮刷新全部 active 基金（012920 + 新产品），再写心跳。"""
     from fundcore import realtime_refresh as RR
     with STATE.lock:
         STATE.refreshing = True
@@ -163,7 +163,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
     console_path = console_path or DEFAULT_CONSOLE
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "012920-Realtime/V3.3.4"
+        server_version = "012920-Realtime/V3.3.5"
         protocol_version = "HTTP/1.1"
 
         def log_message(self, fmt, *args):

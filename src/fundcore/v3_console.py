@@ -332,7 +332,7 @@ def build_payload(ctx: FundContext, now: Optional[datetime] = None) -> dict:
         "curve_24h": live_now.get("curve_24h") or {"points": []},
         "quote_summary": live_now.get("quote_summary") or {},
         "eod_recent": eod_recent,
-        "source": "fund_valuation_agent/V3.3.4",
+        "source": "fund_valuation_agent/V3.3.5",
     }
     r4_path = ctx.out("r4_ablation.json")
     r4_info = None

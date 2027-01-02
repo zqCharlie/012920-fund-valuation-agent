@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T21:47:28+08:00",
+  "generated_at": "2027-01-02T22:55:12+08:00",
   "url": "index.html (local build)",
   "chromium": "chromium",
   "routes_checked": 27,
@@ -79,7 +79,7 @@
   },
   "pako_lazy": {
     "pageerrors": 0,
-    "view_chars": 855
+    "view_chars": 860
   },
   "offline_echarts": {
     "mode": "local-inline",

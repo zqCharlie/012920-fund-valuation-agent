@@ -86,7 +86,18 @@ def _expected_active(route):
     return None
 
 
+def _settle_animations(page):
+    try:
+        page.wait_for_function(
+            "() => document.getAnimations().filter(a => a.effect && a.effect.getTiming().iterations !== Infinity).every(a => a.playState !== 'running')",
+            timeout=2500,
+        )
+    except Exception:
+        pass
+
+
 def _axe_run(page):
+    _settle_animations(page)
     return page.evaluate("""async () => {
       const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } });
       return r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length,

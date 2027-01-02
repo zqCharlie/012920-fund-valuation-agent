@@ -7,11 +7,11 @@
     },
     {
       "path": "src/data/10_context.js",
-      "lines": 81
+      "lines": 83
     },
     {
       "path": "src/core/20_utils.js",
-      "lines": 66
+      "lines": 91
     },
     {
       "path": "src/data/20_metrics.js",
@@ -23,11 +23,11 @@
     },
     {
       "path": "src/views/40_overview.js",
-      "lines": 267
+      "lines": 288
     },
     {
       "path": "src/views/45_manager.js",
-      "lines": 665
+      "lines": 658
     },
     {
       "path": "src/views/50_prev.js",
@@ -35,11 +35,15 @@
     },
     {
       "path": "src/views/60_backtest.js",
-      "lines": 293
+      "lines": 313
     },
     {
       "path": "src/views/70_adjust.js",
-      "lines": 368
+      "lines": 370
+    },
+    {
+      "path": "src/views/75_health.js",
+      "lines": 313
     },
     {
       "path": "src/views/80_fund_detail.js",
@@ -47,7 +51,7 @@
     },
     {
       "path": "src/views/85_rules.js",
-      "lines": 272
+      "lines": 282
     },
     {
       "path": "src/views/90_realtime.js",
@@ -55,7 +59,7 @@
     },
     {
       "path": "src/core/90_router_boot.js",
-      "lines": 247
+      "lines": 257
     }
   ],
   "note": "按 order 拼接为单份 IIFE，再由 build_site.py 内联；等价于 Vite 单文件打包"

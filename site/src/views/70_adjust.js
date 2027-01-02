@@ -61,7 +61,7 @@
     var gl = GN.live || {};
     var lock = (GN.gov && GN.gov.lockbox) || {};
     var rules = D.rules || {};
-    var h = '';
+    var h = healthModuleHtml();
     h += statStrip([
       { k: '最近一次误差回写', v: l0 ? epp(l0.err, 3) : '—', s: l0 ? l0.date.slice(5) + ' · 实际 ' + pct(l0.y) + ' · ' + championShort() + ' ' + pct(l0.main) : '—' },
       { k: '权重生效日（目标净值日）', v: String(M.live_date || '').slice(5), s: '冻结参数 W=' + ((rules.model_profile || {}).W || 20) + ' · LAG=' + ((rules.model_profile || {}).LAG || 2) + ' · ' + championLabel() },
@@ -158,6 +158,7 @@
     return {
       html: h,
       mount: function () {
+        mountHealthModule(document.getElementById('view'));
         var cd = P.coef || {};
         var ckeys = Object.keys(cd);
         var cnames = { g4_alpha: 'alpha', g4_beta: 'beta' };
@@ -275,7 +276,7 @@
       { k: '人工干预', v: '0 次', s: '权重、β、信号全部由脚本自动写回' }
     ], 'stats-4');
 
-    var html = ''
+    var html = healthModuleHtml()
       + kpiHtml
 
       + '<section class="sec">'
@@ -323,6 +324,7 @@
     return {
       html: html,
       mount: function () {
+        mountHealthModule(document.getElementById('view'));
         // 权重堆叠
         var xs = P.dates.slice(W.start);
         var series = EXP.map(function (e, j) {

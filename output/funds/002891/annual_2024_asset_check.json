@@ -1,0 +1,18 @@
+{
+  "fund_code": "002891",
+  "report_date": "2024-12-31",
+  "announcement_id": "AN202503311649453167",
+  "announcement_title": "华夏移动互联灵活配置混合型证券投资基金(QDII)2024年年度报告",
+  "published": "2025-03-31",
+  "pdf_url": "https://pdf.dfcfw.com/pdf/H2_AN202503311649453167_1.pdf",
+  "report_total_assets_cny": 420081970.8,
+  "report_equity_fair_value_cny": 170510822.6,
+  "report_equity_pct_of_total_assets": 40.59,
+  "report_equity_pct_of_nav": 40.87,
+  "holdings_full_rows": 35,
+  "holdings_full_weight_pct": 40.84,
+  "delta_pp": -0.03,
+  "threshold_pp": 0.5,
+  "conclusion": "与2024年年报§8.2权益投资占基金资产净值40.87%勾稽一致（差-0.03pp，≤0.50pp），40.84%为真实低仓位，不是PDF漏行；撤销解析异常标记，不重写持仓。",
+  "source": "2024年年度报告 8.1 期末基金资产组合情况 / 8.2 期末在各个国家（地区）证券市场的权益投资分布"
+}

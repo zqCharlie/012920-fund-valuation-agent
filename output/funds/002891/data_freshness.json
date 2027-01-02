@@ -1,0 +1,48 @@
+{
+  "fund_code": "002891",
+  "generated_at": "2027-01-02T14:24:35+08:00",
+  "gate": "ok",
+  "freshness_overall": "info",
+  "overall": "info",
+  "blocked_reasons": [],
+  "degraded_reasons": [
+    "代理行情占净值 32.6%"
+  ],
+  "issues": [],
+  "sources": [
+    {
+      "key": "nav",
+      "date": "2026-12-30",
+      "status": "ok",
+      "note": "官方 NAV 最新披露"
+    },
+    {
+      "key": "holdings",
+      "date": "2026-09-30",
+      "status": "ok",
+      "note": "定期报告持仓快照"
+    },
+    {
+      "key": "stocks",
+      "date": "2026-12-31",
+      "status": "ok",
+      "lag_trading_days": 0,
+      "note": "行情快照 2026-12-31"
+    },
+    {
+      "key": "fx",
+      "date": "2026-12-31",
+      "status": "ok",
+      "note": "汇率快照"
+    }
+  ],
+  "domains": [
+    {
+      "market": "quality",
+      "status": "info",
+      "proxy_only_weight_pct": 32.6,
+      "missing_weight_pct": 0.0,
+      "note": "持仓覆盖 85.3% 净值（其余 14.7% 为现金/其他或未披露）；已覆盖持仓行情 100.0%，其中代理 38.2%（占净值 32.6%）、缺失 0.0%"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "schema_version": "manager_master.v2",
+  "fund_code": "539002",
+  "as_of": "2027-01-02",
+  "managers": [
+    {
+      "name": "李博涵",
+      "id": "30201130",
+      "company": "建信基金管理有限责任公司",
+      "titles": "基金经理",
+      "tenure_start": "2017-11-13",
+      "tenure_start_all": "2013-08-05",
+      "tenure_end": null,
+      "bio": "李博涵先生:海外投资部副总经理,硕士,加拿大籍华人。曾任美国联邦快递北京分公司销售主管、美国联合航空公司北京分公司销售主管、美国万事达卡国际组织北京分公司机构销售经理;2005年2月起加入加拿大蒙特利尔银行,任资产管理部投资助理;2006年8月起加入加拿大帝国商业银行,任资产管理部投资顾问;2008年8月加入建信基金管理有限责任公司,任海外投资部高级研究员兼基金经理助理、基金经理,2018年5月起兼任部门副总经理;2013年8月5日至2026年7月28日任建信全球资源混合型证券投资基金(自2020年1月10起转型为建信富时100指数型证券投资基金(QDII))的基金经理;2017年11月13日至2026年7月28日任建信全球机遇混合型证券投资基金基金经理(自2021年9月22日起转型为建信纳斯达克100指数型证券投资基金(QDII))、2017年11月13日任建信新兴市场优选混合型证券投资基金的基金经理;2018年12月13日至2021年8月9日任建信港股通恒生中国企业交易型开放式指数证券投资基金的基金经理。",
+      "source_urls": [
+        "https://fund.eastmoney.com/manager/30201130.html"
+      ],
+      "source_date": "2027-01-02",
+      "current_fund_count": 3,
+      "current_funds_listed": 3,
+      "current_funds_list_complete": true
+    },
+    {
+      "name": "程星烨",
+      "id": "30688216",
+      "company": "建信基金管理有限责任公司",
+      "titles": "基金经理",
+      "tenure_start": "2019-12-11",
+      "tenure_start_all": "2019-12-11",
+      "tenure_end": null,
+      "bio": "程星烨先生:硕士。中国国籍。2012年7月至2015年6月在中国银河投资管理有限公司担任研究员、投资经理;2015年6月至2016年6月在中英益利资产管理股份有限公司担任投资经理;2016年6月至2018年7月在华安财保资产管理有限责任公司担任投资经理;2018年7月加入建信基金海外投资部,从事投资研究工作。2019年12月11日起任建信新兴市场优选混合型证券投资基金的基金经理。",
+      "source_urls": [
+        "https://fund.eastmoney.com/manager/30688216.html"
+      ],
+      "source_date": "2027-01-02",
+      "current_fund_count": 5,
+      "current_funds_listed": 5,
+      "current_funds_list_complete": true
+    },
+    {
+      "name": "房乐",
+      "id": "30825621",
+      "company": "建信基金管理有限责任公司",
+      "titles": "基金经理",
+      "tenure_start": "2024-06-18",
+      "tenure_start_all": "2024-06-18",
+      "tenure_end": null,
+      "bio": "房乐先生:中国国籍,硕士研究生。2007年8月至2009年9月任世能达企业咨询(上海)有限公司供应链咨询顾问;2009年10月至2014年5月任远策投资管理有限公司研究员、投资经理;2015年2月至2018年4月任方正证券股份有限公司分析师;2018年4月加入建信基金,历任海外投资部研究员、投资经理等职务,现任国际投资与业务发展部投资经理。2024年06月18日起担任建信新兴市场优选混合型证券投资基金基金经理。",
+      "source_urls": [
+        "https://fund.eastmoney.com/manager/30825621.html"
+      ],
+      "source_date": "2027-01-02",
+      "current_fund_count": 3,
+      "current_funds_listed": 3,
+      "current_funds_list_complete": true
+    }
+  ],
+  "products": [
+    {
+      "manager": "李博涵",
+      "product_code": "539002",
+      "product_name": "建信新兴市场混合(QDII)",
+      "market": "内地公募",
+      "share_classes": [
+        "539002",
+        "018147",
+        "031173"
+      ],
+      "role": "在任·本基金",
+      "tenure_start": "2017-11-13",
+      "tenure_end": null,
+      "in_target_fund": true,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30201130.html"
+      ]
+    },
+    {
+      "manager": "李博涵",
+      "product_code": "",
+      "product_name": "建信全球资源混合 / 建信富时100指数(QDII)",
+      "market": "内地公募",
+      "share_classes": [],
+      "role": "历史·同门",
+      "tenure_start": "2013-08-05",
+      "tenure_end": "2026-07-28",
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30201130.html"
+      ]
+    },
+    {
+      "manager": "李博涵",
+      "product_code": "",
+      "product_name": "建信全球机遇混合 / 建信纳斯达克100指数(QDII)",
+      "market": "内地公募",
+      "share_classes": [],
+      "role": "历史·同门",
+      "tenure_start": "2017-11-13",
+      "tenure_end": "2026-07-28",
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30201130.html"
+      ]
+    },
+    {
+      "manager": "李博涵",
+      "product_code": "",
+      "product_name": "建信港股通恒生中国企业ETF",
+      "market": "内地公募",
+      "share_classes": [],
+      "role": "历史·同门",
+      "tenure_start": "2018-12-13",
+      "tenure_end": "2021-08-09",
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30201130.html"
+      ]
+    },
+    {
+      "manager": "程星烨",
+      "product_code": "539002",
+      "product_name": "建信新兴市场混合(QDII)",
+      "market": "内地公募",
+      "share_classes": [
+        "539002",
+        "018147",
+        "031173"
+      ],
+      "role": "在任·本基金",
+      "tenure_start": "2019-12-11",
+      "tenure_end": null,
+      "in_target_fund": true,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30688216.html"
+      ]
+    },
+    {
+      "manager": "程星烨",
+      "product_code": "028615",
+      "product_name": "建信港股科技智选混合发起(QDII)",
+      "market": "内地公募",
+      "share_classes": [
+        "028615",
+        "028616"
+      ],
+      "role": "在任·同门",
+      "tenure_start": "2026-12-08",
+      "tenure_end": null,
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30688216.html"
+      ]
+    },
+    {
+      "manager": "房乐",
+      "product_code": "539002",
+      "product_name": "建信新兴市场混合(QDII)",
+      "market": "内地公募",
+      "share_classes": [
+        "539002",
+        "018147",
+        "031173"
+      ],
+      "role": "在任·本基金",
+      "tenure_start": "2024-06-18",
+      "tenure_end": null,
+      "in_target_fund": true,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30825621.html"
+      ]
+    }
+  ],
+  "checks": {
+    "target_inception_date": "2011-06-21",
+    "product_inception_date": "2011-06-21",
+    "consistent_with_product": true,
+    "managers_count": 3,
+    "listed_current_funds_complete": true,
+    "share_class_merge": "同一产品 A/C/T、人民币/美元份额合并为同一 product_code 的 share_classes，不重复计权"
+  },
+  "manager": {
+    "name": "李博涵、程星烨、房乐",
+    "company": "建信基金",
+    "as_of": "2027-01-02",
+    "titles": "基金经理",
+    "scope": "3 位在任经理"
+  },
+  "funds": [
+    {
+      "id": "539002",
+      "name": "建信新兴市场优选混合型证券投资基金",
+      "market": "内地公募·QDII",
+      "role": "在任·目标基金",
+      "type": "QDII-混合偏股",
+      "inception": "2011-06-21",
+      "classes": [
+        {
+          "code": "018147",
+          "cls": ""
+        },
+        {
+          "code": "031173",
+          "cls": ""
+        },
+        {
+          "code": "539002",
+          "cls": ""
+        }
+      ],
+      "disclosure": "季报/中报/年报 + 基金合同/招募书",
+      "status": "已核验（本站主数据）",
+      "source": "基金定期报告与公开经理档案"
+    }
+  ],
+  "retrieved_at": "2027-01-02T12:00:00+08:00",
+  "notes": [
+    "经理 tenure_start 按本基金任职起始日记录；tenure_start_all 为其公开职业起始（经理页）。",
+    "在管产品份额按同一 product_name 合并；历史产品 tenure_end 非空，用于 PIT 同门池。",
+    "current_funds_listed 少于 current_fund_count 时保留差额并标记 current_funds_list_complete=false，不编造缺失产品。"
+  ]
+}

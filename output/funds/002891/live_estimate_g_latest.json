@@ -1,0 +1,29 @@
+{
+  "fund_code": "002891",
+  "generated_at": "2027-01-02T12:56:43+08:00",
+  "valuation_date": "2026-12-30",
+  "ref_date": "2026-12-29",
+  "champion": "G4",
+  "main_pct": -0.6975399314409753,
+  "est_nav_main": 2.0327,
+  "g3_pct": -1.1352629258447744,
+  "g4_pct": -0.6975399314409753,
+  "g5_pct": -0.632621689929064,
+  "m1_pct": -0.5502790318041028,
+  "m2_pct": -1.2146903931909485,
+  "anchor_nav": 2.047,
+  "anchor_date": "2026-12-29",
+  "snapshot_asof": "2026-09-30",
+  "snapshot_src": "q",
+  "weights_sum_pct": 86.22305977444363,
+  "proxy_weight_pct": 42.74112926629545,
+  "fee_pct": 0.0038356164383561643,
+  "factors": [
+    "SMH",
+    "HSTECH",
+    "QQQ"
+  ],
+  "W": 20,
+  "LAG": 2,
+  "lockbox_start": "2027-01-04"
+}

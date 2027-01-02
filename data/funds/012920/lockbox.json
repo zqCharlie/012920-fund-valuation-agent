@@ -1,0 +1,18 @@
+{
+  "start": "2027-01-01",
+  "status": "armed",
+  "frozen_version": "G4 v1 / G7 K=120",
+  "frozen_params": {
+    "W": 20,
+    "LAG": 2,
+    "factors": [
+      "core",
+      "SMH",
+      "ChiNext"
+    ],
+    "fee_annual": 0.014,
+    "g5_alpha": 5.0
+  },
+  "rule": "2027-01-01 起不再调整窗口/因子/λ/阈值；此前 2024-10-11→2026-12-30 为历史滚动验证期（n=542），2022-04→2023-12 为开发期；lockbox 期间按月公布覆盖率与 MAE，不改参。",
+  "armed_at": "2026-12-31"
+}

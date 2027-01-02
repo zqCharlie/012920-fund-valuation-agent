@@ -151,6 +151,10 @@ def sina_symbol_for_key(key: str) -> Optional[str]:
         if c.isdigit():
             return "rt_hk" + c.zfill(5)
         return None
+    if key == "IDX:000300":
+        return "sh000300"
+    if key == "IDX:000688":
+        return "sh000688"
     if key == "IDX:399006":
         return "sz399006"
     if key == "IDX:HSTECH":
@@ -919,6 +923,7 @@ def fetch_quotes(keys: Iterable[str], now: Optional[datetime] = None) -> Dict:
     # 因子、期货、汇率固定补充
     extra = {
         "US:QQQ": "gb_qqq", "US:SMH": "gb_smh", "US:SPY": "gb_spy",
+        "IDX:000300": "sh000300", "IDX:000688": "sh000688",
         "IDX:399006": "sz399006", "IDX:HSI": "rt_hkHSI", "IDX:HSTECH": "rt_hkHSTECH",
         "USDCNY": "fx_susdcny", "USDHKD": "fx_susdhkd",
         "HF_NQ": "hf_NQ", "HF_ES": "hf_ES",

@@ -1,0 +1,13 @@
+{
+  "last_attempt": "2027-01-02T14:24:35+08:00",
+  "updated_at": "2027-01-02T14:24:35+08:00",
+  "last_success": "2027-01-02T14:24:35+08:00",
+  "last_error": null,
+  "consecutive_failures": 0,
+  "degraded": false,
+  "last_quality": "good",
+  "last_valuation_date": "2027-01-04",
+  "last_phase": "closed",
+  "restored_at": "2027-01-01T16:40:00+08:00",
+  "restored_from": "012920-valuation-console.html window.__RT__（15:35:47 good）"
+}

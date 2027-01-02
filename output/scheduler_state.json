@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "last_tick_at": "2027-01-01T18:35:08+08:00",
+  "last_tick_at": "2027-01-01T22:33:43+08:00",
   "jobs": {
     "nav_watch": {},
     "realtime_tick": {
-      "last_checked_at": "2027-01-01T18:35:08+08:00",
+      "last_checked_at": "2027-01-01T22:33:43+08:00",
       "skipped_reason": "market_closed_no_refresh",
       "last_attempt": "2027-01-01T16:46:37+08:00",
       "last_success": "2027-01-01T15:35:45+08:00",
@@ -25,8 +25,8 @@
       "dirty": false,
       "dirty_reason": "weekly_review",
       "force": false,
-      "last_success": "2027-01-01T18:35:08+08:00",
-      "last_hash": "0e70cb1b2f1f9902c355dc2f6ba88d5739eb7c6780abf7eb85fa97dafc177bb1",
+      "last_success": "2027-01-01T22:33:43+08:00",
+      "last_hash": "40fd69660498369b65c3ed21c820a54163599ae0b1e17a136d52085379d24edb",
       "retries": 0,
       "last_error": null,
       "next_attempt_at": null

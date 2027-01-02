@@ -380,7 +380,7 @@ class TestPublishAndLock(unittest.TestCase):
     def test_publish_throttle_and_event_bypass(self):
         tmp = make_root()
         try:
-            (tmp / "012920-valuation-console.html").write_text("<html></html>", encoding="utf-8")
+            (tmp / "valuation-console.html").write_text("<html></html>", encoding="utf-8")
             (tmp / "output" / "site_hash.txt").write_text("hash1\n", encoding="utf-8")
             now = dt("2027-01-01T10:00:00+08:00")
             write_json(tmp / "output" / "scheduler_state.json", {"version": 1, "last_tick_at": None, "jobs": {
@@ -412,7 +412,7 @@ class TestPublishAndLock(unittest.TestCase):
     def test_publish_failure_backoff_keeps_dirty(self):
         tmp = make_root()
         try:
-            (tmp / "012920-valuation-console.html").write_text("<html></html>", encoding="utf-8")
+            (tmp / "valuation-console.html").write_text("<html></html>", encoding="utf-8")
             (tmp / "output" / "site_hash.txt").write_text("hash1\n", encoding="utf-8")
             now = dt("2027-01-01T10:00:00+08:00")
             write_json(tmp / "output" / "scheduler_state.json", {"version": 1, "last_tick_at": None, "jobs": {

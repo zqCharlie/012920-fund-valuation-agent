@@ -1,0 +1,560 @@
+﻿security_id,code,code_norm,norm_code,name,name_cn,name_en,clean_name,market,country,currency,quote_key,proxy_of,isin,listing_type,source
+A:601012,601012,601012,601012,隆基绿能科技股份有限公司,隆基绿能科技股份有限公司,"Longi Green Energy Technolog y Co., Ltd.",隆基绿能科技股份有限公司,A,中国内地,,A:601012,,,direct,holdings_full.csv
+A:600522,600522,600522,600522,江苏中天科技股份有限公司,江苏中天科技股份有限公司,"Jiangsu Zhongtian Technolog y Co.,Ltd.",江苏中天科技股份有限公司,A,中国内地,,A:600522,,,direct,holdings_full.csv
+HK:00700,700,00700,00700,腾讯控股有限公司,腾讯控股有限公司,Tencent Holdings Ltd,腾讯控股有限公司,HK,中国香港,,HK:00700,,,direct,holdings_full.csv
+HK:03690,3690,03690,03690,美团,美团,Meituan,美团,HK,中国香港,,HK:03690,,,direct,holdings_full.csv
+A:600519,600519,600519,600519,贵州茅台酒股份有限公司,贵州茅台酒股份有限公司,"Kweicho w Moutai Co.,Ltd.",贵州茅台酒股份有限公司,A,中国内地,,A:600519,,,direct,holdings_full.csv
+A:002049,002049,002049,002049,紫光国芯微电子股份有限公司,紫光国芯微电子股份有限公司,Unigroup Guoxin Microelec tronics,紫光国芯微电子股份有限公司,A,中国内地,,A:002049,,,direct,holdings_full.csv
+A:688066,688066,688066,688066,航天宏图信息技术股份有限公司,航天宏图信息技术股份有限公司,"Piesat Informati on Technolog y Co., Ltd.",航天宏图信息技术股份有限公司,A,中国内地,,A:688066,,,direct,holdings_full.csv
+HK:01024,1024,01024,01024,快手科技,快手科技,Kuaishou Technolog y,快手科技,HK,中国香港,,HK:01024,,,direct,holdings_full.csv
+A:002025,002025,002025,002025,贵州航天电器股份有限公司,贵州航天电器股份有限公司,"Guizhou Space Appliance Co.,Ltd.",贵州航天电器股份有限公司,A,中国内地,,A:002025,,,direct,holdings_full.csv
+A:300373,300373,300373,300373,扬州扬杰电子科技股份有限公司,扬州扬杰电子科技股份有限公司,"Yangzhou Yangjie Electronic Technolog y Co.,Ltd.",扬州扬杰电子科技股份有限公司,A,中国内地,,A:300373,,,direct,holdings_full.csv
+HK:02382,2382,02382,02382,舜宇光学科技(集团)有限公司,舜宇光学科技(集团)有限公司,Sunny Optical Technolog y (Group) Company Limited,舜宇光学科技(集团)有限公司,HK,中国香港,,HK:02382,,,direct,holdings_full.csv
+A:002484,002484,002484,002484,南通江海电容器股份有限公司,南通江海电容器股份有限公司,"Nantong Jianghai Capacitor Co.,Ltd.",南通江海电容器股份有限公司,A,中国内地,,A:002484,,,direct,holdings_full.csv
+A:300476,300476,300476,300476,胜宏科技(惠州)股份有限公司,胜宏科技(惠州)股份有限公司,"Victory Giant Technolog y (Huizhou) Co.,Ltd.",胜宏科技(惠州)股份有限公司,A,中国内地,,A:300476,,,direct,holdings_full.csv
+A:000762,000762,000762,000762,西藏矿业发展股份有限公司,西藏矿业发展股份有限公司,"Tibet Mineral Developm ent Co.,Ltd",西藏矿业发展股份有限公司,A,中国内地,,A:000762,,,direct,holdings_full.csv
+A:600754,600754,600754,600754,上海锦江国际酒店股份有限公司,上海锦江国际酒店股份有限公司,"Shanghai Jin Jiang Internatio nal Hotels Co.,Ltd.",上海锦江国际酒店股份有限公司,A,中国内地,,A:600754,,,direct,holdings_full.csv
+A:300750,300750,300750,300750,宁德时代新能源科技股份有限公司,宁德时代新能源科技股份有限公司,"Contempo rary Amperex Technolog y Co., Limited",宁德时代新能源科技股份有限公司,A,中国内地,,A:300750,,,direct,holdings_full.csv
+A:688223,688223,688223,688223,晶科能源股份有限公司,晶科能源股份有限公司,"Jinko Solar Co., Ltd.",晶科能源股份有限公司,A,中国内地,,A:688223,,,direct,holdings_full.csv
+A:300604,300604,300604,300604,杭州长川科技股份有限公司,杭州长川科技股份有限公司,"Hangzhou Changchu an Technolog y Co.,Ltd",杭州长川科技股份有限公司,A,中国内地,,A:300604,,,direct,holdings_full.csv
+A:002920,002920,002920,002920,惠州市德赛西威汽车电子股份有限公司,惠州市德赛西威汽车电子股份有限公司,"Huizhou Desay Sv Automoti ve Co., Ltd.",惠州市德赛西威汽车电子股份有限公司,A,中国内地,,A:002920,,,direct,holdings_full.csv
+A:688052,688052,688052,688052,苏州纳芯微电子股份有限公司,苏州纳芯微电子股份有限公司,"Suzhou Novosens e Microlectr onics Co.,Ltd",苏州纳芯微电子股份有限公司,A,中国内地,,A:688052,,,direct,holdings_full.csv
+HK:00175,175,00175,00175,吉利汽车控股有限公司,吉利汽车控股有限公司,Geely Automobi le Holdings Limited,吉利汽车控股有限公司,HK,中国香港,,HK:00175,,,direct,holdings_full.csv
+A:688348,688348,688348,688348,昱能科技股份有限公司,昱能科技股份有限公司,"Yuneng Technolog y Co., Ltd.",昱能科技股份有限公司,A,中国内地,,A:688348,,,direct,holdings_full.csv
+A:603290,603290,603290,603290,嘉兴斯达半导体股份有限公司,嘉兴斯达半导体股份有限公司,Starpower Semicond uctor Ltd.,嘉兴斯达半导体股份有限公司,A,中国内地,,A:603290,,,direct,holdings_full.csv
+A:002402,002402,002402,002402,深圳和而泰智能控制股份有限公司,深圳和而泰智能控制股份有限公司,"Shenzhen H&T Intelligent Control Co.,Ltd.",深圳和而泰智能控制股份有限公司,A,中国内地,,A:002402,,,direct,holdings_full.csv
+A:002714,002714,002714,002714,牧原食品股份有限,牧原食品股份有限,Muyuan Foods,牧原食品股份有限,A,中国内地,,A:002714,,,direct,holdings_full.csv
+HK:00388,388,00388,00388,香港交易及结算所有限公司,香港交易及结算所有限公司,Hong Kong Exchange s and Clearing Ltd.,香港交易及结算所有限公司,HK,中国香港,,HK:00388,,,direct,holdings_full.csv
+A:000733,000733,000733,000733,中国振华(集团)科技股份有限公司,中国振华(集团)科技股份有限公司,"China Zhenhua( Group) Science & Technolog y Co.,Ltd",中国振华(集团)科技股份有限公司,A,中国内地,,A:000733,,,direct,holdings_full.csv
+A:002463,002463,002463,002463,沪士电子股份有限公司,沪士电子股份有限公司,"Wus Printed Circuit (Kunshan) Co.,Ltd.",沪士电子股份有限公司,A,中国内地,,A:002463,,,direct,holdings_full.csv
+A:300015,300015,300015,300015,爱尔眼科医院集团股份有限公司,爱尔眼科医院集团股份有限公司,"Aier Eye Hospital Group Co.,Ltd",爱尔眼科医院集团股份有限公司,A,中国内地,,A:300015,,,direct,holdings_full.csv
+A:603606,603606,603606,603606,宁波东方电缆股份有限公司,宁波东方电缆股份有限公司,"Ningbo Orient Wires & Cables Co.,Ltd.",宁波东方电缆股份有限公司,A,中国内地,,A:603606,,,direct,holdings_full.csv
+A:002738,002738,002738,002738,中矿资源集团股份有限公司,中矿资源集团股份有限公司,"Sinomine Resource Group Co., Ltd.",中矿资源集团股份有限公司,A,中国内地,,A:002738,,,direct,holdings_full.csv
+A:002466,002466,002466,002466,天齐锂业股份有限公司,天齐锂业股份有限公司,Tianqi Lithium Corporati on,天齐锂业股份有限公司,A,中国内地,,A:002466,,,direct,holdings_full.csv
+A:688063,688063,688063,688063,上海派能能源科技股份有限公司,上海派能能源科技股份有限公司,"Pylon Technolog ies Co., Ltd.",上海派能能源科技股份有限公司,A,中国内地,,A:688063,,,direct,holdings_full.csv
+A:002124,002124,002124,002124,天邦食品股份有限公司,天邦食品股份有限公司,"Tech-Ban k Food Co.,Ltd.",天邦食品股份有限公司,A,中国内地,,A:002124,,,direct,holdings_full.csv
+A:688187,688187,688187,688187,株洲中车时代电气,株洲中车时代电气,Zhuzhou CRRC,株洲中车时代电气,A,中国内地,,A:688187,,,direct,holdings_full.csv
+A:300014,300014,300014,300014,惠州亿纬锂能股份有限公司,惠州亿纬锂能股份有限公司,"Eve Energy Co., Ltd.",惠州亿纬锂能股份有限公司,A,中国内地,,A:300014,,,direct,holdings_full.csv
+A:688233,688233,688233,688233,锦州神工半导体股份有限公司,锦州神工半导体股份有限公司,Thinkon Semicond uctor Jinzhou Corp.,锦州神工半导体股份有限公司,A,中国内地,,A:688233,,,direct,holdings_full.csv
+A:002567,002567,002567,002567,唐人神集团股份有限公司,唐人神集团股份有限公司,"Tangrensh en Group Co., Ltd",唐人神集团股份有限公司,A,中国内地,,A:002567,,,direct,holdings_full.csv
+A:300260,300260,300260,300260,昆山新莱洁净应用材料股份有限公司,昆山新莱洁净应用材料股份有限公司,"Kunshan Kinglai Hygienic Materials Co.,Ltd.",昆山新莱洁净应用材料股份有限公司,A,中国内地,,A:300260,,,direct,holdings_full.csv
+A:600845,600845,600845,600845,上海宝信软件股份有限公司,上海宝信软件股份有限公司,"Shanghai Baosight Software Co.,Ltd.",上海宝信软件股份有限公司,A,中国内地,,A:600845,,,direct,holdings_full.csv
+A:688123,688123,688123,688123,聚辰半导体股份有限公司,聚辰半导体股份有限公司,Giantec Semicond uctor Corporati on,聚辰半导体股份有限公司,A,中国内地,,A:688123,,,direct,holdings_full.csv
+A:603596,603596,603596,603596,芜湖伯特利汽车安全系统股份有限公司,芜湖伯特利汽车安全系统股份有限公司,"Bethel Automoti ve Safety Systems Co.,Ltd",芜湖伯特利汽车安全系统股份有限公司,A,中国内地,,A:603596,,,direct,holdings_full.csv
+HK:02331,2331,02331,02331,李宁有限公司,李宁有限公司,Li Ning Co. Ltd.,李宁有限公司,HK,中国香港,,HK:02331,,,direct,holdings_full.csv
+A:603799,603799,603799,603799,浙江华友钴业股份有限公司,浙江华友钴业股份有限公司,"Zhejiang Huayou Cobalt Co., Ltd",浙江华友钴业股份有限公司,A,中国内地,,A:603799,,,direct,holdings_full.csv
+A:002850,002850,002850,002850,深圳市科达利实业股份有限公司,深圳市科达利实业股份有限公司,"Shenzhen Kedali Industry Co.,Ltd",深圳市科达利实业股份有限公司,A,中国内地,,A:002850,,,direct,holdings_full.csv
+A:835640,835640,835640,835640,中航富士达科技股份有限公司,中航富士达科技股份有限公司,"Avic Forstar S&T Co.,Ltd",中航富士达科技股份有限公司,A,中国内地,,A:835640,,,direct,holdings_full.csv
+A:000858,000858,000858,000858,宜宾五粮液股份有限公司,宜宾五粮液股份有限公司,"Wuliangy e Yibin Co.,Ltd",宜宾五粮液股份有限公司,A,中国内地,,A:000858,,,direct,holdings_full.csv
+A:002129,002129,002129,002129,TCL中环新能源科技股份有限公司,TCL中环新能源科技股份有限公司,"TCL Zhonghua n Renewabl e Energy Technolog yCo.,Ltd.",TCL中环新能源科技股份有限公司,A,中国内地,,A:002129,,,direct,holdings_full.csv
+A:002371,002371,002371,002371,北方华创科技集团股份有限公司,北方华创科技集团股份有限公司,"NAURA Technolog y Group Co.,Ltd.",北方华创科技集团股份有限公司,A,中国内地,,A:002371,,,direct,holdings_full.csv
+A:002180,002180,002180,002180,纳思达股份有限公司,纳思达股份有限公司,Ninestar Corporati on,纳思达股份有限公司,A,中国内地,,A:002180,,,direct,holdings_full.csv
+A:300498,300498,300498,300498,温氏食品集团股份有限公司,温氏食品集团股份有限公司,"Wens Foodstuff Group Co., Ltd.",温氏食品集团股份有限公司,A,中国内地,,A:300498,,,direct,holdings_full.csv
+A:002475,002475,002475,002475,立讯精密工业股份有限公司,立讯精密工业股份有限公司,"Luxshare Precision Industry Co., Ltd.",立讯精密工业股份有限公司,A,中国内地,,A:002475,,,direct,holdings_full.csv
+A:603198,603198,603198,603198,安徽迎驾贡酒股份有限公司,安徽迎驾贡酒股份有限公司,"Anhui Ying Jia Distillery Co.,Ltd.",安徽迎驾贡酒股份有限公司,A,中国内地,,A:603198,,,direct,holdings_full.csv
+A:301175,301175,301175,301175,北京中科润宇环保科技股份有限公司,北京中科润宇环保科技股份有限公司,"Beijing China Sciences Runyu Environm ental Technolog y Co., Ltd.",北京中科润宇环保科技股份有限公司,A,中国内地,,A:301175,,,direct,holdings_full.csv
+A:688400,688400,688400,688400,凌云光技术股份有限公司,凌云光技术股份有限公司,"LUSTER LightTech Co., LTD.",凌云光技术股份有限公司,A,中国内地,,A:688400,,,direct,holdings_full.csv
+A:301239,301239,301239,301239,成都普瑞眼科医院股份有限公司,成都普瑞眼科医院股份有限公司,"Chengdu Bright Eye Hospital Co., Ltd.",成都普瑞眼科医院股份有限公司,A,中国内地,,A:301239,,,direct,holdings_full.csv
+A:002405,002405,002405,002405,北京四维图新科技股份有限公司,北京四维图新科技股份有限公司,"Navinfo Co., Ltd.",北京四维图新科技股份有限公司,A,中国内地,,A:002405,,,direct,holdings_full.csv
+A:002036,002036,002036,002036,联创电子科技股份有限公司,联创电子科技股份有限公司,"Lianchuan g Electronic Technolog y Co. , Ltd",联创电子科技股份有限公司,A,中国内地,,A:002036,,,direct,holdings_full.csv
+A:688237,688237,688237,688237,湖北超卓航空科技股份有限公司,湖北超卓航空科技股份有限公司,"Hubei Chaozhuo Aviation Technolog y Co., Ltd.",湖北超卓航空科技股份有限公司,A,中国内地,,A:688237,,,direct,holdings_full.csv
+A:605333,605333,605333,605333,昆山沪光汽车电器股份有限公司,昆山沪光汽车电器股份有限公司,"Kunshan Huguang Auto Harness Co., Ltd.",昆山沪光汽车电器股份有限公司,A,中国内地,,A:605333,,,direct,holdings_full.csv
+A:301233,301233,301233,301233,成都盛帮密封件股份有限公司,成都盛帮密封件股份有限公司,"Chengdu Shengban g Seals Co., Ltd.",成都盛帮密封件股份有限公司,A,中国内地,,A:301233,,,direct,holdings_full.csv
+A:603328,603328,603328,603328,广东依顿电子科技股份有限公司,广东依顿电子科技股份有限公司,"Guangdon g Ellington Electronic s Technolog y Co.,Ltd.",广东依顿电子科技股份有限公司,A,中国内地,,A:603328,,,direct,holdings_full.csv
+A:301238,301238,301238,301238,江苏瑞泰新能源材料股份有限公司,江苏瑞泰新能源材料股份有限公司,"Jiangsu Ruitai New Energy Materials Co.,Ltd.",江苏瑞泰新能源材料股份有限公司,A,中国内地,,A:301238,,,direct,holdings_full.csv
+A:601089,601089,601089,601089,北京福元医药股份,北京福元医药股份,Beijing Winsunny,北京福元医药股份,A,中国内地,,A:601089,,,direct,holdings_full.csv
+US:WOLF,WOLF,WOLF,WOLF,Wolfspeed Inc,,Wolfspeed Inc,Wolfspeed Inc,US,美国,,US:WOLF,,,direct,holdings_full.csv
+US:ON,ON,ON,ON,ON Semicond uctor Corp,安森美半导体公司,ON Semicond uctor Corp,ON Semicond uctor Corp,US,美国,,US:ON,,,direct,holdings_full.csv
+A:688279,688279,688279,688279,峰岹科技(深圳)股份有限公司,峰岹科技(深圳)股份有限公司,"Fortior Technolog y(Shenzhe n)Co., Ltd.",峰岹科技(深圳)股份有限公司,A,中国内地,,A:688279,,,direct,holdings_full.csv
+A:300593,300593,300593,300593,北京新雷能科技股份有限公司,北京新雷能科技股份有限公司,"Beijing Relpow Technolog y Co., Ltd",北京新雷能科技股份有限公司,A,中国内地,,A:300593,,,direct,holdings_full.csv
+A:300394,300394,300394,300394,苏州天孚光通信股份有限公司,苏州天孚光通信股份有限公司,"Suzhou Tfc Optical Communi cation Co.,Ltd",苏州天孚光通信股份有限公司,A,中国内地,,A:300394,,,direct,holdings_full.csv
+A:002555,002555,002555,002555,三七互娱网络科技集团股份有限公司,三七互娱网络科技集团股份有限公司,"37 Interactiv e Entertain ment Network Technolog y Group Co.,Ltd.",三七互娱网络科技集团股份有限公司,A,中国内地,,A:002555,,,direct,holdings_full.csv
+HK:01415,1415,01415,01415,高伟电子控股有限公司,高伟电子控股有限公司,Cowell e Holdings Inc.,高伟电子控股有限公司,HK,中国香港,,HK:01415,,,direct,holdings_full.csv
+HK:01797,1797,01797,01797,新东方在线科技控股有限公司,新东方在线科技控股有限公司,Koolearn Technolog y Holding Limited,新东方在线科技控股有限公司,HK,中国香港,,HK:01797,,,direct,holdings_full.csv
+US:QCOM,QCOM,QCOM,QCOM,QUALCO MM Inc,高通公司,QUALCO MM Inc,QUALCO MM Inc,US,美国,,US:QCOM,,,direct,holdings_full.csv
+A:300724,300724,300724,300724,深圳市捷佳伟创新能源装备股份有限公司,深圳市捷佳伟创新能源装备股份有限公司,Shenzhen S.C New Energy Technolog y Corporati on,深圳市捷佳伟创新能源装备股份有限公司,A,中国内地,,A:300724,,,direct,holdings_full.csv
+A:688201,688201,688201,688201,北京信安世纪科技股份有限公司,北京信安世纪科技股份有限公司,"Beijing Infosec Technolog ies Co.,Ltd",北京信安世纪科技股份有限公司,A,中国内地,,A:688201,,,direct,holdings_full.csv
+A:002937,002937,002937,002937,宁波兴瑞电子科技股份有限公司,宁波兴瑞电子科技股份有限公司,"Ningbo Sunrise Elc Technolog y Co.,Ltd",宁波兴瑞电子科技股份有限公司,A,中国内地,,A:002937,,,direct,holdings_full.csv
+US:AMD,AMD,AMD,AMD,Advanced Micro,美国超威半导体公司,Advanced Micro,Advanced Micro,US,美国,,US:AMD,,,direct,holdings_full.csv
+US:NVDA,NVDA,NVDA,NVDA,NVIDIA Corp,英伟达,NVIDIA Corp,NVIDIA Corp,US,美国,,US:NVDA,,,direct,holdings_full.csv
+US:ASML,ASML,ASML,ASML,ASML Holding NV,阿斯麦控,ASML Holding NV,ASML Holding NV,US,美国,,US:ASML,,,direct,holdings_full.csv
+A:688008,688008,688008,688008,澜起科技股份有限公司,澜起科技股份有限公司,"Montage Technolog y Co.,Ltd.",澜起科技股份有限公司,A,中国内地,,A:688008,,,direct,holdings_full.csv
+A:600009,600009,600009,600009,上海国际机场股份有限公司,上海国际机场股份有限公司,"Shanghai Internatio nal Airport Co.,Ltd.",上海国际机场股份有限公司,A,中国内地,,A:600009,,,direct,holdings_full.csv
+A:300327,300327,300327,300327,中颖电子股份有限公司,中颖电子股份有限公司,Sino Wealth Electronic Ltd.,中颖电子股份有限公司,A,中国内地,,A:300327,,,direct,holdings_full.csv
+A:688111,688111,688111,688111,北京金山办公软件股份有限公司,北京金山办公软件股份有限公司,"Beijing Kingsoft Office Software, Inc.",北京金山办公软件股份有限公司,A,中国内地,,A:688111,,,direct,holdings_full.csv
+A:002335,002335,002335,002335,科华数据股份有限公司,科华数据股份有限公司,"Kehua Data Co.,Ltd.",科华数据股份有限公司,A,中国内地,,A:002335,,,direct,holdings_full.csv
+A:002138,002138,002138,002138,深圳顺络电子股份有限公司,深圳顺络电子股份有限公司,"Shenzhen Sunlord Electronic s Co.,Ltd.",深圳顺络电子股份有限公司,A,中国内地,,A:002138,,,direct,holdings_full.csv
+A:688776,688776,688776,688776,成都国光电气股份有限公司,成都国光电气股份有限公司,"Guoguang Electric Co.,Ltd.C hengdu",成都国光电气股份有限公司,A,中国内地,,A:688776,,,direct,holdings_full.csv
+A:688138,688138,688138,688138,深圳清溢,深圳清溢,Shenzhen,深圳清溢,A,中国内地,,A:688138,,,direct,holdings_full.csv
+A:300782,300782,300782,300782,江苏卓胜微电子股份有限公司,江苏卓胜微电子股份有限公司,Maxscend Microelec tronics Company Limited,江苏卓胜微电子股份有限公司,A,中国内地,,A:300782,,,direct,holdings_full.csv
+HK:09869,9869,09869,09869,海伦司国际控股有限公司,海伦司国际控股有限公司,Helens Internatio nal Holdings Company Limited,海伦司国际控股有限公司,HK,中国香港,,HK:09869,,,direct,holdings_full.csv
+A:688200,688200,688200,688200,北京华峰测控技术股份有限公司,北京华峰测控技术股份有限公司,"Beijing Huafeng Test & Control Technolog y Co.,Ltd.",北京华峰测控技术股份有限公司,A,中国内地,,A:688200,,,direct,holdings_full.csv
+A:301117,301117,301117,301117,佳缘科技股份有限公司,佳缘科技股份有限公司,"Jiayuan Science and Technolog y Co.,Ltd.",佳缘科技股份有限公司,A,中国内地,,A:301117,,,direct,holdings_full.csv
+A:688195,688195,688195,688195,腾景科技股份有限公司,腾景科技股份有限公司,"Optowide Technolog ies Co., Ltd.",腾景科技股份有限公司,A,中国内地,,A:688195,,,direct,holdings_full.csv
+A:603136,603136,603136,603136,江苏天目湖旅游股份有限公司,江苏天目湖旅游股份有限公司,"Jiangsu Tianmu Lake Tourism Co.,Ltd.",江苏天目湖旅游股份有限公司,A,中国内地,,A:603136,,,direct,holdings_full.csv
+US:SE,SE,SE,SE,Sea Ltd,,Sea Ltd,Sea Ltd,US,美国,,US:SE,,,direct,holdings_full.csv
+A:688283,688283,688283,688283,成都坤恒顺维科技股份有限,成都坤恒顺维科技股份有限,Chengdu KSW Technolog,成都坤恒顺维科技股份有限,A,中国内地,,A:688283,,,direct,holdings_full.csv
+A:688271,688271,688271,688271,上海联影医疗科技股份有限公司,上海联影医疗科技股份有限公司,"Shanghai United Imaging Healthcar e Co., Ltd.",上海联影医疗科技股份有限公司,A,中国内地,,A:688271,,,direct,holdings_full.csv
+US:MU,MU,MU,MU,Micron Technolog y Inc,美光科技股份有限公司,Micron Technolog y Inc,Micron Technolog y Inc,US,美国,,US:MU,,,direct,holdings_full.csv
+A:688232,688232,688232,688232,国泰新点软件股份有限公司,国泰新点软件股份有限公司,"Guotai Epoint Software Co., Ltd.",国泰新点软件股份有限公司,A,中国内地,,A:688232,,,direct,holdings_full.csv
+A:688390,688390,688390,688390,固德威技术股份有限公司,固德威技术股份有限公司,"GoodWe Technolog ies Co., Ltd.",固德威技术股份有限公司,A,中国内地,,A:688390,,,direct,holdings_full.csv
+A:600563,600563,600563,600563,厦门法拉电子股份有限公司,厦门法拉电子股份有限公司,"Xiamen Faratronic Co.,Ltd.",厦门法拉电子股份有限公司,A,中国内地,,A:600563,,,direct,holdings_full.csv
+A:688337,688337,688337,688337,普源精电科技股份有限公司,普源精电科技股份有限公司,"Rigol Technolog ies Co.,Ltd.",普源精电科技股份有限公司,A,中国内地,,A:688337,,,direct,holdings_full.csv
+US:TSLA,TSLA,TSLA,TSLA,Tesla Inc,特斯拉公司,Tesla Inc,Tesla Inc,US,美国,,US:TSLA,,,direct,holdings_full.csv
+A:300633,300633,300633,300633,深圳开立生物医疗科技股份有限公司,深圳开立生物医疗科技股份有限公司,Sonoscap e Medical Corp.,深圳开立生物医疗科技股份有限公司,A,中国内地,,A:300633,,,direct,holdings_full.csv
+US:AAPL,AAPL,AAPL,AAPL,Apple Inc,苹果公司,Apple Inc,Apple Inc,US,美国,,US:AAPL,,,direct,holdings_full.csv
+A:600570,600570,600570,600570,恒生电子股份有限公司,恒生电子股份有限公司,Hundsun Technolog ies Inc.,恒生电子股份有限公司,A,中国内地,,A:600570,,,direct,holdings_full.csv
+A:300059,300059,300059,300059,东方财富信息股份有限公司,东方财富信息股份有限公司,"East Money Informati on Co., Ltd.",东方财富信息股份有限公司,A,中国内地,,A:300059,,,direct,holdings_full.csv
+A:688248,688248,688248,688248,南方电网电力科技,南方电网电力科技,China Southern,南方电网电力科技,A,中国内地,,A:688248,,,direct,holdings_full.csv
+A:300438,300438,300438,300438,广州鹏辉能源科技股份有限公司,广州鹏辉能源科技股份有限公司,"Guangzho u Great Power Energy and Technolog y Co., Ltd",广州鹏辉能源科技股份有限公司,A,中国内地,,A:300438,,,direct,holdings_full.csv
+A:688516,688516,688516,688516,无锡奥特维科技股份有限公司,无锡奥特维科技股份有限公司,"Wuxi Autowell Technolog y Co.,Ltd.",无锡奥特维科技股份有限公司,A,中国内地,,A:688516,,,direct,holdings_full.csv
+A:688114,688114,688114,688114,深圳华大智造科技股份有限公司,深圳华大智造科技股份有限公司,"Mgi Tech Co., Ltd.",深圳华大智造科技股份有限公司,A,中国内地,,A:688114,,,direct,holdings_full.csv
+HK:00241,241,00241,00241,阿里健康信息技术有限公司,阿里健康信息技术有限公司,Alibaba Health Informati on Technolog y Limited,阿里健康信息技术有限公司,HK,中国香港,,HK:00241,,,direct,holdings_full.csv
+A:300820,300820,300820,300820,四川英杰电气股份有限公司,四川英杰电气股份有限公司,"Sichuan Injet Electric Co., Ltd.",四川英杰电气股份有限公司,A,中国内地,,A:300820,,,direct,holdings_full.csv
+HK:09696,9696,09696,09696,天齐锂业股份有限公司,天齐锂业股份有限公司,Tianqi Lithium Corp,天齐锂业股份有限公司,HK,中国香港,,HK:09696,,,direct,holdings_full.csv
+A:688439,688439,688439,688439,贵州振华风光半导体股份有限公司,贵州振华风光半导体股份有限公司,"Guizhou Zhenhua Fengguan g Semicond uctor Co., Ltd.",贵州振华风光半导体股份有限公司,A,中国内地,,A:688439,,,direct,holdings_full.csv
+A:688083,688083,688083,688083,广州中望龙腾软件股份有限公司,广州中望龙腾软件股份有限公司,"Zwsoft Co.,Ltd.( Guangzho u)",广州中望龙腾软件股份有限公司,A,中国内地,,A:688083,,,direct,holdings_full.csv
+A:301301,301301,301301,301301,伊犁川宁生物技术,伊犁川宁生物技术,Yili Chuannig,伊犁川宁生物技术,A,中国内地,,A:301301,,,direct,holdings_full.csv
+A:688475,688475,688475,688475,杭州萤石网络股份有限公司,杭州萤石网络股份有限公司,"Hangzhou Ezviz Network Co.,Ltd.",杭州萤石网络股份有限公司,A,中国内地,,A:688475,,,direct,holdings_full.csv
+A:301297,301297,301297,301297,安徽富乐德科技发展股份有限公司,安徽富乐德科技发展股份有限公司,"Ferrotec (An Hui) Technolog y Developm ent Co.,Ltd",安徽富乐德科技发展股份有限公司,A,中国内地,,A:301297,,,direct,holdings_full.csv
+A:688152,688152,688152,688152,湖南麒麟信安科技股份有限公司,湖南麒麟信安科技股份有限公司,"Hunan Kylinsec Technolog y Co., Ltd.",湖南麒麟信安科技股份有限公司,A,中国内地,,A:688152,,,direct,holdings_full.csv
+A:688489,688489,688489,688489,三未信安科技股份有限公司,三未信安科技股份有限公司,"Sansec Technolog y Co., Ltd.",三未信安科技股份有限公司,A,中国内地,,A:688489,,,direct,holdings_full.csv
+A:688381,688381,688381,688381,江苏帝奥微电子股份有限公司,江苏帝奥微电子股份有限公司,"Dioo Microcirc uits Co., Ltd. Jiangsu",江苏帝奥微电子股份有限公司,A,中国内地,,A:688381,,,direct,holdings_full.csv
+A:688496,688496,688496,688496,苏州清越光电科技股份有限公司,苏州清越光电科技股份有限公司,"Suzhou Qingyue Optoelectr onics Technolog y Co., Ltd.",苏州清越光电科技股份有限公司,A,中国内地,,A:688496,,,direct,holdings_full.csv
+A:688147,688147,688147,688147,江苏微导纳米科技股份有限公司,江苏微导纳米科技股份有限公司,"Jiangsu Leadmicr o Nano Technolog y Co., Ltd.",江苏微导纳米科技股份有限公司,A,中国内地,,A:688147,,,direct,holdings_full.csv
+A:688410,688410,688410,688410,重庆山外山血液净化技术股份有限公,重庆山外山血液净化技术股份有限公,"Sws Hemodial ysis Care Co .,Ltd.",重庆山外山血液净化技术股份有限公,A,中国内地,,A:688410,,,direct,holdings_full.csv
+A:002876,002876,002876,002876,深圳市三利谱光电科技股份有限公司,深圳市三利谱光电科技股份有限公司,"Shenzhen Sunnypol Optoelectr onics Co.,Ltd.",深圳市三利谱光电科技股份有限公司,A,中国内地,,A:002876,,,direct,holdings_full.csv
+A:601136,601136,601136,601136,首创证券股份有限公司,首创证券股份有限公司,Capital Securities Corporati on Limited,首创证券股份有限公司,A,中国内地,,A:601136,,,direct,holdings_full.csv
+A:688525,688525,688525,688525,深圳佰维存储科技股份有限公司,深圳佰维存储科技股份有限公司,"Biwin Storage Technolog y Co., Ltd.",深圳佰维存储科技股份有限公司,A,中国内地,,A:688525,,,direct,holdings_full.csv
+A:001301,001301,001301,001301,石家庄尚太科技股份有限公司,石家庄尚太科技股份有限公司,"Shijiazhua ng Shangtai Technolog y Co., Ltd.",石家庄尚太科技股份有限公司,A,中国内地,,A:001301,,,direct,holdings_full.csv
+A:301266,301266,301266,301266,苏州宇邦新型材料股份有限公司,苏州宇邦新型材料股份有限公司,"Suzhou Yourbest New-Type Materials Co.,Ltd.",苏州宇邦新型材料股份有限公司,A,中国内地,,A:301266,,,direct,holdings_full.csv
+A:301269,301269,301269,301269,北京华大九天科技股份有限公司,北京华大九天科技股份有限公司,"Empyrean Technolog y Co., Ltd.",北京华大九天科技股份有限公司,A,中国内地,,A:301269,,,direct,holdings_full.csv
+A:688032,688032,688032,688032,杭州禾迈电力电子股份有限公司,杭州禾迈电力电子股份有限公司,Hoymiles Power Electronic s Inc.,杭州禾迈电力电子股份有限公司,A,中国内地,,A:688032,,,direct,holdings_full.csv
+A:301367,301367,301367,301367,北京怡和嘉业医疗科技股份有限公司,北京怡和嘉业医疗科技股份有限公司,"Bmc Medical Co., Ltd.",北京怡和嘉业医疗科技股份有限公司,A,中国内地,,A:301367,,,direct,holdings_full.csv
+A:301363,301363,301363,301363,深圳市美好创亿医疗科技股份有限公司,深圳市美好创亿医疗科技股份有限公司,Mehow Innovativ e Ltd.,深圳市美好创亿医疗科技股份有限公司,A,中国内地,,A:301363,,,direct,holdings_full.csv
+A:301160,301160,301160,301160,苏州翔楼新材料股份有限公司,苏州翔楼新材料股份有限公司,"Suzhou Xianglou New Material Co., Ltd.",苏州翔楼新材料股份有限公司,A,中国内地,,A:301160,,,direct,holdings_full.csv
+A:301328,301328,301328,301328,维峰电子(广东)股份有限公司,维峰电子(广东)股份有限公司,"Wcon Electronic s (Guangdo ng) Co.,Ltd.",维峰电子(广东)股份有限公司,A,中国内地,,A:301328,,,direct,holdings_full.csv
+A:301311,301311,301311,301311,昆船智能技术股份有限公司,昆船智能技术股份有限公司,"Ksec Intelligent Technolog y Co.,Ltd.",昆船智能技术股份有限公司,A,中国内地,,A:301311,,,direct,holdings_full.csv
+A:301296,301296,301296,301296,山东新巨丰科技包装股份有限公司,山东新巨丰科技包装股份有限公司,"Shandong Xinjufeng Technolog y Packaging Co.,Ltd.",山东新巨丰科技包装股份有限公司,A,中国内地,,A:301296,,,direct,holdings_full.csv
+A:301338,301338,301338,301338,东莞市凯格精机股份有限公司,东莞市凯格精机股份有限公司,"Gkg Precision Machine Co., Ltd.",东莞市凯格精机股份有限公司,A,中国内地,,A:301338,,,direct,holdings_full.csv
+A:301339,301339,301339,301339,江苏通行,江苏通行,Jiangsu,江苏通行,A,中国内地,,A:301339,,,direct,holdings_full.csv
+A:301283,301283,301283,301283,聚胶新材料股份有限公司,聚胶新材料股份有限公司,Focus Hotmelt Company Ltd.,聚胶新材料股份有限公司,A,中国内地,,A:301283,,,direct,holdings_full.csv
+A:301171,301171,301171,301171,易点天下网络科技股份有限公司,易点天下网络科技股份有限公司,"Easy Click Worldwid e Network Technolog y Co., Ltd.",易点天下网络科技股份有限公司,A,中国内地,,A:301171,,,direct,holdings_full.csv
+A:301290,301290,301290,301290,江苏东星智慧医疗科技股份有限公司,江苏东星智慧医疗科技股份有限公司,"Jiangsu Canopus Wisdom Medical Technolog y Co.,Ltd.",江苏东星智慧医疗科技股份有限公司,A,中国内地,,A:301290,,,direct,holdings_full.csv
+A:301220,301220,301220,301220,昆山亚香香料股份有限公司,昆山亚香香料股份有限公司,"Kunshan Asia Aroma Corp., Ltd.",昆山亚香香料股份有限公司,A,中国内地,,A:301220,,,direct,holdings_full.csv
+A:301282,301282,301282,301282,金禄电子科技股份有限公司,金禄电子科技股份有限公司,"Camelot Electronic s Technolog y Co.,Ltd.",金禄电子科技股份有限公司,A,中国内地,,A:301282,,,direct,holdings_full.csv
+A:301349,301349,301349,301349,辽宁信德新材料科技股份有限公司,辽宁信德新材料科技股份有限公司,"Liaoning Xinde New Material Technolog y Co., Ltd.",辽宁信德新材料科技股份有限公司,A,中国内地,,A:301349,,,direct,holdings_full.csv
+A:301176,301176,301176,301176,赣州逸豪新材料股份有限公,赣州逸豪新材料股份有限公,Ganzhou Yihao New,赣州逸豪新材料股份有限公,A,中国内地,,A:301176,,,direct,holdings_full.csv
+A:301227,301227,301227,301227,哈尔滨森鹰窗业股份有限公司,哈尔滨森鹰窗业股份有限公司,"Harbin Sayyas Windows Co., Ltd.",哈尔滨森鹰窗业股份有限公司,A,中国内地,,A:301227,,,direct,holdings_full.csv
+A:301125,301125,301125,301125,南京腾亚精工科技股份有限公司,南京腾亚精工科技股份有限公司,"Nanjing Toua Hardware &Tools Co.,Ltd.",南京腾亚精工科技股份有限公司,A,中国内地,,A:301125,,,direct,holdings_full.csv
+A:301197,301197,301197,301197,河北工大科雅能源科技股份有限公司,河北工大科雅能源科技股份有限公司,"Hebei Gongda Keya Energy Technolog y Co., Ltd.",河北工大科雅能源科技股份有限公司,A,中国内地,,A:301197,,,direct,holdings_full.csv
+A:301265,301265,301265,301265,华新绿源环保股份有限公司,华新绿源环保股份有限公司,"Hwaxin Environm ental Co.,Ltd.",华新绿源环保股份有限公司,A,中国内地,,A:301265,,,direct,holdings_full.csv
+A:301161,301161,301161,301161,上海唯万密封科技股份有限公司,上海唯万密封科技股份有限公司,Voneseals Technolog y (Shanghai ) Inc.,上海唯万密封科技股份有限公司,A,中国内地,,A:301161,,,direct,holdings_full.csv
+A:301313,301313,301313,301313,广州凡拓数字创意科技股份有限公司,广州凡拓数字创意科技股份有限公司,"Guangzho u Frontop Digital Creative Technolog y Co., Ltd.",广州凡拓数字创意科技股份有限公司,A,中国内地,,A:301313,,,direct,holdings_full.csv
+A:301285,301285,301285,301285,鸿日达科技股份有限公司,鸿日达科技股份有限公司,Hong Ri Da Technolog y Company Limited,鸿日达科技股份有限公司,A,中国内地,,A:301285,,,direct,holdings_full.csv
+A:301276,301276,301276,301276,北京嘉曼服饰股份有限公司,北京嘉曼服饰股份有限公司,"Beijing Jiaman Dress Co.,Ltd",北京嘉曼服饰股份有限公司,A,中国内地,,A:301276,,,direct,holdings_full.csv
+A:301300,301300,301300,301300,福建远翔,福建远翔,Fujian,福建远翔,A,中国内地,,A:301300,,,direct,holdings_full.csv
+US:MSFT,MSFT,MSFT,MSFT,微软公司,微软公司,Microsoft Corp,微软公司,US,美国,,US:MSFT,,,direct,holdings_full.csv
+A:688072,688072,688072,688072,拓荆科技股份有限公司,拓荆科技股份有限公司,Piotech Inc.,拓荆科技股份有限公司,A,中国内地,,A:688072,,,direct,holdings_full.csv
+A:002050,002050,002050,002050,浙江三花智能控制股份有限公司,浙江三花智能控制股份有限公司,"Zhejiang Sanhua Intelligent Controls Co.,Ltd.",浙江三花智能控制股份有限公司,A,中国内地,,A:002050,,,direct,holdings_full.csv
+US:MRVL,MRVL,MRVL,MRVL,美满电子科技公司,美满电子科技公司,Marvell Technolog y Ltd,美满电子科技公司,US,美国,,US:MRVL,,,direct,holdings_full.csv
+HK:00941,941,00941,00941,中国移动有限公司,中国移动有限公司,China Mobile Limited,中国移动有限公司,HK,中国香港,,HK:00941,,,direct,holdings_full.csv
+US:RMBS,RMBS,RMBS,RMBS,Rambus Inc,,Rambus Inc,Rambus Inc,US,美国,,US:RMBS,,,direct,holdings_full.csv
+US:MDB,MDB,MDB,MDB,MongoD B Inc,,MongoD B Inc,MongoD B Inc,US,美国,,US:MDB,,,direct,holdings_full.csv
+US:NOW,NOW,NOW,NOW,ServiceNo w Inc,现在服务公司,ServiceNo w Inc,ServiceNo w Inc,US,美国,,US:NOW,,,direct,holdings_full.csv
+A:300494,300494,300494,300494,湖北盛天网络技术股份有限公司,湖北盛天网络技术股份有限公司,Hubei Century Network Technolog y Inc.,湖北盛天网络技术股份有限公司,A,中国内地,,A:300494,,,direct,holdings_full.csv
+HK:00728,728,00728,00728,中国电信股份有限公司,中国电信股份有限公司,China Telecom Corporati on Limited,中国电信股份有限公司,HK,中国香港,,HK:00728,,,direct,holdings_full.csv
+US:DDOG,DDOG,DDOG,DDOG,Datadog Inc,数据狗,Datadog Inc,Datadog Inc,US,美国,,US:DDOG,,,direct,holdings_full.csv
+A:601689,601689,601689,601689,宁波拓普集团股份有限公司,宁波拓普集团股份有限公司,"Ningbo Tuopu Group Co., Ltd.",宁波拓普集团股份有限公司,A,中国内地,,A:601689,,,direct,holdings_full.csv
+HK:00788,788,00788,00788,中国铁塔股份有限公司,中国铁塔股份有限公司,China Tower Corporati on Limited,中国铁塔股份有限公司,HK,中国香港,,HK:00788,,,direct,holdings_full.csv
+A:300308,300308,300308,300308,中际旭创股份有限公司,中际旭创股份有限公司,"Zhongji Innolight Co., Ltd.",中际旭创股份有限公司,A,中国内地,,A:300308,,,direct,holdings_full.csv
+A:603019,603019,603019,603019,曙光信息产业股份有限公司,曙光信息产业股份有限公司,Dawning Informati on,曙光信息产业股份有限公司,A,中国内地,,A:603019,,,direct,holdings_full.csv
+A:002558,002558,002558,002558,巨人网络集团股份有限公司,巨人网络集团股份有限公司,"Giant Network Group Co., Ltd.",巨人网络集团股份有限公司,A,中国内地,,A:002558,,,direct,holdings_full.csv
+US:GOOGL,GOOGL,GOOGL,GOOGL,Alphabet Inc,谷歌公司,Alphabet Inc,Alphabet Inc,US,美国,,US:GOOGL,,,direct,holdings_full.csv
+A:002156,002156,002156,002156,通富微电子股份有限公司,通富微电子股份有限公司,"Tongfu Microelec tronics Co.,Ltd",通富微电子股份有限公司,A,中国内地,,A:002156,,,direct,holdings_full.csv
+A:601138,601138,601138,601138,富士康工业互联网股份有限公司,富士康工业互联网股份有限公司,"Foxconn Industrial Internet Co.,Ltd.",富士康工业互联网股份有限公司,A,中国内地,,A:601138,,,direct,holdings_full.csv
+A:688036,688036,688036,688036,深圳传音控股股份有限公司,深圳传音控股股份有限公司,"Shenzhen Transsion Holdings Co., Ltd.",深圳传音控股股份有限公司,A,中国内地,,A:688036,,,direct,holdings_full.csv
+US:U,U,U,U,Unity Software Inc,,Unity Software Inc,Unity Software Inc,US,美国,,US:U,,,direct,holdings_full.csv
+HK:00522,522,00522,00522,ASMPT Limited,,ASMPT Limited,ASMPT Limited,HK,中国香港,,HK:00522,,,direct,holdings_full.csv
+A:601928,601928,601928,601928,江苏凤凰,江苏凤凰,Jiangsu,江苏凤凰,A,中国内地,,A:601928,,,direct,holdings_full.csv
+A:601899,601899,601899,601899,紫金矿业集团股份有限公司,紫金矿业集团股份有限公司,Zijin Mining Group Company Limited,紫金矿业集团股份有限公司,A,中国内地,,A:601899,,,direct,holdings_full.csv
+A:300002,300002,300002,300002,北京神州泰岳软件股份有限公司,北京神州泰岳软件股份有限公司,"Beijing Ultrapowe r Software Co.,Ltd.",北京神州泰岳软件股份有限公司,A,中国内地,,A:300002,,,direct,holdings_full.csv
+A:000977,000977,000977,000977,浪潮电子信息产业股份有限公司,浪潮电子信息产业股份有限公司,"Inspur Electronic Informati on Industry Co.,Ltd",浪潮电子信息产业股份有限公司,A,中国内地,,A:000977,,,direct,holdings_full.csv
+A:300624,300624,300624,300624,万兴科技集团股份有限公司,万兴科技集团股份有限公司,"Wondersh are Technolog y Group Co.,Ltd.",万兴科技集团股份有限公司,A,中国内地,,A:300624,,,direct,holdings_full.csv
+A:002230,002230,002230,002230,科大讯飞股份有限公司,科大讯飞股份有限公司,"Iflytek Co.,Ltd",科大讯飞股份有限公司,A,中国内地,,A:002230,,,direct,holdings_full.csv
+US:PDD,PDD,PDD,PDD,拼多多,拼多多,PDD,拼多多,US,美国,,US:PDD,,,direct,holdings_full.csv
+A:001309,001309,001309,001309,深圳市德明利技术股份有限公司,深圳市德明利技术股份有限公司,Shenzhen Techwinse mi Technolog y Company Limited,深圳市德明利技术股份有限公司,A,中国内地,,A:001309,,,direct,holdings_full.csv
+A:300570,300570,300570,300570,深圳太辰光通信股份有限公司,深圳太辰光通信股份有限公司,"T&S Communi cations Co.,Ltd.",深圳太辰光通信股份有限公司,A,中国内地,,A:300570,,,direct,holdings_full.csv
+A:688515,688515,688515,688515,裕太微电子股份有限公司,裕太微电子股份有限公司,"Motorcom m Electronic Technolog y Co., Ltd.",裕太微电子股份有限公司,A,中国内地,,A:688515,,,direct,holdings_full.csv
+A:002153,002153,002153,002153,北京中长石基信息技术股份有限公司,北京中长石基信息技术股份有限公司,"Beijing Shiji Informati on Technolog y Co.,Ltd.",北京中长石基信息技术股份有限公司,A,中国内地,,A:002153,,,direct,holdings_full.csv
+A:300369,300369,300369,300369,绿盟科技集团股份有限公司,绿盟科技集团股份有限公司,"Nsfocus Technolog ies Group Co., Ltd.",绿盟科技集团股份有限公司,A,中国内地,,A:300369,,,direct,holdings_full.csv
+A:300496,300496,300496,300496,中科创达软件股份有限公司,中科创达软件股份有限公司,"Thunder Software Technolog y Co.,Ltd.",中科创达软件股份有限公司,A,中国内地,,A:300496,,,direct,holdings_full.csv
+A:601900,601900,601900,601900,南方出版传媒股份,南方出版传媒股份,Southern Publishin,南方出版传媒股份,A,中国内地,,A:601900,,,direct,holdings_full.csv
+A:688639,688639,688639,688639,安徽华恒生物科技股份有限公司,安徽华恒生物科技股份有限公司,"Anhui Huaheng Biotechno logy Co., Ltd.",安徽华恒生物科技股份有限公司,A,中国内地,,A:688639,,,direct,holdings_full.csv
+A:688522,688522,688522,688522,广东纳睿雷达科技股份有限公司,广东纳睿雷达科技股份有限公司,"Naruida Technolog y Co., Ltd.",广东纳睿雷达科技股份有限公司,A,中国内地,,A:688522,,,direct,holdings_full.csv
+A:688307,688307,688307,688307,嘉兴中润光学科技股份有限公司,嘉兴中润光学科技股份有限公司,"Jiaxing Zmax Optech Co., Ltd.",嘉兴中润光学科技股份有限公司,A,中国内地,,A:688307,,,direct,holdings_full.csv
+A:688531,688531,688531,688531,无锡日联科技股份有限公司,无锡日联科技股份有限公司,"Wuxi Unicomp Technolog y Co., Ltd.",无锡日联科技股份有限公司,A,中国内地,,A:688531,,,direct,holdings_full.csv
+A:301270,301270,301270,301270,北京汉仪创新科技股份有限公司,北京汉仪创新科技股份有限公司,"Beijing Hanyi Innovatio n Technolog y Co., Ltd.",北京汉仪创新科技股份有限公司,A,中国内地,,A:301270,,,direct,holdings_full.csv
+A:688535,688535,688535,688535,江苏华海诚科新材料股份有限公司,江苏华海诚科新材料股份有限公司,"Jiangsu HHCK Advanced Materials Co.,Ltd.",江苏华海诚科新材料股份有限公司,A,中国内地,,A:688535,,,direct,holdings_full.csv
+HK:00981,981,00981,00981,中芯国际集成电路制造有限公司,中芯国际集成电路制造有限公司,Semicond uctor Manufact uring Internatio nal Corporati on,中芯国际集成电路制造有限公司,HK,中国香港,,HK:00981,,,direct,holdings_full.csv
+US:GOOG,GOOG,GOOG,GOOG,,,,,US,美国,,US:GOOG,,,direct,holdings_full.csv
+US:AVGO,AVGO,AVGO,AVGO,博通股份有限公司,博通股份有限公司,Broadcom Inc,博通股份有限公司,US,美国,,US:AVGO,,,direct,holdings_full.csv
+A:601728,601728,601728,601728,on Limited,,on Limited,on Limited,A,中国内地,,A:601728,,,direct,holdings_full.csv
+US:TSM,TSM,TSM,TSM,台积电,台积电,Taiwan Semicond uctor Manufact uring Co Ltd,台积电,US,美国,,US:TSM,,,direct,holdings_full.csv
+US:CAMT,CAMT,CAMT,CAMT,以色列康代公司,以色列康代公司,Camtek Ltd/Israel,以色列康代公司,US,美国,,US:CAMT,,,direct,holdings_full.csv
+US:EDU,EDU,EDU,EDU,新东方教育科技(集团)有限公司,新东方教育科技(集团)有限公司,New Oriental Education & Technolog y Group Inc,新东方教育科技(集团)有限公司,US,美国,,US:EDU,,,direct,holdings_full.csv
+US:WDAY,WDAY,WDAY,WDAY,Workday Inc,,Workday Inc,Workday Inc,US,美国,,US:WDAY,,,direct,holdings_full.csv
+A:600114,600114,600114,600114,东睦新材料集团股份有限公司,东睦新材料集团股份有限公司,"NBTM New Materials Group Co., Ltd.",东睦新材料集团股份有限公司,A,中国内地,,A:600114,,,direct,holdings_full.csv
+HK:00268,268,00268,00268,金蝶国际软件集团有限公司,金蝶国际软件集团有限公司,Kingdee Internatio nal Software Group Co. Ltd.,金蝶国际软件集团有限公司,HK,中国香港,,HK:00268,,,direct,holdings_full.csv
+A:002756,002756,002756,002756,永兴特种材料科技股份有限公司,永兴特种材料科技股份有限公司,"Yongxing Special Materials Technolog y Co.,Ltd",永兴特种材料科技股份有限公司,A,中国内地,,A:002756,,,direct,holdings_full.csv
+A:300502,300502,300502,300502,成都新易盛通信技术股份有限公司,成都新易盛通信技术股份有限公司,"Eoptolink Technolog y Inc.,Ltd.",成都新易盛通信技术股份有限公司,A,中国内地,,A:300502,,,direct,holdings_full.csv
+A:603890,603890,603890,603890,苏州春秋电子科技股份有限公司,苏州春秋电子科技股份有限公司,"Suzhou Chunqiu Electronic Technolog y Co., Ltd",苏州春秋电子科技股份有限公司,A,中国内地,,A:603890,,,direct,holdings_full.csv
+US:INTC,INTC,INTC,INTC,英特尔,英特尔,Intel Corp,英特尔,US,美国,,US:INTC,,,direct,holdings_full.csv
+US:TAL,TAL,TAL,TAL,好未来教育集团,好未来教育集团,TAL Education Group,好未来教育集团,US,美国,,US:TAL,,,direct,holdings_full.csv
+HK:09995,9995,09995,09995,荣昌生物制药(烟台)股份有限,荣昌生物制药(烟台)股份有限,"Remegen Co., Ltd.",荣昌生物制药(烟台)股份有限,HK,中国香港,,HK:09995,,,direct,holdings_full.csv
+A:600183,600183,600183,600183,广东生益科技股份有限公司,广东生益科技股份有限公司,SHENGY I TECHNO LOGY CO LTD -A,广东生益科技股份有限公司,A,中国内地,,A:600183,,,direct,holdings_full.csv
+A:600276,600276,600276,600276,江苏恒瑞医药股份有限公司,江苏恒瑞医药股份有限公司,"Jiangsu Hengrui Pharmace uticals Co.,Ltd",江苏恒瑞医药股份有限公司,A,中国内地,,A:600276,,,direct,holdings_full.csv
+A:300136,300136,300136,300136,深圳市信维通信股份有限公司,深圳市信维通信股份有限公司,"Shenzhen Sunway Communi cation Co.,Ltd.",深圳市信维通信股份有限公司,A,中国内地,,A:300136,,,direct,holdings_full.csv
+A:301308,301308,301308,301308,深圳市江波龙电子股份有限公司,深圳市江波龙电子股份有限公司,"Shenzhen Longsys Electronic s Co., Ltd.",深圳市江波龙电子股份有限公司,A,中国内地,,A:301308,,,direct,holdings_full.csv
+A:603501,603501,603501,603501,上海韦尔半导体股份有限公司,上海韦尔半导体股份有限公司,"Will Semicond uctor Co.,Ltd. Shanghai",上海韦尔半导体股份有限公司,A,中国内地,,A:603501,,,direct,holdings_full.csv
+A:002609,002609,002609,002609,深圳市捷顺科技实业股份有限公司,深圳市捷顺科技实业股份有限公司,"Shenzhen Jieshun Science and Technolog y Industry Co.,Ltd.",深圳市捷顺科技实业股份有限公司,A,中国内地,,A:002609,,,direct,holdings_full.csv
+A:600456,600456,600456,600456,宝鸡钛业股份有限公司,宝鸡钛业股份有限公司,"Baoji Titanium Industry Co.,Ltd.",宝鸡钛业股份有限公司,A,中国内地,,A:600456,,,direct,holdings_full.csv
+HK:09999,9999,09999,09999,网易公司,网易公司,"NetEase, Inc",网易公司,HK,中国香港,,HK:09999,,,direct,holdings_full.csv
+A:300033,300033,300033,300033,浙江核新同花顺网络信息股份有限公司,浙江核新同花顺网络信息股份有限公司,"Hithink Royalflus h Informati on Network Co., Ltd.",浙江核新同花顺网络信息股份有限公司,A,中国内地,,A:300033,,,direct,holdings_full.csv
+US:ADBE,ADBE,ADBE,ADBE,奥多比,奥多比,Adobe Inc,奥多比,US,美国,,US:ADBE,,,direct,holdings_full.csv
+US:CRSP,CRSP,CRSP,CRSP,CRISPR Therapeut ics AG,,CRISPR Therapeut ics AG,CRISPR Therapeut ics AG,US,美国,,US:CRSP,,,direct,holdings_full.csv
+HK:02018,2018,02018,02018,瑞声科技控股有限公司,瑞声科技控股有限公司,AAC Technolog ies Holdings Inc.,瑞声科技控股有限公司,HK,中国香港,,HK:02018,,,direct,holdings_full.csv
+US:CRDO,CRDO,CRDO,CRDO,Credo Technolog y Group Holding Ltd,,Credo Technolog y Group Holding Ltd,Credo Technolog y Group Holding Ltd,US,美国,,US:CRDO,,,direct,holdings_full.csv
+A:603650,603650,603650,603650,彤程新材料集团股份有限公司,彤程新材料集团股份有限公司,"Red Avenue New Materials Group Co., Ltd.",彤程新材料集团股份有限公司,A,中国内地,,A:603650,,,direct,holdings_full.csv
+US:COIN,COIN,COIN,COIN,Coinbase Global Inc,,Coinbase Global Inc,Coinbase Global Inc,US,美国,,US:COIN,,,direct,holdings_full.csv
+US:DUOL,DUOL,DUOL,DUOL,多邻国,多邻国,Duolingo Inc,多邻国,US,美国,,US:DUOL,,,direct,holdings_full.csv
+US:ALNY,ALNY,ALNY,ALNY,艾拉伦制,艾拉伦制,Alnylam,艾拉伦制,US,美国,,US:ALNY,,,direct,holdings_full.csv
+A:688484,688484,688484,688484,上海南芯半导体科技股份有限公司,上海南芯半导体科技股份有限公司,"Southchip Semicond uctor Technolog y(Shangh ai) Co., Ltd.",上海南芯半导体科技股份有限公司,A,中国内地,,A:688484,,,direct,holdings_full.csv
+A:688249,688249,688249,688249,合肥晶合集成电路股份有限公司,合肥晶合集成电路股份有限公司,Nexchip Semicond uctor Corporati on,合肥晶合集成电路股份有限公司,A,中国内地,,A:688249,,,direct,holdings_full.csv
+A:688108,688108,688108,688108,赛诺医疗科学技术股份有限公司,赛诺医疗科学技术股份有限公司,Sino Medical Sciences Technolog y Inc.,赛诺医疗科学技术股份有限公司,A,中国内地,,A:688108,,,direct,holdings_full.csv
+US:MRNA,MRNA,MRNA,MRNA,莫德纳公司,莫德纳公司,Moderna Inc,莫德纳公司,US,美国,,US:MRNA,,,direct,holdings_full.csv
+A:600750,600750,600750,600750,江中药业股份有限公司,江中药业股份有限公司,"Jiang Zhong Pharmace utical Co.,Ltd.",江中药业股份有限公司,A,中国内地,,A:600750,,,direct,holdings_full.csv
+A:603203,603203,603203,603203,快克智能装备股份有限公司,快克智能装备股份有限公司,"Quick Intelligent Equipmen t Co.,Ltd.",快克智能装备股份有限公司,A,中国内地,,A:603203,,,direct,holdings_full.csv
+A:600399,600399,600399,600399,抚顺特殊钢股份有限公司,抚顺特殊钢股份有限公司,"Fushun Special Steel Co.,LTD.",抚顺特殊钢股份有限公司,A,中国内地,,A:600399,,,direct,holdings_full.csv
+A:600566,600566,600566,600566,湖北济川药业股份有限公司,湖北济川药业股份有限公司,"Hubei Jumpcan Pharmace utical Co., Ltd.",湖北济川药业股份有限公司,A,中国内地,,A:600566,,,direct,holdings_full.csv
+A:688601,688601,688601,688601,无锡力芯微电子股份有限公司,无锡力芯微电子股份有限公司,"Wuxi Etek Microelec tronics Co.,Ltd.",无锡力芯微电子股份有限公司,A,中国内地,,A:688601,,,direct,holdings_full.csv
+A:000661,000661,000661,000661,长春高新技术产业(集团)股份有限公司,长春高新技术产业(集团)股份有限公司,"Changchu n High-Tech Industry (Group) Co., Ltd.",长春高新技术产业(集团)股份有限公司,A,中国内地,,A:000661,,,direct,holdings_full.csv
+A:000526,000526,000526,000526,学大(厦门)教育科技集团股份有限公司,学大(厦门)教育科技集团股份有限公司,"Xueda (Xiamen) Education Technolog y Group Co., Ltd",学大(厦门)教育科技集团股份有限公司,A,中国内地,,A:000526,,,direct,holdings_full.csv
+A:300748,300748,300748,300748,江西金力永磁科技股份有限公司,江西金力永磁科技股份有限公司,"Jl Mag Rare-Eart h Co.,Ltd.",江西金力永磁科技股份有限公司,A,中国内地,,A:300748,,,direct,holdings_full.csv
+A:688720,688720,688720,688720,江苏艾森半导体材料股份有限公司,江苏艾森半导体材料股份有限公司,"Jiangsu Aisen Semicond uctor Material Co.,Ltd.",江苏艾森半导体材料股份有限公司,A,中国内地,,A:688720,,,direct,holdings_full.csv
+A:002436,002436,002436,002436,深圳市兴,深圳市兴,Shenzhen,深圳市兴,A,中国内地,,A:002436,,,direct,holdings_full.csv
+US:APH,APH,APH,APH,安费诺公司,安费诺公司,Amphenol Corp,安费诺公司,US,美国,,US:APH,,,direct,holdings_full.csv
+US:AMZN,AMZN,AMZN,AMZN,亚马逊公司,亚马逊公司,Amazon.c om Inc,亚马逊公司,US,美国,,US:AMZN,,,direct,holdings_full.csv
+US:ANET,ANET,ANET,ANET,Arista Networks Inc,,Arista Networks Inc,Arista Networks Inc,US,美国,,US:ANET,,,direct,holdings_full.csv
+US:ETN,ETN,ETN,ETN,伊顿,伊顿,Eaton Corp PLC,伊顿,US,美国,,US:ETN,,,direct,holdings_full.csv
+A:000423,000423,000423,000423,东阿阿胶股份有限公司,东阿阿胶股份有限公司,"Dong-E-E -Jiao Co.,Ltd.",东阿阿胶股份有限公司,A,中国内地,,A:000423,,,direct,holdings_full.csv
+A:000933,000933,000933,000933,河南神火煤电股份有限公司,河南神火煤电股份有限公司,"Henan Shenhuo Coal & Power Co.,Ltd",河南神火煤电股份有限公司,A,中国内地,,A:000933,,,direct,holdings_full.csv
+A:601985,601985,601985,601985,中国核能电力股份有限公司,中国核能电力股份有限公司,China National Nuclear,中国核能电力股份有限公司,A,中国内地,,A:601985,,,direct,holdings_full.csv
+A:600066,600066,600066,600066,宇通客车股份有限公司,宇通客车股份有限公司,"Yutong Bus Co.,Ltd.",宇通客车股份有限公司,A,中国内地,,A:600066,,,direct,holdings_full.csv
+A:600398,600398,600398,600398,海澜之家集团股份有限公司,海澜之家集团股份有限公司,"Hla Group Corp., Ltd.",海澜之家集团股份有限公司,A,中国内地,,A:600398,,,direct,holdings_full.csv
+A:601398,601398,601398,601398,中国工商银行股份有限公司,中国工商银行股份有限公司,Industrial and Commerci al Bank of China Limited,中国工商银行股份有限公司,A,中国内地,,A:601398,,,direct,holdings_full.csv
+A:002916,002916,002916,002916,深南电路股份有限公司,深南电路股份有限公司,"Shennan Circuits Co.,Ltd.",深南电路股份有限公司,A,中国内地,,A:002916,,,direct,holdings_full.csv
+A:601288,601288,601288,601288,中国农业银行股份有限公司,中国农业银行股份有限公司,Agricultur al Bank of China Limited,中国农业银行股份有限公司,A,中国内地,,A:601288,,,direct,holdings_full.csv
+HK:01816,1816,01816,01816,中国广核电力股份有限公司,中国广核电力股份有限公司,"CGN Power Co., Ltd.",中国广核电力股份有限公司,HK,中国香港,,HK:01816,,,direct,holdings_full.csv
+A:003816,003816,003816,003816,,,,,A,中国内地,,A:003816,,,direct,holdings_full.csv
+A:002241,002241,002241,002241,歌尔股份有限公司,歌尔股份有限公司,Goertek Inc.,歌尔股份有限公司,A,中国内地,,A:002241,,,direct,holdings_full.csv
+A:600582,600582,600582,600582,天地科技股份有限公司,天地科技股份有限公司,"Tian Di Science & Technolog y Co.,Ltd",天地科技股份有限公司,A,中国内地,,A:600582,,,direct,holdings_full.csv
+HK:01258,1258,01258,01258,中国有色矿业有限公司,中国有色矿业有限公司,China Nonferrou s Mining Corporati on Limited,中国有色矿业有限公司,HK,中国香港,,HK:01258,,,direct,holdings_full.csv
+HK:01088,1088,01088,01088,中国神华能源股份有限公司,中国神华能源股份有限公司,China Shenhua Energy Company Limited,中国神华能源股份有限公司,HK,中国香港,,HK:01088,,,direct,holdings_full.csv
+US:BABA,BABA,BABA,BABA,阿里巴巴集团控股有限公司,阿里巴巴集团控股有限公司,Alibaba Group Holding Limited,阿里巴巴集团控股有限公司,US,美国,,US:BABA,,,direct,holdings_full.csv
+A:300017,300017,300017,300017,网宿科技股份有限公司,网宿科技股份有限公司,"Wangsu Science & Technolog y Co., Ltd.",网宿科技股份有限公司,A,中国内地,,A:300017,,,direct,holdings_full.csv
+A:000786,000786,000786,000786,北新集团建材股份有限公司,北新集团建材股份有限公司,Beijing New Building Materials Public Limited Company,北新集团建材股份有限公司,A,中国内地,,A:000786,,,direct,holdings_full.csv
+A:002028,002028,002028,002028,思源电气股份有限公司,思源电气股份有限公司,"Sieyuan Electric Co.,Ltd.",思源电气股份有限公司,A,中国内地,,A:002028,,,direct,holdings_full.csv
+A:601567,601567,601567,601567,宁波三星医疗电气股份有限,宁波三星医疗电气股份有限,Ningbo Sanxing Medical,宁波三星医疗电气股份有限,A,中国内地,,A:601567,,,direct,holdings_full.csv
+A:600547,600547,600547,600547,山东黄金矿业股份有限公司,山东黄金矿业股份有限公司,"Shandong Gold Mining Co.,Ltd.",山东黄金矿业股份有限公司,A,中国内地,,A:600547,,,direct,holdings_full.csv
+HK:01070,1070,01070,01070,TCL电子控股有限公司,TCL电子控股有限公司,TCL Electronic s Holdings Limited,TCL电子控股有限公司,HK,中国香港,,HK:01070,,,direct,holdings_full.csv
+US:DELL,DELL,DELL,DELL,戴尔科技公司,戴尔科技公司,Dell Technolog ies Inc,戴尔科技公司,US,美国,,US:DELL,,,direct,holdings_full.csv
+A:600938,600938,600938,600938,中国海洋石油有限公司,中国海洋石油有限公司,Cnooc Limited,中国海洋石油有限公司,A,中国内地,,A:600938,,,direct,holdings_full.csv
+US:SNPS,SNPS,SNPS,SNPS,新思科技公司,新思科技公司,Synopsys Inc,新思科技公司,US,美国,,US:SNPS,,,direct,holdings_full.csv
+US:LRCX,LRCX,LRCX,LRCX,泛林集团,泛林集团,Lam Research Corp,泛林集团,US,美国,,US:LRCX,,,direct,holdings_full.csv
+A:002947,002947,002947,002947,苏州恒铭达电子科技股份有限公司,苏州恒铭达电子科技股份有限公司,"Suzhou Hengming da Electronic Technolog y Co., Ltd",苏州恒铭达电子科技股份有限公司,A,中国内地,,A:002947,,,direct,holdings_full.csv
+A:002415,002415,002415,002415,杭州海康威视数字技术股份有限公司,杭州海康威视数字技术股份有限公司,Hangzhou Hikvision Digital Technolog,杭州海康威视数字技术股份有限公司,A,中国内地,,A:002415,,,direct,holdings_full.csv
+A:600584,600584,600584,600584,江苏长电科技股份有限公司,江苏长电科技股份有限公司,"JCET Group Co., Ltd.",江苏长电科技股份有限公司,A,中国内地,,A:600584,,,direct,holdings_full.csv
+HK:00189,189,00189,00189,东岳集团有限公司,东岳集团有限公司,Dongyue Group Limited,东岳集团有限公司,HK,中国香港,,HK:00189,,,direct,holdings_full.csv
+A:601857,601857,601857,601857,中国石油天然气股份有限公司,中国石油天然气股份有限公司,Petrochin a Company Limited,中国石油天然气股份有限公司,A,中国内地,,A:601857,,,direct,holdings_full.csv
+A:600011,600011,600011,600011,华能国际电力股份有限公司,华能国际电力股份有限公司,"Huaneng Power Internatio nal,Inc.",华能国际电力股份有限公司,A,中国内地,,A:600011,,,direct,holdings_full.csv
+A:002938,002938,002938,002938,鹏鼎控股(深圳)股份有限公司,鹏鼎控股(深圳)股份有限公司,"Avary Holding (Shenzhen ) Co., Limited",鹏鼎控股(深圳)股份有限公司,A,中国内地,,A:002938,,,direct,holdings_full.csv
+A:000651,000651,000651,000651,珠海格力电器股份有限公司,珠海格力电器股份有限公司,"Gree Electric Appliance s,Inc.of Zhuhai",珠海格力电器股份有限公司,A,中国内地,,A:000651,,,direct,holdings_full.csv
+A:300274,300274,300274,300274,阳光电源股份有限公司,阳光电源股份有限公司,"Sungrow Power Supply Co., Ltd.",阳光电源股份有限公司,A,中国内地,,A:300274,,,direct,holdings_full.csv
+A:603129,603129,603129,603129,浙江春风动力股份有限公司,浙江春风动力股份有限公司,Zhejiang Cfmoto Power,浙江春风动力股份有限公司,A,中国内地,,A:603129,,,direct,holdings_full.csv
+HK:01810,1810,01810,01810,小米集团,小米集团,Xiaomi Corporati on,小米集团,HK,中国香港,,HK:01810,,,direct,holdings_full.csv
+A:600941,600941,600941,600941,中国移动有限公司,中国移动有限公司,China Mobile Limited,中国移动有限公司,A,中国内地,,A:600941,,,direct,holdings_full.csv
+US:CRM,CRM,CRM,CRM,Salesforce Inc,,Salesforce Inc,Salesforce Inc,US,美国,,US:CRM,,,direct,holdings_full.csv
+US:TER,TER,TER,TER,泰瑞达,泰瑞达,Teradyne Inc,泰瑞达,US,美国,,US:TER,,,direct,holdings_full.csv
+A:600900,600900,600900,600900,中国长江电力股份有限公司,中国长江电力股份有限公司,"China Yangtze Power Co., Ltd.",中国长江电力股份有限公司,A,中国内地,,A:600900,,,direct,holdings_full.csv
+US:CDNS,CDNS,CDNS,CDNS,Cadence Design Systems Inc,,Cadence Design Systems Inc,Cadence Design Systems Inc,US,美国,,US:CDNS,,,direct,holdings_full.csv
+US:META,META,META,META,Meta Platforms Inc,,Meta Platforms Inc,Meta Platforms Inc,US,美国,,US:META,,,direct,holdings_full.csv
+US:GEV,GEV,GEV,GEV,通用电气 Vernova股份有限公司,通用电气 Vernova股份有限公司,GE Vernova Inc,通用电气 Vernova股份有限公司,US,美国,,US:GEV,,,direct,holdings_full.csv
+US:FICO,FICO,FICO,FICO,费埃哲公司,费埃哲公司,FAIR ISAAC CORP,费埃哲公司,US,美国,,US:FICO,,,direct,holdings_full.csv
+A:688256,688256,688256,688256,中科寒武纪科技股份有限公司,中科寒武纪科技股份有限公司,Cambrico n Technolog ies Corporati on Limited,中科寒武纪科技股份有限公司,A,中国内地,,A:688256,,,direct,holdings_full.csv
+A:002993,002993,002993,002993,东莞市奥海科技股份有限公司,东莞市奥海科技股份有限公司,"Dongguan Aohai Technolog y Co., Ltd.",东莞市奥海科技股份有限公司,A,中国内地,,A:002993,,,direct,holdings_full.csv
+A:688183,688183,688183,688183,生益电子股份有限公司,生益电子股份有限公司,"Shengyi Electronic s Co., Ltd.",生益电子股份有限公司,A,中国内地,,A:688183,,,direct,holdings_full.csv
+US:SNOW,SNOW,SNOW,SNOW,Snowflak e Inc,,Snowflak e Inc,Snowflak e Inc,US,美国,,US:SNOW,,,direct,holdings_full.csv
+US:VST,VST,VST,VST,Vistra Corp,,Vistra Corp,Vistra Corp,US,美国,,US:VST,,,direct,holdings_full.csv
+A:601318,601318,601318,601318,中国平安保险(集团)股份有限公司,中国平安保险(集团)股份有限公司,"Ping An Insurance (Group) Company of China, Ltd.",中国平安保险(集团)股份有限公司,A,中国内地,,A:601318,,,direct,holdings_full.csv
+HK:06088,6088,06088,06088,鸿腾六零八八精密科技股份有限公司,鸿腾六零八八精密科技股份有限公司,Fit Hon Teng Limited,鸿腾六零八八精密科技股份有限公司,HK,中国香港,,HK:06088,,,direct,holdings_full.csv
+A:688205,688205,688205,688205,无锡市德科立光电子技术股份有限公司,无锡市德科立光电子技术股份有限公司,"Wuxi Taclink Optoelectr onics Technolog y Co., Ltd.",无锡市德科立光电子技术股份有限公司,A,中国内地,,A:688205,,,direct,holdings_full.csv
+A:603380,603380,603380,603380,苏州易德龙科技股份有限公司,苏州易德龙科技股份有限公司,"Suzhou Etron Technolog ies Co.,Ltd.",苏州易德龙科技股份有限公司,A,中国内地,,A:603380,,,direct,holdings_full.csv
+A:600036,600036,600036,600036,招商银行股份有限公司,招商银行股份有限公司,"China Merchants Bank Co., Ltd.",招商银行股份有限公司,A,中国内地,,A:600036,,,direct,holdings_full.csv
+HK:09992,9992,09992,09992,泡泡玛特国际集团有限公司,泡泡玛特国际集团有限公司,Pop Mart Internatio nal Group Limited,泡泡玛特国际集团有限公司,HK,中国香港,,HK:09992,,,direct,holdings_full.csv
+A:600487,600487,600487,600487,江苏亨通光电股份有限公司,江苏亨通光电股份有限公司,"Hengtong Optic-Ele ctric Co.,Ltd",江苏亨通光电股份有限公司,A,中国内地,,A:600487,,,direct,holdings_full.csv
+A:603809,603809,603809,603809,成都豪能科技股份有限公司,成都豪能科技股份有限公司,"Chengdu Haoneng Technolog y Co., Ltd.",成都豪能科技股份有限公司,A,中国内地,,A:603809,,,direct,holdings_full.csv
+A:300972,300972,300972,300972,福建万辰生物科技集团股份有限公司,福建万辰生物科技集团股份有限公司,"Fujian Wanchen Biotechno logy Group Co.,Ltd.",福建万辰生物科技集团股份有限公司,A,中国内地,,A:300972,,,direct,holdings_full.csv
+A:300347,300347,300347,300347,杭州泰格医药科技股份有限公司,杭州泰格医药科技股份有限公司,"Hangzhou Tigermed Consultin g Co., Ltd",杭州泰格医药科技股份有限公司,A,中国内地,,A:300347,,,direct,holdings_full.csv
+A:605088,605088,605088,605088,温州市冠盛汽车零部件集团股份有限公司,温州市冠盛汽车零部件集团股份有限公司,"GSP Automoti ve Group Wenzhou Co., Ltd",温州市冠盛汽车零部件集团股份有限公司,A,中国内地,,A:605088,,,direct,holdings_full.csv
+US:MSI,MSI,MSI,MSI,摩托罗拉解决方案股份有限公司,摩托罗拉解决方案股份有限公司,Motorola Solutions Inc,摩托罗拉解决方案股份有限公司,US,美国,,US:MSI,,,direct,holdings_full.csv
+A:300679,300679,300679,300679,电连技术股份有限公司,电连技术股份有限公司,"Electric Connector Technolog y Co., Ltd.",电连技术股份有限公司,A,中国内地,,A:300679,,,direct,holdings_full.csv
+US:NET,NET,NET,NET,Cloudflar e Inc,,Cloudflar e Inc,Cloudflar e Inc,US,美国,,US:NET,,,direct,holdings_full.csv
+A:603995,603995,603995,603995,甬金科技集团股份有限公司,甬金科技集团股份有限公司,"Yongjin Technolog y Group Co., Ltd",甬金科技集团股份有限公司,A,中国内地,,A:603995,,,direct,holdings_full.csv
+A:300035,300035,300035,300035,湖南中科电气股份有限公司,湖南中科电气股份有限公司,"Hunan Zhongke Electric Co.,Ltd.",湖南中科电气股份有限公司,A,中国内地,,A:300035,,,direct,holdings_full.csv
+US:AMKR,AMKR,AMKR,AMKR,安靠技术公司,安靠技术公司,Amkor Technolog y Inc,安靠技术公司,US,美国,,US:AMKR,,,direct,holdings_full.csv
+A:688372,688372,688372,688372,上海伟测半导体科技股份有限公司,上海伟测半导体科技股份有限公司,"Shanghai V-Test Semicond uctor Tech. Co., Ltd.",上海伟测半导体科技股份有限公司,A,中国内地,,A:688372,,,direct,holdings_full.csv
+US:APP,APP,APP,APP,AppLovin Corp,,AppLovin Corp,AppLovin Corp,US,美国,,US:APP,,,direct,holdings_full.csv
+A:600415,600415,600415,600415,浙江中国小商品城集团股份有限公司,浙江中国小商品城集团股份有限公司,"Zhejiang China Commodi ties City Group Co.,Ltd",浙江中国小商品城集团股份有限公司,A,中国内地,,A:600415,,,direct,holdings_full.csv
+A:603194,603194,603194,603194,浙江中力机械股份有限公司,浙江中力机械股份有限公司,"Zhejiang E-P Equipmen t Co., Ltd.",浙江中力机械股份有限公司,A,中国内地,,A:603194,,,direct,holdings_full.csv
+A:601615,601615,601615,601615,明阳智慧能源集团股份公司,明阳智慧能源集团股份公司,Ming Yang Smart Energy Group Limited,明阳智慧能源集团股份公司,A,中国内地,,A:601615,,,direct,holdings_full.csv
+A:688605,688605,688605,688605,江苏先锋精密科技股份有限公司,江苏先锋精密科技股份有限公司,"Sprint Precision Technolog ies Co., Ltd.",江苏先锋精密科技股份有限公司,A,中国内地,,A:688605,,,direct,holdings_full.csv
+A:603072,603072,603072,603072,包头天和磁材科技股份有限公司,包头天和磁材科技股份有限公司,"Baotou Tianhe Magnetics Technolog y Co., Ltd.",包头天和磁材科技股份有限公司,A,中国内地,,A:603072,,,direct,holdings_full.csv
+A:920016,920016,920016,920016,安徽中草香料股份,安徽中草香料股份,Anhui Chinaherb,安徽中草香料股份,A,中国内地,,A:920016,,,direct,holdings_full.csv
+US:CLS,CLS,CLS,CLS,天弘股份有限公司,天弘股份有限公司,Celestica Inc,天弘股份有限公司,US,美国,,US:CLS,,,direct,holdings_full.csv
+A:002602,002602,002602,002602,浙江世纪华通集团股份有限公司,浙江世纪华通集团股份有限公司,"Zhejiang Century Huatong Group Co.,Ltd.",浙江世纪华通集团股份有限公司,A,中国内地,,A:002602,,,direct,holdings_full.csv
+US:ZS,ZS,ZS,ZS,Zscaler Inc,,Zscaler Inc,Zscaler Inc,US,美国,,US:ZS,,,direct,holdings_full.csv
+HK:09606,9606,09606,09606,映恩生物,映恩生物,"Duality Biotherap eutics, Inc.",映恩生物,HK,中国香港,,HK:09606,,,direct,holdings_full.csv
+US:AAOI,AAOI,AAOI,AAOI,应用光电公司,应用光电公司,Applied Optoelectr onics Inc,应用光电公司,US,美国,,US:AAOI,,,direct,holdings_full.csv
+US:ORCL,ORCL,ORCL,ORCL,甲骨文,甲骨文,Oracle Corp,甲骨文,US,美国,,US:ORCL,,,direct,holdings_full.csv
+US:NFLX,NFLX,NFLX,NFLX,奈飞公司,奈飞公司,Netflix Inc,奈飞公司,US,美国,,US:NFLX,,,direct,holdings_full.csv
+A:002384,002384,002384,002384,苏州东山精密制造股份有限公司,苏州东山精密制造股份有限公司,"Suzhou Dongshan Precision Manufact uring Co.,Ltd",苏州东山精密制造股份有限公司,A,中国内地,,A:002384,,,direct,holdings_full.csv
+HK:02276,2276,02276,02276,上海康耐特光学科技集团股份有限公司,上海康耐特光学科技集团股份有限公司,"Shanghai Conant Optical Co., Ltd.",上海康耐特光学科技集团股份有限公司,HK,中国香港,,HK:02276,,,direct,holdings_full.csv
+HK:01801,1801,01801,01801,信达生物制药,信达生物制药,"Innovent Biologics, Inc.",信达生物制药,HK,中国香港,,HK:01801,,,direct,holdings_full.csv
+A:002315,002315,002315,002315,焦点科技股份有限,焦点科技股份有限,Focus Technolog,焦点科技股份有限,A,中国内地,,A:002315,,,direct,holdings_full.csv
+US:PLTR,PLTR,PLTR,PLTR,Palantir Technolog ies Inc,帕兰提尔技术公司,Palantir Technolog ies Inc,Palantir Technolog ies Inc,US,美国,,US:PLTR,,,direct,holdings_full.csv
+HK:09899,9899,09899,09899,网易云音乐股份有限公司,网易云音乐股份有限公司,NetEase Cloud Music Inc.,网易云音乐股份有限公司,HK,中国香港,,HK:09899,,,direct,holdings_full.csv
+US:TME,TME,TME,TME,腾讯音乐娱乐集团,腾讯音乐娱乐集团,Tencent Music Entertain ment Group,腾讯音乐娱乐集团,US,美国,,US:TME,,,direct,holdings_full.csv
+HK:01698,1698,01698,01698,,,,,HK,中国香港,,HK:01698,,,direct,holdings_full.csv
+A:601838,601838,601838,601838,成都银行股份有限,成都银行股份有限,Bank of Chengdu,成都银行股份有限,A,中国内地,,A:601838,,,direct,holdings_full.csv
+HK:01651,1651,01651,01651,津上精密机床(中国)有限公司,津上精密机床(中国)有限公司,Precision Tsugami (China) Corporati on Limited,津上精密机床(中国)有限公司,HK,中国香港,,HK:01651,,,direct,holdings_full.csv
+US:RBRK,RBRK,RBRK,RBRK,Rubrik Inc,,Rubrik Inc,Rubrik Inc,US,美国,,US:RBRK,,,direct,holdings_full.csv
+HK:00762,762,00762,00762,中国联合网络通信(香港)股份有限公司,中国联合网络通信(香港)股份有限公司,China Unicom (Hong Kong) Limited,中国联合网络通信(香港)股份有限公司,HK,中国香港,,HK:00762,,,direct,holdings_full.csv
+A:600919,600919,600919,600919,江苏银行股份有限公司,江苏银行股份有限公司,"Bank of Jiangsu Co.,Ltd.",江苏银行股份有限公司,A,中国内地,,A:600919,,,direct,holdings_full.csv
+HK:01109,1109,01109,01109,华润置地有限公司,华润置地有限公司,China Resources Land Limited,华润置地有限公司,HK,中国香港,,HK:01109,,,direct,holdings_full.csv
+US:COHR,COHR,COHR,COHR,相干公司,相干公司,Coherent Corp,相干公司,US,美国,,US:COHR,,,direct,holdings_full.csv
+US:RBLX,RBLX,RBLX,RBLX,ROBLOX Corp,,ROBLOX Corp,ROBLOX Corp,US,美国,,US:RBLX,,,direct,holdings_full.csv
+A:002396,002396,002396,002396,福建星网锐捷通讯股份有限公司,福建星网锐捷通讯股份有限公司,"Fujian Star-Net Communi cation Co.,Ltd.",福建星网锐捷通讯股份有限公司,A,中国内地,,A:002396,,,direct,holdings_full.csv
+A:603444,603444,603444,603444,厦门吉比特网络技术股份有限公司,厦门吉比特网络技术股份有限公司,G-Bits Network Technolog y(Xiamen,厦门吉比特网络技术股份有限公司,A,中国内地,,A:603444,,,direct,holdings_full.csv
+HK:01357,1357,01357,01357,美图公司,美图公司,"Meitu, Inc.",美图公司,HK,中国香港,,HK:01357,,,direct,holdings_full.csv
+HK:06060,6060,06060,06060,众安在线财产保险股份有限公司,众安在线财产保险股份有限公司,"ZhongAn Online P&C Insurance Co.,Ltd.",众安在线财产保险股份有限公司,HK,中国香港,,HK:06060,,,direct,holdings_full.csv
+HK:01347,1347,01347,01347,华虹半导体有限公司,华虹半导体有限公司,Hua Hong Semicond uctor Limited,华虹半导体有限公司,HK,中国香港,,HK:01347,,,direct,holdings_full.csv
+A:688376,688376,688376,688376,美埃(中国)环境科技股份有限公司,美埃(中国)环境科技股份有限公司,"Mayair Technolog y (China) Co., Ltd.",美埃(中国)环境科技股份有限公司,A,中国内地,,A:688376,,,direct,holdings_full.csv
+HK:02050,2050,02050,02050,浙江三花智能控制股份有限公司,浙江三花智能控制股份有限公司,"Zhejiang Sanhua Intelligent Controls Co.,Ltd.",浙江三花智能控制股份有限公司,HK,中国香港,,HK:02050,,,direct,holdings_full.csv
+HK:06869,6869,06869,06869,长飞光纤光缆股份有限公司,长飞光纤光缆股份有限公司,Yangtze Optical Fibre and Cable Joint,长飞光纤光缆股份有限公司,HK,中国香港,,HK:06869,,,direct,holdings_full.csv
+A:002080,002080,002080,002080,中材科技股份有限公司,中材科技股份有限公司,"Sinoma Science & Technolog y Co.,Ltd.",中材科技股份有限公司,A,中国内地,,A:002080,,,direct,holdings_full.csv
+US:RDDT,RDDT,RDDT,RDDT,Reddit Inc,,Reddit Inc,Reddit Inc,US,美国,,US:RDDT,,,direct,holdings_full.csv
+A:603256,603256,603256,603256,宏和电子材料科技股份有限公司,宏和电子材料科技股份有限公司,"Grace Fabric Technolog y Co.,Ltd.",宏和电子材料科技股份有限公司,A,中国内地,,A:603256,,,direct,holdings_full.csv
+A:688258,688258,688258,688258,江苏卓易信息科技股份有限公司,江苏卓易信息科技股份有限公司,"Jiangsu Eazytec Co., Ltd.",江苏卓易信息科技股份有限公司,A,中国内地,,A:688258,,,direct,holdings_full.csv
+HK:02105,2105,02105,02105,来凯医药有限公司,来凯医药有限公司,"Laekna, Inc.",来凯医药有限公司,HK,中国香港,,HK:02105,,,direct,holdings_full.csv
+A:603083,603083,603083,603083,上海剑桥科技股份有限公司,上海剑桥科技股份有限公司,"CIG Shanghai Co., Ltd.",上海剑桥科技股份有限公司,A,中国内地,,A:603083,,,direct,holdings_full.csv
+A:688458,688458,688458,688458,美芯晟科技(北京)股份有限公司,美芯晟科技(北京)股份有限公司,"Maxic Technolog y, Inc.",美芯晟科技(北京)股份有限公司,A,中国内地,,A:688458,,,direct,holdings_full.csv
+HK:06181,6181,06181,06181,老铺黄金股份有限公司,老铺黄金股份有限公司,"Laopu Gold Co., Ltd.",老铺黄金股份有限公司,HK,中国香港,,HK:06181,,,direct,holdings_full.csv
+A:002683,002683,002683,002683,广东宏大控股集团股份有限公司,广东宏大控股集团股份有限公司,Guangdon g Hongda Holdings Group,广东宏大控股集团股份有限公司,A,中国内地,,A:002683,,,direct,holdings_full.csv
+A:002487,002487,002487,002487,大金重工股份有限公司,大金重工股份有限公司,"Dajin Heavy Industry Co., Ltd.",大金重工股份有限公司,A,中国内地,,A:002487,,,direct,holdings_full.csv
+A:002867,002867,002867,002867,周大生珠宝股份有限公司,周大生珠宝股份有限公司,"Chow Tai Seng Jewellery Co.,Ltd.",周大生珠宝股份有限公司,A,中国内地,,A:002867,,,direct,holdings_full.csv
+HK:06969,6969,06969,06969,思摩尔国际控股有限公司,思摩尔国际控股有限公司,Smoore Internatio nal Holdings Limited,思摩尔国际控股有限公司,HK,中国香港,,HK:06969,,,direct,holdings_full.csv
+US:HOOD,HOOD,HOOD,HOOD,罗宾汉市场股份公司,罗宾汉市场股份公司,Robinhoo d Markets Inc,罗宾汉市场股份公司,US,美国,,US:HOOD,,,direct,holdings_full.csv
+US:TTWO,TTWO,TTWO,TTWO,Take-Two Interactiv e,,Take-Two Interactiv e,Take-Two Interactiv e,US,美国,,US:TTWO,,,direct,holdings_full.csv
+HK:09636,9636,09636,09636,九方智投控股有限公司,九方智投控股有限公司,JF SmartInve st Holdings Ltd,九方智投控股有限公司,HK,中国香港,,HK:09636,,,direct,holdings_full.csv
+A:002600,002600,002600,002600,广东领益智造股份有限公司,广东领益智造股份有限公司,Lingyi Itech (Guangdo ng) Company,广东领益智造股份有限公司,A,中国内地,,A:002600,,,direct,holdings_full.csv
+A:603306,603306,603306,603306,华懋(厦门)新材料科技股份有限公司,华懋(厦门)新材料科技股份有限公司,"HMT(Xia men) New Technical Materials Co.,Ltd.",华懋(厦门)新材料科技股份有限公司,A,中国内地,,A:603306,,,direct,holdings_full.csv
+A:300010,300010,300010,300010,豆神教育科技(北京)股份有限公司,豆神教育科技(北京)股份有限公司,Doushen( Beijing) Education & Technolog y Inc.,豆神教育科技(北京)股份有限公司,A,中国内地,,A:300010,,,direct,holdings_full.csv
+HK:09896,9896,09896,09896,名创优品集团控股有限公司,名创优品集团控股有限公司,Miniso Group Holding Limited,名创优品集团控股有限公司,HK,中国香港,,HK:09896,,,direct,holdings_full.csv
+A:688595,688595,688595,688595,芯海科技(深圳)股份有限公司,芯海科技(深圳)股份有限公司,"Chipsea Technolog ies (Shenzhen ) Corp., Ltd.",芯海科技(深圳)股份有限公司,A,中国内地,,A:688595,,,direct,holdings_full.csv
+A:688433,688433,688433,688433,湖南华曙高科技股份有限公司,湖南华曙高科技股份有限公司,"Farsoon Technolog ies Co., Ltd.",湖南华曙高科技股份有限公司,A,中国内地,,A:688433,,,direct,holdings_full.csv
+A:002847,002847,002847,002847,盐津铺子食品股份有限公司,盐津铺子食品股份有限公司,"Yankersho pFood Co., Ltd",盐津铺子食品股份有限公司,A,中国内地,,A:002847,,,direct,holdings_full.csv
+A:601963,601963,601963,601963,重庆银行股份有限公司,重庆银行股份有限公司,"Bank of Chongqin g Co., Ltd.",重庆银行股份有限公司,A,中国内地,,A:601963,,,direct,holdings_full.csv
+A:301626,301626,301626,301626,苏州天脉导热科技股份有限公司,苏州天脉导热科技股份有限公司,"Suzhou Tianmai Thermal Technolog y Co., Ltd.",苏州天脉导热科技股份有限公司,A,中国内地,,A:301626,,,direct,holdings_full.csv
+HK:06682,6682,06682,06682,北京第四范式智能技术股份有限公司,北京第四范式智能技术股份有限公司,"Beijing Fourth Paradigm Technolog y Co., Ltd.",北京第四范式智能技术股份有限公司,HK,中国香港,,HK:06682,,,direct,holdings_full.csv
+A:600418,600418,600418,600418,安徽江淮汽车集团股份有限公司,安徽江淮汽车集团股份有限公司,"Anhui Jianghuai Automobi le Group Corp.,Ltd.",安徽江淮汽车集团股份有限公司,A,中国内地,,A:600418,,,direct,holdings_full.csv
+A:688775,688775,688775,688775,影石创新科技股份有限公司,影石创新科技股份有限公司,Arashi Vision Inc.,影石创新科技股份有限公司,A,中国内地,,A:688775,,,direct,holdings_full.csv
+A:688411,688411,688411,688411,北京海博思创科技股份有限公司,北京海博思创科技股份有限公司,"Beijing Hyperstro ng Technolog y Co., Ltd.",北京海博思创科技股份有限公司,A,中国内地,,A:688411,,,direct,holdings_full.csv
+A:688545,688545,688545,688545,湖北兴福电子材料,湖北兴福电子材料,Hubei Sinophoru,湖北兴福电子材料,A,中国内地,,A:688545,,,direct,holdings_full.csv
+A:301275,301275,301275,301275,汉朔科技股份有限公司,汉朔科技股份有限公司,"Hanshow Technolog y Co., Ltd.",汉朔科技股份有限公司,A,中国内地,,A:301275,,,direct,holdings_full.csv
+A:688583,688583,688583,688583,思看科技(杭州)股份有限公司,思看科技(杭州)股份有限公司,"Scantech (Hangzho u) Co., Ltd.",思看科技(杭州)股份有限公司,A,中国内地,,A:688583,,,direct,holdings_full.csv
+A:301678,301678,301678,301678,新恒汇电子股份有限公司,新恒汇电子股份有限公司,HENGHU I Technolog y Corporati on Limited,新恒汇电子股份有限公司,A,中国内地,,A:301678,,,direct,holdings_full.csv
+A:301602,301602,301602,301602,汕头市超声仪器研究所股份有限公司,汕头市超声仪器研究所股份有限公司,"Shantou Institute of Ultrasonic Instrumen t Co., Ltd.",汕头市超声仪器研究所股份有限公司,A,中国内地,,A:301602,,,direct,holdings_full.csv
+A:301501,301501,301501,301501,合肥恒鑫生活科技股份有限公司,合肥恒鑫生活科技股份有限公司,"Hefei Hengxin Life Science and Technolog y Co., Ltd.",合肥恒鑫生活科技股份有限公司,A,中国内地,,A:301501,,,direct,holdings_full.csv
+A:001388,001388,001388,001388,山东信通电子股份有限公司,山东信通电子股份有限公司,"Shandong Senter Electronic Co.,Ltd.",山东信通电子股份有限公司,A,中国内地,,A:001388,,,direct,holdings_full.csv
+A:603202,603202,603202,603202,黑龙江天有为电子,黑龙江天有为电子,Heilongjia ng,黑龙江天有为电子,A,中国内地,,A:603202,,,direct,holdings_full.csv
+A:301479,301479,301479,301479,广东弘景光电科技股份有限公司,广东弘景光电科技股份有限公司,Guangdon g Hongjing Optoelectr onic Technolog y Inc.,广东弘景光电科技股份有限公司,A,中国内地,,A:301479,,,direct,holdings_full.csv
+A:301535,301535,301535,301535,浙江华远汽车科技股份有限公司,浙江华远汽车科技股份有限公司,"Zhejiang Huayuan Auto Technolog y Co.,Ltd.",浙江华远汽车科技股份有限公司,A,中国内地,,A:301535,,,direct,holdings_full.csv
+A:688758,688758,688758,688758,苏州赛分科技股份有限公司,苏州赛分科技股份有限公司,"Suzhou Sepax Technolog ies Co., Ltd.",苏州赛分科技股份有限公司,A,中国内地,,A:688758,,,direct,holdings_full.csv
+A:001356,001356,001356,001356,富岭科技股份有限公司,富岭科技股份有限公司,"Fuling Technolog y Co., Ltd",富岭科技股份有限公司,A,中国内地,,A:001356,,,direct,holdings_full.csv
+A:301590,301590,301590,301590,深圳市优优绿能股份有限公司,深圳市优优绿能股份有限公司,"Shenzhen UUGreen Power Co., Ltd.",深圳市优优绿能股份有限公司,A,中国内地,,A:301590,,,direct,holdings_full.csv
+A:301658,301658,301658,301658,深圳市首航新能源股份有限公司,深圳市首航新能源股份有限公司,"Shenzhen Sofarsolar Co., Ltd.",深圳市首航新能源股份有限公司,A,中国内地,,A:301658,,,direct,holdings_full.csv
+A:301665,301665,301665,301665,南通泰禾化工股份有限公司,南通泰禾化工股份有限公司,"CAC Nantong Chemical Co., Ltd.",南通泰禾化工股份有限公司,A,中国内地,,A:301665,,,direct,holdings_full.csv
+A:688755,688755,688755,688755,江苏汉邦科技股份有限公司,江苏汉邦科技股份有限公司,"Jiangsu Hanbon Science and Technolog y Co., Ltd.",江苏汉邦科技股份有限公司,A,中国内地,,A:688755,,,direct,holdings_full.csv
+A:301173,301173,301173,301173,上海毓恬冠佳科技股份有限公司,上海毓恬冠佳科技股份有限公司,"Shanghai Mobitech Technolog y Co.,Ltd.",上海毓恬冠佳科技股份有限公司,A,中国内地,,A:301173,,,direct,holdings_full.csv
+A:603014,603014,603014,603014,山东威高血液净化制品股份有限公司,山东威高血液净化制品股份有限公司,"Shandong Weigao Blood Purificatio n Products Co., Ltd.",山东威高血液净化制品股份有限公司,A,中国内地,,A:603014,,,direct,holdings_full.csv
+A:301636,301636,301636,301636,江苏泽润新能科技股份有限公司,江苏泽润新能科技股份有限公司,"Zerun Co., Ltd",江苏泽润新能科技股份有限公司,A,中国内地,,A:301636,,,direct,holdings_full.csv
+A:301595,301595,301595,301595,广东太力科技集团股份有限公司,广东太力科技集团股份有限公司,"Guangdon g Taili Technolog y Group Co.,Ltd.",广东太力科技集团股份有限公司,A,中国内地,,A:301595,,,direct,holdings_full.csv
+A:603210,603210,603210,603210,浙江泰鸿万立科技股份有限公司,浙江泰鸿万立科技股份有限公司,"Zhejiang Tion Vanly Tech. Co., Ltd.",浙江泰鸿万立科技股份有限公司,A,中国内地,,A:603210,,,direct,holdings_full.csv
+A:603271,603271,603271,603271,永杰新材料股份有限公司,永杰新材料股份有限公司,"Yong Jie New Material Co.,Ltd.",永杰新材料股份有限公司,A,中国内地,,A:603271,,,direct,holdings_full.csv
+A:603124,603124,603124,603124,江西江南新材料科技股份有限公司,江西江南新材料科技股份有限公司,Jiangxi Jiangnan New Material Technolog,江西江南新材料科技股份有限公司,A,中国内地,,A:603124,,,direct,holdings_full.csv
+A:001395,001395,001395,001395,亚联机械股份有限公司,亚联机械股份有限公司,"Yalian Machiner y Co., Ltd.",亚联机械股份有限公司,A,中国内地,,A:001395,,,direct,holdings_full.csv
+A:603409,603409,603409,603409,合肥汇通控股股份有限公司,合肥汇通控股股份有限公司,"Hefei Conver Holding Co.,Ltd.",合肥汇通控股股份有限公司,A,中国内地,,A:603409,,,direct,holdings_full.csv
+A:603257,603257,603257,603257,中国瑞林工程技术股份有限公司,中国瑞林工程技术股份有限公司,"China Nerin Engineeri ng Co., Ltd",中国瑞林工程技术股份有限公司,A,中国内地,,A:603257,,,direct,holdings_full.csv
+A:603400,603400,603400,603400,苏州华之杰电讯股份有限公司,苏州华之杰电讯股份有限公司,"Suzhou Huazhijie Telecom Co., Ltd.",苏州华之杰电讯股份有限公司,A,中国内地,,A:603400,,,direct,holdings_full.csv
+A:603382,603382,603382,603382,海阳科技股份有限公司,海阳科技股份有限公司,"Haiyang Technolog y Co., Ltd.",海阳科技股份有限公司,A,中国内地,,A:603382,,,direct,holdings_full.csv
+A:001335,001335,001335,001335,浙江信凯科技集团股份有限公司,浙江信凯科技集团股份有限公司,"Trust Chem Co., Ltd.",浙江信凯科技集团股份有限公司,A,中国内地,,A:001335,,,direct,holdings_full.csv
+A:603120,603120,603120,603120,肯特催化材料股份有限公司,肯特催化材料股份有限公司,Kente Catalysts Inc.,肯特催化材料股份有限公司,A,中国内地,,A:603120,,,direct,holdings_full.csv
+US:LITE,LITE,LITE,LITE,Lumentu m Holdings Inc,,Lumentu m Holdings Inc,Lumentu m Holdings Inc,US,美国,,US:LITE,,,direct,holdings_full.csv
+US:TSEM,TSEM,TSEM,TSEM,塔尔半导体有限公司,塔尔半导体有限公司,Tower Semicond uctor Ltd,塔尔半导体有限公司,US,美国,,US:TSEM,,,direct,holdings_full.csv
+US:AXTI,AXTI,AXTI,AXTI,AXT Inc,,AXT Inc,AXT Inc,US,美国,,US:AXTI,,,direct,holdings_full.csv
+US:SNDK,SNDK,SNDK,SNDK,闪迪公司/ 特拉华州,闪迪公司/ 特拉华州,Sandisk Corp/DE,闪迪公司/ 特拉华州,US,美国,,US:SNDK,,,direct,holdings_full.csv
+US:CIEN,CIEN,CIEN,CIEN,Ciena Corp,,Ciena Corp,Ciena Corp,US,美国,,US:CIEN,,,direct,holdings_full.csv
+HK:09988,9988,09988,09988,阿里巴巴集团控股有限公司,阿里巴巴集团控股有限公司,Alibaba Group Holding Limited,阿里巴巴集团控股有限公司,HK,中国香港,,HK:09988,,,direct,holdings_full.csv
+A:601688,601688,601688,601688,华泰证券股份有限公司,华泰证券股份有限公司,"Huatai Securities Co.,Ltd.",华泰证券股份有限公司,A,中国内地,,A:601688,,,direct,holdings_full.csv
+A:688498,688498,688498,688498,陕西源杰半导体科技股份有限公司,陕西源杰半导体科技股份有限公司,"Yuanjie Semicond uctor Technolog y Co., Ltd.",陕西源杰半导体科技股份有限公司,A,中国内地,,A:688498,,,direct,holdings_full.csv
+US:GLW,GLW,GLW,GLW,康宁公司,康宁公司,Corning Inc,康宁公司,US,美国,,US:GLW,,,direct,holdings_full.csv
+A:603228,603228,603228,603228,深圳市景旺电子股份有限公司,深圳市景旺电子股份有限公司,"Shenzhen Kinwong Electronic Co.,Ltd.",深圳市景旺电子股份有限公司,A,中国内地,,A:603228,,,direct,holdings_full.csv
+US:KLAC,KLAC,KLAC,KLAC,科磊公司,科磊公司,KLA Corp,科磊公司,US,美国,,US:KLAC,,,direct,holdings_full.csv
+A:002273,002273,002273,002273,浙江水晶光电科技股份有限,浙江水晶光电科技股份有限,Zhejiang Crystal-O ptech Co.,浙江水晶光电科技股份有限,A,中国内地,,A:002273,,,direct,holdings_full.csv
+A:688652,688652,688652,688652,北京京仪自动化装备技术股份有限公司,北京京仪自动化装备技术股份有限公司,"Beijing Jingyi Automati on Equipmen t Co., Ltd.",北京京仪自动化装备技术股份有限公司,A,中国内地,,A:688652,,,direct,holdings_full.csv
+A:601869,601869,601869,601869,,,,,A,中国内地,,A:601869,,,direct,holdings_full.csv
+A:603659,603659,603659,603659,上海璞泰来新能源科技集团股份有限公司,上海璞泰来新能源科技集团股份有限公司,"Shanghai Putailai New Energy Technolog y Group Co.,Ltd.",上海璞泰来新能源科技集团股份有限公司,A,中国内地,,A:603659,,,direct,holdings_full.csv
+JP:8035,8035,8035,8035,东京电子,东京电子,Tokyo Electron Ltd,东京电子,JP,日本,,JP:8035,,,direct,holdings_full.csv
+A:601377,601377,601377,601377,兴业证券股份有限,兴业证券股份有限,Industrial Securities,兴业证券股份有限,A,中国内地,,A:601377,,,direct,holdings_full.csv
+US:FN,FN,FN,FN,Fabrinet,,Fabrinet,Fabrinet,US,美国,,US:FN,,,direct,holdings_full.csv
+A:600711,600711,600711,600711,盛屯矿业集团股份有限公司,盛屯矿业集团股份有限公司,"Chengtun Mining Group Co., Ltd",盛屯矿业集团股份有限公司,A,中国内地,,A:600711,,,direct,holdings_full.csv
+A:301377,301377,301377,301377,广东鼎泰高科技术股份有限公司,广东鼎泰高科技术股份有限公司,"Guangdon g Dtech Technolog y Co.,Ltd.",广东鼎泰高科技术股份有限公司,A,中国内地,,A:301377,,,direct,holdings_full.csv
+A:301550,301550,301550,301550,浙江斯菱智能驱动集团股份有限公司,浙江斯菱智能驱动集团股份有限公司,"Zhejiang Sling Intelligent Drive Group Co., Ltd.",浙江斯菱智能驱动集团股份有限公司,A,中国内地,,A:301550,,,direct,holdings_full.csv
+A:601100,601100,601100,601100,江苏恒立液压股份有限公司,江苏恒立液压股份有限公司,"Jiangsu Hengli Hydraulic CO.,Ltd",江苏恒立液压股份有限公司,A,中国内地,,A:601100,,,direct,holdings_full.csv
+A:002812,002812,002812,002812,云南恩捷新材料(集团)股份有限公司,云南恩捷新材料(集团)股份有限公司,"Yunnan Energy New Material (Group) Co., Ltd.",云南恩捷新材料(集团)股份有限公司,A,中国内地,,A:002812,,,direct,holdings_full.csv
+HK:00148,148,00148,00148,建滔集团有限公司,建滔集团有限公司,Kingboar d Holdings Limited,建滔集团有限公司,HK,中国香港,,HK:00148,,,direct,holdings_full.csv
+JP:5803,5803,5803,5803,藤仓株式会社,藤仓株式会社,Fujikura Ltd,藤仓株式会社,JP,日本,,JP:5803,,,direct,holdings_full.csv
+HK:02698,2698,02698,02698,乐舒适有限公司,乐舒适有限公司,Softcare Limited,乐舒适有限公司,HK,中国香港,,HK:02698,,,direct,holdings_full.csv
+A:002064,002064,002064,002064,华峰化学股份有限公司,华峰化学股份有限公司,"Huafon Chemical Co., Ltd",华峰化学股份有限公司,A,中国内地,,A:002064,,,direct,holdings_full.csv
+A:603920,603920,603920,603920,广东世运电路科技,广东世运电路科技,Olympic Circuit,广东世运电路科技,A,中国内地,,A:603920,,,direct,holdings_full.csv
+A:603337,603337,603337,603337,杰克科技股份有限公司,杰克科技股份有限公司,"Jack Technolog y Co., Ltd",杰克科技股份有限公司,A,中国内地,,A:603337,,,direct,holdings_full.csv
+A:601888,601888,601888,601888,中国旅游集团中免股份有限公司,中国旅游集团中免股份有限公司,China Tourism Group Duty Free Corporati on Limited,中国旅游集团中免股份有限公司,A,中国内地,,A:601888,,,direct,holdings_full.csv
+A:002497,002497,002497,002497,四川雅化实业集团股份有限公司,四川雅化实业集团股份有限公司,"Sichuan Yahua Industrial Group Co.,Ltd",四川雅化实业集团股份有限公司,A,中国内地,,A:002497,,,direct,holdings_full.csv
+A:002407,002407,002407,002407,多氟多新材料股份有限公司,多氟多新材料股份有限公司,"Do-Fluori de New Materials Co., Ltd.",多氟多新材料股份有限公司,A,中国内地,,A:002407,,,direct,holdings_full.csv
+JP:4062,4062,4062,4062,揖斐电株,揖斐电株,Ibiden Co,揖斐电株,JP,日本,,JP:4062,,,direct,holdings_full.csv
+A:688018,688018,688018,688018,乐鑫信息科技(上海)股份有限公司,乐鑫信息科技(上海)股份有限公司,"Espressif Systems (Shanghai ) Co., Ltd.",乐鑫信息科技(上海)股份有限公司,A,中国内地,,A:688018,,,direct,holdings_full.csv
+A:002851,002851,002851,002851,深圳麦格米特电气股份有限公司,深圳麦格米特电气股份有限公司,"Shenzhen Megmeet Electrical Co.,Ltd.",深圳麦格米特电气股份有限公司,A,中国内地,,A:002851,,,direct,holdings_full.csv
+US:VRT,VRT,VRT,VRT,维谛技术控股公司,维谛技术控股公司,Vertiv Holdings Co,维谛技术控股公司,US,美国,,US:VRT,,,direct,holdings_full.csv
+A:600031,600031,600031,600031,三一重工股份有限公司,三一重工股份有限公司,"Sany Heavy Industry Co.,Ltd",三一重工股份有限公司,A,中国内地,,A:600031,,,direct,holdings_full.csv
+HK:00285,285,00285,00285,比亚迪电子(国际)有限公司,比亚迪电子(国际)有限公司,BYD Electronic (Internatio nal) Company Limited,比亚迪电子(国际)有限公司,HK,中国香港,,HK:00285,,,direct,holdings_full.csv
+A:688795,688795,688795,688795,摩尔线程智能科技(北京)股份有限公司,摩尔线程智能科技(北京)股份有限公司,"Moore Threads Technolog y Co., Ltd.",摩尔线程智能科技(北京)股份有限公司,A,中国内地,,A:688795,,,direct,holdings_full.csv
+A:688629,688629,688629,688629,四川华丰科技股份有限公司,四川华丰科技股份有限公司,"Sichuan Huafeng Technolog y Co., LTD.",四川华丰科技股份有限公司,A,中国内地,,A:688629,,,direct,holdings_full.csv
+US:CRCL,CRCL,CRCL,CRCL,Circle Internet Group Inc,,Circle Internet Group Inc,Circle Internet Group Inc,US,美国,,US:CRCL,,,direct,holdings_full.csv
+US:ADI,ADI,ADI,ADI,亚德诺半导体公司,亚德诺半导体公司,Analog Devices Inc,亚德诺半导体公司,US,美国,,US:ADI,,,direct,holdings_full.csv
+HK:06082,6082,06082,06082,上海壁仞科技股份有限公司,上海壁仞科技股份有限公司,"Shanghai Biren Technolog y Co., Ltd.",上海壁仞科技股份有限公司,HK,中国香港,,HK:06082,,,direct,holdings_full.csv
+HK:09887,9887,09887,09887,南京维立志博生物科技股份有限公司,南京维立志博生物科技股份有限公司,"Nanjing Leads Biolabs Co., Ltd.",南京维立志博生物科技股份有限公司,HK,中国香港,,HK:09887,,,direct,holdings_full.csv
+A:601633,601633,601633,601633,长城汽车股份有限公司,长城汽车股份有限公司,Great Wall Motor Company Limited,长城汽车股份有限公司,A,中国内地,,A:601633,,,direct,holdings_full.csv
+A:688802,688802,688802,688802,沐曦集成电路(上海)股份有限公司,沐曦集成电路(上海)股份有限公司,"Metax Integrated Circuits (Shanghai ) Co., Ltd.",沐曦集成电路(上海)股份有限公司,A,中国内地,,A:688802,,,direct,holdings_full.csv
+A:002338,002338,002338,002338,长春奥普光电技术股份有限公司,长春奥普光电技术股份有限公司,"Changchu n UP Optotech Co.,Ltd.",长春奥普光电技术股份有限公司,A,中国内地,,A:002338,,,direct,holdings_full.csv
+A:603259,603259,603259,603259,无锡药明康德新药开发股份有限公司,无锡药明康德新药开发股份有限公司,"Wuxi Apptec Co.,Ltd.",无锡药明康德新药开发股份有限公司,A,中国内地,,A:603259,,,direct,holdings_full.csv
+A:688783,688783,688783,688783,西安奕斯伟材料科技股份有限公司,西安奕斯伟材料科技股份有限公司,"Xi'An Eswin Material Technolog y Co., Ltd.",西安奕斯伟材料科技股份有限公司,A,中国内地,,A:688783,,,direct,holdings_full.csv
+A:688809,688809,688809,688809,强一半导体(苏州)股份有限公司,强一半导体(苏州)股份有限公司,"Maxone Semicond uctor (Suzhou) Co., Ltd.",强一半导体(苏州)股份有限公司,A,中国内地,,A:688809,,,direct,holdings_full.csv
+A:300548,300548,300548,300548,长芯博创科技股份有限公司,长芯博创科技股份有限公司,"Everprox Technolog ies Co., Ltd.",长芯博创科技股份有限公司,A,中国内地,,A:300548,,,direct,holdings_full.csv
+A:688759,688759,688759,688759,广州必贝,广州必贝,Bebetter,广州必贝,A,中国内地,,A:688759,,,direct,holdings_full.csv
+A:688790,688790,688790,688790,北京昂瑞微电子技术股份有限公司,北京昂瑞微电子技术股份有限公司,"Beijing Onmicro Electronic s Co., Ltd.",北京昂瑞微电子技术股份有限公司,A,中国内地,,A:688790,,,direct,holdings_full.csv
+A:688807,688807,688807,688807,厦门优迅芯片股份有限公司,厦门优迅芯片股份有限公司,"Xiamen Ux Ic Co., Ltd.",厦门优迅芯片股份有限公司,A,中国内地,,A:688807,,,direct,holdings_full.csv
+HK:06166,6166,06166,06166,上海剑桥科技股份有限公司,上海剑桥科技股份有限公司,"CIG Shanghai Co., Ltd.",上海剑桥科技股份有限公司,HK,中国香港,,HK:06166,,,direct,holdings_full.csv
+A:301656,301656,301656,301656,苏州汇川联合动力系统股份有限公司,苏州汇川联合动力系统股份有限公司,"Suzhou Inovance Automoti ve Co., Ltd.",苏州汇川联合动力系统股份有限公司,A,中国内地,,A:301656,,,direct,holdings_full.csv
+A:001369,001369,001369,001369,内蒙古双欣环保材料股份有限公司,内蒙古双欣环保材料股份有限公司,"Inner Mongolia Shuangxi n Environm ent-Friend ly Material Co., Ltd.",内蒙古双欣环保材料股份有限公司,A,中国内地,,A:001369,,,direct,holdings_full.csv
+A:301687,301687,301687,301687,苏州市新广益电子股份有限公司,苏州市新广益电子股份有限公司,"Suzhou Xinguang yi Electronic s Co., Ltd.",苏州市新广益电子股份有限公司,A,中国内地,,A:301687,,,direct,holdings_full.csv
+A:301667,301667,301667,301667,纳百川新能源股份有限公司,纳百川新能源股份有限公司,"RNBC New Energy Co., Ltd.",纳百川新能源股份有限公司,A,中国内地,,A:301667,,,direct,holdings_full.csv
+A:688805,688805,688805,688805,宁波健信超导科技股份有限公司,宁波健信超导科技股份有限公司,"Ningbo Jansen Supercon ducting Technolog ies Co., Ltd.",宁波健信超导科技股份有限公司,A,中国内地,,A:688805,,,direct,holdings_full.csv
+A:001280,001280,001280,001280,中国铀业股份有限,中国铀业股份有限,China National,中国铀业股份有限,A,中国内地,,A:001280,,,direct,holdings_full.csv
+A:688729,688729,688729,688729,北京屹唐半导体科技股份有限公司,北京屹唐半导体科技股份有限公司,"Beijing E-Town Semicond uctor Technolog y Co., Ltd.",北京屹唐半导体科技股份有限公司,A,中国内地,,A:688729,,,direct,holdings_full.csv
+A:603248,603248,603248,603248,江苏锡华新能源科技股份有限公司,江苏锡华新能源科技股份有限公司,"Jiangsu Xihua New Energy Technolog y Co., Ltd.",江苏锡华新能源科技股份有限公司,A,中国内地,,A:603248,,,direct,holdings_full.csv
+A:301638,301638,301638,301638,南方电网数字电网研究院股份有限公司,南方电网数字电网研究院股份有限公司,"Csg Digital Power Grid Research Institute Co.,Ltd.",南方电网数字电网研究院股份有限公司,A,中国内地,,A:301638,,,direct,holdings_full.csv
+A:001386,001386,001386,001386,马可波罗控股股份有限公司,马可波罗控股股份有限公司,"Marcopol o Holdings Co.,Ltd.",马可波罗控股股份有限公司,A,中国内地,,A:001386,,,direct,holdings_full.csv
+A:001396,001396,001396,001396,上海誉帆环境科技股份有限公司,上海誉帆环境科技股份有限公司,Shanghai Re·Fine Environm ent Sci-Tech Ltd.,上海誉帆环境科技股份有限公司,A,中国内地,,A:001396,,,direct,holdings_full.csv
+A:688727,688727,688727,688727,厦门恒坤,厦门恒坤,Xiamen,厦门恒坤,A,中国内地,,A:688727,,,direct,holdings_full.csv
+A:001233,001233,001233,001233,海安橡胶集团股份公司,海安橡胶集团股份公司,"Haian Rubber Group Co., Ltd.",海安橡胶集团股份公司,A,中国内地,,A:001233,,,direct,holdings_full.csv
+A:688796,688796,688796,688796,百奥赛图(北京)医药科技股份有限公司,百奥赛图(北京)医药科技股份有限公司,"Biocytoge n Pharmace uticals (Beijing) Co., Ltd.",百奥赛图(北京)医药科技股份有限公司,A,中国内地,,A:688796,,,direct,holdings_full.csv
+A:301632,301632,301632,301632,广东省建筑科学研究院集团股份有限公司,广东省建筑科学研究院集团股份有限公司,"Guangdon g Provincial Academy of Building Research Group Co., Ltd.",广东省建筑科学研究院集团股份有限公司,A,中国内地,,A:301632,,,direct,holdings_full.csv
+A:301563,301563,301563,301563,云汉芯城(上海)互联网科技股份有限公司,云汉芯城(上海)互联网科技股份有限公司,"ICkey (Shanghai )Internet and Technolog y Co.,Ltd.",云汉芯城(上海)互联网科技股份有限公司,A,中国内地,,A:301563,,,direct,holdings_full.csv
+A:300620,300620,300620,300620,珠海光库科技股份有限公司,珠海光库科技股份有限公司,"Advanced Fiber Resources (Zhuhai), Ltd.",珠海光库科技股份有限公司,A,中国内地,,A:300620,,,direct,holdings_full.csv
+A:301584,301584,301584,301584,上海建发致新医疗科技集团股份有限公司,上海建发致新医疗科技集团股份有限公司,"Shanghai C&D INNOSTI C Medical Technolog y Group Co., Ltd.",上海建发致新医疗科技集团股份有限公司,A,中国内地,,A:301584,,,direct,holdings_full.csv
+A:301609,301609,301609,301609,山东山大电力技术股份有限公司,山东山大电力技术股份有限公司,"Shandong University Electric Power Technolog y Co., Ltd.",山东山大电力技术股份有限公司,A,中国内地,,A:301609,,,direct,holdings_full.csv
+A:001221,001221,001221,001221,悍高集团股份有限公司,悍高集团股份有限公司,"Higold Group Co., Ltd.",悍高集团股份有限公司,A,中国内地,,A:001221,,,direct,holdings_full.csv
+A:603418,603418,603418,603418,上海友升铝业股份有限公司,上海友升铝业股份有限公司,"Shanghai Unison Aluminiu m Products Co., Ltd.",上海友升铝业股份有限公司,A,中国内地,,A:603418,,,direct,holdings_full.csv
+A:603175,603175,603175,603175,超颖电子电路股份有限公司,超颖电子电路股份有限公司,"Dynamic Electronic s Co., Ltd.",超颖电子电路股份有限公司,A,中国内地,,A:603175,,,direct,holdings_full.csv
+A:603092,603092,603092,603092,德力佳传动科技(江苏)股份有限公司,德力佳传动科技(江苏)股份有限公司,"Delijia Transmiss ion Technolog y (Jiangsu) Co.,Ltd.",德力佳传动科技(江苏)股份有限公司,A,中国内地,,A:603092,,,direct,holdings_full.csv
+A:001285,001285,001285,001285,广州瑞立科密汽车电子股份有限公司,广州瑞立科密汽车电子股份有限公司,"Guangzho u Ruili Kormee Automoti ve Electronic Co.,Ltd.",广州瑞立科密汽车电子股份有限公司,A,中国内地,,A:001285,,,direct,holdings_full.csv
+A:301668,301668,301668,301668,北京昊创瑞通电气设备股份有限公司,北京昊创瑞通电气设备股份有限公司,"Beijing HCRT Electrical Equipmen ts Co.,Ltd.",北京昊创瑞通电气设备股份有限公司,A,中国内地,,A:301668,,,direct,holdings_full.csv
+A:601026,601026,601026,601026,道生天合材料科技(上海)股份有限公司,道生天合材料科技(上海)股份有限公司,Techstorm Advanced Material Corporati on Limited,道生天合材料科技(上海)股份有限公司,A,中国内地,,A:601026,,,direct,holdings_full.csv
+A:301575,301575,301575,301575,江西艾芬达暖通科技股份有限公司,江西艾芬达暖通科技股份有限公司,"Jiangxi Avonflow Hvac Tech Co.,Ltd.",江西艾芬达暖通科技股份有限公司,A,中国内地,,A:301575,,,direct,holdings_full.csv
+A:603406,603406,603406,603406,扬州天富龙集团股份有限公司,扬州天富龙集团股份有限公司,"Yangzhou Tinfulong Group Co., Ltd.",扬州天富龙集团股份有限公司,A,中国内地,,A:603406,,,direct,holdings_full.csv
+A:603262,603262,603262,603262,技源集团股份有限公司,技源集团股份有限公司,"TSI Group Co., Ltd.",技源集团股份有限公司,A,中国内地,,A:603262,,,direct,holdings_full.csv
+A:603370,603370,603370,603370,江阴华新精密科技股份有限公司,江阴华新精密科技股份有限公司,Jiangyin Huaxin Precision Technolog y Corporati on,江阴华新精密科技股份有限公司,A,中国内地,,A:603370,,,direct,holdings_full.csv
+A:603376,603376,603376,603376,大明电子股份有限公司,大明电子股份有限公司,"Daming Electronic s Co.,Ltd.",大明电子股份有限公司,A,中国内地,,A:603376,,,direct,holdings_full.csv
+A:603334,603334,603334,603334,苏州丰倍生物科技股份有限公司,苏州丰倍生物科技股份有限公司,Suzhou Fengbei Biotech Stock Co.,苏州丰倍生物科技股份有限公司,A,中国内地,,A:603334,,,direct,holdings_full.csv
+JP:285A,285A,285A,285A,铠侠控股株式会社,铠侠控股株式会社,Kioxia Holdings Corp,铠侠控股株式会社,JP,日本,,JP:285A,,,direct,holdings_full.csv
+US:ALAB,ALAB,ALAB,ALAB,Astera Labs Inc,,Astera Labs Inc,Astera Labs Inc,US,美国,,US:ALAB,,,direct,holdings_full.csv
+KR:000660,000660,000660,000660,SK Hynix Inc,,SK Hynix Inc,SK Hynix Inc,KR,韩国,,KR:000660,,,direct,holdings_full.csv
+A:300408,300408,300408,300408,潮州三环(集团)股份有限公司,潮州三环(集团)股份有限公司,"Chaozhou Three-Cir cle (Group) Co.,Ltd.",潮州三环(集团)股份有限公司,A,中国内地,,A:300408,,,direct,holdings_full.csv
+A:688347,688347,688347,688347,,,,,A,中国内地,,A:688347,,,direct,holdings_full.csv
+A:301511,301511,301511,301511,九江德福科技股份有限公司,九江德福科技股份有限公司,"Jiujiang Defu Technolog y Co., Ltd.",九江德福科技股份有限公司,A,中国内地,,A:301511,,,direct,holdings_full.csv
+HK:01888,1888,01888,01888,建滔积层板控股有限公司,建滔积层板控股有限公司,Kingboar d Laminates Holdings Limited,建滔积层板控股有限公司,HK,中国香港,,HK:01888,,,direct,holdings_full.csv
+JP:6981,6981,6981,6981,村田制作所,村田制作所,Murata Manufact uring Co Ltd,村田制作所,JP,日本,,JP:6981,,,direct,holdings_full.csv
+HK:02513,2513,02513,02513,北京智谱华章科技股份有限公司,北京智谱华章科技股份有限公司,Knowledg e Atlas Technolog y Joint Stock Company Limited,北京智谱华章科技股份有限公司,HK,中国香港,,HK:02513,,,direct,holdings_full.csv
+US:UMC,UMC,UMC,UMC,联华电子股份有限公司,联华电子股份有限公司,United Microelec tronics Corp,联华电子股份有限公司,US,美国,,US:UMC,,,direct,holdings_full.csv
+KR:005930,005930,005930,005930,三星电子有限公司,三星电子有限公司,Samsung Electronic s Co Ltd,三星电子有限公司,KR,韩国,,KR:005930,,,direct,holdings_full.csv
+A:300661,300661,300661,300661,圣邦微电子(北京)股份有限公司,圣邦微电子(北京)股份有限公司,Sg Micro Corp,圣邦微电子(北京)股份有限公司,A,中国内地,,A:300661,,,direct,holdings_full.csv
+A:688409,688409,688409,688409,沈阳富创精密设备股份有限公司,沈阳富创精密设备股份有限公司,"Shenyang Fortune Precision Equipmen t Co., Ltd.",沈阳富创精密设备股份有限公司,A,中国内地,,A:688409,,,direct,holdings_full.csv
+A:688012,688012,688012,688012,中微半导体设备(上海)股份有限公司,中微半导体设备(上海)股份有限公司,Advanced Micro-Fa brication Equipmen t Inc. China,中微半导体设备(上海)股份有限公司,A,中国内地,,A:688012,,,direct,holdings_full.csv
+A:688368,688368,688368,688368,上海晶丰明源半导体股份有限公司,上海晶丰明源半导体股份有限公司,"Shanghai Bright Power Semicond uctor Co., Ltd.",上海晶丰明源半导体股份有限公司,A,中国内地,,A:688368,,,direct,holdings_full.csv
+HK:00100,100,00100,00100,MiniMax Group Inc.,,MiniMax Group Inc.,MiniMax Group Inc.,HK,中国香港,,HK:00100,,,direct,holdings_full.csv
+TW:3037,3037,3037,3037,欣兴电子股份有限公司,欣兴电子股份有限公司,Unimicro n Technolog y Corp,欣兴电子股份有限公司,TW,中国台湾,,TW:3037,,,direct,holdings_full.csv
+US:WDC,WDC,WDC,WDC,西部数据公司,西部数据公司,Western Digital Corp,西部数据公司,US,美国,,US:WDC,,,direct,holdings_full.csv
+DE:AIXA,AIXA,AIXA,AIXA,爱思强股份有限公司,爱思强股份有限公司,AIXTRO N SE,爱思强股份有限公司,DE,德国,,DE:AIXA,,,direct,holdings_full.csv
+JP:5332,5332,5332,5332,东陶,东陶,TOTO Ltd,东陶,JP,日本,,JP:5332,,,direct,holdings_full.csv
+A:301217,301217,301217,301217,安徽铜冠铜箔集团股份有限公司,安徽铜冠铜箔集团股份有限公司,"Anhui Tongguan Copper Foil Group Co., Ltd",安徽铜冠铜箔集团股份有限公司,A,中国内地,,A:301217,,,direct,holdings_full.csv
+US:BE,BE,BE,BE,Bloom Energy Corp,,Bloom Energy Corp,Bloom Energy Corp,US,美国,,US:BE,,,direct,holdings_full.csv
+A:000657,000657,000657,000657,中钨高新材料股份有限公司,中钨高新材料股份有限公司,China Tungsten and,中钨高新材料股份有限公司,A,中国内地,,A:000657,,,direct,holdings_full.csv
+A:000938,000938,000938,000938,紫光股份有限公司,紫光股份有限公司,Unisplend our Corporati on Limited,紫光股份有限公司,A,中国内地,,A:000938,,,direct,holdings_full.csv
+A:688020,688020,688020,688020,广州方邦电子股份有限公司,广州方邦电子股份有限公司,"Guangzho u Fangbang Electronic s Co.,Ltd",广州方邦电子股份有限公司,A,中国内地,,A:688020,,,direct,holdings_full.csv
+HK:01768,1768,01768,01768,湖南鸣鸣很忙商业连锁股份有限公司,湖南鸣鸣很忙商业连锁股份有限公司,"Busy Ming Group Co., Ltd.",湖南鸣鸣很忙商业连锁股份有限公司,HK,中国香港,,HK:01768,,,direct,holdings_full.csv
+US:PAYP,PAYP,PAYP,PAYP,PayPay Corp,,PayPay Corp,PayPay Corp,US,美国,,US:PAYP,,,direct,holdings_full.csv
+A:301666,301666,301666,301666,深圳大普微电子股份有限公司,深圳大普微电子股份有限公司,Dapustor Corporati on,深圳大普微电子股份有限公司,A,中国内地,,A:301666,,,direct,holdings_full.csv
+A:301362,301362,301362,301362,深圳民爆光电股份有限公司,深圳民爆光电股份有限公司,"Up-Shine Lighting Co.,Limit ed",深圳民爆光电股份有限公司,A,中国内地,,A:301362,,,direct,holdings_full.csv
+A:688820,688820,688820,688820,盛合晶微半导体有限公司,盛合晶微半导体有限公司,Sj Semicond uctor Corporati on,盛合晶微半导体有限公司,A,中国内地,,A:688820,,,direct,holdings_full.csv
+A:688781,688781,688781,688781,视涯科技股份有限公司,视涯科技股份有限公司,Seeya Technolog y Corp.,视涯科技股份有限公司,A,中国内地,,A:688781,,,direct,holdings_full.csv
+A:688808,688808,688808,688808,苏州联讯仪器股份有限公司,苏州联讯仪器股份有限公司,"Semight Instrumen ts Co., Ltd.",苏州联讯仪器股份有限公司,A,中国内地,,A:688808,,,direct,holdings_full.csv
+A:001399,001399,001399,001399,惠科股份有限公司,惠科股份有限公司,HKC Corporati on Limited,惠科股份有限公司,A,中国内地,,A:001399,,,direct,holdings_full.csv
+A:688818,688818,688818,688818,中电科蓝天科技股份有限公,中电科蓝天科技股份有限公,Cetc Lantian Technolog,中电科蓝天科技股份有限公,A,中国内地,,A:688818,,,direct,holdings_full.csv
+A:301682,301682,301682,301682,成都宏明电子股份有限公司,成都宏明电子股份有限公司,"Chengdu Hongmin g Electronic Co., Ltd",成都宏明电子股份有限公司,A,中国内地,,A:301682,,,direct,holdings_full.csv
+A:688797,688797,688797,688797,重庆臻宝科技股份有限公司,重庆臻宝科技股份有限公司,"Chongqin g Genori Technolog y Co., Ltd.",重庆臻宝科技股份有限公司,A,中国内地,,A:688797,,,direct,holdings_full.csv
+A:603986,603986,603986,603986,兆易创新科技集团股份有限公司,兆易创新科技集团股份有限公司,Gigadevic e Semicond uctor Inc.,兆易创新科技集团股份有限公司,A,中国内地,,A:603986,,,direct,holdings_full.csv
+A:688712,688712,688712,688712,深圳北芯生命科技股份有限公司,深圳北芯生命科技股份有限公司,"Insight Lifetech Co., Ltd.",深圳北芯生命科技股份有限公司,A,中国内地,,A:688712,,,direct,holdings_full.csv
+A:688785,688785,688785,688785,深圳市恒运昌真空技术股份有限公司,深圳市恒运昌真空技术股份有限公司,"Shenzhen CSL Vacuum Science and Technolog y Co., Ltd.",深圳市恒运昌真空技术股份有限公司,A,中国内地,,A:688785,,,direct,holdings_full.csv
+A:688813,688813,688813,688813,西安泰金新能科技股份有限公司,西安泰金新能科技股份有限公司,"Xi'an Taijin Xinneng Technolog y Co., Ltd.",西安泰金新能科技股份有限公司,A,中国内地,,A:688813,,,direct,holdings_full.csv
+A:688635,688635,688635,688635,武汉长进光子技术股份有限公司,武汉长进光子技术股份有限公司,"Wuhan Changjin Photonics Technolog y Co., Ltd",武汉长进光子技术股份有限公司,A,中国内地,,A:688635,,,direct,holdings_full.csv
+A:001257,001257,001257,001257,洛阳盛龙矿业集团股份有限公司,洛阳盛龙矿业集团股份有限公司,"Luoyang Shenglon g Mining Group Co., Ltd.",洛阳盛龙矿业集团股份有限公司,A,中国内地,,A:001257,,,direct,holdings_full.csv
+A:603459,603459,603459,603459,江西红板,江西红板,Jiangxi,江西红板,A,中国内地,,A:603459,,,direct,holdings_full.csv
+A:001365,001365,001365,001365,天海汽车电子集团股份有限公司,天海汽车电子集团股份有限公司,"Tianhai Auto Electronic s Group Co., Ltd.",天海汽车电子集团股份有限公司,A,中国内地,,A:001365,,,direct,holdings_full.csv
+A:688811,688811,688811,688811,有研金属复合材料(北京)股份公司,有研金属复合材料(北京)股份公司,"Grinm Metal Composit es (Beijing) Technolgy Co., Ltd.",有研金属复合材料(北京)股份公司,A,中国内地,,A:688811,,,direct,holdings_full.csv
+A:301696,301696,301696,301696,南昌三瑞智能科技股份有限公司,南昌三瑞智能科技股份有限公司,"Nanchang Sanrui Intelligen ce Technolog y Co., Ltd.",南昌三瑞智能科技股份有限公司,A,中国内地,,A:301696,,,direct,holdings_full.csv
+A:001237,001237,001237,001237,宁波惠康工业科技股份有限公司,宁波惠康工业科技股份有限公司,"Ningbo Hicon Industry Technolog y Co., Ltd.",宁波惠康工业科技股份有限公司,A,中国内地,,A:001237,,,direct,holdings_full.csv
+A:301669,301669,301669,301669,杭州高特电子设备股份有限公司,杭州高特电子设备股份有限公司,"Hangzhou Gold Electronic Equipmen t Co., Ltd.",杭州高特电子设备股份有限公司,A,中国内地,,A:301669,,,direct,holdings_full.csv
+A:001393,001393,001393,001393,北京维通利电气股份有限公司,北京维通利电气股份有限公司,"Beijing Victory Electric Co.,Ltd.",北京维通利电气股份有限公司,A,中国内地,,A:001393,,,direct,holdings_full.csv
+A:301531,301531,301531,301531,山东春光科技集团股份有限,山东春光科技集团股份有限,Shandong Chunguan g,山东春光科技集团股份有限,A,中国内地,,A:301531,,,direct,holdings_full.csv
+A:301599,301599,301599,301599,无锡理奇智能装备股份有限公司,无锡理奇智能装备股份有限公司,"Wuxi Rich Intelligent Equipmen t Co., Ltd.",无锡理奇智能装备股份有限公司,A,中国内地,,A:301599,,,direct,holdings_full.csv
+A:601112,601112,601112,601112,浙江振石新材料股份有限公司,浙江振石新材料股份有限公司,"Zhejiang Zhenshi New Materials Co., Ltd.",浙江振石新材料股份有限公司,A,中国内地,,A:601112,,,direct,holdings_full.csv
+A:301680,301680,301680,301680,固德电材系统(苏州)股份有限公司,固德电材系统(苏州)股份有限公司,"Goode Eis (Suzhou) Corp., Ltd.",固德电材系统(苏州)股份有限公司,A,中国内地,,A:301680,,,direct,holdings_full.csv
+A:301683,301683,301683,301683,广州慧谷新材料科技股份有限公司,广州慧谷新材料科技股份有限公司,"Guangzho u Human New Material Science and Technolog y Co.,Ltd.",广州慧谷新材料科技股份有限公司,A,中国内地,,A:301683,,,direct,holdings_full.csv
+A:001248,001248,001248,001248,华润新能源控股有限公司,华润新能源控股有限公司,China Resources New Energy Holdings Company Limited,华润新能源控股有限公司,A,中国内地,,A:001248,,,direct,holdings_full.csv
+A:688816,688816,688816,688816,易思维(杭州)科技股份有限公司,易思维(杭州)科技股份有限公司,"Isvision(H angzhou)T echnology Co.,Ltd.",易思维(杭州)科技股份有限公司,A,中国内地,,A:688816,,,direct,holdings_full.csv
+A:603363,603363,603363,603363,傲农生物,傲农生物,,傲农生物,A,,,A:603363,,,direct,holdings_top10.csv
+A:600745,600745,600745,600745,闻泰科技,闻泰科技,,闻泰科技,A,,,A:600745,,,direct,holdings_top10.csv
+HK:01385,01385,01385,01385,上海复旦,上海复旦,,上海复旦,HK,,,HK:01385,,,direct,holdings_top10.csv
+A:300207,300207,300207,300207,欣旺达,欣旺达,,欣旺达,A,,,A:300207,,,direct,holdings_top10.csv
+US:285A,285A,285A,285A,KIOXIA,,,KIOXIA,US,,,US:285A,,,direct,holdings_top10.csv

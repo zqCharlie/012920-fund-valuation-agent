@@ -1,5 +1,1 @@
-date,model,action,from,to,approver,decision,note
-2026-12-31,G4,登记为 champion（研究口径）,challenger,champion（主推）,系统自动评估（用户授权执行 V2 整改）,approved_for_research,正式生产上线/对外承诺前需人工签署
-2026-12-31,G7,启用 K=120 conformal 区间,—,champion 输出层,系统自动评估,approved_for_research,K=120 冻结；60/250 仅作覆盖对照，2027 lockbox 期间不在线重选
-2026-12-31,G6,评估晋升 champion,challenger（影子）,challenger（影子）,—,pending_conditions,需 ≥60 有效估值日 + DM/bootstrap 显著 + 人工确认；当前不替换 G4
-2026-12-31,C1,MR6 通过后登记 challenger 影子,候选因子,challenger（影子）,—,pending_human_confirmation,不替换 G4；影子期 0/60 有效日
+funds/012920/approval_log.csv

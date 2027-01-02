@@ -1,9 +1,1 @@
-proxy_key,name,proxy_target,proxy_currency,weight_pct_nav,weight_date,reason,has_local_price
-JP:285A,铠侠控股 株式会社,US:SNDK,USD,5.89,2026-06-30,日本铠侠无本地行情，以闪迪（SNDK）作代理,False
-JP:8035,东京电子,US:SMH,USD,0.59,2026-06-30,日本半导体设备无本地行情，以 SMH 作代理,False
-JP:4062,揖斐电株 式会社,US:SMH,USD,0.68,2026-06-30,日本封装材料无本地行情，以 SMH 作代理,False
-JP:6981,村田制作 所,US:SMH,USD,1.23,2026-06-30,日本电子元件无本地行情，以 SMH 作代理,False
-JP:5803,,US:SMH,USD,,2026-06-30,日本光缆无本地行情，以 SMH 作代理,False
-JP:5332,东陶,US:SPY,USD,0.14,2026-06-30,日本玻璃基板无本地行情，以 SPY 作代理,False
-TW:3037,欣兴电子 股份有限 公司,US:SMH,USD,0.23,2026-06-30,台湾载板无本地行情，以 SMH 作代理,False
-DE:AIXA,爱思强股 份有限公 司,US:SMH,USD,0.15,2026-06-30,德国半导体设备无本地行情，以 SMH 作代理,False
+funds/012920/proxy_map.csv

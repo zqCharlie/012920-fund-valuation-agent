@@ -1,3 +1,1 @@
-[2027-01-01T10:08:10] start
-skip fetch_siblings.py: cache fund_meta.json <20h
-skip fetch_siblings_r5.py: cache announcements.json <20h
+funds/012920/siblings_fetch.log

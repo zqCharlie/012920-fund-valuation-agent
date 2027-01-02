@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "console_payload.v1",
+  "type": "object",
+  "required": ["schema_version", "fund", "meta", "overview", "realtime", "backtest", "adjust", "fund_detail", "rules", "manager", "governance", "quality"],
+  "properties": {
+    "schema_version": {"const": "console_payload.v1"},
+    "fund": {"type": "object", "required": ["code", "name", "share_classes", "inception_date", "company", "managers"]},
+    "meta": {"type": "object", "required": ["champion", "sample", "capabilities"]},
+    "overview": {"type": "object", "required": ["hero", "metrics", "model_rows", "series", "recent"]},
+    "realtime": {"type": "object", "required": ["today_live", "prev_close", "ledger", "eod_history"]},
+    "backtest": {"type": "object", "required": ["windows", "models", "metric_names", "sample"]},
+    "adjust": {"type": "object", "required": ["weights", "betas", "experts", "governance", "alerts", "weekly"]},
+    "fund_detail": {"type": "object", "required": ["profile", "quarters", "alloc", "holdings", "events", "sources"]},
+    "rules": {"type": "object", "required": ["pipeline", "formulas", "factor_sources", "regulatory", "limitations", "reproduce"]},
+    "manager": {"type": "object", "required": ["managers", "tabs", "manifest"]},
+    "governance": {"type": "object", "required": ["model_registry", "lockbox"]},
+    "quality": {"type": "object", "required": ["blocks", "gate", "reasons"]}
+  }
+}

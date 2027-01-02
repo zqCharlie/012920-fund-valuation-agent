@@ -5,7 +5,7 @@
     python src/realtime_server.py --port 8765 --refresh 20
 
 - GET /                返回 realtime.html（单文件页面，内嵌初始快照，可离线兜底）
-- GET /console         返回 012920-valuation-console.html（原观测台，含内嵌「今日实时」标签）
+- GET /console         返回 valuation-console.html（原观测台，含内嵌「今日实时」标签）
 - GET /api/live_now    返回最新 output/realtime/live_now.json
 - POST /api/refresh    立即重新抓取行情并返回最新快照（页面「立即刷新」按钮）
 - GET /api/health      返回服务与刷新状态
@@ -23,6 +23,7 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlparse, parse_qs
 from zoneinfo import ZoneInfo
 
 import realtime_estimator as E
@@ -30,7 +31,7 @@ import realtime_estimator as E
 ROOT = Path(__file__).resolve().parents[1]
 BJ = ZoneInfo("Asia/Shanghai")
 DEFAULT_HTML = ROOT / "realtime.html"
-DEFAULT_CONSOLE = ROOT / "012920-valuation-console.html"
+DEFAULT_CONSOLE = ROOT / "valuation-console.html"
 DEFAULT_JSON = ROOT / "output" / "realtime" / "live_now.json"
 HEARTBEAT = ROOT / "output" / "realtime" / "server_heartbeat.json"
 
@@ -62,6 +63,9 @@ def write_heartbeat(path: Path = HEARTBEAT, **extra) -> None:
             "refreshing": STATE.refreshing,
             "refresh_sec": extra.get("refresh_sec", STATE.refresh_sec),
             "port": extra.get("port", STATE.port),
+            "scope": extra.get("scope", "all_active"),
+            "all_ok": extra.get("all_ok"),
+            "summary_at": extra.get("summary_at"),
         }
         tmp = path.with_name(path.name + ".tmp")
         tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -97,10 +101,33 @@ def refresh_once(out_path: Path = DEFAULT_JSON, heartbeat_path: Path = HEARTBEAT
             STATE.refreshing = False
 
 
+def refresh_all_once(heartbeat_path: Path = HEARTBEAT) -> dict:
+    """V3.3.4：服务模式同一轮刷新全部 active 基金（012920 + 新产品），再写心跳。"""
+    from fundcore import realtime_refresh as RR
+    with STATE.lock:
+        STATE.refreshing = True
+        STATE.last_attempt = datetime.now(tz=BJ).isoformat(timespec="seconds")
+        try:
+            summary = RR.refresh_all(ROOT)
+            STATE.last_ok = summary.get("finished_at")
+            STATE.last_error = None if summary.get("all_ok") else json.dumps(
+                summary.get("errors") or [], ensure_ascii=False)[:400]
+            write_heartbeat(heartbeat_path, all_ok=summary.get("all_ok"),
+                            summary_at=summary.get("finished_at"))
+            return summary
+        except Exception as e:
+            STATE.last_error = f"{type(e).__name__}: {e}"
+            write_heartbeat(heartbeat_path, all_ok=False)
+            traceback.print_exc()
+            raise
+        finally:
+            STATE.refreshing = False
+
+
 def refresh_loop(interval: int, out_path: Path, stop: threading.Event, heartbeat_path: Path = HEARTBEAT):
     while not stop.is_set():
         try:
-            refresh_once(out_path, heartbeat_path)
+            refresh_all_once(heartbeat_path)
         except Exception:
             pass
         stop.wait(max(5, interval))
@@ -117,7 +144,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
     console_path = console_path or DEFAULT_CONSOLE
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "012920-Realtime/V2.0.0"
+        server_version = "012920-Realtime/V3.3.4"
         protocol_version = "HTTP/1.1"
 
         def log_message(self, fmt, *args):
@@ -144,8 +171,33 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
             except BrokenPipeError:
                 pass
 
+        def _fund_live_path(self, fund: str) -> Path:
+            if not fund or fund == "012920":
+                return json_path
+            root = json_path.parents[2] if len(json_path.parents) > 2 else ROOT
+            return root / "output" / "funds" / fund / "realtime" / "live_now.json"
+
+        def _funds_list(self):
+            out = []
+            for pj in sorted((ROOT / "funds").glob("*/product.json")):
+                try:
+                    spec = json.loads(pj.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                code = str(spec.get("code") or pj.parent.name)
+                out.append({"code": code, "name": spec.get("name"), "short_name": spec.get("short_name"),
+                            "lifecycle": spec.get("lifecycle"), "model_profile": spec.get("model_profile"),
+                            "live_url": "/api/live_now?fund=" + code})
+            return out
+
         def do_GET(self):
-            path = self.path.split("?", 1)[0]
+            u = urlparse(self.path)
+            path = u.path
+            qs = parse_qs(u.query or "")
+            if path == "/api/funds":
+                body = json.dumps({"ok": True, "funds": self._funds_list()}, ensure_ascii=False).encode("utf-8")
+                self._send(200, body, "application/json; charset=utf-8")
+                return
             if path in ("/", "/index.html", "/realtime.html"):
                 try:
                     body = html_path.read_bytes()
@@ -154,7 +206,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
                     return
                 self._send(200, body, "text/html; charset=utf-8")
                 return
-            if path in ("/console", "/console.html", "/012920-valuation-console.html"):
+            if path in ("/console", "/console.html", "/valuation-console.html"):
                 try:
                     body = console_path.read_bytes()
                 except FileNotFoundError:
@@ -163,9 +215,15 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
                 self._send(200, body, "text/html; charset=utf-8")
                 return
             if path == "/api/live_now":
-                data = _load_json(json_path)
+                fund = (qs.get("fund") or ["012920"])[0]
+                target = self._fund_live_path(fund)
+                data = _load_json(target)
                 if data is None:
-                    # 首次尚无文件时同步构建一次
+                    if fund != "012920":
+                        self._send(404, json.dumps({"ok": False, "error": "live_now not found", "fund": fund}, ensure_ascii=False).encode("utf-8"),
+                                   "application/json; charset=utf-8")
+                        return
+                    # 首次尚无文件时同步构建一次（012920 原路径逻辑）
                     try:
                         data = refresh_once(json_path)
                     except Exception as e:
@@ -194,10 +252,21 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
             self._send(404, b"not found", "text/plain; charset=utf-8")
 
         def do_POST(self):
-            path = self.path.split("?", 1)[0]
+            u = urlparse(self.path)
+            path = u.path
+            qs = parse_qs(u.query or "")
             if path in ("/api/refresh", "/api/refresh_now"):
+                fund = (qs.get("fund") or ["012920"])[0]
                 try:
-                    data = refresh_once(json_path)
+                    if fund == "all":
+                        data = refresh_all_once(HEARTBEAT)
+                    elif fund and fund != "012920":
+                        from fundcore.registry import get_registry
+                        from fundcore import realtime_engine as RT
+                        ctx = get_registry(root=ROOT).get(fund)
+                        data = RT.run_fund(ctx, fetch=True)
+                    else:
+                        data = refresh_once(json_path)
                     body = json.dumps(data, ensure_ascii=False).encode("utf-8")
                     self._send(200, body, "application/json; charset=utf-8")
                 except Exception as e:

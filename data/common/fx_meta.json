@@ -1,0 +1,36 @@
+{
+  "valuation_track": {
+    "file": "data/fx_mid.csv",
+    "fields": [
+      "usd（CNY per USD）",
+      "hkd（CNY per HKD）"
+    ],
+    "start": "1994-01-01",
+    "end": "2026-12-31",
+    "n": 8120
+  },
+  "spot_track": {
+    "file": "data/prices_v2.json#fx（并导出 fx_dual_track.csv）",
+    "fields": [
+      "CNY",
+      "EUR",
+      "HKD",
+      "JPY",
+      "KRW"
+    ],
+    "quote": "per USD",
+    "start": "2024-03-01",
+    "end": "2026-12-30",
+    "n": 723
+  },
+  "dual_track_overlap": {
+    "file": "data/fx_dual_track.csv",
+    "n": 679,
+    "mean_abs_diff_cny": 0.0532,
+    "mean_abs_diff_hkd_per_usd": 0.0021
+  },
+  "missing_currencies": [
+    "TWD"
+  ],
+  "note": "估值口径 fx_mid 为人民币直接标价（CNY per USD / CNY per HKD），行情库 fx 为每美元折算（per USD）；双轨表已统一到 USD 口径便于对照。TWD 无数据，台湾持仓在模型中全部走代理，不直接折算。"
+}

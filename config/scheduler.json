@@ -47,13 +47,14 @@
   "job_timeouts_sec": {
     "nav_status": 60,
     "nav_watch": 600,
-    "eod_watch": 180,
+    "eod_watch": 420,
     "morning_daily": 900,
-    "realtime_tick": 180,
+    "realtime_tick": 480,
     "build_site": 180,
     "publish": 180,
     "weekly_review": 900,
     "monthly_archive": 120,
     "heal_refresh": 1800
-  }
+  },
+  "realtime_refresh_scope": "all_active"
 }

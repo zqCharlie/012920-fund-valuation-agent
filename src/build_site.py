@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 build_site.py — 把 site/template.html + styles.css + app.js + site_data.json + 实时快照
-组装成单文件站点 012920-valuation-console.html（全部内联，可离线打开）。
+组装成单文件站点 valuation-console.html（全部内联，可离线打开）。
 
 - site_data.json 经 gzip + base64 内嵌，浏览器用 DecompressionStream 解压后再启动原应用
   （把约 48 万字符的历史数据压到约 16.6 万字符，给内嵌「今日实时」标签腾出空间）。
@@ -16,6 +16,8 @@ import hashlib
 import json
 import math
 import re
+import shutil
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -25,14 +27,14 @@ import sys
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 SITE = ROOT / "site"
-OUT = ROOT / "012920-valuation-console.html"
+OUT = ROOT / "valuation-console.html"
 RT_JSON = ROOT / "output" / "realtime" / "live_now.json"
 SITE_HASH = ROOT / "output" / "site_hash.txt"
 EMBEDDED_RT = ROOT / "output" / "realtime" / "embedded_rt_time.json"
-MAX_CHARS = 665600
+MAX_CHARS = 800000  # V3.3.2/V3.4：嵌入三基金经理研究、统一 console_payload.v1 契约与 site/core（单文件 778k 内）
 BJ = ZoneInfo("Asia/Shanghai")
 _VOLATILE_KEYS = {"generated_at", "last_checked_at", "first_checked_at", "fetched_at",
-                  "mtime", "retries", "gen", "fetched", "as_of"}
+                  "mtime", "retries", "gen", "fetched", "as_of", "built_at", "embedded_at"}
 
 
 def _strip_volatile(obj, path=()):
@@ -93,13 +95,36 @@ def build_rt_data():
     if not RT_JSON.exists():
         return {}
     d = json.loads(RT_JSON.read_text(encoding="utf-8"))
+    # 012920 代理映射（JP/TW/DE 无本地行情 → 代理 ETF）：实时持仓同步标记 proxy/quality，避免“代理 0%”矛盾
+    proxy_keys = set()
+    try:
+        import csv as _csv
+        _pm = ROOT / "data" / "funds" / "012920" / "proxy_map.csv"
+        if _pm.exists():
+            with _pm.open(encoding="utf-8-sig", newline="") as _f:
+                for _row in _csv.DictReader(_f):
+                    k = str(_row.get("proxy_key") or "").strip()
+                    if k:
+                        proxy_keys.add(k)
+    except Exception:
+        pass
+
+    def _clean_nm(v):
+        return re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "", str(v or ""))
 
     def tp(x):
-        return {k: x.get(k) for k in (
-            "key", "code", "name", "market", "effective_market", "w0_pct",
-            "ret_cny_pct", "today_ret_pct", "local_ret_pct", "contrib_pct",
-            "quality", "proxy", "market_status", "closed_zero", "price_basis",
+        y = {k: x.get(k) for k in (
+            "key", "code", "name", "market", "effective_market", "w0_pct", "w_pct",
+            "ret_cny_pct", "today_ret_pct", "local_ret_pct", "fx_ret_pct", "contrib_pct",
+            "fx_only", "quality", "proxy", "market_status", "closed_zero", "price_basis",
         )}
+        y["name"] = _clean_nm(y.get("name"))
+        mk = str(x.get("market") or "").strip(); cd = str(x.get("code") or "").strip()
+        if (mk + ":" + cd) in proxy_keys:
+            y["proxy"] = True
+            if y.get("quality") == "ok":
+                y["quality"] = "proxy"
+        return y
 
     def blk(b, full=False):
         if not isinstance(b, dict):
@@ -114,6 +139,9 @@ def build_rt_data():
             "wc": b.get("weights_covered_pct"), "we": b.get("weights_effective_pct"),
             "g3": b.get("g3_pct"), "g4": b.get("g4_pct"), "g5": b.get("g5_pct"),
             "nav3": b.get("est_nav_g3"), "nav4": b.get("est_nav_g4"), "nav5": b.get("est_nav_g5"),
+            "main": (b.get("main_pct") if b.get("main_pct") is not None else (b.get("pred_main_pct") if b.get("pred_main_pct") is not None else b.get("g4_pct"))),
+            "navMain": (b.get("est_nav_main") if b.get("est_nav_main") is not None else b.get("est_nav_g4")),
+            "i80": b.get("interval_80"), "i95": b.get("interval_95"), "champ": b.get("champion") or "G4",
             "fee": b.get("fee_pct"), "fe": b.get("fee_days"), "fr": b.get("factor_returns_pct"),
             "fd": b.get("factor_detail"),
             "coef": b.get("g4_coef"), "contrib": b.get("g4_contrib_pct"), "closure": b.get("g4_closure_pct"),
@@ -123,8 +151,42 @@ def build_rt_data():
             "tm": b.get("target_meta"),
         }
         if full:
-            r["top"] = [tp(x) for x in (b.get("top_contrib") or [])[:10]]
+            r["top"] = [tp(x) for x in (b.get("top_contrib") or [])]
             r["pos"] = [tp(x) for x in (b.get("positions") or [])]
+            # 质量口径：按已覆盖持仓拆出代理权重；持仓覆盖按占净值口径（pos 权重合计）
+            q = dict(r.get("quality") or {})
+            pos = r["pos"]
+            if q and pos:
+                tot = sum(float(x.get("w0_pct") or 0) for x in pos)
+                pw = sum(float(x.get("w0_pct") or 0) for x in pos if x.get("proxy"))
+                qq = dict(q.get("quote_quality_weight_pct") or {})
+                if tot > 0 and pw > 0:
+                    pshare = round(pw / tot * 100.0, 2)
+                    old_ok = float(qq.get("ok") or 0)
+                    nq = {"ok": round(max(0.0, old_ok - pshare), 2), "proxy": round(float(qq.get("proxy") or 0) + pshare, 2),
+                          "missing": round(float(qq.get("missing") or 0), 2), "stale": round(float(qq.get("stale") or 0), 2),
+                          "prev_close": round(float(qq.get("prev_close") or 0), 2), "closed_zero": round(float(qq.get("closed_zero") or 0), 2)}
+                    # 转为占净值口径（与 V3.1 新基金质量口径一致）
+                    navq = {k: round(v * tot / 100.0, 2) for k, v in nq.items()}
+                    q["quote_quality_weight_pct"] = navq
+                    q["usable_weight_pct"] = round(tot - navq.get("missing", 0.0), 2)
+                    q["missing_weight_pct"] = navq.get("missing", 0.0)
+                    q["proxy_weight_pct"] = navq.get("proxy", 0.0)
+                    q["stale_weight_pct"] = navq.get("stale", 0.0)
+                    q["closed_zero_weight_pct"] = navq.get("closed_zero", 0.0)
+                    q["proxy_weight_nav_pct"] = navq.get("proxy", 0.0)
+                    q["positions_weight_pct"] = round(tot, 2)
+                    q["cash_or_other_pct"] = round(max(0.0, 100.0 - tot), 2)
+                    q["quote_coverage_of_positions_pct"] = 100.0 if navq.get("missing", 0.0) <= 0 else round((tot - navq["missing"]) / tot * 100.0, 2)
+                    q["note"] = ("持仓 %.1f%% 净值；本地 %.1f%% / 代理 %.1f%% / 休市归零 %.1f%% / 缺失 %.1f%%（均占净值）。") % (
+                        tot, navq.get("ok", 0.0), navq.get("proxy", 0.0), navq.get("closed_zero", 0.0), navq.get("missing", 0.0))
+                    if navq.get("proxy", 0.0) > 55.0 or navq.get("missing", 0.0) > 12.0:
+                        q["level"] = "poor"
+                    elif navq.get("proxy", 0.0) > 25.0 or navq.get("missing", 0.0) > 5.0:
+                        q["level"] = "warning"
+                    else:
+                        q["level"] = "good"
+                r["quality"] = q
         return r
 
     qs = d.get("quote_summary") or {}
@@ -175,52 +237,291 @@ BOOT_SCRIPT = """(function(){
 })();"""
 
 
+def _manifest(data_obj, rt, payloads):
+    meta = data_obj.get("meta") or {}
+    tl = (rt or {}).get("t") or {}
+    rp = (rt or {}).get("p") or {}
+    q0 = tl.get("quality") or {}
+    gn = data_obj.get("gn") or {}
+    m4 = (gn.get("metrics") or {}).get("G4_两段校准") or {}
+    man = [{
+        "code": "012920", "name": meta.get("fund_short") or "易方达全球成长精选混合（QDII）A",
+        "short": "易方达全球成长精选混合(QDII)A", "alias": "易方达全球成长精选",
+        "accent": "#1E5D4A", "nav": meta.get("nav_last"), "nav_date": meta.get("nav_last_date"),
+        "nav_ret_pct": meta.get("nav_last_ret"), "champion": "G4",
+        "live_g4": tl.get("g4"), "live_phase": (rt or {}).get("phase") or "closed",
+        "live_main_pct": tl.get("g4"), "live_est_nav_main": tl.get("nav4"),
+        "live_valuation_date": (rt or {}).get("vd"), "live_phase_label": (rt or {}).get("phl"),
+        "live_snapshot_at": tl.get("as_of") or (rt or {}).get("gen"),
+        "eod_main_pct": rp.get("g4"), "eod_est_nav_main": rp.get("nav4"),
+        "eod_valuation_date": rp.get("vd"), "eod_frozen_at": rp.get("as_of"),
+        "quality": q0.get("level") or "good", "usable_pct": q0.get("usable_weight_pct"),
+        "proxy_pct": q0.get("proxy_weight_pct", 0), "missing_pct": q0.get("missing_weight_pct", 0),
+        "mae": m4.get("mae"), "mae_n": m4.get("n"), "hit": m4.get("hit"), "rmse": m4.get("rmse"),
+        "validation_mae": m4.get("mae"), "validation_n": m4.get("n"),
+        "lockbox_start": "2027-01-01",
+        "factors": list((((data_obj.get("gn") or {}).get("gov") or {}).get("factors") or ["SMH", "创业板指"])) if isinstance((((data_obj.get("gn") or {}).get("gov") or {}).get("factors")), list) else ["SMH", "创业板指"],
+        "data_status": meta.get("freshness_overall") or "ok",
+        "order": 1,
+    }]
+    # 012920 首页质量口径：持仓覆盖（占净值）+ 代理占净值（来自 freshness 的 proxy_only_weight_pct 汇总，缺失 0）
+    try:
+        _q = (tl.get("quality") or {})
+        if _q.get("proxy_weight_nav_pct") is not None:
+            man[0]["proxy_pct"] = _q.get("proxy_weight_nav_pct")
+        if _q.get("usable_weight_pct") is not None:
+            man[0]["usable_pct"] = _q.get("usable_weight_pct")
+        if _q.get("level"):
+            man[0]["quality"] = _q.get("level")
+    except Exception:
+        pass
+    aliases = {"539002": "建信新兴市场混合", "002891": "华夏移动互联混合"}
+    for code, d in payloads.items():
+        if not isinstance(d, dict) or d.get("error"):
+            continue
+        mt = d.get("meta") or {}
+        gn_ = d.get("gn") or {}
+        rules = d.get("rules") or {}
+        live = d.get("live") or {}
+        rt_ = d.get("rt") or {}
+        tl_ = rt_.get("today_live") or {}
+        pc_ = rt_.get("prev_close") or {}
+        q_ = tl_.get("quality") or (gn_.get("live") or {}).get("quality") or {}
+        ch = str(gn_.get("champion_key") or mt.get("champion_key") or rules.get("champion") or "").upper()
+        chk = str(gn_.get("champion_key") or rules.get("champion") or "g4").lower()
+        mm = ((gn_.get("metrics") or {}).get({"G4": "G4_两段校准", "M2": "G2_M2前十大穿透", "G3": "G3_全持仓核心", "G5": "G5_标准化岭", "M1": "G1_M1合同基准代理"}.get(ch, "G4_两段校准")) or {})
+        main_m = mm or (gn_.get("metrics") or {}).get("G4_两段校准") or {}
+        val = (gn_.get("validation") or {}) or {}
+        mv = val.get(chk) or {}
+        order = 9
+        try:
+            prod = json.loads((ROOT / "funds" / code / "product.json").read_text(encoding="utf-8"))
+            order = int(((prod.get("ui") or {}).get("order")) or 9)
+        except Exception:
+            pass
+        lp = tl_.get("main_pct") if tl_.get("main_pct") is not None else tl_.get("g4_pct")
+        ln = tl_.get("est_nav_main") if tl_.get("est_nav_main") is not None else tl_.get("est_nav_g4")
+        ep = pc_.get("main_pct") if pc_.get("main_pct") is not None else pc_.get("g4_pct")
+        en = pc_.get("est_nav_main") if pc_.get("est_nav_main") is not None else pc_.get("est_nav_g4")
+        man.append({
+            "code": code, "name": mt.get("fund_name") or code, "short": mt.get("fund_short") or mt.get("fund_name") or code,
+            "alias": aliases.get(code) or mt.get("fund_short") or code,
+            "accent": {"539002": "#7A5A2E", "002891": "#2F5D8A"}.get(code, "#2F5D4A"),
+            "nav": mt.get("nav_last"), "nav_date": mt.get("nav_last_date"), "nav_ret_pct": mt.get("nav_last_ret"),
+            "champion": ch or "G4", "factors": rules.get("factors"),
+            "live_g4": tl_.get("g4_pct"), "live_phase": rt_.get("phase") or "closed",
+            "live_main_pct": lp, "live_est_nav_main": ln,
+            "live_valuation_date": rt_.get("valuation_date") or tl_.get("valuation_date"),
+            "live_phase_label": rt_.get("phase_label") or tl_.get("phase_label"),
+            "live_snapshot_at": rt_.get("generated_at") or tl_.get("as_of"),
+            "eod_main_pct": ep, "eod_est_nav_main": en,
+            "eod_valuation_date": pc_.get("valuation_date"), "eod_frozen_at": pc_.get("frozen_at") or pc_.get("as_of"),
+            "quality": q_.get("level") or "warning",
+            "usable_pct": q_.get("usable_weight_pct") if q_.get("usable_weight_pct") is not None else q_.get("positions_weight_pct"),
+            "proxy_pct": q_.get("proxy_weight_nav_pct") if q_.get("proxy_weight_nav_pct") is not None else q_.get("proxy_weight_pct"),
+            "missing_pct": q_.get("missing_weight_nav_pct") if q_.get("missing_weight_nav_pct") is not None else q_.get("missing_weight_pct"),
+            "mae": main_m.get("mae"), "mae_n": main_m.get("n"), "hit": main_m.get("hit"), "rmse": main_m.get("rmse"),
+            "validation_mae": main_m.get("mae"),
+            "validation_n": main_m.get("n"),
+            "lockbox_start": rules.get("lockbox_start"), "data_status": mt.get("freshness_overall") or "ok",
+            "live": {"g4_pct": tl_.get("g4_pct"), "est_nav_g4": tl_.get("est_nav_g4"), "phase": rt_.get("phase")},
+            "order": order,
+        })
+    man.sort(key=lambda x: x["order"])
+    return man
+
+def _slim_payload(d):
+    """嵌入式新基金数据包瘦身：去掉可由其它数组推导的冗余序列，系数序列按周抽样（前端连接），面板数值保留 3 位。"""
+    import copy
+    x = copy.deepcopy(d)
+    ser = x.get("series") or {}
+    if isinstance(ser, dict):
+        ser.pop("ret", None); ser.pop("benchRet", None)
+    gn = x.get("gn") or {}
+    if isinstance(gn, dict):
+        keep_gn = {"champion", "champion_key", "champion_cn", "champion_label", "sample", "metrics",
+                   "by_year", "significance", "sensitivity", "live", "gov", "interval"}
+        for k in list(gn.keys()):
+            if k not in keep_gn:
+                gn.pop(k, None)
+    # 历史净值：2024 年前按旬抽样（模型验证期 2024 起保留逐日），前端净值曲线仍可画全历史
+    ser2 = x.get("series") or {}
+    if isinstance(ser2, dict) and ser2.get("dates"):
+        dts = ser2["dates"]
+        keep = [i for i, z in enumerate(dts) if z >= "2024-01-01" or i % 15 == 0]
+        if keep[-1] != len(dts) - 1:
+            keep.append(len(dts) - 1)
+        for kk in ("dates", "nav", "bench"):
+            if ser2.get(kk):
+                ser2[kk] = [ser2[kk][i] for i in keep]
+    pn = x.get("panel") or {}
+    if isinstance(pn, dict):
+        cd = pn.get("coef") or {}
+        for k, v in list(cd.items()):
+            n = len(v)
+            cd[k] = [v[i] if (i % 10 == 9 or i == n - 1) else None for i in range(n)]
+        md = pn.get("models") or {}
+        for k, v in list(md.items()):
+            if k in ("m0", "g6"):
+                md.pop(k, None)
+                continue
+            md[k] = [round(z, 3) if z is not None else None for z in v]
+        pn["y"] = [round(z, 3) if z is not None else None for z in (pn.get("y") or [])]
+        # M4 三窗口仅保留最近 220 日，前面用 null 对齐日期（图表仍按完整 dates 绘制，控制单文件体积）
+        for wk in ("w30", "w60", "w120"):
+            arr = pn.get("windows", {}).get(wk) if isinstance(pn.get("windows"), dict) else None
+            if isinstance(arr, list) and len(arr) > 220:
+                pn["windows"][wk] = [None] * (len(arr) - 220) + arr[-220:]
+        # V3.3.4：保留 M3/M4/M5/G6 的真实序列；仅去掉未在页面使用的长治理序列
+        gov = gn.get("gov") or {}
+        if isinstance(gov, dict):
+            g6 = gov.get("g6") or {}
+            if isinstance(g6, dict):
+                for kk in ("dates", "pred", "weights_series"):
+                    g6.pop(kk, None)
+    rt = x.get("rt") or {}
+    if isinstance(rt, dict) and isinstance(rt.get("prev_close"), dict):
+        pc = rt["prev_close"]
+        # V3.2 共享上日收盘页需要的冻结块字段（区间 / 模型 / 因子 / 闭合 / 持仓穿透）
+        keep_pc = ("valuation_date", "target_date", "ref_date", "g3_pct", "g4_pct", "g5_pct", "m2_pct",
+                   "pred_main_pct", "main_pct", "est_nav_g3", "est_nav_g4", "est_nav_g5", "est_nav_main",
+                   "official", "as_of", "frozen_at", "phase", "phase_label", "calc_basis", "snapshot", "anchor",
+                   "quality", "weights_covered_pct", "weights_effective_pct", "train_window", "fx_meta", "day_delta",
+                   "factor_returns_pct", "g4_coef", "g4_contrib_pct", "g4_closure_pct", "g4_closure_check",
+                   "comps_pct", "top_contrib", "positions", "fee_pct", "fee_days", "interval_80", "interval_95",
+                   "actual_ret_pct", "actual_nav", "source", "champion", "champion_label", "champion_key", "note", "date")
+        rt["prev_close"] = {k: pc.get(k) for k in keep_pc if k in pc}
+    if isinstance(x.get("attr"), list):
+        x["attr"] = x["attr"][-14:]
+    x["_slim"] = 1
+    return x
+
+
+def _compact_css(text):
+    # CSS 压缩：去掉注释、折叠空白及 {}:;, 两侧空白；保留 calc() 内运算符两侧空格
+    text = re.sub(r"/\*[\s\S]*?\*/", "", text)
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"\s*([{}:;,])\s*", r"\1", text)
+    text = text.replace(";}", "}")
+    return text.strip()
+
+
+
+def _find_terser():
+    exe = shutil.which("terser")
+    if exe:
+        return exe
+    import glob
+    for pat in ("/runtime/cache/npm/_npx/*/node_modules/.bin/terser",
+                str(Path.home() / ".npm/_npx/*/node_modules/.bin/terser")):
+        found = sorted(glob.glob(pat))
+        if found:
+            return found[-1]
+    return None
+
+
+def _light_min_js(text):
+    text = re.sub(r"/\*[\s\S]*?\*/", "", text)
+    return "\n".join(l.lstrip() for l in text.splitlines() if l.strip())
+
+
+def _minify_js(text):
+    """用 terser 压缩并混淆局部变量；不可用时回退到去注释/缩进。"""
+    exe = _find_terser()
+    if exe:
+        try:
+            r = subprocess.run([exe, "--compress", "passes=2", "--mangle"], input=text,
+                               text=True, capture_output=True, timeout=90)
+            if r.returncode == 0 and r.stdout.strip():
+                return r.stdout.strip()
+        except Exception:
+            pass
+    return _light_min_js(text)
+
+
+def _trim_embedded_factors(data_obj, keep=340):
+    """单文件体积控制：012920 因子矩阵仅用于上日收盘页的 252 日分位，
+    嵌入时保留最近 340 个交易日即可覆盖全部 61 个回看日；源 site_data.json 不改。"""
+    fac = data_obj.get("factors") or {}
+    dates = fac.get("dates") or []
+    rows = fac.get("rows") or []
+    if len(dates) > keep and len(rows) == len(dates):
+        fac["dates"] = dates[-keep:]
+        fac["rows"] = rows[-keep:]
+    return data_obj
+
+
 def main():
     tpl = (SITE / "template.html").read_text(encoding="utf-8")
     css = (SITE / "styles.css").read_text(encoding="utf-8")
-    js = (SITE / "app.js").read_text(encoding="utf-8")
-    mf_css = (SITE / "multifund.css").read_text(encoding="utf-8")
-    mf_js = (SITE / "multifund.js").read_text(encoding="utf-8")
-    from fundcore.console_data import build_multifund_data
-    multifund = build_multifund_data()
-    # 去注释、行首缩进与空行，压缩交付单文件体积，便于手机加载
-    js = re.sub(r"/\*[\s\S]*?\*/", "", js)
-    css = re.sub(r"/\*[\s\S]*?\*/", "", css)
-    js = "\n".join(l.lstrip() for l in js.splitlines() if l.strip())
-    css = "\n".join(l.lstrip() for l in css.splitlines() if l.strip())
-    mf_css = "\n".join(l.lstrip() for l in mf_css.splitlines() if l.strip())
-    mf_js = "\n".join(l.lstrip() for l in mf_js.splitlines() if l.strip())
+    from fundcore.console_adapter import build_all_console_data
+    from fundcore.payload.v1_builder import build_v1_payload
+    from version import __version__ as APP_VERSION
+    core_js = "\n".join((SITE / "core" / f).read_text(encoding="utf-8") for f in ("fv_core.js", "manager.js"))
+    js = core_js + "\n" + (SITE / "app.js").read_text(encoding="utf-8")
+    v3_css = (SITE / "v3.css").read_text(encoding="utf-8")
+    v3_js = (SITE / "v3.js").read_text(encoding="utf-8")
+    payloads = build_all_console_data()
+    payloads = _clean(payloads)
+    payloads = {code: build_v1_payload(code, p) for code, p in payloads.items()}
+    # 去注释并压缩 JS（terser 不改名），CSS 紧凑压缩，控制单文件体积便于手机加载
+    js = _minify_js(js)
+    css = _compact_css(css)
+    v3_css = _compact_css(v3_css)
+    v3_js = _minify_js(v3_js)
     tpl = "\n".join(l.strip() for l in tpl.splitlines() if l.strip())
 
+    rt = build_rt_data()
     data_obj = _clean(json.loads((SITE / "site_data.json").read_text(encoding="utf-8")))
+    data_obj = _trim_embedded_factors(data_obj, keep=340)
+    data_obj = build_v1_payload("012920", data_obj, rt)
     data_text = json.dumps(data_obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     data_gz = base64.b64encode(gzip.compress(data_text.encode("utf-8"), compresslevel=9)).decode("ascii")
-    rt = build_rt_data()
+    # V3 新基金数据包：独立 gzip 压缩，浏览器按当前基金按需解压
+    v3_gz = {}
+    for code, p in payloads.items():
+        tx = json.dumps(_slim_payload(p), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        v3_gz[code] = base64.b64encode(gzip.compress(tx.encode("utf-8"), compresslevel=9)).decode("ascii")
+    manifest = _manifest(data_obj, rt, payloads)
 
-    html = tpl.replace("__CSS_INLINE__", css + "\n" + mf_css)
+    html = tpl.replace("__CSS_INLINE__", css + "\n" + v3_css)
     html = html.replace("__JS_INLINE__", js)
     html = html.replace("__RT_INLINE__", _safe_json(rt))
     html = html.replace("__DATA_GZ_B64__", data_gz)
     html = html.replace("__BOOT_SCRIPT__", BOOT_SCRIPT)
-    # 多基金数据包与增量脚本：独立于旧应用的覆盖层，先于旧 console 启动
-    mf_data_js = "<script>window.__MULTIFUND__=" + _safe_json(multifund) + ";</script>\n<script>\n" + mf_js + "\n</script>\n"
-    html = html.replace("</body>", mf_data_js + "</body>")
+    # V3 多基金：保留原 012920 应用与数据完全不动；追加新基金数据包、路由/8 视图 V3 脚本
+    v3_data_js = ("<script>window.__APP_VERSION__=" + _safe_json(APP_VERSION) + ";</script>\n"
+                  "<script>window.__V3_MANIFEST__=" + _safe_json(manifest) + ";</script>\n"
+                  "<script>window.__V3_GZ__=" + _safe_json(v3_gz) + ";</script>\n"
+                  "<script>\n" + v3_js + "\n</script>\n")
+    html = html.replace("</body>", v3_data_js + "</body>")
     for ph in ("__CSS_INLINE__", "__JS_INLINE__", "__RT_INLINE__", "__DATA_GZ_B64__", "__BOOT_SCRIPT__", "__DATA_INLINE__"):
         assert ph not in html, f"placeholder left: {ph}"
-    assert len(html) <= MAX_CHARS, f"HTML too long: {len(html)} > {MAX_CHARS}"
+    if len(html) > MAX_CHARS:
+        raise SystemExit(f"HTML too long: {len(html)} > {MAX_CHARS}; trim payloads or assets")
     atomic_write_text(OUT, html)
     # GitHub Pages 入口 index.html 与单人入口保持同一份内容（文件名/路径不变）
     atomic_write_text(ROOT / "index.html", html)
-    site_hash = compute_site_hash(data_obj, rt, extra=multifund)
+    site_hash = compute_site_hash(data_obj, rt, extra={"manifest": manifest, "funds": payloads})
     atomic_write_text(SITE_HASH, site_hash + "\n")
+    now_iso = datetime.now(tz=BJ).isoformat(timespec="seconds")
     atomic_write_text(EMBEDDED_RT, json.dumps({
-        "embedded_at": datetime.now(tz=BJ).isoformat(timespec="seconds"),
+        "embedded_at": now_iso,
         "rt_generated_at": rt.get("gen"),
         "rt_valuation_date": rt.get("vd"),
         "rt_phase": rt.get("phase"),
         "site_hash": site_hash,
     }, ensure_ascii=False, indent=2))
-    print(f"built: {OUT} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB; rt={len(_safe_json(rt))} chars)")
+    # 每个新基金独立记录内嵌实时快照时间，供巡检判断发布同步
+    for code, p in payloads.items():
+        rt_ = p.get("rt") or {}
+        f = ROOT / "output" / "funds" / code / "realtime" / "embedded_rt_time.json"
+        atomic_write_text(f, json.dumps({
+            "embedded_at": now_iso, "rt_generated_at": rt_.get("generated_at"),
+            "rt_valuation_date": rt_.get("valuation_date"), "rt_phase": rt_.get("phase"),
+            "site_hash": site_hash, "html": OUT.name,
+        }, ensure_ascii=False, indent=2))
+    print(f"built: {OUT} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB; rt={len(_safe_json(rt))} chars; v3={sum(len(x) for x in v3_gz.values())} chars gz)")
     if RT_JSON.exists():
         print(f"embedded realtime snapshot: {rt.get('gen')} vd={rt.get('vd')} phase={rt.get('phl')}")
 

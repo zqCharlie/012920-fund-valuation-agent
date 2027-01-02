@@ -1,0 +1,85 @@
+{
+  "schema_version": "research_manifest.v1",
+  "fund_code": "002891",
+  "as_of": "2027-01-02",
+  "generated_at": "2027-01-02T12:00:00+08:00",
+  "status_enum": [
+    "available",
+    "partial",
+    "pending",
+    "not_applicable",
+    "not_yet_disclosed"
+  ],
+  "modules": {
+    "mr1_profile": {
+      "status": "available",
+      "coverage": "3 位经理 / 13 条产品任期",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30398835.html",
+        "https://fund.eastmoney.com/manager/30836737.html",
+        "https://fund.eastmoney.com/manager/30865282.html"
+      ],
+      "file": "manager_master.json",
+      "note": "所有经理在管产品合并份额；current_funds 列表不完整的经理已标 complete=false"
+    },
+    "mr2_cohort": {
+      "status": "partial",
+      "file": "cohort_overlap.csv",
+      "coverage": "8 只同门产品；PIT 前十 380 行；28 期报告",
+      "reason": "同门前十大重叠已建 PIT；同门全持仓（cohort_full_holdings.csv）未抓取，仅保留 schema",
+      "peers": 8
+    },
+    "mr3_outlook": {
+      "status": "available",
+      "reports": 28,
+      "with_text": 28,
+      "excerpts": 84,
+      "file": "manager_outlook.json",
+      "themes_source": "src/fundcore/research/themes.py"
+    },
+    "mr4_hk": {
+      "status": "not_applicable",
+      "checked_sources": [
+        "https://fund.eastmoney.com/manager/30398835.html",
+        "https://fund.eastmoney.com/manager/30836737.html",
+        "https://fund.eastmoney.com/manager/30865282.html",
+        "https://www.chinaamc.com"
+      ],
+      "checked_at": "2027-01-02",
+      "file": "hk_shadow.json",
+      "reason": "公开经理档案与基金公司官网在管产品清单未列示香港同系/同经理产品（香港主基金或联接基金）；本基金及同门均为内地公募/QDII。"
+    },
+    "mr5_style": {
+      "status": "available",
+      "quarters": 19,
+      "industry_periods": 9,
+      "file": "manager_style.json",
+      "factor": true,
+      "note": "风格为基金整体口径；多经理共同管理，不强行归因给单个经理"
+    },
+    "mr6_ablation": {
+      "status": "pending",
+      "reason": "已跑滚动消融：n=482（≥250），MAE 主推 0.574 vs C1 0.604，ΔMAE(C1-主推)=+0.031，DM=2.02（p=0.043），bootstrap 95% CI 均值差 [+0.0043, +0.1065]（上界<0? 否）。未过 MR6 门槛，只展示不进主推。",
+      "n_valid": 482,
+      "file": "r4_cohort_mr6.json"
+    },
+    "mr7_events": {
+      "status": "available",
+      "events": 6,
+      "counts": {
+        "经理变更": 2,
+        "费率/费用": 1,
+        "业绩基准": 1,
+        "份额/合同": 0,
+        "运作/风险": 2
+      },
+      "file": "key_events.json",
+      "source": "东方财富基金公告接口 JJGG（type=0，2022-01-01 至 2026-12-31）"
+    }
+  },
+  "pending_items": [
+    "mr2_cohort",
+    "mr4_hk",
+    "mr6_ablation"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "research_manifest.v1",
+  "fund_code": "012920",
+  "as_of": "2027-01-02",
+  "generated_at": "2027-01-02T12:00:00+08:00",
+  "status_enum": [
+    "available",
+    "partial",
+    "pending",
+    "not_applicable",
+    "not_yet_disclosed"
+  ],
+  "modules": {
+    "mr1_profile": {
+      "status": "available",
+      "coverage": "1 位经理 / 6 只产品（4 内地+2 香港）",
+      "file": "manager_master.json",
+      "note": "成立日已修正为 2022-01-11（与 product.json 一致）"
+    },
+    "mr2_cohort": {
+      "status": "available",
+      "coverage": "3 只同门（001513/506002/010013）",
+      "file": "cohort_overlap.csv"
+    },
+    "mr3_outlook": {
+      "status": "partial",
+      "reports": 5,
+      "file": "manager_outlook.json",
+      "note": "现有 5 份报告文本抽取（2025年报、2026中报、2026Q1-Q3）；更早报告文本未抽取"
+    },
+    "mr4_hk": {
+      "status": "available",
+      "file": "hk_shadow.json",
+      "coverage": "香港主基金 LU3410895810 + 联接 HK0001370094（月报 2026-11）"
+    },
+    "mr5_style": {
+      "status": "available",
+      "file": "manager_style.json",
+      "quarters": 9
+    },
+    "mr6_ablation": {
+      "status": "available",
+      "file": "site_data.json#gn.r4.mr6",
+      "verdict": {
+        "promote_to_challenger": true,
+        "rule": "COHORT_T 在 G4 或 G5 通道中 MAE 显著改善（DM p<0.05 且 bootstrap 95%CI 上限<0）→ 晋升 challenger（影子运行，不替代 champion）；否则仅作解释性信号",
+        "g4_delta_mae": -0.023,
+        "g5_delta_mae": -0.043,
+        "sig4": false,
+        "sig5": true
+      }
+    },
+    "mr7_events": {
+      "status": "available",
+      "file": "key_events.json",
+      "events": 6
+    }
+  },
+  "pending_items": [
+    "mr3_outlook:较早年度报告文本未抽取（当前 5 份，可后续补齐）"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "fund_code": "539002",
+  "last_success": "2027-01-02T14:24:35+08:00",
+  "last_attempt": "2027-01-02T14:24:35+08:00",
+  "last_error": null,
+  "consecutive_failures": 0,
+  "degraded": false,
+  "phase": "closed",
+  "valuation_date": "2027-01-04",
+  "quality": "warning",
+  "retries": 0,
+  "previous_failures": 0
+}

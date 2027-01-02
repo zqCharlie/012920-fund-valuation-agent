@@ -162,14 +162,14 @@ def parse_holdings_html(html_text: str, code_hint: str = "") -> List[Dict]:
         if not h4:
             continue
         title = h4.get_text(" ", strip=True)
-        dm = re.search(r"截止至[：:]\s*(\d{4}-\d{2}-\d{2})", title)
+        dm = re.search(r"截止至\s*[：:]\s*(\d{4}-\d{2}-\d{2})", title)
         if not dm:
             continue
         report_date = dm.group(1)
         table = item.find("table")
         if not table:
             continue
-        headers = [th.get_text(" ", strip=True) for th in table.select("thead th")]
+        headers = [re.sub(r"\s+", "", th.get_text(" ", strip=True)) for th in table.select("thead th")]
         def idx(keys):
             for i, h in enumerate(headers):
                 if any(k in h for k in keys):

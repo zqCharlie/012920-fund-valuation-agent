@@ -1,0 +1,85 @@
+{
+  "schema_version": "research_manifest.v1",
+  "fund_code": "539002",
+  "as_of": "2027-01-02",
+  "generated_at": "2027-01-02T12:00:00+08:00",
+  "status_enum": [
+    "available",
+    "partial",
+    "pending",
+    "not_applicable",
+    "not_yet_disclosed"
+  ],
+  "modules": {
+    "mr1_profile": {
+      "status": "available",
+      "coverage": "3 位经理 / 7 条产品任期",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30201130.html",
+        "https://fund.eastmoney.com/manager/30688216.html",
+        "https://fund.eastmoney.com/manager/30825621.html"
+      ],
+      "file": "manager_master.json",
+      "note": "所有经理在管产品合并份额；current_funds 列表不完整的经理已标 complete=false"
+    },
+    "mr2_cohort": {
+      "status": "not_applicable",
+      "file": "cohort_signal.csv",
+      "reason": "公共样本期在任经理无其他独立在管公募产品；程星烨 028615/028616 于 2026-12-08 成立，尚无季报持仓披露",
+      "checked_sources": [
+        "funds/539002/profile.json 经理在管产品",
+        "东方财富基金经理档案"
+      ]
+    },
+    "mr3_outlook": {
+      "status": "available",
+      "reports": 28,
+      "with_text": 28,
+      "excerpts": 82,
+      "file": "manager_outlook.json",
+      "themes_source": "src/fundcore/research/themes.py"
+    },
+    "mr4_hk": {
+      "status": "not_applicable",
+      "checked_sources": [
+        "https://fund.eastmoney.com/manager/30201130.html",
+        "https://fund.eastmoney.com/manager/30688216.html",
+        "https://fund.eastmoney.com/manager/30825621.html",
+        "https://www.ccbfund.cn"
+      ],
+      "checked_at": "2027-01-02",
+      "file": "hk_shadow.json",
+      "reason": "公开经理档案与基金公司官网在管产品清单未列示香港同系/同经理产品（香港主基金或联接基金）；本基金及同门均为内地公募/QDII。"
+    },
+    "mr5_style": {
+      "status": "available",
+      "quarters": 19,
+      "industry_periods": 9,
+      "file": "manager_style.json",
+      "factor": true,
+      "note": "风格为基金整体口径；多经理共同管理，不强行归因给单个经理"
+    },
+    "mr6_ablation": {
+      "status": "not_applicable",
+      "reason": "公共样本期（2024-10 至 2026-09）三位在任经理均无其他独立在管公募产品；程星烨 028615/028616 于 2026-12-08 成立，尚无季报持仓。"
+    },
+    "mr7_events": {
+      "status": "available",
+      "events": 27,
+      "counts": {
+        "经理变更": 1,
+        "费率/费用": 1,
+        "业绩基准": 2,
+        "份额/合同": 3,
+        "运作/风险": 20
+      },
+      "file": "key_events.json",
+      "source": "东方财富基金公告接口 JJGG（type=0，2022-01-01 至 2026-12-31）"
+    }
+  },
+  "pending_items": [
+    "mr2_cohort",
+    "mr4_hk",
+    "mr6_ablation"
+  ]
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "q1_2022",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2022年第一季度报告",
+    "published": "2022-04-21",
+    "report_date": "2022-03-31",
+    "event_id": "AN202204211560592938",
+    "source_pdf": "knowledge/reports/q1_2022.pdf",
+    "text_file": "knowledge/report_text/q1_2022.txt"
+  },
+  {
+    "id": "q2_2022",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2022年第二季度报告",
+    "published": "2022-07-20",
+    "report_date": "2022-06-30",
+    "event_id": "AN202207201576363851",
+    "source_pdf": "knowledge/reports/q2_2022.pdf",
+    "text_file": "knowledge/report_text/q2_2022.txt"
+  },
+  {
+    "id": "interim_2022",
+    "type": "interim",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2022年中期报告",
+    "published": "2022-08-30",
+    "report_date": "2022-06-30",
+    "event_id": "AN202208301577821529",
+    "source_pdf": "knowledge/reports/interim_2022.pdf",
+    "text_file": "knowledge/report_text/interim_2022.txt"
+  },
+  {
+    "id": "q3_2022",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2022年第三季度报告",
+    "published": "2022-10-25",
+    "report_date": "2022-09-30",
+    "event_id": "AN202210251579428423",
+    "source_pdf": "knowledge/reports/q3_2022.pdf",
+    "text_file": "knowledge/report_text/q3_2022.txt"
+  },
+  {
+    "id": "q4_2022",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2022年第四季度报告",
+    "published": "2023-01-20",
+    "report_date": "2022-12-31",
+    "event_id": "AN202301201582222866",
+    "source_pdf": "knowledge/reports/q4_2022.pdf",
+    "text_file": "knowledge/report_text/q4_2022.txt"
+  },
+  {
+    "id": "ar_2022",
+    "type": "annual",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2022年年度报告",
+    "published": "2023-03-30",
+    "report_date": "2022-12-31",
+    "event_id": "AN202303301584683967",
+    "source_pdf": "knowledge/reports/ar_2022.pdf",
+    "text_file": "knowledge/report_text/ar_2022.txt"
+  },
+  {
+    "id": "q1_2023",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2023年第一季度报告",
+    "published": "2023-04-21",
+    "report_date": "2023-03-31",
+    "event_id": "AN202304211585665290",
+    "source_pdf": "knowledge/reports/q1_2023.pdf",
+    "text_file": "knowledge/report_text/q1_2023.txt"
+  },
+  {
+    "id": "q2_2023",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2023年第2季度报告",
+    "published": "2023-07-20",
+    "report_date": "2023-06-30",
+    "event_id": "AN202307201592480435",
+    "source_pdf": "knowledge/reports/q2_2023.pdf",
+    "text_file": "knowledge/report_text/q2_2023.txt"
+  },
+  {
+    "id": "interim_2023",
+    "type": "interim",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2023年中期报告",
+    "published": "2023-08-30",
+    "report_date": "2023-06-30",
+    "event_id": "AN202308301596807844",
+    "source_pdf": "knowledge/reports/interim_2023.pdf",
+    "text_file": "knowledge/report_text/interim_2023.txt"
+  },
+  {
+    "id": "q3_2023",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2023年第3季度报告",
+    "published": "2023-10-24",
+    "report_date": "2023-09-30",
+    "event_id": "AN202310241602898072",
+    "source_pdf": "knowledge/reports/q3_2023.pdf",
+    "text_file": "knowledge/report_text/q3_2023.txt"
+  },
+  {
+    "id": "q4_2023",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2023年第4季度报告",
+    "published": "2024-01-19",
+    "report_date": "2023-12-31",
+    "event_id": "AN202401191617718846",
+    "source_pdf": "knowledge/reports/q4_2023.pdf",
+    "text_file": "knowledge/report_text/q4_2023.txt"
+  },
+  {
+    "id": "ar_2023",
+    "type": "annual",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2023年年度报告",
+    "published": "2024-03-28",
+    "report_date": "2023-12-31",
+    "event_id": "AN202403281628416511",
+    "source_pdf": "knowledge/reports/ar_2023.pdf",
+    "text_file": "knowledge/report_text/ar_2023.txt"
+  },
+  {
+    "id": "q1_2024",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2024年第1季度报告",
+    "published": "2024-04-19",
+    "report_date": "2024-03-31",
+    "event_id": "AN202404191630640541",
+    "source_pdf": "knowledge/reports/q1_2024.pdf",
+    "text_file": "knowledge/report_text/q1_2024.txt"
+  },
+  {
+    "id": "q2_2024",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2024年第2季度报告",
+    "published": "2024-07-18",
+    "report_date": "2024-06-30",
+    "event_id": "AN202407181638033043",
+    "source_pdf": "knowledge/reports/q2_2024.pdf",
+    "text_file": "knowledge/report_text/q2_2024.txt"
+  },
+  {
+    "id": "interim_2024",
+    "type": "interim",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2024年中期报告",
+    "published": "2024-08-30",
+    "report_date": "2024-06-30",
+    "event_id": "AN202408301639595913",
+    "source_pdf": "knowledge/reports/interim_2024.pdf",
+    "text_file": "knowledge/report_text/interim_2024.txt"
+  },
+  {
+    "id": "q3_2024",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2024年第3季度报告",
+    "published": "2024-10-25",
+    "report_date": "2024-09-30",
+    "event_id": "AN202410251640488336",
+    "source_pdf": "knowledge/reports/q3_2024.pdf",
+    "text_file": "knowledge/report_text/q3_2024.txt"
+  },
+  {
+    "id": "q4_2024",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2024年第4季度报告",
+    "published": "2025-01-22",
+    "report_date": "2024-12-31",
+    "event_id": "AN202501221642432881",
+    "source_pdf": "knowledge/reports/q4_2024.pdf",
+    "text_file": "knowledge/report_text/q4_2024.txt"
+  },
+  {
+    "id": "ar_2024",
+    "type": "annual",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2024年年度报告",
+    "published": "2025-03-31",
+    "report_date": "2024-12-31",
+    "event_id": "AN202503311649453167",
+    "source_pdf": "knowledge/reports/ar_2024.pdf",
+    "text_file": "knowledge/report_text/ar_2024.txt"
+  },
+  {
+    "id": "q1_2025",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2025年第1季度报告",
+    "published": "2025-04-22",
+    "report_date": "2025-03-31",
+    "event_id": "AN202504221660335572",
+    "source_pdf": "knowledge/reports/q1_2025.pdf",
+    "text_file": "knowledge/report_text/q1_2025.txt"
+  },
+  {
+    "id": "q2_2025",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2025年第2季度报告",
+    "published": "2025-07-21",
+    "report_date": "2025-06-30",
+    "event_id": "AN202507211712820568",
+    "source_pdf": "knowledge/reports/q2_2025.pdf",
+    "text_file": "knowledge/report_text/q2_2025.txt"
+  },
+  {
+    "id": "interim_2025",
+    "type": "interim",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2025年中期报告",
+    "published": "2025-08-30",
+    "report_date": "2025-06-30",
+    "event_id": "AN202508301736778539",
+    "source_pdf": "knowledge/reports/interim_2025.pdf",
+    "text_file": "knowledge/report_text/interim_2025.txt"
+  },
+  {
+    "id": "q3_2025",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2025年第3季度报告",
+    "published": "2025-10-28",
+    "report_date": "2025-09-30",
+    "event_id": "AN202510281770467713",
+    "source_pdf": "knowledge/reports/q3_2025.pdf",
+    "text_file": "knowledge/report_text/q3_2025.txt"
+  },
+  {
+    "id": "q4_2025",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2025年第4季度报告",
+    "published": "2026-01-22",
+    "report_date": "2025-12-31",
+    "event_id": "AN202601221818245260",
+    "source_pdf": "knowledge/reports/q4_2025.pdf",
+    "text_file": "knowledge/report_text/q4_2025.txt"
+  },
+  {
+    "id": "ar_2025",
+    "type": "annual",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2025年年度报告",
+    "published": "2026-03-31",
+    "report_date": "2025-12-31",
+    "event_id": "AN202603311820897138",
+    "source_pdf": "knowledge/reports/ar_2025.pdf",
+    "text_file": "knowledge/report_text/ar_2025.txt"
+  },
+  {
+    "id": "q1_2026",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2026年第1季度报告",
+    "published": "2026-04-22",
+    "report_date": "2026-03-31",
+    "event_id": "AN202604221821427004",
+    "source_pdf": "knowledge/reports/q1_2026.pdf",
+    "text_file": "knowledge/report_text/q1_2026.txt"
+  },
+  {
+    "id": "q2_2026",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2026年第2季度报告",
+    "published": "2026-07-21",
+    "report_date": "2026-06-30",
+    "event_id": "AN202607211827191823",
+    "source_pdf": "knowledge/reports/q2_2026.pdf",
+    "text_file": "knowledge/report_text/q2_2026.txt"
+  },
+  {
+    "id": "interim_2026",
+    "type": "interim",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2026年中期报告",
+    "published": "2026-08-31",
+    "report_date": "2026-06-30",
+    "event_id": "AN202608311828779105",
+    "source_pdf": "knowledge/reports/interim_2026.pdf",
+    "text_file": "knowledge/report_text/interim_2026.txt"
+  },
+  {
+    "id": "q3_2026",
+    "type": "quarterly",
+    "label": "华夏移动互联灵活配置混合型证券投资基金(QDII)2026年第3季度报告",
+    "published": "2026-10-27",
+    "report_date": "2026-09-30",
+    "event_id": "AN202610271830988641",
+    "source_pdf": "knowledge/reports/q3_2026.pdf",
+    "text_file": "knowledge/report_text/q3_2026.txt"
+  }
+]

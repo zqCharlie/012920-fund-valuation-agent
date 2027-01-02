@@ -58,7 +58,8 @@ def build_features(ctx: FundContext) -> pd.DataFrame:
     nav = pd.read_csv(ctx.path("nav.csv"), parse_dates=["date"]).sort_values("date").reset_index(drop=True)
     if nav.empty:
         raise RuntimeError(f"{ctx.code} 缺少 nav.csv")
-    start = pd.Timestamp("2024-03-01")
+    # V3.3.2：历史回填后从 2022-01-01 起构建特征（公共因子/个股行情已回溯至 2021）
+    start = pd.Timestamp(getattr(ctx, "spec", {}).get("features_start", "2022-01-01"))
     nav = nav[nav["date"] >= start].reset_index(drop=True)
     feat = pd.DataFrame({"date": nav["date"], "nav": nav["nav"].astype(float), "ret": nav["nav"].pct_change().fillna(0.0)})
     feat["ret"] = nav["nav"].pct_change().fillna(0.0).values

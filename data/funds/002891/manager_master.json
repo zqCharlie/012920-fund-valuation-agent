@@ -1,0 +1,342 @@
+{
+  "schema_version": "manager_master.v2",
+  "fund_code": "002891",
+  "as_of": "2027-01-02",
+  "managers": [
+    {
+      "name": "刘平",
+      "id": "30398835",
+      "company": "华夏基金管理有限公司",
+      "titles": "基金经理",
+      "tenure_start": "2016-12-14",
+      "tenure_start_all": "2015-11-30",
+      "tenure_end": null,
+      "bio": "刘平女士:金融学硕士。2007年2月加入华夏基金管理有限公司,曾任行业研究员、投资经理、机构投资部总监、华夏优势增长混合型证券投资基金基金经理(2015年11月30日至2020年7月28日期间)等,现任股票投资部总监,华夏移动互联灵活配置混合型证券投资基金(QDII)基金经理(2016年12月14日起任职)、华夏领先股票型证券投资基金基金经理(2020年7月21日起任职)。2020年10月26日至2024年3月26日担任华夏科技龙头两年定期开放混合型证券投资基金基金经理。2025年3月3日担任华夏核心科技6个月定期开放混合型证券投资基金基金经理。2021年6月18日至2026年9月8日任华夏港股前沿经济混合型证券投资基金(QDII)基金经理。",
+      "source_urls": [
+        "https://fund.eastmoney.com/manager/30398835.html"
+      ],
+      "source_date": "2027-01-02",
+      "current_fund_count": 5,
+      "current_funds_listed": 5,
+      "current_funds_list_complete": true
+    },
+    {
+      "name": "徐恒",
+      "id": "30836737",
+      "company": "华夏基金管理有限公司",
+      "titles": "基金经理",
+      "tenure_start": "2024-11-07",
+      "tenure_start_all": "2024-11-07",
+      "tenure_end": null,
+      "bio": "徐恒先生:硕士。2015年7月加入华夏基金管理有限公司,历任研究员、基金经理助理。2024年11月7日起担任华夏潜龙精选股票型证券投资基金基金经理。2024年12月26日担任华夏移动互联灵活配置混合型证券投资基金(QDII)基金经理。2025年9月11日起任华夏成长先锋一年持有期混合型证券投资基金的基金经理。2026年8月27日起任华夏招鑫鸿瑞混合型证券投资基金、华夏卓越成长混合型证券投资基金、华夏行业景气混合型证券投资基金基金经理。",
+      "source_urls": [
+        "https://fund.eastmoney.com/manager/30836737.html"
+      ],
+      "source_date": "2027-01-02",
+      "current_fund_count": 15,
+      "current_funds_listed": 8,
+      "current_funds_list_complete": false
+    },
+    {
+      "name": "郭琨研",
+      "id": "30865282",
+      "company": "华夏基金管理有限公司",
+      "titles": "基金经理",
+      "tenure_start": "2026-02-04",
+      "tenure_start_all": "2026-02-04",
+      "tenure_end": null,
+      "bio": "郭琨研女士:硕士。2020年8月加入华夏基金管理有限公司,历任研究员、基金经理助理。现任华夏移动互联灵活配置混合型证券投资基金(QDII)基金经理。",
+      "source_urls": [
+        "https://fund.eastmoney.com/manager/30865282.html"
+      ],
+      "source_date": "2027-01-02",
+      "current_fund_count": 3,
+      "current_funds_listed": 3,
+      "current_funds_list_complete": true
+    }
+  ],
+  "products": [
+    {
+      "manager": "刘平",
+      "product_code": "002891",
+      "product_name": "华夏移动互联混合(QDII)",
+      "market": "内地公募",
+      "share_classes": [
+        "002891",
+        "002892",
+        "002893"
+      ],
+      "role": "在任·本基金",
+      "tenure_start": "2016-12-14",
+      "tenure_end": null,
+      "in_target_fund": true,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30398835.html"
+      ]
+    },
+    {
+      "manager": "刘平",
+      "product_code": "001042",
+      "product_name": "华夏领先股票",
+      "market": "内地公募",
+      "share_classes": [
+        "001042"
+      ],
+      "role": "在任·同门",
+      "tenure_start": "2020-07-21",
+      "tenure_end": null,
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30398835.html"
+      ]
+    },
+    {
+      "manager": "刘平",
+      "product_code": "010106",
+      "product_name": "华夏核心科技6个月定开混合",
+      "market": "内地公募",
+      "share_classes": [
+        "010106",
+        "010107"
+      ],
+      "role": "在任·同门",
+      "tenure_start": "2025-03-03",
+      "tenure_end": null,
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30398835.html"
+      ]
+    },
+    {
+      "manager": "刘平",
+      "product_code": "012208",
+      "product_name": "华夏港股前沿经济混合(QDII)",
+      "market": "内地公募",
+      "share_classes": [
+        "012208",
+        "012209"
+      ],
+      "role": "历史·同门",
+      "tenure_start": "2021-06-18",
+      "tenure_end": "2026-09-08",
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30398835.html"
+      ]
+    },
+    {
+      "manager": "刘平",
+      "product_code": "010180",
+      "product_name": "华夏科技龙头两年持有混合",
+      "market": "内地公募",
+      "share_classes": [
+        "010180"
+      ],
+      "role": "历史·同门",
+      "tenure_start": "2020-10-26",
+      "tenure_end": "2024-03-26",
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30398835.html"
+      ]
+    },
+    {
+      "manager": "刘平",
+      "product_code": "000021",
+      "product_name": "华夏优势增长混合",
+      "market": "内地公募",
+      "share_classes": [
+        "000021"
+      ],
+      "role": "历史·同门",
+      "tenure_start": "2015-11-30",
+      "tenure_end": "2020-07-28",
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30398835.html"
+      ]
+    },
+    {
+      "manager": "徐恒",
+      "product_code": "002891",
+      "product_name": "华夏移动互联混合(QDII)",
+      "market": "内地公募",
+      "share_classes": [
+        "002891",
+        "002892",
+        "002893"
+      ],
+      "role": "在任·本基金",
+      "tenure_start": "2024-12-26",
+      "tenure_end": null,
+      "in_target_fund": true,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30836737.html"
+      ]
+    },
+    {
+      "manager": "徐恒",
+      "product_code": "005826",
+      "product_name": "华夏潜龙精选股票",
+      "market": "内地公募",
+      "share_classes": [
+        "005826"
+      ],
+      "role": "在任·同门",
+      "tenure_start": "2024-11-07",
+      "tenure_end": null,
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30836737.html"
+      ]
+    },
+    {
+      "manager": "徐恒",
+      "product_code": "013389",
+      "product_name": "华夏成长先锋一年持有混合",
+      "market": "内地公募",
+      "share_classes": [
+        "013389"
+      ],
+      "role": "在任·同门",
+      "tenure_start": "2025-09-11",
+      "tenure_end": null,
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30836737.html"
+      ]
+    },
+    {
+      "manager": "徐恒",
+      "product_code": "003567",
+      "product_name": "华夏行业景气混合",
+      "market": "内地公募",
+      "share_classes": [
+        "003567"
+      ],
+      "role": "在任·同门",
+      "tenure_start": "2026-08-27",
+      "tenure_end": null,
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30836737.html"
+      ]
+    },
+    {
+      "manager": "徐恒",
+      "product_code": "024928",
+      "product_name": "华夏卓越成长混合",
+      "market": "内地公募",
+      "share_classes": [
+        "024928",
+        "024929",
+        "024930",
+        "024931",
+        "024932"
+      ],
+      "role": "在任·同门",
+      "tenure_start": "2026-08-27",
+      "tenure_end": null,
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30836737.html"
+      ]
+    },
+    {
+      "manager": "徐恒",
+      "product_code": "018730",
+      "product_name": "华夏招鑫鸿瑞混合",
+      "market": "内地公募",
+      "share_classes": [
+        "018730",
+        "018731"
+      ],
+      "role": "在任·同门",
+      "tenure_start": "2026-08-27",
+      "tenure_end": null,
+      "in_target_fund": false,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30836737.html"
+      ]
+    },
+    {
+      "manager": "郭琨研",
+      "product_code": "002891",
+      "product_name": "华夏移动互联混合(QDII)",
+      "market": "内地公募",
+      "share_classes": [
+        "002891",
+        "002892",
+        "002893"
+      ],
+      "role": "在任·本基金",
+      "tenure_start": "2026-02-04",
+      "tenure_end": null,
+      "in_target_fund": true,
+      "disclosure_level": "quarterly_top10+semi_annual_full",
+      "sources": [
+        "https://fund.eastmoney.com/manager/30865282.html"
+      ]
+    }
+  ],
+  "checks": {
+    "target_inception_date": "2016-12-14",
+    "product_inception_date": "2016-12-14",
+    "consistent_with_product": true,
+    "managers_count": 3,
+    "listed_current_funds_complete": false,
+    "share_class_merge": "同一产品 A/C/T、人民币/美元份额合并为同一 product_code 的 share_classes，不重复计权"
+  },
+  "manager": {
+    "name": "刘平、徐恒、郭琨研",
+    "company": "华夏基金",
+    "as_of": "2027-01-02",
+    "titles": "基金经理",
+    "scope": "3 位在任经理"
+  },
+  "funds": [
+    {
+      "id": "002891",
+      "name": "华夏移动互联灵活配置混合型证券投资基金(QDII)",
+      "market": "内地公募·QDII",
+      "role": "在任·目标基金",
+      "type": "QDII-混合灵活",
+      "inception": "2016-12-14",
+      "classes": [
+        {
+          "code": "002891",
+          "cls": ""
+        },
+        {
+          "code": "002892",
+          "cls": ""
+        },
+        {
+          "code": "002893",
+          "cls": ""
+        }
+      ],
+      "disclosure": "季报/中报/年报 + 基金合同/招募书",
+      "status": "已核验（本站主数据）",
+      "source": "基金定期报告与公开经理档案"
+    }
+  ],
+  "retrieved_at": "2027-01-02T12:00:00+08:00",
+  "notes": [
+    "经理 tenure_start 按本基金任职起始日记录；tenure_start_all 为其公开职业起始（经理页）。",
+    "在管产品份额按同一 product_name 合并；历史产品 tenure_end 非空，用于 PIT 同门池。",
+    "current_funds_listed 少于 current_fund_count 时保留差额并标记 current_funds_list_complete=false，不编造缺失产品。"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "not_applicable",
+  "fund_code": "539002",
+  "checked_at": "2027-01-02",
+  "checked_sources": [
+    "https://fund.eastmoney.com/manager/30201130.html",
+    "https://fund.eastmoney.com/manager/30688216.html",
+    "https://fund.eastmoney.com/manager/30825621.html",
+    "https://www.ccbfund.cn"
+  ],
+  "reason": "公开经理档案与基金公司官网在管产品清单未列示香港同系/同经理产品（香港主基金或联接基金）；本基金及同门均为内地公募/QDII。",
+  "source": "东方财富基金经理档案（在管产品列表）+ 基金公司官网；未检索到香港 SFC 注册的同策略产品",
+  "top10": [],
+  "region": {},
+  "sector_top": {},
+  "commentary": {},
+  "feeder": null,
+  "overlap": {},
+  "rmb_share": null,
+  "disclosure_meta": {
+    "note": "经核查暂无香港同系产品，不进入模型"
+  }
+}

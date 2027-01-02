@@ -1,0 +1,11 @@
+{
+  "market": "012920 official NAV date (practice-level estimate calendar)",
+  "coverage": [
+    "2022-01-01",
+    "2027-12-31"
+  ],
+  "rule": "A-share trading days union {06-30, 12-31 when not an A-share trading day (statutory disclosure non-trading day)}",
+  "validation": "nav.csv 2022-01-11..2026-12-30: 1167 rows; non-CN-trading official dates only 2022-12-31, 2023-12-31, 2024-06-30; 2026 all 241 matured CN trading days covered (2026-12-31 pending)",
+  "source": "nav.csv empirical validation + fund contract valuation-day clause; actual disclosed dates in nav.csv take precedence",
+  "generated_at": "2027-01-01"
+}

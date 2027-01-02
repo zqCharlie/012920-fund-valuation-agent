@@ -413,6 +413,62 @@ class Scheduler:
         gen = _parse_iso(data.get("generated_at"))
         return True, "", data, gen
 
+    def _active_new_funds(self) -> List:
+        """active 新产品（不含 012920）；测试/空目录下返回空列表。"""
+        try:
+            from fundcore.registry import get_registry
+            reg = get_registry(root=self.root)
+            return [ctx for ctx in reg.values()
+                    if ctx.code != "012920" and ctx.spec.get("lifecycle", {}).get("status") == "active"]
+        except Exception:
+            return []
+
+    def _inspect_new_fund(self, ctx) -> dict:
+        from fundcore import realtime_refresh as RR
+        fund = {"code": ctx.code, "name": ctx.short_name, "kind": "v3", "ctx": ctx}
+        try:
+            exp = RR.expected_state(fund, self.now)
+        except Exception as e:
+            return {"code": ctx.code, "valid": False, "reason": f"expected_state_failed:{type(e).__name__}: {e}",
+                    "age_sec": None, "generated_at": None, "data": None}
+        item = RR.inspect_fund(self.root, fund, self.now, expected=exp)
+        data = item.pop("_data", None)
+        item["data"] = data
+        return item
+
+    def _inspect_all_funds(self, st: dict, phase: dict) -> Dict[str, dict]:
+        """逐基金校验 live_now：012920 沿用原 validate_live_now，新基金用统一校验。"""
+        out: Dict[str, dict] = {}
+        data = _read_json(self.rt / "live_now.json")
+        ok, reason = validate_live_now(data, self.now, st, phase)
+        gen = _parse_iso(data.get("generated_at")) if isinstance(data, dict) else None
+        out["012920"] = {
+            "code": "012920", "valid": bool(ok), "reason": reason, "generated_at": data.get("generated_at") if isinstance(data, dict) else None,
+            "age_sec": round(max(0.0, (self.now - gen).total_seconds()), 1) if gen else None,
+            "data": data,
+        }
+        if ok and isinstance(data, dict):
+            from fundcore import realtime_refresh as RR
+            facts = RR.snapshot_facts(data)
+            out["012920"].update({k: facts.get(k) for k in ("valuation_date", "target_date", "ref_date", "phase",
+                                                            "champion", "main_pct", "est_nav_main", "quality")})
+        for ctx in self._active_new_funds():
+            out[ctx.code] = self._inspect_new_fund(ctx)
+        return out
+
+    def _refresh_summary(self, name: str = "realtime_refresh_summary.json") -> Optional[dict]:
+        return _read_json(self.out / "common" / name)
+
+    def _live_retry(self, job: dict, error: str) -> None:
+        job["retries"] = int(job.get("retries", 0) or 0) + 1
+        job["last_error"] = str(error)[:500]
+        backoffs = self.cfg.get("live_fail_retry_sec", [120, 300, 600])
+        idx = min(int(job["retries"]) - 1, len(backoffs) - 1)
+        job["next_attempt_at"] = _iso(self.now + timedelta(seconds=int(backoffs[idx])))
+        job["degraded"] = int(job["retries"]) >= 3
+        job["last_phase"] = job.get("last_phase") if job.get("last_phase") else None
+        self._save_state()
+
     # ---------- 任务：nav_status
     def job_nav_status(self) -> None:
         if self.only and self.only != "nav_status":
@@ -514,6 +570,16 @@ class Scheduler:
         self._save_state()
 
     # ---------- 任务：eod_watch
+    def _eod_missing(self, target_date: str, new_funds: List) -> List[str]:
+        missing = []
+        if not self._eod_path(target_date).exists():
+            missing.append("012920")
+        for ctx in new_funds:
+            p = self.root / "output" / "funds" / ctx.code / "realtime" / f"eod_{target_date.replace('-', '')}.json"
+            if not p.exists():
+                missing.append(ctx.code)
+        return missing
+
     def job_eod_watch(self) -> None:
         if self.only and self.only != "eod_watch":
             return
@@ -521,8 +587,9 @@ class Scheduler:
         P = str(st.get("ref_date") or "")
         if not P:
             return
-        eod = self._eod_path(P)
-        if eod.exists():
+        new_funds = self._active_new_funds()
+        missing = self._eod_missing(P, new_funds)
+        if not missing:
             return
         try:
             import realtime_r8 as R
@@ -535,18 +602,32 @@ class Scheduler:
         next_attempt = _parse_iso(job.get("next_attempt_at"))
         if next_attempt and self.now < next_attempt:
             return
-        res = self._run(self._cmd("src/realtime_estimator.py", ["--once"]),
-                        int(self.cfg.get("job_timeouts_sec", {}).get("eod_watch", 180)),
-                        "eod_watch", "freeze_eod")
+        if new_funds:
+            cmd = self._cmd("src/refresh_all_realtime.py", ["--eod", P])
+            action = "freeze_eod_all"
+        else:
+            cmd = self._cmd("src/realtime_estimator.py", ["--once"])
+            action = "freeze_eod"
+        res = self._run(cmd, int(self.cfg.get("job_timeouts_sec", {}).get("eod_watch", 420)),
+                        "eod_watch", action)
         job["last_attempt"] = _iso(self.now)
-        if not res.get("ok") or not eod.exists():
+        missing_after = self._eod_missing(P, new_funds)
+        summary = self._refresh_summary("eod_refresh_summary.json") if new_funds else None
+        if not res.get("ok") or missing_after or (summary is not None and not summary.get("all_ok")):
             job["retries"] = int(job.get("retries", 0) or 0) + 1
-            job["last_error"] = str(res.get("tail", ""))[:500] or "eod file missing after estimator"
+            detail = str(res.get("tail", ""))[:350] or "eod file missing after freeze"
+            if summary is not None and summary.get("errors"):
+                detail = json.dumps(summary.get("errors"), ensure_ascii=False)[:450]
+            job["last_error"] = detail
+            job["last_missing"] = missing_after
             job["next_attempt_at"] = _iso(self.now + timedelta(seconds=int(self.cfg.get("eod_retry_sec", 300))))
             self._save_state()
             return
         job.update({"last_date": P, "last_success": _iso(self.now), "retries": 0,
-                    "last_error": None, "next_attempt_at": None})
+                    "last_error": None, "next_attempt_at": None, "last_missing": []})
+        if summary is not None:
+            job["funds"] = {c: {k: v.get(k) for k in ("ok", "existed", "refreshed", "eod_path", "error")}
+                            for c, v in (summary.get("funds") or {}).items()}
         # 重建页面以嵌入新的实时/上日收盘快照（不重跑 site_data；早间预测会使用 EOD）
         r = self._run(self._cmd("src/build_site.py"),
                       int(self.cfg.get("job_timeouts_sec", {}).get("build_site", 180)),
@@ -626,7 +707,7 @@ class Scheduler:
             job["next_attempt_at"] = _iso(self.now + timedelta(seconds=int(self.cfg.get("morning_retry_sec", 900))))
         self._save_state()
 
-    # ---------- 任务：realtime_tick（今日实时刷新与兜底）
+    # ---------- 任务：realtime_tick（今日实时刷新与兜底，全基金）
     def job_realtime_tick(self) -> None:
         if self.only and self.only != "realtime_tick":
             return
@@ -641,8 +722,15 @@ class Scheduler:
             job["next_attempt_at"] = None
             self._save_state()
             return
-        if fresh_hb:
-            # 实时服务存活（<90s 心跳）：调度器跳过估算，避免双写；静态发布模式也不直接写 live_now
+        new_funds = self._active_new_funds()
+        summary_fresh = False
+        if fresh_hb and new_funds:
+            sm = self._refresh_summary("realtime_refresh_summary.json") or {}
+            fin = _parse_iso(sm.get("finished_at"))
+            stale_sec = float(self.cfg.get("server_heartbeat_stale_sec", 90))
+            summary_fresh = bool(sm.get("all_ok") and fin and (self.now - fin).total_seconds() <= stale_sec)
+        if fresh_hb and (not new_funds or summary_fresh):
+            # 实时服务存活（<90s 心跳），且同轮摘要覆盖全部基金：调度器跳过避免双写
             job["skipped_reason"] = "server_heartbeat_fresh"
             job["heartbeat_age_sec"] = round(hb_age, 1) if hb_age is not None else None
             self._save_state()
@@ -651,7 +739,7 @@ class Scheduler:
         mode = str(self.cfg.get("mode", "static_publish"))
         failover = False
         if mode == "live_server" and self.only != "realtime_tick":
-            # 服务心跳丢失 -> 自动切静态兜底（estimator + build_site + publish）
+            # 服务心跳丢失 -> 自动切静态兜底（全基金刷新 + build_site + publish）
             failover = True
             if job.get("failover_static") is not True:
                 self._log("realtime_tick", "static_failover", True, 0.0,
@@ -661,8 +749,13 @@ class Scheduler:
             failover = True
             job["failover_static"] = True
 
-        ok_live, invalid_reason, live_data, gen = self._live_file_info(st, phase)
-        age = (self.now - gen).total_seconds() if gen else None
+        checks = self._inspect_all_funds(st, phase)
+        legacy = checks.get("012920") or {}
+        ok_live = bool(legacy.get("valid"))
+        invalid_reason = legacy.get("reason")
+        gen = _parse_iso(legacy.get("generated_at"))
+        invalid_codes = [c for c, x in checks.items() if not x.get("valid")]
+        ages = [x.get("age_sec") for x in checks.values() if x.get("age_sec") is not None]
         interval = live_interval(self.cfg, st, phase)
         sig = phase_signature(st, phase)
         prev_sig = job.get("last_phase_sig")
@@ -673,46 +766,79 @@ class Scheduler:
             return
         due = False
         why = ""
-        if not ok_live:
+        if invalid_codes:
             due = True
-            why = "phase_transition" if transition else f"invalid:{invalid_reason}"
+            if transition and "012920" in invalid_codes:
+                why = "phase_transition"
+            else:
+                c0 = invalid_codes[0]
+                why = f"invalid:{c0}({checks[c0].get('reason')})"
         elif transition:
             due, why = True, "phase_transition"
         elif last_success is None:
             due, why = True, "no_last_success"
+        elif any(a is not None and a >= interval for a in ages):
+            due, why = True, f"interval>={interval}s"
         elif (self.now - last_success).total_seconds() >= interval:
             due, why = True, f"interval>={interval}s"
         if not due:
             return
 
-        res = self._run(self._cmd("src/realtime_estimator.py", ["--once"]),
-                        int(self.cfg.get("job_timeouts_sec", {}).get("realtime_tick", 180)),
-                        "realtime_tick", "estimator_once")
+        if new_funds:
+            cmd = self._cmd("src/refresh_all_realtime.py", ["--once"])
+            action = "refresh_all_funds"
+        else:
+            cmd = self._cmd("src/realtime_estimator.py", ["--once"])
+            action = "estimator_once"
+        res = self._run(cmd, int(self.cfg.get("job_timeouts_sec", {}).get("realtime_tick", 480)),
+                        "realtime_tick", action)
         job["last_attempt"] = _iso(self.now)
-        if not res.get("ok"):
-            job["retries"] = int(job.get("retries", 0) or 0) + 1
-            job["last_error"] = str(res.get("tail", ""))[:500]
-            backoffs = self.cfg.get("live_fail_retry_sec", [120, 300, 600])
-            idx = min(int(job["retries"]) - 1, len(backoffs) - 1)
-            job["next_attempt_at"] = _iso(self.now + timedelta(seconds=int(backoffs[idx])))
-            job["degraded"] = int(job["retries"]) >= 3
+
+        summary = self._refresh_summary("realtime_refresh_summary.json") if new_funds else None
+        summary_ok = True
+        summary_error = ""
+        if new_funds:
+            if summary is None:
+                summary_ok = False
+                summary_error = "realtime_refresh_summary.json missing"
+            elif not summary.get("all_ok"):
+                summary_ok = False
+                summary_error = json.dumps(summary.get("errors") or [], ensure_ascii=False)[:450]
+            else:
+                expected_codes = {"012920"} | {ctx.code for ctx in new_funds}
+                got = set((summary.get("funds") or {}).keys())
+                if expected_codes - got:
+                    summary_ok = False
+                    summary_error = f"summary missing funds: {sorted(expected_codes - got)}"
+        if summary is not None and isinstance(summary.get("funds"), dict):
+            job["funds"] = {c: {k: v.get(k) for k in ("ok", "refreshed", "kept_last", "generated_at",
+                                                       "valuation_date", "champion", "main_pct", "est_nav_main", "quality", "error")}
+                            for c, v in summary["funds"].items()}
+        if not res.get("ok") or not summary_ok:
+            self._live_retry(job, summary_error if new_funds and summary_error else str(res.get("tail", ""))[:350])
             job["last_phase"] = phase.get("phase")
             self._save_state()
             return
 
-        # 校验新快照（estimator 已做原子替换与校验；这里做调度侧一致性复核）
-        ok2, reason2, data2, gen2 = self._live_file_info(st, phase)
-        if not ok2:
-            job["retries"] = int(job.get("retries", 0) or 0) + 1
-            job["last_error"] = f"new snapshot invalid: {reason2}"
-            backoffs = self.cfg.get("live_fail_retry_sec", [120, 300, 600])
-            idx = min(int(job["retries"]) - 1, len(backoffs) - 1)
-            job["next_attempt_at"] = _iso(self.now + timedelta(seconds=int(backoffs[idx])))
-            job["degraded"] = int(job["retries"]) >= 3
+        # 调度侧复核全部基金的新快照（逐基金校验，避免单只失败被均值掩盖）
+        checks2 = self._inspect_all_funds(st, phase)
+        invalid2 = [c for c, x in checks2.items() if not x.get("valid")]
+        if invalid2:
+            c0 = invalid2[0]
+            self._live_retry(job, f"new snapshot invalid: {c0}: {checks2[c0].get('reason')}")
+            job["last_phase"] = phase.get("phase")
             self._save_state()
             return
+        legacy2 = checks2.get("012920") or {}
+        data2 = legacy2.get("data") or {}
+        gen2 = _parse_iso(legacy2.get("generated_at"))
+        fund_states = {
+            c: {k: x.get(k) for k in ("valid", "generated_at", "age_sec", "valuation_date", "target_date",
+                                      "phase", "champion", "main_pct", "est_nav_main", "quality", "reason")}
+            for c, x in checks2.items()
+        }
 
-        # 更新页面内嵌 RT 快照
+        # 更新页面内嵌 RT 快照（一次构建内嵌全部基金）
         rb = self._run(self._cmd("src/build_site.py"),
                        int(self.cfg.get("job_timeouts_sec", {}).get("build_site", 180)),
                        "realtime_tick", "build_site")
@@ -724,6 +850,9 @@ class Scheduler:
             "last_snapshot_age_sec": round((self.now - gen2).total_seconds(), 1) if gen2 else None,
             "retries": 0, "last_error": None, "degraded": False,
             "next_attempt_at": None, "last_due_reason": why,
+            "funds": fund_states, "all_ok": True,
+            "ok_count": len(checks2), "total": len(checks2),
+            "refresh_mode": "all_funds" if new_funds else "legacy_only",
         })
         if rb.get("ok"):
             self._mark_dirty("realtime_tick", force=bool(transition or failover))
@@ -877,7 +1006,7 @@ class Scheduler:
         fallback_publish = bool(rt_job.get("failover_static"))
         if mode == "live_server" and not fallback_publish:
             return
-        html = self.root / "012920-valuation-console.html"
+        html = self.root / "valuation-console.html"
         if not html.exists():
             return
         hash_file = self.out / "site_hash.txt"

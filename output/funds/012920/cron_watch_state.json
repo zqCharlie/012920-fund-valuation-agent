@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "first_run_at": "2027-01-01T10:49:33+08:00",
+  "last_checked_at": "2027-01-01T21:35:14+08:00",
+  "last_result": "silent_no_important_events",
+  "notified_keys": {
+    "live_refresh_failed:2027-01-01:closed": {
+      "date": "2027-01-01",
+      "phase": "closed",
+      "notified_at": "2027-01-01T16:48:45+08:00",
+      "detail": "实时必要刷新失败：行情源 HTTP 403，补刷生成 poor 快照被保护拦截，保留 15:35:47 good 快照",
+      "live_state_degraded": true,
+      "consecutive_failures": 3
+    },
+    "live_recovered:2027-01-01:closed": {
+      "date": "2027-01-01",
+      "phase": "closed",
+      "notified_at": "2027-01-01T19:35:31+08:00",
+      "detail": "今日实时曾超时，已重新抓取并自动补刷成功（截至 19:35）",
+      "live_now_generated_at": "2027-01-01T19:35:16+08:00",
+      "valuation_date": "2027-01-04",
+      "quality": "good"
+    }
+  },
+  "active_issue_keys": [],
+  "baseline": {
+    "nav_status": "overnight_wait",
+    "ledger_latest_id": "LIVE-2026-12-31-7c2630",
+    "ledger_latest_valuation_date": "2026-12-31",
+    "ledger_latest_status": "pending",
+    "live_prediction_dates": [
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "eod_files": [
+      "eod_20261231.json"
+    ],
+    "live_now_valuation_date": "2027-01-04",
+    "live_now_phase": "closed",
+    "live_now_generated_at": "2027-01-01T10:48:03+08:00",
+    "embedded_rt_generated_at": "2027-01-01T10:48:03+08:00",
+    "publish_dirty": false,
+    "publish_retries": 0
+  },
+  "dirty_since": null,
+  "last_today_live_event": "live_recovered:2027-01-01:closed",
+  "last_observation": {
+    "checked_at": "2027-01-01T21:35:14+08:00",
+    "nav_status": "overnight_wait",
+    "live_now_valuation_date": "2027-01-04",
+    "live_now_phase": "closed",
+    "live_now_generated_at": "2027-01-01T19:35:16+08:00",
+    "live_now_quality": "good",
+    "snapshot_age_min": 120.0,
+    "embedded_rt_generated_at": "2027-01-01T19:35:16+08:00",
+    "publish_dirty": false,
+    "publish_retries": 0,
+    "live_degraded": false,
+    "consecutive_failures": 0,
+    "realtime_skipped_reason": "market_closed_no_refresh"
+  }
+}

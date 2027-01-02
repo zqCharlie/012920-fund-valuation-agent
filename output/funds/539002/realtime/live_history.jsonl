@@ -1,0 +1,9 @@
+{"ts": "2027-01-01T22:09:15+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": 0.0306, "g4_pct": 0.3189, "g5_pct": 0.3887, "est_nav_g4": 1.7208, "quality": "warning"}
+{"ts": "2027-01-01T22:18:15+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": -0.0153, "g4_pct": 0.2605, "g5_pct": 0.319, "est_nav_g4": 1.7198, "quality": "poor"}
+{"ts": "2027-01-01T22:18:26+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": 0.0306, "g4_pct": 0.3189, "g5_pct": 0.3887, "est_nav_g4": 1.7208, "quality": "warning"}
+{"ts": "2027-01-01T23:12:55+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": 0.0306, "g4_pct": 0.3189, "g5_pct": 0.3887, "est_nav_g4": 1.7208, "quality": "warning"}
+{"ts": "2027-01-02T10:55:06+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": -0.0929, "g4_pct": 0.1716, "g5_pct": 0.2469, "est_nav_g4": 1.7182, "quality": "warning"}
+{"ts": "2027-01-02T10:55:33+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": -0.0929, "g4_pct": 0.1716, "g5_pct": 0.2469, "est_nav_g4": 1.7182, "quality": "warning"}
+{"ts": "2027-01-02T10:55:42+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": -0.0929, "g4_pct": 0.1716, "g5_pct": 0.2469, "est_nav_g4": 1.7182, "quality": "warning"}
+{"ts": "2027-01-02T14:14:36+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": -0.0929, "g4_pct": 0.1716, "g5_pct": 0.2469, "est_nav_g4": 1.7182, "quality": "warning"}
+{"ts": "2027-01-02T14:24:35+08:00", "valuation_date": "2027-01-04", "ref_date": "2026-12-31", "phase": "closed", "g3_pct": -0.0929, "g4_pct": 0.1716, "g5_pct": 0.2469, "est_nav_g4": 1.7182, "quality": "warning"}

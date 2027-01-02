@@ -1,0 +1,24 @@
+{
+  "checked_at": "2027-01-01T22:18:33+08:00",
+  "funds": {
+    "539002": {
+      "phase": "closed",
+      "valuation_date": "2027-01-04",
+      "age_min": 0.1,
+      "valid": true,
+      "need_refresh": false,
+      "refreshed": false
+    },
+    "002891": {
+      "phase": "closed",
+      "valuation_date": "2027-01-04",
+      "age_min": 0.1,
+      "valid": true,
+      "need_refresh": false,
+      "refreshed": false
+    }
+  },
+  "updated": [],
+  "errors": [],
+  "ok": true
+}

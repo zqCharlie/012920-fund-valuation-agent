@@ -1,0 +1,60 @@
+{
+  "539002": {
+    "outlook": {
+      "reports": 28,
+      "with_text": 28,
+      "total_excerpts": 82
+    },
+    "style": {
+      "quarters": 19,
+      "industry": 9
+    },
+    "cohort": {
+      "overlap_rows": 0,
+      "pit_rows": 0,
+      "peers": 0,
+      "signal_days": 0
+    },
+    "events": 27,
+    "manifest": {
+      "mr1_profile": "available",
+      "mr2_cohort": "not_applicable",
+      "mr3_outlook": "available",
+      "mr4_hk": "not_applicable",
+      "mr5_style": "available",
+      "mr6_ablation": "not_applicable",
+      "mr7_events": "available"
+    }
+  },
+  "002891": {
+    "outlook": {
+      "reports": 28,
+      "with_text": 28,
+      "total_excerpts": 84
+    },
+    "style": {
+      "quarters": 19,
+      "industry": 9
+    },
+    "cohort": {
+      "overlap_rows": 46,
+      "pit_rows": 380,
+      "peers": 8,
+      "signal_days": 542,
+      "signal_range": [
+        "2024-10-11",
+        "2026-12-30"
+      ]
+    },
+    "events": 6,
+    "manifest": {
+      "mr1_profile": "available",
+      "mr2_cohort": "partial",
+      "mr3_outlook": "available",
+      "mr4_hk": "not_applicable",
+      "mr5_style": "available",
+      "mr6_ablation": "pending",
+      "mr7_events": "available"
+    }
+  }
+}

@@ -102,48 +102,39 @@ MR1–MR7 框架，五标签：产品与风格、同门对比、香港产品、�
 ## 系统架构
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Data["数据层"]
-        D1["data/common<br/>行情 / 汇率 / 日历 / 证券主数据"]
-        D2["data/funds/&lt;code&gt;<br/>NAV / 持仓 / 模型面板 / lockbox"]
-        D3["funds/&lt;code&gt;/product.json<br/>产品注册与视图配置"]
+        D1["公共行情：行情 / 汇率 / 日历 / 证券主数据"]
+        D2["基金数据：NAV / 持仓 / 模型面板 / lockbox"]
+        D3["产品注册：funds 产品配置"]
     end
 
     subgraph Model["模型与研究"]
-        M1["pipeline / model_engine / model_suite<br/>M0–M5 · G3–G7"]
-        M2["research/manager_research<br/>MR1–MR7"]
-        M3["quality_engine<br/>good / warning / poor"]
+        M1["模型引擎：M0-M5 / G3-G7"]
+        M2["经理研究：MR1-MR7"]
+        M3["质量引擎：good / warning / poor"]
+        M1 --> M3
     end
 
     subgraph Runtime["实时与调度"]
-        R1["refresh_all_realtime.py<br/>--check / --once / --eod"]
-        R2["realtime_engine / realtime_refresh<br/>live_now · EOD · ledger"]
-        R3["schedule_tick.py<br/>cron / systemd timer"]
-        R4["realtime_server.py<br/>HTTP API / 心跳"]
+        R1["触发：cron / systemd / HTTP API"]
+        R2["全基金刷新：check / once / eod"]
+        R3["快照：实时 / EOD / 预测台账"]
+        R1 --> R2 --> R3
     end
 
-    subgraph Console["观测台"]
-        C1["contracts / payload v1_builder<br/>pydantic + pandera 校验"]
-        C2["console_adapter<br/>console_payload.v1"]
-        C3["build_site.py + bundle_site_js.py<br/>单文件 index.html"]
-        C4["浏览器<br/>8 视图 · 7 主题 · 移动端"]
+    subgraph Console["观测台交付"]
+        C1["契约校验：pydantic + pandera"]
+        C2["适配层：console_payload.v1"]
+        C3["单文件构建：build_site"]
+        C4["浏览器：8 视图 / 7 主题 / 移动端"]
+        C1 --> C2 --> C3 --> C4
     end
 
-    D1 --> M1
-    D2 --> M1
-    D3 --> C2
-    D2 --> M2
-    M1 --> M3
-    M1 --> C2
-    M2 --> C2
-    M3 --> C2
-    R1 --> R2
-    R3 --> R1
-    R4 --> R1
-    R2 --> C1
-    C1 --> C2
-    C2 --> C3
-    C3 --> C4
+    Data --> Model
+    Data --> Console
+    Model --> Console
+    Runtime --> Console
 ```
 
 **运行链路（从数据到页面）**

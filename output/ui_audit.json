@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T20:51:58+08:00",
+  "generated_at": "2027-01-02T21:00:31+08:00",
   "url": "index.html (local build)",
   "chromium": "chromium",
   "routes_checked": 27,
@@ -86,7 +86,7 @@
     "fallback": 4,
     "data_tables": 3,
     "async_scripts": true,
-    "settled_fast": false
+    "settled_fast": true
   },
   "scheme_dark": "midnight",
   "scheme_light": "glacier",

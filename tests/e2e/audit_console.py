@@ -15,6 +15,7 @@
 用法：python3 tests/e2e/audit_console.py（CI 中需先 playwright install chromium；本地可用 CHROMIUM_BIN 指定）
 """
 import json
+import re
 import os
 import sys
 from datetime import datetime
@@ -44,8 +45,8 @@ def _block_network(ctx):
             route.abort()
         except Exception:
             pass
-    ctx.route("http://**", abort)
-    ctx.route("https://**", abort)
+    # 用正则匹配任意 http/https URL；glob "https://**" 在部分 Playwright/Chromium 版本对跨域脚本匹配不稳定
+    ctx.route(re.compile(r"^https?://"), abort)
 
 
 def _route_title(route):

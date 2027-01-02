@@ -7,17 +7,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.11.9"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
-      - name: Install Node build dependencies (terser)
+      - name: Install Node build dependencies (terser + ECharts)
         run: npm ci --no-audit --no-fund
-      - name: Install Python dependencies
+      - name: Verify ECharts vendor bundle is reproducible
+        run: |
+          npm run build:echarts
+          git diff --exit-code site/vendor/echarts.custom.min.js
+      - name: Install Python dependencies (hash-locked)
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-e2e.txt
+          pip install --require-hashes -r requirements.lock -r requirements-e2e.lock
+      - name: Environment contract check
+        run: python3 scripts/check_env.py --strict --expect-python 3.11.9
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
       - name: Unit tests

@@ -66,18 +66,19 @@
       preview: { bg: '#F3EFE4', surface: '#FFFDF7', rail: '#F8F4E9', accent: '#1D4ED8', accent2: '#FF5A1F', ink: '#121212', up: '#D92D20', down: '#0B7A63', line: '#CFC8B7' },
       accents: { '012920': '#1D4ED8', '539002': '#D9480F', '002891': '#0B7A63' } }
   ];
-  function themeMeta(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return THEMES[0]; }
+  var DEFAULT_THEME = 'glacier';
+  function themeMeta(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; for (var j = 0; j < THEMES.length; j++) if (THEMES[j].id === DEFAULT_THEME) return THEMES[j]; return THEMES[0]; }
   function currentThemeId() {
     var id = '';
     try { id = localStorage.getItem(THEME_KEY) || ''; } catch (e) { id = ''; }
     if (!id) id = document.documentElement.getAttribute('data-theme') || '';
     for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return id;
-    return THEMES[0].id;
+    return DEFAULT_THEME;
   }
   function currentThemeMeta() { return themeMeta(currentThemeId()); }
   function themeFundAccent(code) {
     var th = currentThemeMeta();
-    return (th.accents && th.accents[String(code)]) || '#1E5D4A';
+    return (th.accents && th.accents[String(code)]) || '#155EEF';
   }
   function cssVar(name, fallback) {
     try { var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v || fallback; } catch (e) { return fallback; }

@@ -12,14 +12,6 @@
 >
 > 代码许可：Apache License 2.0（[`LICENSE`](LICENSE)）；数据与报告版权说明见 [`NOTICE.md`](NOTICE.md)。
 
-![多基金估值观测台桌面总览](docs/assets/console-desktop.png)
-
-<p align="center">
-  <img src="docs/assets/console-mobile-390.png" width="300" alt="观测台手机 390px 总览">
-  <br>
-  <sub>单文件离线观测台：桌面端三基金总览 / 手机端自适应</sub>
-</p>
-
 ## 目录
 
 - [项目简介](#项目简介)
@@ -63,7 +55,7 @@ QDII 基金的官方净值通常按 T+1/T+2 披露，且底层资产横跨 A 股
 
 ## 功能截图
 
-> 以下截图来自当前 V3.3.4 构建（`python3 src/build_site.py` 生成，Chromium 1440px / 390px 视口）。
+> 以下截图来自当前 V3.3.4 构建（`python3 src/build_site.py` 生成，Chromium 1440×1000 桌面视口）。
 
 ### 基金概览
 
@@ -448,7 +440,7 @@ python3 tests/e2e/audit_console.py
 当前验收基线（2027-01-02）：
 
 - **单元测试**：204 tests OK；
-- **构建**：`ok=true`，`html_gzip_bytes=405,817`（预算 420,000），`site_hash=24b91103f26887479c900a498d59d342b05ee4ba77ac9565abee3069acf8dce9`；
+- **构建**：`ok=true`，`html_gzip_bytes=405,750`（预算 420,000），`site_hash=24b91103f26887479c900a498d59d342b05ee4ba77ac9565abee3069acf8dce9`；
 - **E2E**：320/390/768/1280 四视口 × 三基金 × 八视图无横向溢出、无页面错误；axe critical/serious = 0；抽屉键盘焦点回收、弹窗 Esc、pako 兜底、ECharts 降级与系统深浅色均通过；
 - **CI**：`.github/workflows/ci.yml` 在 push/PR 时执行单元测试、前端语法检查、站点构建，并以 `git diff --exit-code output/site_hash.txt` 做语义同源门禁。
 

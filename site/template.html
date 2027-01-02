@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2F3EF">
+<meta name="theme-color" content="#EDF4FC">
 <meta name="color-scheme" content="light dark">
 <script>
 (function () {
@@ -17,12 +17,12 @@
   }
   var saved = savedTheme();
   var dark = false; try { dark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
-  apply((ids.indexOf(saved) >= 0) ? saved : (dark ? 'midnight' : 'forest'));
+  apply((ids.indexOf(saved) >= 0) ? saved : (dark ? 'midnight' : 'glacier'));
   window.__applySystemScheme = function () {
     var s = savedTheme();
     if (ids.indexOf(s) >= 0) return;
     var d = false; try { d = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
-    apply(d ? 'midnight' : 'forest');
+    apply(d ? 'midnight' : 'glacier');
   };
   try {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');

@@ -123,7 +123,7 @@ def main():
             failures.append(["echarts_fallback", report["echarts_fallback"], errs[:3]])
         ctx.close()
         # 7) system scheme
-        for scheme, want in (("dark", "midnight"), ("light", "forest")):
+        for scheme, want in (("dark", "midnight"), ("light", "glacier")):
             ctx = b.new_context(viewport={"width": 800, "height": 600}, color_scheme=scheme)
             pg = ctx.new_page(); pg.goto(URL); pg.wait_for_timeout(250)
             got = pg.evaluate("document.documentElement.getAttribute('data-theme')")

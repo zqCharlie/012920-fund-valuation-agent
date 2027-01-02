@@ -107,12 +107,33 @@
   function foldSec(title, meta, body, open) {
     return '<details class="fold"' + (open ? ' open' : '') + '><summary><span class="fold-title">' + title + '</span>' + (meta ? '<span class="fold-meta">' + meta + '</span>' : '') + '</summary><div class="fold-body">' + body + '</div></details>';
   }
+  function ledgerEvidenceOf(r) {
+    var v = String((r && (r.evidence || r.record_kind)) || '').trim();
+    if (v === 'replay' || v === 'shadow' || v === 'live_freeze') return v;
+    var src = String((r && (r.src || r.source)) || '').trim();
+    if (src === 'replay') return 'replay';
+    if (src === 'live') return String((r && (r.d || r.valuation_date)) || '').slice(0, 10) >= '2026-12-31' ? 'live_freeze' : 'shadow';
+    return 'shadow';
+  }
+  function ledgerForwardBanner(LG, LSUM) {
+    LSUM = LSUM || {};
+    var liveRows = (LG || []).filter(function (r) { return ledgerEvidenceOf(r) === 'live_freeze'; });
+    var n = (typeof LSUM.live === 'number') ? LSUM.live : liveRows.length;
+    var ds = liveRows.map(function (r) { return String(r.d || r.valuation_date || '').slice(0, 10); }).filter(Boolean).sort();
+    var fs = LSUM.forward_start || (ds.length ? ds[0] : '');
+    var tail = n >= 60 ? ' · 已达 60 个交易日评估门槛' : ' · 尚不足以评估模型';
+    return '<div class="ledger-forward">真实前瞻样本：' + n + ' 条' + (fs ? '（' + fs + ' 起）' : '') + tail + '</div>';
+  }
+  function ledgerEvidenceNote(LSUM) {
+    LSUM = LSUM || {};
+    return '回放 ' + (LSUM.replay || 0) + ' · 影子 ' + (LSUM.shadow || 0) + ' · 真实前瞻 ' + (LSUM.live || 0);
+  }
   function tabSet(id, tabs) {
     var btns = tabs.map(function (t, i) {
-      return '<button type="button" class="tab-btn' + (i === 0 ? ' on' : '') + '" onclick="__tab(this,\'' + id + '\',' + i + ')">' + t.label + '</button>';
+      return '<button type="button" role="tab" id="' + id + '-tab-' + i + '" aria-selected="' + (i === 0 ? 'true' : 'false') + '" aria-controls="' + id + '-' + i + '" class="tab-btn' + (i === 0 ? ' on' : '') + '" onclick="__tab(this,\'' + id + '\',' + i + ')">' + t.label + '</button>';
     }).join('');
     var panels = tabs.map(function (t, i) {
-      return '<div class="tab-panel' + (i === 0 ? ' on' : '') + '" data-tab-panel="' + id + '-' + i + '">' + t.html + '</div>';
+      return '<div class="tab-panel' + (i === 0 ? ' on' : '') + '" role="tabpanel" id="' + id + '-' + i + '" aria-labelledby="' + id + '-tab-' + i + '" data-tab-panel="' + id + '-' + i + '">' + t.html + '</div>';
     }).join('');
     return '<div class="tabset" data-tabset="' + id + '"><div class="tabbar" role="tablist">' + btns + '</div>' + panels + '</div>';
   }
@@ -120,7 +141,7 @@
     var root = btn.closest ? btn.closest('[data-tabset]') : null;
     if (!root) return;
     var bs = root.querySelectorAll('.tab-btn'), ps = root.querySelectorAll('.tab-panel');
-    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', i === idx);
+    for (var i = 0; i < bs.length; i++) { bs[i].classList.toggle('on', i === idx); bs[i].setAttribute('aria-selected', i === idx ? 'true' : 'false'); }
     for (var j = 0; j < ps.length; j++) ps[j].classList.toggle('on', j === idx);
     if (typeof enhanceTables === 'function') setTimeout(enhanceTables, 0);
     setTimeout(function () { CHARTS.forEach(function (c) { try { c.resize(); } catch (e) { /* ignore */ } }); }, 30);
@@ -224,9 +245,9 @@
      3. 图表基础设施
      ============================================================ */
   var C = { red: '#B84638', green: '#1C765A', navy: '#1B3329', teal: '#1E5D4A', amber: '#99661D', slate: '#97A19A', indigo: '#74649A', grid: '#E8EBE6', axis: '#CBD3CC', ink: '#17201B', ink2: '#4D5952', ink3: '#7B857E' };
-  var FONT = "'IBM Plex Sans','Noto Sans SC',sans-serif";
+  var FONT = '"Inter","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif';
   var TIPBASE = { backgroundColor: '#17201B', borderWidth: 0, padding: [9, 11], textStyle: { color: '#F7F5EE', fontSize: 12 }, extraCssText: 'border-radius:7px;box-shadow:0 8px 22px rgba(16,26,21,.18)' };
-  var LEGBASE = { type: 'scroll', textStyle: { color: '#55625B', fontSize: 11.5 }, itemWidth: 12, itemHeight: 8, icon: 'roundRect', itemGap: 14, pageIconColor: '#226B5A', pageIconSize: 10, pageTextStyle: { color: '#7C877F', fontSize: 10.5 } };
+  var LEGBASE = { type: 'scroll', textStyle: { color: '#55625B', fontSize: 12 }, itemWidth: 10, itemHeight: 8, icon: 'roundRect', itemGap: 14, pageIconColor: '#226B5A', pageIconSize: 10, pageTextStyle: { color: '#7C877F', fontSize: 12 } };
   function aCssVar(name, fb) {
     try { var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v || fb; } catch (e) { return fb; }
   }
@@ -266,36 +287,80 @@
     var st = monthStartPct(dates);
     return [
       { type: 'inside', start: st, end: 100 },
-      { type: 'slider', start: st, end: 100, height: 12, bottom: 4, borderColor: 'transparent', backgroundColor: aCssVar('--paper-2', '#EEF1EC'), fillerColor: aCssVar('--chart-fill', 'rgba(30,93,74,.13)'), handleStyle: { color: C.teal, borderColor: C.teal }, moveHandleStyle: { color: C.teal }, textStyle: { color: C.ink3, fontSize: 10 }, dataBackground: { lineStyle: { color: aCssVar('--line', '#CFD8D1') }, areaStyle: { color: aCssVar('--paper-2', '#E3ECE6') } }, selectedDataBackground: { lineStyle: { color: C.teal }, areaStyle: { color: aCssVar('--green-soft', '#D3E3DA') } } }
+      { type: 'slider', start: st, end: 100, height: 12, bottom: 4, borderColor: 'transparent', backgroundColor: aCssVar('--paper-2', '#EEF1EC'), fillerColor: aCssVar('--chart-fill', 'rgba(30,93,74,.13)'), handleStyle: { color: C.teal, borderColor: C.teal }, moveHandleStyle: { color: C.teal }, textStyle: { color: C.ink3, fontSize: 12 }, dataBackground: { lineStyle: { color: aCssVar('--line', '#CFD8D1') }, areaStyle: { color: aCssVar('--paper-2', '#E3ECE6') } }, selectedDataBackground: { lineStyle: { color: C.teal }, areaStyle: { color: aCssVar('--green-soft', '#D3E3DA') } } }
     ];
   }
 
   var CHARTS = [];
+  function _escAttr(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function chartDataTableHtml(opt) {
+    try {
+      var ax = Array.isArray(opt.xAxis) ? opt.xAxis[0] : opt.xAxis;
+      var xs = ax && ax.data;
+      var ss = opt.series || [];
+      if (!xs || !xs.length || !ss.length) return '';
+      var start = xs.length > 200 ? xs.length - 120 : 0;
+      var head = '<tr><th class="l">项目</th>' + ss.map(function (s) { return '<th>' + _escAttr(s.name || '') + '</th>'; }).join('') + '</tr>';
+      var rows = '';
+      for (var i = start; i < xs.length; i++) {
+        var row = '<tr><td class="l">' + _escAttr(Array.isArray(xs[i]) ? xs[i][0] : xs[i]) + '</td>';
+        for (var j = 0; j < ss.length; j++) {
+          var raw = ss[j].data && ss[j].data[i];
+          if (raw && typeof raw === 'object') raw = (raw.value !== undefined ? raw.value : '');
+          row += '<td>' + (has(raw) ? _escAttr(Number(raw).toFixed(3)) : '—') + '</td>';
+        }
+        rows += row + '</tr>';
+      }
+      return '<details class="chart-data"><summary>数据表</summary><div class="tbl-scroll"><table class="tbl"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div></details>';
+    } catch (e) { return ''; }
+  }
   function chart(id, opt) {
     var el = document.getElementById(id);
     if (!el) return null;
-    if (!window.echarts) { el.className += ' xs'; el.textContent = '图表库未加载（ECharts 离线）'; return null; }
-    var c = echarts.init(el);
-    try { c.setOption(opt); } catch (e) { console.error('chart error', id, e); }
-    CHARTS.push(c);
-    return c;
+    if (!window.echarts) {
+      el.className += ' xs';
+      el.innerHTML = '<div class="chart-fallback" role="status">图表库未加载（ECharts 离线），下方表格数据仍可查看。</div>' + chartDataTableHtml(opt || {});
+      return null;
+    }
+    try {
+      if (opt && opt.tooltip) {
+        if (Array.isArray(opt.tooltip)) opt.tooltip.forEach(function (t) { t.confine = true; if (t.axisPointer) t.axisPointer.snap = true; });
+        else { opt.tooltip.confine = true; if (opt.tooltip.axisPointer) opt.tooltip.axisPointer.snap = true; }
+      }
+      if (opt && opt.legend) {
+        if (Array.isArray(opt.legend)) opt.legend.forEach(function (l) { l.type = l.type || 'scroll'; });
+        else opt.legend.type = opt.legend.type || 'scroll';
+      }
+      var c = echarts.init(el, null, { devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
+      try { c.setOption(opt); } catch (e2) { console.error('chart error', id, e2); el.innerHTML = '<div class="chart-fallback" role="status">该图渲染失败</div>'; return null; }
+      CHARTS.push(c);
+      if (opt) { var wrap = el.parentNode; var old = wrap && wrap.querySelector ? wrap.querySelector('.chart-data') : null; if (old) old.parentNode.removeChild(old); var html = chartDataTableHtml(opt); if (html) { if (el.insertAdjacentHTML) el.insertAdjacentHTML('afterend', html); else el.parentNode.insertAdjacentHTML('beforeend', html); } }
+      return c;
+    } catch (e) { console.error('chart error', id, e); el.innerHTML = '<div class="chart-fallback" role="status">该图渲染失败</div>'; return null; }
   }
   function disposeCharts() {
     CHARTS.forEach(function (c) { try { c.dispose(); } catch (e) { /* ignore */ } });
     CHARTS = [];
   }
-  window.addEventListener('resize', function () { CHARTS.forEach(function (c) { try { c.resize(); } catch (e) { /* ignore */ } }); });
+  var _chartResizeT = null;
+  function resizeCharts() {
+    clearTimeout(_chartResizeT);
+    _chartResizeT = setTimeout(function () { CHARTS.forEach(function (c) { try { c.resize(); } catch (e) { /* ignore */ } }); }, 100);
+  }
+  window.addEventListener('resize', resizeCharts);
+  window.addEventListener('orientationchange', resizeCharts);
+  if (window.visualViewport && window.visualViewport.addEventListener) window.visualViewport.addEventListener('resize', resizeCharts);
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
     document.fonts.ready.then(function () { CHARTS.forEach(function (c) { try { c.resize(); } catch (e) { /* ignore */ } }); });
   }
 
   function axCat(data, extra) {
-    var o = { type: 'category', data: data, boundaryGap: false, axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 11, hideOverlap: true } };
+    var o = { type: 'category', data: data, boundaryGap: false, axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 12, hideOverlap: true, interval: 'auto', rotate: 0 } };
     if (extra) Object.assign(o, extra);
     return o;
   }
   function axVal(extra) {
-    var o = { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 11 }, splitLine: { lineStyle: { color: C.grid, type: 'dashed' } }, nameTextStyle: { color: C.ink3, fontSize: 11 } };
+    var o = { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 12 }, splitLine: { lineStyle: { color: C.grid, type: 'dashed' } }, nameTextStyle: { color: C.ink3, fontSize: 12 } };
     if (extra) Object.assign(o, extra);
     return o;
   }
@@ -489,10 +554,10 @@
     var bestName = '';
     avail.forEach(function (k) { if (GN.metrics[k].mae === best.mae) bestName = k.replace('_', ' · '); });
     var foot = IS_LEGACY
-      ? 'G1=原 M1 合同基准代理复刻，G2=原 M2 前十大穿透，G3 全持仓重建核心，G4 两段式滚动校准（W=20、LAG=2），G5 标准化因子扩展岭回归（正约束、α=5）。加粗为列最优。<b>G4 在公共样本 MAE 最低，且最近年度子段与极端日（|实际| 前 5%）均优于 M5，按方案第 9 章门槛升为主推；G5 留作专家池，不替换主推。</b>'
-      : '当前基金主推为 <b>' + championLabel() + '</b>；MAE 最低：' + (bestName || '—') + '。M3 / M4 / M5 / G6 均已建模并纳入同口径验证；G6 为 challenger，G7 提供区间；经理研究作为独立研究层展示。';
+      ? 'G1=原 M1 合同基准代理复刻，G2=原 M2 前十大穿透，G3 全持仓重建核心，G4 两段式滚动校准（W=20、LAG=2），G5 标准化因子扩展岭回归（正约束、α=5）。加粗为列最优；方向命中与 ±0.5pp 命中均来自 walk-forward 回放样本，不等于真实前瞻（真实前瞻见模型调整页台账）。<b>G4 在公共样本 MAE 最低，且最近年度子段与极端日（|实际| 前 5%）均优于 M5，按方案第 9 章门槛升为主推；G5 留作专家池，不替换主推。</b>'
+      : '当前基金主推为 <b>' + championLabel() + '</b>；MAE 最低：' + (bestName || '—') + '。M3 / M4 / M5 / G6 均已建模并纳入同口径验证；G6 为 challenger，G7 提供区间；经理研究作为独立研究层展示。方向命中与 ±0.5pp 命中均来自 walk-forward 回放样本，不等于真实前瞻（真实前瞻见模型调整页台账）。';
     var body = ''
-      + '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>模型</th><th>MAE</th><th>RMSE</th><th>平均偏差</th><th>方向命中</th><th>±0.5pp 命中</th><th>相关</th><th>|误差| P95</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      + '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>模型</th><th>MAE</th><th>RMSE</th><th>平均偏差</th><th>方向命中<small style="font-weight:400"> · walk-forward 回放</small></th><th>±0.5pp 命中</th><th>相关</th><th>|误差| P95</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
       + '  <div class="tbl-foot">' + foot + '</div></div>'
       + '<div class="g g-2 mt">'
       + '  <div class="fig"><div class="fig-h"><span class="cap">显著性检验：MAE 差（正=前者更优）</span><span class="note">DM（Newey–West lag=5）+ 5 日块状 bootstrap 2000 次</span></div>'
@@ -562,6 +627,11 @@
     el.hidden = true; document.body.style.overflow = '';
     if (__gnPrevFocus && __gnPrevFocus.focus) __gnPrevFocus.focus();
   };
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    var el = document.getElementById('gn-full');
+    if (el && !el.hidden) { window.__gnClose(); return; }
+  });
 
   /* ============================================================
      8.5 视图：基金经理研究（W10 / MR1–MR7）
@@ -782,7 +852,7 @@
         + '      <div class="tbl-scroll" style="max-height:300px;overflow:auto"><table class="tbl"><thead><tr><th class="l">报告期</th><th>001513</th><th>010013</th><th>506002</th></tr></thead><tbody>' + ovRows + '</tbody></table></div></div>'
         + '  </div>'
         + '  <div class="fig mt"><div class="fig-h"><span class="cap">MR6 消融：同门篮子日收益 r_cohort 作为候选因子（同窗口 W=20、LAG=2、同一公共样本）</span></div>'
-        + '    <div class="tbl-scroll"><table class="tbl"><thead><tr><th class="l">模型</th><th>MAE</th><th>RMSE</th><th>方向命中</th><th>相关</th><th>≤0.5pp</th></tr></thead><tbody>' + mrows6 + '</tbody></table></div>'
+        + '    <div class="tbl-scroll"><table class="tbl"><thead><tr><th class="l">模型</th><th>MAE</th><th>RMSE</th><th>方向命中<small style="font-weight:400"> · walk-forward 回放</small></th><th>相关</th><th>≤0.5pp</th></tr></thead><tbody>' + mrows6 + '</tbody></table></div>'
         + '    <div class="tbl-scroll mt"><table class="tbl"><thead><tr><th class="l">显著性（相对各自基准）</th><th>MAE 改善</th><th>DM p</th><th>Bootstrap 95% CI</th><th>判定</th></tr></thead><tbody>' + sgRows + '</tbody></table></div>'
         + '    <div class="note" style="margin-top:8px;line-height:1.7"><b>时点口径：</b>' + (r4.mr6.timing_note || '') + '</div>'
         + '  </div>'
@@ -1012,6 +1082,41 @@
     if (!has(i95) && sameDate) i95 = gl.interval_95;
     return { date: date, pct: pctV, est: est, i80: i80, i95: i95, sameDate: sameDate };
   }
+  function rankingBadgeHtml() {
+    var rk = (M && M.ranking) || {};
+    if (!rk.champion_rank || !rk.n_candidates) return '';
+    var sig = rk.significance || {};
+    var sigTxt = sig.status === 'ok' ? '；DM p=' + fn(sig.dm_p_value, 3) + ' / bootstrap p=' + fn(sig.bootstrap_p_value, 3) : '';
+    var txt = '主推 ' + rk.champion + ' 排名 ' + rk.champion_rank + '/' + rk.n_candidates
+      + (rk.champion_is_best ? ' · 汇报窗口最佳' : (' · 落后最佳 ' + (rk.best || '—') + ' ' + fn(rk.delta_mae_pp, 3) + 'pp'));
+    return '<span class="v3-badge v3-eval-badge" title="独立汇报窗口（walk-forward，选型期之后）' + sigTxt + '">' + txt + '</span>';
+  }
+  function evalProtocolHtml() {
+    var ep = (M && M.evaluation_protocol) || {};
+    var rk = (M && M.ranking) || {};
+    if (!rk.champion_rank) return '';
+    var sig = rk.significance || {};
+    var sigHtml = sig.status === 'ok'
+      ? ('<li><b>显著性（主推 vs 最佳 ' + (rk.best || '—') + '）</b>：DM 统计量 ' + fn(sig.dm_stat, 2) + '，DM p=' + fn(sig.dm_p_value, 4)
+        + '，bootstrap p=' + fn(sig.bootstrap_p_value, 4) + '，95% CI [' + fn((sig.bootstrap_ci95 || [])[0], 3) + ', ' + fn((sig.bootstrap_ci95 || [])[1], 3)
+        + ']；n=' + (sig.n || '—') + '，' + (sig.significant_5pct ? '差距在 5% 水平显著' : '差距在 5% 水平不显著') + '。</li>')
+      : ('<li><b>显著性</b>：主推即独立汇报窗口内 MAE 最佳候选，无需与自身做差异检验。</li>');
+    var rows = (rk.candidates || []).map(function (c) {
+      return '<tr' + (c.key === rk.champion ? ' class="hl"' : '') + '><td>' + c.rank + '</td><td class="l">' + c.key + '</td><td>' + fn(c.mae, 3) + '</td><td>' + (c.n || '—') + '</td></tr>';
+    }).join('');
+    return '<section class="sec eval-protocol" style="margin-top:0">'
+      + '<div class="sec-h"><h3>评估口径与候选排名</h3><span class="meta">' + (ep.reporting_label || '独立汇报窗口（walk-forward）') + '</span></div>'
+      + '<ul class="bullets">'
+      + '<li><b>选型窗口</b>：' + ((ep.selection_window || [])[0] || '—') + ' → ' + ((ep.selection_window || [])[1] || '—') + '；'
+      + '<b>汇报窗口</b>：' + ((ep.reporting_window || [])[0] || '—') + ' → ' + ((ep.reporting_window || [])[1] || '—') + '（选型期之后，两窗口无交集）。</li>'
+      + '<li><b>主推排名</b>：' + rk.champion + ' 的汇报窗口 MAE=' + fn(rk.champion_mae, 3) + 'pp，排名 ' + rk.champion_rank + '/' + rk.n_candidates
+      + '；窗口内最佳 ' + (rk.best || '—') + '（MAE=' + fn(rk.best_mae, 3) + 'pp，差 ' + fn(rk.delta_mae_pp, 3) + 'pp）。排名仅作披露，不改变已锁定主推。</li>'
+      + sigHtml
+      + '</ul>'
+      + (rows ? '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>排名</th><th class="l">候选模型</th><th>MAE（pp）</th><th>n</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' : '')
+      + '</section>';
+  }
+
   function viewOverview() {
     var la = latestA;
     var lv = liveVal();
@@ -1094,6 +1199,7 @@
       + '      <div class="headline-sub"><b>' + (mainEst != null ? fn(mainEst, 4) : '—') + '</b><span>' + mainKey + ' 估算净值 · ' + mainDate + '</span></div>'
       + '    </div>'
       + '    <p class="summary-desc">' + statusLine + ' 当前主推：' + championLabel() + (IS_LEGACY ? '；G3 / G4 / G5 为对照模型，区间为历史残差 80% / 95% 分位。' : '；其余候选模型（含 M3 / M4 / M5 / G6）仅作对照，区间为历史残差 80% / 95% 分位。') + '</p>'
+      + '    <div class="summary-rank" style="margin:6px 0 2px">' + rankingBadgeHtml() + '</div>'
       + '    <div class="summary-actions">'
       + '      <a class="btn primary" href="' + hrefFor('live') + '">查看归因</a>'
       + '      <a class="btn" href="' + hrefFor('today') + '">今日实时</a>'
@@ -1121,7 +1227,7 @@
       + '</div>'
 
       + '<div class="mt">' + statStrip([
-        { k: mainKey + ' · 方向命中', v: has(g4m.hit) ? fn(g4m.hit * 100, 1) + '%' : '—', s: 'n=' + (g4m.n || '—') + ' · ' + (has(g4m.hit) ? Math.round(g4m.hit * g4m.n) + ' / ' + g4m.n + ' 日' : '—') },
+        { k: mainKey + ' · 方向命中', v: has(g4m.hit) ? fn(g4m.hit * 100, 1) + '%' : '—', s: 'walk-forward 回放 · n=' + (g4m.n || '—') + ' · ' + (has(g4m.hit) ? Math.round(g4m.hit * g4m.n) + ' / ' + g4m.n + ' 日' : '—') },
         { k: mainKey + ' · 预测与实际相关', v: fn(g4m.corr, 3), s: 'RMSE ' + fn(g4m.rmse, 3) + 'pp' },
         { k: mainKey + ' · RMSE', v: fn(g4m.rmse, 3) + '<span style="font-size:12px;font-weight:400;color:var(--ink-3)"> pp</span>', s: 'MAE ' + fn(g4m.mae, 3) + 'pp' },
         { k: '最新已核对偏差', v: epp(prevErr, 2), s: prevA.d + ' · ' + mainKey + ' ' + pct(predOf(prevA)) + ' vs 实际 ' + pct(prevA.y) }
@@ -1130,7 +1236,7 @@
       + foldSec(IS_LEGACY ? '模型一览：M0–M5 与 G3–G5' : '模型一览：M0 与全部模型',
         IS_LEGACY ? ('M0–M5 n=' + (MM.m5 && MM.m5.n || MM.m2 && MM.m2.n || '—') + ' · G3–G5 n=' + (GN.sample ? GN.sample.n : '—') + ' · 单位 pp') : ('M0–M5 与 G3–G6 同评价期 n=' + (ms.n || '—') + ' · 单位 pp'),
         '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">'
-        + '<thead><tr><th class="l">模型</th><th>MAE</th><th>RMSE</th><th>方向命中</th><th>相关</th><th>≤1pp</th><th>n</th></tr></thead>'
+        + '<thead><tr><th class="l">模型</th><th>MAE</th><th>RMSE</th><th>方向命中<small style="font-weight:400"> · walk-forward 回放</small></th><th>相关</th><th>≤1pp</th><th>n</th></tr></thead>'
         + '<tbody>' + mrows + '</tbody></table></div>'
         + '<div class="tbl-foot">' + (IS_LEGACY ? 'M0–M5 为 2024-01-02 起全量验证；G3–G5 为同一公共样本（' + (GN.sample ? GN.sample.start + ' → ' + GN.sample.end : '—') + '），两组样本区间不同，不直接横比。高亮为主推 G4。' : '各模型共用评价期 ' + (ms.start || '—') + ' → ' + (ms.end || '—') + '（n=' + (ms.n || '—') + '）。M3 / M4 / M5 / G6 均已按统一口径建模；G6 为 challenger，G7 提供区间，不改变主推 ' + mainKey + '。') + '</div></div>', false);
 
@@ -1776,7 +1882,7 @@
       + '</div>'
 
       + '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">'
-      + '<thead><tr><th>模型</th><th>MAE</th><th>RMSE</th><th>方向命中</th><th>相关</th><th>≤1pp</th><th>年化预测误差波动</th><th>最大单日</th><th>MAE 较 M1</th></tr></thead>'
+      + '<thead><tr><th>模型</th><th>MAE</th><th>RMSE</th><th>方向命中<small style="font-weight:400"> · walk-forward 回放</small></th><th>相关</th><th>≤1pp</th><th>年化预测误差波动</th><th>最大单日</th><th>MAE 较 M1</th></tr></thead>'
       + '<tbody>' + mrows + '</tbody></table></div>'
       + '<div class="tbl-foot">区间 ' + P.dates[i0] + ' → ' + P.dates[i1] + '（' + (i1 - i0 + 1) + ' 个交易日，有效 ' + ms[0].n + ' 天）。MAE / RMSE / 最大单日误差 单位 pp；年化预测误差波动 = 误差标准差 × √243；MAE 较 M1 = 1 − MAE / M1.MAE（负号 = 更小）。绿色加粗为该列最优。</div>'
       + '</div>'
@@ -1918,7 +2024,7 @@
           tooltip: Object.assign({ trigger: 'axis', confine: true, valueFormatter: vfpp }, TIPBASE),
           legend: Object.assign({ top: 0, left: 0, right: 0 }, LEGBASE),
           grid: { left: 6, right: 12, top: 30, bottom: 6, containLabel: true },
-          xAxis: { type: 'category', data: YRS.map(function (y, i) { return y + (i === 0 && P.dates[0].slice(5, 10) > '04-01' ? '*' : ''); }), axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 11 } },
+          xAxis: { type: 'category', data: YRS.map(function (y, i) { return y + (i === 0 && P.dates[0].slice(5, 10) > '04-01' ? '*' : ''); }), axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 12 } },
           yAxis: axVal({}),
           series: yseries
         });
@@ -2004,7 +2110,7 @@
       + '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th class="l">指标</th><th>值</th></tr></thead><tbody>'
       + '<tr><td class="l">有效样本 / MAE</td><td>' + (g6m.n || '—') + ' 日 / <b>' + fn(g6m.mae, 3) + 'pp</b></td></tr>'
       + '<tr><td class="l">RMSE / 偏差</td><td>' + fn(g6m.rmse, 3) + ' / ' + fn(g6m.bias, 3) + 'pp</td></tr>'
-      + '<tr><td class="l">方向命中 / ±0.5pp</td><td>' + fn(g6m.hit * 100, 1) + '% / ' + fn(g6m['within_0.5pp'] * 100, 1) + '%</td></tr>'
+      + '<tr><td class="l">方向命中 / ±0.5pp<span class="sm">（walk-forward 回放）</span></td><td>' + fn(g6m.hit * 100, 1) + '% / ' + fn(g6m['within_0.5pp'] * 100, 1) + '%</td></tr>'
       + '<tr><td class="l">G6 vs 主推（DM p）</td><td>' + fn(sigDm.dm_stat, 2) + ' · p=' + fn(sigDm.p_value, 3) + '</td></tr>'
       + '</tbody></table></div><div class="tbl-foot">G6 在公共样本上未显著优于 G4，保留为主推挑战者（影子）。需 ≥60 个有效估值日 + DM/bootstrap 显著 + 人工确认。</div></div>'
       + '<div class="fig"><div class="fig-h"><span class="cap">G6 最新专家权重</span></div><div class="tbl-scroll"><table class="tbl"><thead><tr><th class="l">专家</th><th>权重</th></tr></thead><tbody>' + wrows + '</tbody></table></div></div>'
@@ -2059,7 +2165,7 @@
         + '<td class="l t sm">' + (k === mainCn ? '当前主推：目标净值日以冻结参数生成正式预测' : (k.indexOf('G') === 0 ? (k.indexOf('G6') === 0 ? 'challenger，参与同口径对比' : '对照模型，参与回测对比') : '基础模型')) + '</td></tr>';
     }).join('');
     h += '<section class="sec"><div class="sec-h"><h3>模型成绩单</h3><span class="meta">评价期 ' + (msAdj.start || '—') + ' → ' + (msAdj.end || '—') + ' · n=' + (msAdj.n || '—') + '</span></div>'
-      + '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th class="l">模型</th><th>MAE</th><th>RMSE</th><th>方向命中</th><th>相关</th><th>n</th><th class="l">说明</th></tr></thead><tbody>' + mrows + '</tbody></table></div>'
+      + '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th class="l">模型</th><th>MAE</th><th>RMSE</th><th>方向命中<small style="font-weight:400"> · walk-forward 回放</small></th><th>相关</th><th>n</th><th class="l">说明</th></tr></thead><tbody>' + mrows + '</tbody></table></div>'
       + '<div class="tbl-foot">' + championLabel() + ' 为当前冻结主推（lockbox 起始 ' + (lock.start || rules.lockbox_start || '—') + '）。M3 / M4 / M5 / G6 均已建模并纳入同口径对比；G6 为 challenger，G7 提供区间，不改变主推。</div></div>'
       + foldSec('调整规则：误差如何进入下一次预测', '冻结参数 · 不自动改参 · 不碰 2027 lockbox', '<ul class="bullets">'
         + '<li><b>冻结参数</b>：W=' + ((rules.model_profile || {}).W || 20) + '，LAG=' + ((rules.model_profile || {}).LAG || 2) + '，因子集 ' + (((rules.model_profile || {}).factors || []).join(' / ') || '—') + '，主推 ' + championLabel() + '；参数在 lockbox 期内保持不变。</li>'
@@ -2080,12 +2186,13 @@
     h += foldSec('最近 10 个交易日：各模型预测与实际', '单位 % · ' + P.dates[Math.max(0, N - 10)] + ' → ' + P.dates[N - 1],
       '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>日期</th>' + ORDER.map(function (k) { return '<th>' + MS[k] + '</th>'; }).join('') + '<th>' + championShort() + '（主推）</th><th>当日实际</th><th>偏差</th></tr></thead><tbody>' + rows10.join('') + '</tbody></table></div></div>', false);
 
-    // 台账
+    // 台账（S1-05 三态：replay / shadow / live_freeze；真实前瞻固定置顶，回放默认折叠）
     var LG = LIVE.ledger || [];
     var LSUM = LIVE.ledger_summary || { n: LG.length, backfilled: 0, pending: 0, pending_dates: [] };
-    var ledgerRows = LG.slice(0, 45).map(function (r) {
-      var isLive = r.src === 'live';
-      var sc = isLive ? '<span class="pflag live">实时</span>' : '<span class="pflag replay">回放</span>';
+    function ledgerRow(r) {
+      var ev = ledgerEvidenceOf(r);
+      var isLive = ev === 'live_freeze';
+      var sc = isLive ? '<span class="pflag live">真实前瞻</span>' : (ev === 'shadow' ? '<span class="pflag shadow">影子</span>' : '<span class="pflag replay">回放</span>');
       var st = r.status === 'pending' ? '<span class="pflag pending">待回填</span>' : '<span class="pflag done">已回填</span>';
       var mainVal = has(r.main) ? r.main : (r.champ === 'M2' ? null : r.g4);
       return '<tr class="' + (r.status === 'pending' ? 'pendrow' : '') + '"><td class="l">' + r.d + '</td><td>' + sc + '</td>'
@@ -2094,14 +2201,24 @@
         + '<td><b class="' + cls(mainVal) + '">' + pct(mainVal) + '</b><span class="sm"> ' + r.champ + '</span></td>'
         + '<td>' + st + '</td><td class="' + cls(r.y) + '">' + pct(r.y) + '</td><td>' + epp(r.err, 3) + '</td>'
         + '<td class="l t sm">V3-' + r.champ + (r.snap ? ' · ' + r.snap : '') + '</td></tr>';
-    }).join('');
+    }
+    var liveLedger = LG.filter(function (r) { return ledgerEvidenceOf(r) === 'live_freeze'; });
+    var histLedger = LG.filter(function (r) { return ledgerEvidenceOf(r) !== 'live_freeze'; });
+    var liveRows = liveLedger.map(ledgerRow).join('');
+    var histRows = histLedger.slice(0, 45).map(ledgerRow).join('');
     var lh = '台账 ' + LSUM.n + ' 条 · 已回填 ' + LSUM.backfilled + ' · 待回填 ' + LSUM.pending
-      + (LSUM.pending_dates && LSUM.pending_dates.length ? '（' + LSUM.pending_dates.join('、') + ' 出官方净值后回填）' : '');
+      + (LSUM.pending_dates && LSUM.pending_dates.length ? '（' + LSUM.pending_dates.join('、') + ' 出官方净值后回填）' : '')
+      + ' · ' + ledgerEvidenceNote(LSUM);
+    var ledgerHeadTbl = '<thead><tr><th>估值日</th><th>来源</th><th class="l">预测冻结 / 快照</th><th>锚定净值</th><th>主推估算</th><th>状态</th><th>实际</th><th>偏差</th><th class="l">版本 / 快照</th></tr></thead>';
     h += '<section class="sec"><div class="sec-h"><h3>预测台账</h3><span class="meta">' + lh + '</span></div>'
-      + foldSec('逐笔登记与回填明细', '实时冻结 · 按估值日回填 · 最近 45 条', '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">'
-        + '<thead><tr><th>估值日</th><th>来源</th><th class="l">预测冻结 / 快照</th><th>锚定净值</th><th>主推估算</th><th>状态</th><th>实际</th><th>偏差</th><th class="l">版本 / 快照</th></tr></thead>'
-        + '<tbody>' + (ledgerRows || '<tr><td colspan="9" class="l t">暂无</td></tr>') + '</tbody></table></div>'
-        + '<div class="tbl-foot">每笔预测按估值日唯一登记；实时 = 当日冻结预测（pending 待回填），回放 = 历史 model_panel 补齐，仅展示台账结构与误差分布。官方净值披露后按估值日精确回填，重复执行幂等。</div></div>', false)
+      + ledgerForwardBanner(LG, LSUM)
+      + '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">' + ledgerHeadTbl
+      + '<tbody>' + (liveRows || '<tr><td colspan="9" class="l t">暂无真实前瞻冻结记录</td></tr>') + '</tbody></table></div>'
+      + '<div class="tbl-foot">真实前瞻 = 按预注册协议在估值日冻结的 live_freeze 记录，官方净值披露后按目标日精确回填；重复执行幂等。</div></div>'
+      + foldSec('历史回放与影子记录（replay / shadow，默认折叠）', ledgerEvidenceNote(LSUM) + ' · 最近 45 条', '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">'
+        + ledgerHeadTbl
+        + '<tbody>' + (histRows || '<tr><td colspan="9" class="l t">暂无</td></tr>') + '</tbody></table></div>'
+        + '<div class="tbl-foot">回放 = 历史 model_panel 补齐（walk-forward 回放）；影子 = 非预注册实时记录；均仅展示台账结构与误差分布，不纳入真实前瞻评估。</div></div>', false)
       + '</section>';
 
     // 模型登记与 lockbox
@@ -2196,7 +2313,7 @@
       var e10 = LEARN[P.dates[i]] ? LEARN[P.dates[i]].err : (P.models.m5[i] - P.y[i]);
       w10.push('<tr><td class="l">' + P.dates[i] + '</td><td>' + fn(W.e_m2[i], 1) + '</td><td>' + fn(W.e_aug30[i], 1) + '</td><td>' + fn(W.e_aug60[i], 1) + '</td><td>' + fn(W.e_aug120[i], 1) + '</td><td class="' + cls(P.models.m5[i]) + '">' + pct(P.models.m5[i]) + '</td><td class="' + cls(P.y[i]) + '">' + pct(P.y[i]) + '</td><td>' + epp(e10, 3) + '</td></tr>');
     }
-    // W6：预测台账（D1）—— pending（待回填）/ backfilled（已回填），来源区分实时与历史回放
+    // W6：预测台账（D1）—— 三态 replay / shadow / live_freeze；真实前瞻置顶，回放默认折叠
     var LG = LIVE.ledger || [];
     var LSUM = LIVE.ledger_summary || { n: LG.length, backfilled: 0, pending: 0, pending_dates: [] };
     function statusPill(st) {
@@ -2204,9 +2321,10 @@
         ? '<span class="pflag pending">待回填</span>'
         : '<span class="pflag done">已回填</span>';
     }
-    var ledgerRows = LG.slice(0, 45).map(function (r) {
-      var isLive = r.src === 'live';
-      var sc = isLive ? '<span class="pflag live">实时</span>' : '<span class="pflag replay">回放</span>';
+    function ledgerRow(r) {
+      var ev = ledgerEvidenceOf(r);
+      var isLive = ev === 'live_freeze';
+      var sc = isLive ? '<span class="pflag live">真实前瞻</span>' : (ev === 'shadow' ? '<span class="pflag shadow">影子</span>' : '<span class="pflag replay">回放</span>');
       var when = isLive ? (String(r.created || '').slice(5, 16).replace('T', ' ') + (r.snap ? '<span class="sm"> ' + r.snap + '</span>' : '')) : '<span class="sm">固定回放</span>';
       var act = has(r.actual) ? '<span class="' + cls(r.actual) + '">' + pct(r.actual) + '</span>' : '<span class="sm">—</span>';
       return '<tr class="' + (r.status === 'pending' ? 'pendrow' : '') + '"><td class="l">' + r.d + '</td><td>' + sc + '</td><td class="l t sm">' + when + '</td>'
@@ -2216,10 +2334,15 @@
         + '<td>' + (r.conf || '—') + '</td><td>' + statusPill(r.status) + '</td>'
         + '<td>' + act + '</td><td>' + (has(r.errg4) ? epp(r.errg4, 3) : (has(r.err5) ? epp(r.err5, 3) : '—')) + '</td>'
         + '<td class="l t sm">' + (r.ver || '') + (r.asof ? ' · ' + String(r.asof).slice(5) : '') + '</td></tr>';
-    }).join('');
+    }
+    var liveLedger = LG.filter(function (r) { return ledgerEvidenceOf(r) === 'live_freeze'; });
+    var histLedger = LG.filter(function (r) { return ledgerEvidenceOf(r) !== 'live_freeze'; });
+    var liveRows = liveLedger.map(ledgerRow).join('');
+    var histRows = histLedger.slice(0, 45).map(ledgerRow).join('');
     var ledgerHead = '台账 ' + LSUM.n + ' 条 · 已回填 ' + LSUM.backfilled + ' · 待回填 ' + LSUM.pending
-      + (LSUM.pending && LSUM.pending_dates && LSUM.pending_dates.length ? '（' + LSUM.pending_dates.join('、') + ' 出官方净值后回填）' : '');
-
+      + (LSUM.pending && LSUM.pending_dates && LSUM.pending_dates.length ? '（' + LSUM.pending_dates.join('、') + ' 出官方净值后回填）' : '')
+      + ' · ' + ledgerEvidenceNote(LSUM);
+    var ledgerTblHead = '<thead><tr><th>估值日</th><th>来源</th><th class="l">预测冻结 / 快照</th><th>锚定净值</th><th>G4 主推（M5）</th><th>80% 区间</th><th>置信</th><th>状态</th><th>实际</th><th>偏差</th><th class="l">版本/快照</th></tr></thead>';
     var kpiHtml = statStrip([
       { k: '最近一次误差回写', v: l0 ? epp(l0.err, 3) : '—', s: l0 ? l0.date.slice(5) + ' · 实际 ' + pct(l0.y) + ' · M5 ' + pct(l0.m5) + ' · EWMA |e| ' + fn(l0.ewma, 3) : '' },
       { k: '权重生效日', v: M.live_date.slice(5), s: 'M2 ' + fn(wNow[0], 1) + ' · W30 ' + fn(wNow[1], 1) + ' · W60 ' + fn(wNow[2], 1) + ' · W120 ' + fn(wNow[3], 1) },
@@ -2261,10 +2384,15 @@
 
       + '<section class="sec">'
       + '  <div class="sec-h"><h3>预测台账</h3><span class="meta">' + ledgerHead + '</span></div>'
-      + foldSec('逐笔登记与回填明细', '实时冻结 · 按估值日回填 · 最近 45 条', '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">'
-        + '  <thead><tr><th>估值日</th><th>来源</th><th class="l">预测冻结 / 快照</th><th>锚定净值</th><th>G4 主推（M5）</th><th>80% 区间</th><th>置信</th><th>状态</th><th>实际</th><th>偏差</th><th class="l">版本/快照</th></tr></thead>'
-        + '  <tbody>' + (ledgerRows || '<tr><td colspan="11" class="l t">暂无</td></tr>') + '</tbody></table></div>'
-        + '  <div class="tbl-foot">每笔预测按估值日唯一登记。实时 = daily_agent 冻结的预测（pending 待回填）；回放 = 历史 model_panel 补齐，仅展示台账结构与误差分布。learn 按估值日精确匹配官方 NAV 回填，重复执行幂等；更正留痕于台账修订记录，不回发修正。</div></div>', false)
+      + ledgerForwardBanner(LG, LSUM)
+      + '  <div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">'
+      + ledgerTblHead
+      + '  <tbody>' + (liveRows || '<tr><td colspan="11" class="l t">暂无真实前瞻冻结记录</td></tr>') + '</tbody></table></div>'
+      + '  <div class="tbl-foot">真实前瞻 = 按预注册协议在估值日冻结的 live_freeze 记录（pending 待官方净值回填），不与其他样本混算命中率。</div></div>'
+      + foldSec('历史回放与影子记录（replay / shadow，默认折叠）', ledgerEvidenceNote(LSUM) + ' · 最近 45 条', '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl">'
+        + ledgerTblHead
+        + '  <tbody>' + (histRows || '<tr><td colspan="11" class="l t">暂无</td></tr>') + '</tbody></table></div>'
+        + '  <div class="tbl-foot">回放 = 历史 model_panel 补齐（walk-forward 回放）；影子 = 非预注册实时记录；仅展示台账结构与误差分布，不纳入真实前瞻评估。learn 按估值日精确匹配官方 NAV 回填，重复执行幂等。</div></div>', false)
       + '</section>'
       + gnGovBlock();
     return {
@@ -2463,7 +2591,7 @@
             grid: { left: 4, right: 10, top: 32, bottom: 4, containLabel: true },
             xAxis: { type: 'category', data: qs.map(function (q) { return q.q; }), axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 10.5, hideOverlap: true } },
             yAxis: [{ type: 'value', axisLabel: { color: C.ink3, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid, type: 'dashed' } } },
-                    { type: 'value', axisLabel: { color: C.ink3, fontSize: 11 }, splitLine: { show: false } }],
+                    { type: 'value', axisLabel: { color: C.ink3, fontSize: 12 }, splitLine: { show: false } }],
             series: [
               { name: '股票仓位 %', type: 'line', data: qs.map(function (q) { return q.equity; }), showSymbol: false, lineStyle: { color: C.teal, width: 1.8 }, itemStyle: { color: C.teal } },
               { name: '净资产（亿元）', type: 'bar', yAxisIndex: 1, data: qs.map(function (q) { return q.assets; }), itemStyle: { color: C.navy }, barMaxWidth: 16 }
@@ -2476,7 +2604,7 @@
           tooltip: Object.assign({ trigger: 'axis', confine: true, valueFormatter: function (v) { return has(v) ? Number(v).toFixed(1) + '%' : '—'; } }, TIPBASE),
           legend: Object.assign({ top: 0, left: 0, right: 0 }, LEGBASE),
           grid: { left: 4, right: 10, top: 32, bottom: 4, containLabel: true },
-          xAxis: { type: 'category', data: yr.map(function (x) { return x.y; }), axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 11 } },
+          xAxis: { type: 'category', data: yr.map(function (x) { return x.y; }), axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 12 } },
           yAxis: axVal({ axisLabel: { color: C.ink3, fontSize: 11, formatter: '{value}%' } }),
           series: [
             { name: '基金净值', type: 'bar', data: yr.map(function (x) { return x.fund; }), itemStyle: { color: C.navy }, barMaxWidth: 20 },
@@ -2618,7 +2746,7 @@
           xAxis: { type: 'category', data: qs.map(function (q) { return q.q; }), axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 10.5, interval: 3, hideOverlap: true } },
           yAxis: [
             axVal({}),
-            { type: 'value', min: 0, max: 100, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 11 }, splitLine: { show: false } }
+            { type: 'value', min: 0, max: 100, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 12 }, splitLine: { show: false } }
           ],
           series: [
             { name: '净资产（亿元）', type: 'bar', data: qs.map(function (q) { return q.assets; }), itemStyle: { color: C.navy }, barMaxWidth: 16 },
@@ -2632,7 +2760,7 @@
           tooltip: Object.assign({ trigger: 'axis', confine: true, valueFormatter: function (v) { return has(v) ? Number(v).toFixed(1) + '%' : '—'; } }, TIPBASE),
           legend: Object.assign({ top: 0, left: 0, right: 0 }, LEGBASE),
           grid: { left: 4, right: 10, top: 32, bottom: 4, containLabel: true },
-          xAxis: { type: 'category', data: yr.map(function (x) { return x.y; }), axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 11 } },
+          xAxis: { type: 'category', data: yr.map(function (x) { return x.y; }), axisLine: { lineStyle: { color: C.axis } }, axisTick: { show: false }, axisLabel: { color: C.ink3, fontSize: 12 } },
           yAxis: axVal({ axisLabel: { color: C.ink3, fontSize: 11, formatter: '{value}%' } }),
           series: [
             { name: '基金净值', type: 'bar', data: yr.map(function (x) { return x.fund; }), itemStyle: { color: C.navy }, barMaxWidth: 20 },
@@ -2716,7 +2844,7 @@
       + '    <div class="flow-row"><div class="node"><b>M1</b>合同基准代理复刻</div><div class="node"><b>M2</b>前十大穿透 + 残差</div><div class="node"><b>M3</b>纯因子</div><div class="node"><b>M4</b>因子+信号</div><div class="node"><b>M5</b>在线集成</div></div>'
       + '    <div class="flow-arrow">↓</div>'
       + '    <div class="flow-row"><div class="node"><b>G3</b>全持仓核心（快照 + 漂移 + 扣费）</div><div class="node" style="border-color:var(--green)"><b>' + championShort() + '</b>当前主推（W=' + (mp.W || mp.window || 20) + '、LAG=' + (mp.LAG || mp.lag || 2) + '）</div>'
-      + (CHAMP === 'G4' ? '<div class="node"><b>G4</b>两段式滚动校准</div>' : '<div class="node"><b>G4</b>两段式滚动校准 · 对照</div>')
+      + (CHAMP === 'G4' ? '<div class="node"><b>G4</b>两段式滚动校准</div>' : (R.g4_role === 'reference' ? '<div class="node"><b>G4</b>两段式滚动校准 · reference（增益未确立）</div>' : '<div class="node"><b>G4</b>两段式滚动校准 · 对照</div>'))
       + '<div class="node"><b>G5</b>标准化岭</div><div class="node"><b>G6</b>在线专家集成 · challenger</div><div class="node"><b>G7</b>conformal 80% / 95% 区间</div></div>'
       + '    <div class="flow-loop">官方净值披露 → 偏差 e = 预测 − 实际 → 回写台账 / 复核记忆；冻结参数在 lockbox 期内不改 ↺</div>'
       + '  </div>'
@@ -2791,7 +2919,7 @@
       + foldSec('方法与数据来源', '基金合同 · 定期报告 · 公开行情', '<ul class="bullets">' + (srcList.map(function (s) { return '<li>' + s + '</li>'; }).join('') || '<li>基金合同、定期报告、公开行情与基金公司官网。</li>') + '</ul>', false)
       + foldSec('统一口径说明', '新基金与 012920 统一口径', '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl tbl-keep"><thead><tr><th class="l">项目</th><th class="l">当前口径</th><th class="l">说明</th></tr></thead><tbody>' + chgRows + '</tbody></table></div></div>', false);
 
-    var html = tabSet('rules-tabs', [
+    var html = evalProtocolHtml() + tabSet('rules-tabs', [
       { label: '流程与公式', html: flow },
       { label: '因子与数据', html: tabData },
       { label: '监管约束', html: tabGov },
@@ -2892,7 +3020,7 @@
         + '<li><b>预测与训练分离</b>：t 日的任何模型参数只用到 t−1 及之前的样本；M4 的 β<sub>i</sub> 用 [i−W, i−1] 拟合，M5 第 i 行权重由 1…i−1 日的误差计算。</li>'
         + '<li><b>季报滞后生效</b>：持仓快照只在公告日 pub_date 之后生效；2026Q3 报告 2026-10-27 公布，10-27 起才用 9-30 持仓。</li>'
         + '<li><b>基准切换按日生效</b>：2026-06-01 起改用新基准公式，之前用旧公式，不做任何回填修正。</li>'
-        + '<li><b>开发期与验证期分离</b>：2022-04 → 2023-12 只用于选参，历史滚动验证期从 2024-01-02 起固定不改。模型逐日滚动拟合，但开发期参与过参数选择，因此不称「样本外」。</li>'
+        + '<li><b>开发期 / 选型期 / 汇报期分离</b>：2022-04 → 2023-12 只用于初始开发；选型窗口 2024-04-01 → 2025-12-31 已冻结；独立汇报窗口 2026-01-01 → 2026-12-30 与之无交集。模型逐日滚动拟合，汇报窗口含一次因子集选择，统一称 walk-forward，不称独立样本。</li>'
         + '</ul>', false);
 
     var tabData = '<section class="sec" style="margin-top:0">'
@@ -2932,14 +3060,14 @@
         + '</ul>', false)
       + foldSec('口径纠偏记录', 'D1–D4 / E3 / W1 / W6 / W8', '<div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl tbl-keep">'
         + '<thead><tr><th class="l">原口径</th><th class="l">更正为</th><th class="l">缘由</th></tr></thead><tbody>'
-        + '<tr><td class="l t">「样本外」</td><td class="l t">「历史滚动验证期」</td><td class="l t sm">开发期（2022-04 → 2023-12）参与过窗口 / 参数选择，不是严格独立样本外。</td></tr>'
+        + '<tr><td class="l t">「全样本回顾（含选型期）」</td><td class="l t">「历史滚动验证期」</td><td class="l t sm">开发期（2022-04 → 2023-12）参与过窗口 / 参数选择，不是独立样本。</td></tr>'
         + '<tr><td class="l t">te_ann ·「年化偏差率」</td><td class="l t">ann_err_vol ·「年化预测误差波动」= 误差标准差 × √243</td><td class="l t sm">该指标是预测误差的年度化波动，不是跟踪误差。</td></tr>'
         + '<tr><td class="l t">M1 业绩基准复刻</td><td class="l t">M1 合同基准代理复刻</td><td class="l t sm">以 ACWI / 恒指 / 中债新综合财富等代理指数复刻合同基准，并非官方净值或官方基准。</td></tr>'
         + '<tr><td class="l t">285A 按美股（US）处理</td><td class="l t">JP / TSE / JPY，无本地行情、不参与持仓穿透</td><td class="l t sm">KIOXIA 在东京证券交易所上市；此前规则误判为美股。</td></tr>'
         + '<tr><td class="l t">学习日志读取 model_panel 最后一行</td><td class="l t">预测台账按估值日精确回填，更正写入台账修订记录</td><td class="l t sm">避免把面板最新行误当成当日预测；重复 learn 幂等。</td></tr>'
         + '</tbody></table></div></div>', false);
 
-    var html = tabSet('rules-tabs', [
+    var html = evalProtocolHtml() + tabSet('rules-tabs', [
       { label: '流程与公式', html: tabFlow },
       { label: '因子与数据', html: tabData },
       { label: '监管约束', html: tabGov },
@@ -3859,7 +3987,7 @@
       }
       var rows = bodyRows.length;
       var inFold = !!(tbl.closest && tbl.closest('.fold-body'));
-      var wantCards = cols === 4 && rows > 0 && rows <= 4 && !inFold && !tbl.classList.contains('tbl-fit') && !tbl.classList.contains('tbl-keep');
+      var wantCards = cols >= 2 && cols <= 4 && rows > 0 && rows <= 8 && !inFold && !tbl.classList.contains('tbl-fit') && !tbl.classList.contains('tbl-keep');
       if (wantCards) tbl.classList.add('cards'); else tbl.classList.remove('cards');
       if (!wantCards && cols >= 6) tbl.classList.add('tbl-wide');
     }

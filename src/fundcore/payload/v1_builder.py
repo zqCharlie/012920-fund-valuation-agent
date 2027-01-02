@@ -6,6 +6,8 @@
 原字段继续保留（兼容块），构建期经 contracts.validate_console_payload 校验。
 """
 from __future__ import annotations
+
+import logging
 import copy
 import json
 from datetime import datetime
@@ -14,6 +16,7 @@ from typing import Any, Dict
 from zoneinfo import ZoneInfo
 
 from ..contracts import assert_valid
+LOG = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[3]
 BJ = ZoneInfo("Asia/Shanghai")
@@ -22,7 +25,7 @@ BJ = ZoneInfo("Asia/Shanghai")
 def _rj(p: Path, default=None):
     try:
         return json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return default
 
 
@@ -117,6 +120,24 @@ def build_v1_payload(code: str, raw: Dict[str, Any], rt: Dict[str, Any] | None =
         "sample": {"public": pub, "full": full, "validation": val},
         "capabilities": {"models": caps_models, "research": research_caps},
     })
+    # ---- 评估协议、候选排名与显著性（S1-01/S1-02；只读，不改变已锁定主推）
+    try:
+        from ..evaluation import compute_ranking
+        eval_doc = _rj(root / "output" / f"eval_protocol_{code}.json", {}) or {}
+        rstart = (eval_doc.get("reporting_window") or [None])[0] or "2024-01-02"
+        rk = compute_ranking(code, pk, root=root, champion=str(champ), reporting_start=str(rstart))
+        if eval_doc.get("reporting_window"):
+            rk["reporting_window"] = eval_doc["reporting_window"]
+        meta["ranking"] = rk
+        meta["evaluation_protocol"] = {
+            "version": eval_doc.get("protocol_version") or "1.0",
+            "selection_window": eval_doc.get("selection_window") or ["2024-04-01", "2025-12-31"],
+            "reporting_window": eval_doc.get("reporting_window") or [rstart, full.get("end")],
+            "reporting_label": eval_doc.get("reporting_label") or "全样本回顾（含选型期）",
+            "overlap_with_selection": eval_doc.get("overlap_with_selection", True),
+        }
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:  # 评估附加信息不得阻断页面构建
+        meta["ranking"] = {"status": "unavailable", "reason": f"{type(e).__name__}: {e}"}
     p["meta"] = meta
 
     # ---- overview
@@ -158,6 +179,50 @@ def build_v1_payload(code: str, raw: Dict[str, Any], rt: Dict[str, Any] | None =
         "ledger": {"columns": [], "rows": []},
         "eod_history": [],
     }
+    # ---- S1-05：台账三态 evidence∈{replay,shadow,live_freeze}；012920 不改 CSV，在适配层推断
+    lv = p.get("live") if isinstance(p.get("live"), dict) else {}
+    lrows = lv.get("ledger") if isinstance(lv.get("ledger"), list) else []
+    lin = lv.get("ledger_summary") if isinstance(lv.get("ledger_summary"), dict) else {}
+    def _ledger_evidence(row):
+        v = str(row.get("evidence") or row.get("record_kind") or "").strip()
+        if v in ("replay", "shadow", "live_freeze"):
+            return v
+        src = str(row.get("src") or row.get("source") or "").strip()
+        if src == "replay":
+            return "replay"
+        if src == "live":
+            return "live_freeze" if str(row.get("d") or row.get("valuation_date") or "")[:10] >= "2026-12-31" else "shadow"
+        return "shadow"
+    for r in lrows:
+        if isinstance(r, dict):
+            r["evidence"] = _ledger_evidence(r)
+    fwd_dates = sorted(str((r.get("d") or r.get("valuation_date") or ""))[:10] for r in lrows
+                       if isinstance(r, dict) and r.get("evidence") == "live_freeze")
+    if all(k in lin for k in ("replay", "shadow", "live")) and lin.get("n") is not None:
+        lsum = {"n": int(lin.get("n") or len(lrows)), "backfilled": int(lin.get("backfilled") or 0),
+                "pending": int(lin.get("pending") or 0),
+                "pending_dates": list(lin.get("pending_dates") or []),
+                "replay": int(lin.get("replay") or 0), "shadow": int(lin.get("shadow") or 0),
+                "live": int(lin.get("live") or 0),
+                "forward_start": lin.get("forward_start") or (fwd_dates[0] if fwd_dates else None)}
+    else:
+        cnt = {"replay": 0, "shadow": 0, "live_freeze": 0}
+        for r in lrows:
+            if isinstance(r, dict):
+                cnt[r["evidence"]] = cnt.get(r["evidence"], 0) + 1
+        lsum = {"n": int(lin.get("n") or len(lrows)), "backfilled": int(lin.get("backfilled") or 0),
+                "pending": int(lin.get("pending") or 0),
+                "pending_dates": list(lin.get("pending_dates") or []),
+                "replay": cnt["replay"], "shadow": cnt["shadow"], "live": cnt["live_freeze"],
+                "forward_start": fwd_dates[0] if fwd_dates else None}
+    lv["ledger"] = lrows
+    lv["ledger_summary"] = lsum
+    p["live"] = lv
+    p["ledger"] = {"summary": {k: lsum[k] for k in ("replay", "shadow", "live")},
+                   "evidence_definitions": {"replay": "历史 model_panel 回放，非实时记录",
+                                            "shadow": "影子/非预注册实时记录，不纳入前瞻评估",
+                                            "live_freeze": "按预注册协议冻结的真实前瞻样本"}}
+    p["realtime"]["ledger"] = {"columns": [], "rows": [], "summary": lsum}
     q_out = dict(raw_q)
     def _qsum(q):
         q = q or {}

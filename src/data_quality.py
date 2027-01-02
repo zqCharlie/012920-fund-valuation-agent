@@ -34,7 +34,7 @@ def _max_date(path: Path, col: str = "date"):
         return max(ds) if ds else None
     try:
         d = pd.read_csv(path, usecols=[col])
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
     s = pd.to_datetime(d[col], errors="coerce").dropna()
     return s.max() if len(s) else None

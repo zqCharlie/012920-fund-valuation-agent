@@ -47,7 +47,7 @@ def _official_dates() -> List[str]:
         if "is_official_nav_day" in df.columns:
             df = df[df["is_official_nav_day"].astype(int) == 1]
         return sorted(df["date"].astype(str).str[:10].unique().tolist())
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return []
 
 

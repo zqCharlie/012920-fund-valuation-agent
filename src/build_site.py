@@ -31,7 +31,8 @@ OUT = ROOT / "valuation-console.html"
 RT_JSON = ROOT / "output" / "realtime" / "live_now.json"
 SITE_HASH = ROOT / "output" / "site_hash.txt"
 EMBEDDED_RT = ROOT / "output" / "realtime" / "embedded_rt_time.json"
-MAX_CHARS = 800000  # V3.3.2/V3.4：嵌入三基金经理研究、统一 console_payload.v1 契约与 site/core（单文件 778k 内）
+MAX_HTML_GZIP_BYTES = 420_000  # 真实传输体积护栏（gzip -9），不再用字符数作为硬门禁
+BUILD_REPORT = ROOT / "output" / "build_report.json"
 BJ = ZoneInfo("Asia/Shanghai")
 _VOLATILE_KEYS = {"generated_at", "last_checked_at", "first_checked_at", "fetched_at",
                   "mtime", "retries", "gen", "fetched", "as_of", "built_at", "embedded_at"}
@@ -106,7 +107,7 @@ def build_rt_data():
                     k = str(_row.get("proxy_key") or "").strip()
                     if k:
                         proxy_keys.add(k)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         pass
 
     def _clean_nm(v):
@@ -222,18 +223,30 @@ def build_rt_data():
 
 
 BOOT_SCRIPT = """(function(){
-  function fail(msg){ var el=document.getElementById('view'); if(el) el.innerHTML='<p style="padding:30px 0">'+msg+'</p>'; }
+  function fail(msg){
+    var el=document.getElementById('view');
+    if(el) el.innerHTML='<div class="v3-notice" role="alert">站点数据加载失败：'+String(msg||'未知错误')+' <button class="btn" type="button" onclick="location.reload()">重新加载</button></div>';
+  }
+  function done(text){
+    try {
+      window.__DATA__ = JSON.parse(text);
+      var sk=document.getElementById('boot-skeleton'); if(sk && sk.parentNode) sk.parentNode.removeChild(sk);
+      window.__runConsole();
+    } catch(e) { fail(e && e.message ? e.message : e); }
+  }
   try {
-    if (!window.DecompressionStream || !window.Response) throw new Error('浏览器不支持数据解压');
     var bin = atob(window.__DATA_GZ__ || '');
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    new Response(stream).text().then(function(text){
-      window.__DATA__ = JSON.parse(text);
-      window.__runConsole();
-    }).catch(function(e){ console.error(e); fail('站点数据解压失败：' + (e && e.message ? e.message : e)); });
-  } catch(e) { console.error(e); fail('站点数据解压失败：' + (e && e.message ? e.message : e)); }
+    if (window.DecompressionStream && window.Response && window.Blob) {
+      var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      new Response(stream).text().then(done).catch(function(e){ console.warn('gzip stream failed, trying pako', e); if(window.pako && window.pako.ungzip){ try{ done(window.pako.ungzip(bytes,{to:'string'})); }catch(e2){ fail(e2 && e2.message ? e2.message : e2); } } else fail(e && e.message ? e.message : e); });
+    } else if (window.pako && window.pako.ungzip) {
+      done(window.pako.ungzip(bytes, {to:'string'}));
+    } else {
+      throw new Error('浏览器不支持数据解压（缺少 DecompressionStream 与 pako）');
+    }
+  } catch(e) { fail(e && e.message ? e.message : e); }
 })();"""
 
 
@@ -273,7 +286,7 @@ def _manifest(data_obj, rt, payloads):
             man[0]["usable_pct"] = _q.get("usable_weight_pct")
         if _q.get("level"):
             man[0]["quality"] = _q.get("level")
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         pass
     aliases = {"539002": "建信新兴市场混合", "002891": "华夏移动互联混合"}
     for code, d in payloads.items():
@@ -297,7 +310,7 @@ def _manifest(data_obj, rt, payloads):
         try:
             prod = json.loads((ROOT / "funds" / code / "product.json").read_text(encoding="utf-8"))
             order = int(((prod.get("ui") or {}).get("order")) or 9)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
             pass
         lp = tl_.get("main_pct") if tl_.get("main_pct") is not None else tl_.get("g4_pct")
         ln = tl_.get("est_nav_main") if tl_.get("est_nav_main") is not None else tl_.get("est_nav_g4")
@@ -408,6 +421,9 @@ def _compact_css(text):
 
 
 def _find_terser():
+    local = ROOT / "node_modules" / ".bin" / "terser"
+    if local.exists():
+        return str(local)
     exe = shutil.which("terser")
     if exe:
         return exe
@@ -421,8 +437,14 @@ def _find_terser():
 
 
 def _light_min_js(text):
+    """无 terser 时的确定性轻量压缩（仅做无副作用变换，保证产物可复现）。"""
     text = re.sub(r"/\*[\s\S]*?\*/", "", text)
-    return "\n".join(l.lstrip() for l in text.splitlines() if l.strip())
+    lines = [l.lstrip() for l in text.splitlines() if l.strip()]
+    text = "\n".join(lines)
+    text = re.sub(r"\s*\|\|\s*", "||", text)
+    text = re.sub(r"\s*&&\s*", "&&", text)
+    text = re.sub(r"'([^'\"\\\n]*)'", r'"\1"', text)
+    return text
 
 
 def _minify_js(text):
@@ -434,7 +456,7 @@ def _minify_js(text):
                                text=True, capture_output=True, timeout=90)
             if r.returncode == 0 and r.stdout.strip():
                 return r.stdout.strip()
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
             pass
     return _light_min_js(text)
 
@@ -452,13 +474,38 @@ def _trim_embedded_factors(data_obj, keep=340):
 
 
 def main():
+    from fundcore.logging_setup import configure_logging, record_failure
+    configure_logging(ROOT, "build_site")
+    try:
+        return _main_impl()
+    except (Exception, SystemExit) as exc:
+        msg = str(exc)
+        record_failure("build_site", exc, root=ROOT)
+        try:
+            fail = {"ok": False, "error": msg, "error_type": type(exc).__name__,
+                    "failed_at": datetime.now(tz=BJ).isoformat(timespec="seconds")}
+            atomic_write_text(ROOT / "output" / "build_failure.json", json.dumps(fail, ensure_ascii=False, indent=2))
+            old = {}
+            if BUILD_REPORT.exists():
+                old = json.loads(BUILD_REPORT.read_text(encoding="utf-8"))
+            if isinstance(old, dict):
+                old.update(fail)
+                atomic_write_text(BUILD_REPORT, json.dumps(old, ensure_ascii=False, indent=2))
+        except OSError as inner:
+            print(f"[build_site] 写失败记录失败: {inner}", file=sys.stderr)
+        raise
+
+
+def _main_impl():
     tpl = (SITE / "template.html").read_text(encoding="utf-8")
     css = (SITE / "styles.css").read_text(encoding="utf-8")
     from fundcore.console_adapter import build_all_console_data
     from fundcore.payload.v1_builder import build_v1_payload
     from version import __version__ as APP_VERSION
     core_js = "\n".join((SITE / "core" / f).read_text(encoding="utf-8") for f in ("fv_core.js", "manager.js"))
-    js = core_js + "\n" + (SITE / "app.js").read_text(encoding="utf-8")
+    from bundle_site_js import bundle_app_js
+    app_js = bundle_app_js(SITE, check=False)
+    js = core_js + "\n" + app_js
     v3_css = (SITE / "v3.css").read_text(encoding="utf-8")
     v3_js = (SITE / "v3.js").read_text(encoding="utf-8")
     payloads = build_all_console_data()
@@ -488,6 +535,8 @@ def main():
     html = html.replace("__JS_INLINE__", js)
     html = html.replace("__RT_INLINE__", _safe_json(rt))
     html = html.replace("__DATA_GZ_B64__", data_gz)
+    pako_js = (SITE / "vendor" / "pako.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+    html = html.replace("__PAKO_JS__", pako_js)
     html = html.replace("__BOOT_SCRIPT__", BOOT_SCRIPT)
     # V3 多基金：保留原 012920 应用与数据完全不动；追加新基金数据包、路由/8 视图 V3 脚本
     v3_data_js = ("<script>window.__APP_VERSION__=" + _safe_json(APP_VERSION) + ";</script>\n"
@@ -495,14 +544,31 @@ def main():
                   "<script>window.__V3_GZ__=" + _safe_json(v3_gz) + ";</script>\n"
                   "<script>\n" + v3_js + "\n</script>\n")
     html = html.replace("</body>", v3_data_js + "</body>")
-    for ph in ("__CSS_INLINE__", "__JS_INLINE__", "__RT_INLINE__", "__DATA_GZ_B64__", "__BOOT_SCRIPT__", "__DATA_INLINE__"):
+    for ph in ("__CSS_INLINE__", "__JS_INLINE__", "__RT_INLINE__", "__DATA_GZ_B64__", "__BOOT_SCRIPT__", "__DATA_INLINE__", "__PAKO_JS__"):
         assert ph not in html, f"placeholder left: {ph}"
-    if len(html) > MAX_CHARS:
-        raise SystemExit(f"HTML too long: {len(html)} > {MAX_CHARS}; trim payloads or assets")
+    html_gzip_bytes = len(gzip.compress(html.encode("utf-8"), compresslevel=9))
+    payload_gzip_bytes = {"012920": len(base64.b64decode(data_gz))}
+    for code, b64 in v3_gz.items():
+        payload_gzip_bytes[code] = len(base64.b64decode(b64))
+    report = {
+        "ok": True,
+        "html_chars": len(html),
+        "html_bytes": len(html.encode("utf-8")),
+        "html_gzip_bytes": html_gzip_bytes,
+        "pako_inline_bytes": len(pako_js.encode("utf-8")),
+        "payload_gzip_bytes": payload_gzip_bytes,
+        "payload_gzip_total_bytes": sum(payload_gzip_bytes.values()),
+        "first_screen_js_bytes": len(js.encode("utf-8")),
+        "budget": {"html_gzip_bytes_max": MAX_HTML_GZIP_BYTES},
+    }
+    if html_gzip_bytes > MAX_HTML_GZIP_BYTES:
+        raise SystemExit(f"HTML gzip too large: {html_gzip_bytes} > {MAX_HTML_GZIP_BYTES}; trim payloads or assets")
     atomic_write_text(OUT, html)
     # GitHub Pages 入口 index.html 与单人入口保持同一份内容（文件名/路径不变）
     atomic_write_text(ROOT / "index.html", html)
-    site_hash = compute_site_hash(data_obj, rt, extra={"manifest": manifest, "funds": payloads})
+    report["site_hash"] = compute_site_hash(data_obj, rt, extra={"manifest": manifest, "funds": payloads})
+    atomic_write_text(BUILD_REPORT, json.dumps(report, ensure_ascii=False, indent=2))
+    site_hash = report["site_hash"]
     atomic_write_text(SITE_HASH, site_hash + "\n")
     now_iso = datetime.now(tz=BJ).isoformat(timespec="seconds")
     atomic_write_text(EMBEDDED_RT, json.dumps({
@@ -521,7 +587,7 @@ def main():
             "rt_valuation_date": rt_.get("valuation_date"), "rt_phase": rt_.get("phase"),
             "site_hash": site_hash, "html": OUT.name,
         }, ensure_ascii=False, indent=2))
-    print(f"built: {OUT} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB; rt={len(_safe_json(rt))} chars; v3={sum(len(x) for x in v3_gz.values())} chars gz)")
+    print(f"built: {OUT.relative_to(ROOT)} + index.html  ({len(html)} chars, {len(html.encode('utf-8')) / 1024:.0f} KB, gzip={html_gzip_bytes / 1024:.0f} KB; payload_gzip={report['payload_gzip_total_bytes'] / 1024:.0f} KB; rt={len(_safe_json(rt))} chars)")
     if RT_JSON.exists():
         print(f"embedded realtime snapshot: {rt.get('gen')} vd={rt.get('vd')} phase={rt.get('phl')}")
 

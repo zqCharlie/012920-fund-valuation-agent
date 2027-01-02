@@ -332,7 +332,7 @@ def main():
                  "manager_alert": bool(alerts), "note": "文本-持仓背离/同门/香港分歧作为 G7 置信说明输入，未直接改区间宽度（需先过覆盖率检验）"}
     try:
         le = gm.live_estimate(); g7_inputs["model_dispersion_pp"] = round(abs(le["g4_calib_pct"] - le["g5_ridge_pct"]), 3)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
 
     res = {"generated_at": TODAY, "pit": pit, "cohort_full_overlap": full_ov, "transitions": transitions,

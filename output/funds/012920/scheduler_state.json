@@ -15,7 +15,7 @@
       "last_snapshot_gen": "2027-01-01T15:35:47+08:00",
       "last_snapshot_age_sec": -1.6,
       "retries": 1,
-      "last_error": "{\"ok\": false, \"error\": \"ValueError: 新快照质量 poor（可用权重 30.61%），保留同目标/时段上次成功快照（2027-01-01T15:35:47+08:00）\", \"out\": \"/home/user/Doubao/chats/38462970991738626/fund_valuation_agent/output/realtime/live_now.json\"}",
+      "last_error": "{\"ok\": false, \"error\": \"ValueError: 新快照质量 poor（可用权重 30.61%），保留同目标/时段上次成功快照（2027-01-01T15:35:47+08:00）\", \"out\": \"output/realtime/live_now.json\"}",
       "degraded": false,
       "next_attempt_at": null,
       "last_due_reason": "interval>=600s"
@@ -38,7 +38,7 @@
       "last_success": "2027-01-01T17:36:37+08:00",
       "retries": 0,
       "last_error": null,
-      "archive_path": "/home/user/Doubao/chats/38462970991738626/fund_valuation_agent/output/weekly/weekly_review_20261231.md"
+      "archive_path": "output/weekly/weekly_review_20261231.md"
     },
     "monthly_archive": {},
     "heal_refresh": {}

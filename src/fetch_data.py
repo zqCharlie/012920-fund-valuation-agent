@@ -80,14 +80,14 @@ def fetch_nav(force=False):
             df = pd.concat([keep, new], ignore_index=True).sort_values("date").drop_duplicates("date", keep="last").reset_index(drop=True)
         else:
             df = new.sort_values("date").reset_index(drop=True)
-    except Exception as e1:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e1:
         try:
             ak = _ak()
             df = ak.fund_open_fund_info_em(symbol=FUND, indicator="单位净值走势")
             df.columns = ["date", "nav", "pct_chg"]
             df["date"] = pd.to_datetime(df["date"])
             df = df.sort_values("date").reset_index(drop=True)
-        except Exception as e2:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e2:
             if out.exists():
                 chk = pd.read_csv(out, parse_dates=["date"])
                 print(f"[nav] 抓取失败（f10: {e1}; akshare: {e2}），保留本地 {len(chk)} 行至 {chk['date'].max().date()}")
@@ -121,7 +121,7 @@ def fetch_holdings(force=False):
             if len(h):
                 h["year"] = y
                 parts.append(h)
-        except Exception as e:  # pragma: no cover
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:  # pragma: no cover
             print("  holdings err", y, e)
         time.sleep(0.3)
     df = pd.concat(parts, ignore_index=True)
@@ -155,7 +155,7 @@ def fetch_asset_alloc(force=False):
         s = str(x).replace("%", "").replace("---", "").strip()
         try:
             return float(s) / 100.0
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             return None
 
     df = pd.DataFrame({
@@ -268,7 +268,7 @@ def fetch_stocks(force=False):
             df.to_csv(out, index=False)
             ok.append(code)
             print(f"  [stock:{code}] {market} {len(df)} rows → {df['date'].max().date()}")
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             fail.append((code, repr(e)[:120]))
             print(f"  [stock:{code}] FAIL {e}")
         time.sleep(0.25)

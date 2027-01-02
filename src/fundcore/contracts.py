@@ -1,63 +1,167 @@
 # -*- coding: utf-8 -*-
-"""console_payload.v1 / block 状态校验。"""
-from __future__ import annotations
-import json
-from pathlib import Path
-from typing import Any, Dict, List
+"""console_payload.v1 运行时契约（pydantic v2）。
 
-SCHEMA_PATH = Path(__file__).resolve().parent / "payload" / "schemas" / "console_payload.v1.json"
+- 运行时以本模块的 ConsolePayload 为准；payload/schemas/console_payload.v1.json
+  仅保留为文档/外部消费用途。
+- 校验失败抛出 pydantic.ValidationError，并给出字段路径（如 realtime.today_live.status）。
+"""
+from __future__ import annotations
+
+from typing import Any, Dict, List, Literal, Optional
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+
+STATUS_ENUM = {"not_configured", "not_applicable", "pending", "partial", "available"}
 REQUIRED = ["schema_version", "fund", "meta", "overview", "realtime", "backtest", "adjust",
             "fund_detail", "rules", "manager", "governance", "quality"]
-STATUS_ENUM = {"not_configured", "not_applicable", "pending", "partial", "available"}
+
+
+class _OpenModel(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+
+class FundModel(_OpenModel):
+    code: str = Field(min_length=1)
+    name: str
+    share_classes: List[Any]
+    inception_date: str
+    company: str
+    managers: List[Any]
+
+
+class SamplePublic(_OpenModel):
+    start: Optional[str] = None
+    end: Optional[str] = None
+    n: Optional[int] = None
+
+
+class MetaSample(_OpenModel):
+    public: SamplePublic
+
+
+class MetaModel(_OpenModel):
+    champion: str = Field(min_length=1)
+    sample: MetaSample
+    capabilities: Dict[str, Any]
+
+
+class BlockModel(_OpenModel):
+    available: bool
+    status: Literal["not_configured", "not_applicable", "pending", "partial", "available"]
+    reason: Optional[str] = None
+    data: Any = None
+
+
+class RealtimeModel(_OpenModel):
+    today_live: BlockModel
+    prev_close: BlockModel
+    ledger: Any
+    eod_history: List[Any]
+
+
+class OverviewModel(_OpenModel):
+    hero: Any
+    metrics: Any
+    model_rows: Any
+    series: Any
+    recent: Any
+
+
+class BacktestModel(_OpenModel):
+    windows: Any
+    models: Any
+    metric_names: Any
+    sample: Any
+
+
+class AdjustModel(_OpenModel):
+    weights: Any
+    betas: Any
+    experts: Any
+    governance: Any
+    alerts: Any
+    weekly: Any
+
+
+class FundDetailModel(_OpenModel):
+    profile: Any
+    quarters: Any
+    alloc: Any
+    holdings: Any
+    events: Any
+    sources: Any
+
+
+class RulesModel(_OpenModel):
+    pipeline: Any
+    formulas: Any
+    factor_sources: Any
+    regulatory: Any
+    limitations: Any
+    reproduce: Any
+
+
+class ManagerModel(_OpenModel):
+    managers: Any
+    tabs: Any
+    manifest: Any
+
+
+class GovernanceModel(_OpenModel):
+    model_registry: Any
+    lockbox: Any
+
+
+class QualityModel(_OpenModel):
+    blocks: List[Any]
+    gate: Any
+    reasons: Any
+    # 其余质量指标（method_version/input_hash/positions_weight_pct 等）由 extra=allow 保留
+
+
+class ConsolePayload(_OpenModel):
+    schema_version: Literal["console_payload.v1"]
+    fund: FundModel
+    meta: MetaModel
+    overview: OverviewModel
+    realtime: RealtimeModel
+    backtest: BacktestModel
+    adjust: AdjustModel
+    fund_detail: FundDetailModel
+    rules: RulesModel
+    manager: ManagerModel
+    governance: GovernanceModel
+    quality: QualityModel
+
+
+def _format_errors(exc: ValidationError) -> List[str]:
+    out: List[str] = []
+    for e in exc.errors():
+        loc = ".".join(str(x) for x in e.get("loc", ())) or "payload"
+        out.append(f"{loc}: {e.get('msg', 'invalid')}")
+    return out
 
 
 def validate_console_payload(payload: Dict[str, Any], strict_blocks: bool = True) -> List[str]:
-    errs: List[str] = []
-    if not isinstance(payload, dict):
-        return ["payload is not an object"]
-    for k in REQUIRED:
-        if k not in payload:
-            errs.append(f"missing required top-level key: {k}")
-    if payload.get("schema_version") != "console_payload.v1":
-        errs.append("schema_version must be console_payload.v1")
-    # 基本类型检查
-    for k in ("fund", "meta", "overview", "realtime", "backtest", "adjust", "fund_detail",
-              "rules", "manager", "governance", "quality"):
-        if k in payload and not isinstance(payload.get(k), dict):
-            errs.append(f"{k} must be object")
-    fund = payload.get("fund") or {}
-    for fk in ("code", "name", "share_classes", "inception_date", "company", "managers"):
-        if fk not in fund:
-            errs.append(f"fund missing {fk}")
-    if not isinstance(fund.get("share_classes", []), list):
-        errs.append("fund.share_classes must be list")
-    meta = payload.get("meta") or {}
-    for mk in ("champion", "sample", "capabilities"):
-        if mk not in meta:
-            errs.append(f"meta missing {mk}")
-    sample = meta.get("sample") or {}
-    pub = sample.get("public") or {}
-    for sk in ("start", "end", "n"):
-        if sk not in pub:
-            errs.append(f"meta.sample.public missing {sk}")
-    rt = payload.get("realtime") or {}
-    if strict_blocks:
-        for name in ("today_live", "prev_close"):
-            b = rt.get(name)
-            if not isinstance(b, dict):
-                errs.append(f"realtime.{name} must be block object")
-                continue
-            if "available" not in b or "status" not in b:
-                errs.append(f"realtime.{name} missing available/status")
-            if b.get("status") not in STATUS_ENUM:
-                errs.append(f"realtime.{name}.status invalid: {b.get('status')}")
-    for k in ("overview", "backtest", "adjust", "fund_detail", "rules", "manager", "governance", "quality"):
-        if k in payload and not isinstance(payload.get(k), dict):
-            errs.append(f"{k} must be object")
-    return errs
+    """兼容旧接口：返回错误文本列表；校验核心由 ConsolePayload 执行。"""
+    try:
+        model = ConsolePayload.model_validate(payload)
+    except ValidationError as exc:
+        errs = _format_errors(exc)
+        if not strict_blocks:
+            errs = [e for e in errs if not e.startswith("realtime.today_live") and not e.startswith("realtime.prev_close")]
+        return errs
+    if not strict_blocks:
+        # 非严格模式下补齐 block 检查语义：仍返回空，宽松调用方自行处理缺省块
+        return []
+    return []
 
 
-def assert_valid(payload: Dict[str, Any]) -> None:
-    errs = validate_console_payload(payload)
-    if errs:
-        raise ValueError("console_payload.v1 validation failed: " + "; ".join(errs))
+def assert_valid(payload: Dict[str, Any]) -> ConsolePayload:
+    """运行时严格校验：坏 payload 直接抛出 pydantic.ValidationError（带字段 loc）。"""
+    return ConsolePayload.model_validate(payload)
+
+
+def validate_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """返回规范化后的 payload dict（便于调用方读取默认值）。"""
+    return assert_valid(payload).model_dump(mode="python")

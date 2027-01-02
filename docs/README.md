@@ -1,42 +1,40 @@
-# 基金估值观测台文档中心
+# 多基金估值观测台（012920 / 539002 / 002891）文档入口
 
-> 统一入口：`fund_valuation_agent/docs/`（对话根目录 `docs` 为软链）。
-> 规范：多基金通用文档不以 `012920` 开头；单基金专用文档保留 `012920`。当前版本 **V3.3.4**（2027-01-02 全部质检通过；GitHub main 已同步，线上观测台页与 GitHub Pages 已更新）。
+> 文档治理：S3-06 起**全库仅保留 12 篇 Markdown**（`find docs -name "*.md" | wc -l` = 12）。
+> 历史设计与报告已合并保留：`05_reports/CHANGELOG.md`、`99_archive/ARCHIVE.md`。
+> 现行验收与已知问题：`05_reports/RPT-004`、`05_reports/RPT-005`。
 
-## 先看这几份
+## 推荐阅读顺序
 
-1. **总设计方案（总纲，先看这篇）**：[DES-000](02_design/DES-000_多基金估值观测台总体设计方案_V3.3.4.md)
-2. **当前架构/代码地图**：[ARC-001](01_architecture/ARC-001_多基金估值观测台当前架构与实现_V3.3.4.md)
-3. **新增基金可复用接入方案**：[ARC-002](01_architecture/ARC-002_多基金观测台可复用接入方案_V3.4.0.md)
-4. **分支设计：V3.2.0 共享视图重构**：[DES-001](02_design/DES-001_观测台V3.2.0_共享视图重构与数据对等设计方案.md)
-5. **分支设计：V3.3.0–V3.4.0 数据建模补齐与统一架构**：[DES-002](02_design/DES-002_观测台V3.3.0-V3.4.0_数据建模全量补齐与统一架构设计方案.md)
-6. **分支设计：V3.3.4 全基金实时刷新与定时调度（含口令）**：[DES-003](02_design/DES-003_多基金实时刷新与定时调度设计方案_V3.3.4.md)
-7. **本轮完整实施/验收报告**：[RPT-001](05_reports/RPT-001_V3.3.0-V3.3.4实施报告_20270102.md)
-8. **专项验收记录**：[RPT-002](05_reports/RPT-002_三基金经理研究与统一契约验收_20270102.md)
-9. **发布前全局质检与发布清单**：[RPT-003](05_reports/RPT-003_发布前全局质检报告与发布清单_20270102.md)
-10. **多基金模型/锁盒状态**：[MOD-003](03_model_data/MOD-003_多基金模型与2027锁盒状态说明_V3.3.4.md)
-11. **数据质量与口径**：[DATA-001](03_model_data/DATA-001_三基金数据质量与口径说明_V3.3.4.md)
-12. **文档治理/发布规范**：[OPS-001](04_operations/OPS-001_文档治理与发布规范.md)
-13. **完整登记表（含归档映射）**：[DOCUMENT_REGISTER.md](DOCUMENT_REGISTER.md)
+1. **全项目总设计（总纲）**：[DES-000 多基金估值观测台总体设计方案 V3.3.4](02_design/DES-000_多基金估值观测台总体设计方案_V3.3.4.md)
+2. **现行架构 / 接入 / 运行**：[ARC-001 架构、接入与运行说明 V3.3.4](01_architecture/ARC-001_多基金估值观测台架构与接入运行说明_V3.3.4.md)
+3. **模型与锁盒档案**：[MOD-001 012920 模型与多基金锁盒状态 V3.3.4](03_model_data/MOD-001_012920估值模型与锁盒档案_V3.3.4.md)
+4. **前瞻评估协议**：[MOD-002 前瞻评估协议](03_model_data/MOD-002_前瞻评估协议.md)
+5. **数据质量与口径**：[DATA-001 三基金数据质量与口径说明 V3.3.4](03_model_data/DATA-001_三基金数据质量与口径说明_V3.3.4.md)
+6. **运维 / 文档治理 / 发布**：[OPS-001](04_operations/OPS-001_文档治理与发布规范.md)
+7. **现行验收报告**：[RPT-004 诊断整改逐条核对](05_reports/RPT-004_诊断与整改任务书逐条核对与验收报告_20270102.md)、[RPT-005 S3 工程治理验收](05_reports/RPT-005_S3工程治理整改验收报告_20270102.md)
+8. **历史报告合并**：[CHANGELOG.md](05_reports/CHANGELOG.md)（RPT-001/002/003 原文 + 已知问题清单）
+9. **历史设计与旧版归档**：[ARCHIVE.md](99_archive/ARCHIVE.md)（DES-001/002/003 + 99_archive 全部原文）
+10. **文档登记表**：[DOCUMENT_REGISTER.md](DOCUMENT_REGISTER.md)
 
-## 分类目录
-- `01_architecture/` 架构与接入（ARC）
-- `02_design/` 设计方案（DES）
-- `03_model_data/` 模型、模型卡、数据口径（MOD / DATA）
-- `04_operations/` 流程规范（OPS）
-- `05_reports/` 实施与验收报告（RPT）
-- `99_archive/legacy_v0_v2/` 单基金 V0.x–V2 历史
-- `99_archive/superseded_v3/` 被取代的 V2.0.0–V3.1.0 方案与报告（含旧 ARC-002 V3.1.0）
-
-## 发布与验证（V3.3.4 收尾基线）
+## 快速验证
 
 ```bash
-cd fund_valuation_agent
-PYTHONPATH=src python3 -m unittest discover -s tests -q   # 151 tests OK
-node --check site/core/fv_core.js && node --check site/core/manager.js \
-  && node --check site/app.js && node --check site/v3.js
-PYTHONPATH=src python3 src/build_site.py                 # 778,541 chars (819,316 bytes / 800 KB)
-python3 /tmp/regress_v34.py                              # 0 problems / 0 errors
+# 1) 单测（当前 200 tests）
+PYTHONPATH=src python3 -m unittest discover -s tests -q
+# 2) 前端模块打包 + 站点构建（自动调用 src/bundle_site_js.py，内联单文件）
+PYTHONPATH=src python3 src/build_site.py
+# 3) E2E / axe
+python3 tests/e2e/audit_console.py
+# 4) 数据资产校验/恢复（新 clone 如缺少大文件）
+python3 scripts/hydrate_data.py --check
+python3 scripts/hydrate_data.py --source /path/to/full/data
+# 5) 刷新入口（产生 output/logs/run_<run_id>.log）
+PYTHONPATH=src python3 src/refresh_all_realtime.py --once
 ```
 
-说明：V3.3.2 历史回填与经理研究 MR1–MR7 已完成（539002 MR2/MR4/MR6 经核查不适用；002891 MR2 partial、MR6 未过门槛；012920 MR3 partial）；539002 公共样本 n=515 的 27 天官方 NAV 休市缺口按不可抗力如实披露，未伪造补齐。`DES-002` 仅为 V3.3.0–V3.4.0 分支设计，全项目总设计见 `DES-000`。
+## 现行口径要点
+
+- 012920 模型、2027 lockbox、predictions_ledger 与实时快照结构保持锁定；新基金复用统一观测台外壳与 8 视图。
+- 评估口径：selection `2024-04-01→2025-12-31`、reporting `2026-01-01→2026-12-30`，两窗口硬断言无交集。
+- 已知限制：见 `RPT-004` §6 与 `CHANGELOG.md` §0，不在本文粉饰。

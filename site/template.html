@@ -4,26 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3EF">
+<meta name="color-scheme" content="light dark">
 <script>
 (function () {
   var ids = ['forest', 'midnight', 'glacier', 'ember', 'aurora', 'obsidian', 'swiss'];
-  var saved = '';
-  try { saved = localStorage.getItem('fund_console_theme') || ''; } catch (e) { saved = ''; }
-  if (ids.indexOf(saved) < 0) saved = 'forest';
-  document.documentElement.setAttribute('data-theme', saved);
   var colors = { forest: '#F2F3EF', midnight: '#070C14', glacier: '#EDF4FC', ember: '#F6EFE5', aurora: '#F3F0FB', obsidian: '#08090C', swiss: '#F3EFE4' };
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta && colors[saved]) meta.setAttribute('content', colors[saved]);
+  function savedTheme() { try { return localStorage.getItem('fund_console_theme') || ''; } catch (e) { return ''; } }
+  function apply(id) {
+    document.documentElement.setAttribute('data-theme', id);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && colors[id]) meta.setAttribute('content', colors[id]);
+  }
+  var saved = savedTheme();
+  var dark = false; try { dark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+  apply((ids.indexOf(saved) >= 0) ? saved : (dark ? 'midnight' : 'forest'));
+  window.__applySystemScheme = function () {
+    var s = savedTheme();
+    if (ids.indexOf(s) >= 0) return;
+    var d = false; try { d = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+    apply(d ? 'midnight' : 'forest');
+  };
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', window.__applySystemScheme);
+    else if (mq.addListener) mq.addListener(window.__applySystemScheme);
+  } catch (e) {}
 })();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B3329'/%3E%3Cpath d='M15 42V30M24 42V20M33 42V27M42 42V15' stroke='%23E7EFEA' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='18' r='5' fill='%23D1A55A'/%3E%3C/svg%3E">
 <title>基金估值观测台</title>
 <meta name="description" content="基金估值观测台（012920 / 539002 / 002891）：横向对比主推模型、实时估算与收益误差，统一入口查看今日实时、上日收盘、回测验证、模型调整、基金档案与经理研究。研究估算，非官方净值。">
 <meta name="apple-mobile-web-app-title" content="基金估值观测台">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
 <meta property="og:title" content="基金估值观测台">
 <meta property="og:description" content="基金估值观测台（012920 / 539002 / 002891）：统一入口查看三只基金的主推模型、实时估算、上日收盘、回测验证与基金档案。研究估算，非官方净值。">
 <meta property="og:site_name" content="基金估值观测台">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 __CSS_INLINE__
 </style>
@@ -60,6 +79,7 @@ __CSS_INLINE__
       <div class="chips" id="chips"></div>
     </header>
     <main class="view v3-view" id="view" tabindex="-1">
+      <div id="boot-skeleton" class="boot-skeleton" role="status" aria-live="polite"><span>正在解压数据…</span><i></i><i></i><i></i></div>
       <noscript><p style="padding:30px 0">本页需要启用 JavaScript 才能显示图表与数据。</p></noscript>
     </main>
     <footer class="foot v3-foot" id="foot"></footer>
@@ -73,6 +93,9 @@ __CSS_INLINE__
 window.__runConsole = function(){
 __JS_INLINE__
 };
+</script>
+<script>
+__PAKO_JS__
 </script>
 <script>
 __BOOT_SCRIPT__

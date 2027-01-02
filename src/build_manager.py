@@ -5,7 +5,7 @@ build_manager.py — V2 V0.2.0 经理研究层（MR1/MR4/MR5）：
   MR4 香港同策略影子：LU3410895810（主基金，2026-08-03 成立）与 HK0001370094（联接，2026-11-26 成立）——
       尚无完整持仓与周年报告，页面诚实展示「新成立，数据未获取/待核验」，不进入模型
   MR5 投资展望文本主题：从 knowledge/report_text 的 5 份定期报告抽取 4.5/4.6 段与主题词，逐期留痕
-  MR6 门槛：未经样本外验证的经理/同门/文本信号只展示，不进模型
+  MR6 门槛：未经前瞻验证的经理/同门/文本信号只展示，不进模型
 
 产物：data/manager_master.json、data/manager_outlook.json、data/manager_style.json
 """
@@ -158,7 +158,7 @@ def main():
     try:
         gm = json.loads((ROOT / "output" / "gn_pk_metrics.json").read_text(encoding="utf-8"))
         style["factor"] = {"coef": gm["live"]["g4_coef"], "as_of": gm["live"]["valuation_date"]}
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         style["factor"] = None
     _cf = ROOT / "output" / "g4_coef_history.csv"
     if _cf.exists():

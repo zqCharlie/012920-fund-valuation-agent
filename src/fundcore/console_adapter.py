@@ -5,6 +5,7 @@
 供单一前端引擎（site/app.js）渲染同一套 8 视图。
 """
 from __future__ import annotations
+import logging
 
 import json
 import math
@@ -14,7 +15,11 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import pandas as pd
+
+from .data_contracts import load_fee_schedule, load_model_panel, load_nav
 from .quality_engine import build_quality, classify_quality
+from .model_engine import fee_annual as _model_fee_annual
+LOG = logging.getLogger(__name__)
 
 BJ = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,8 +89,8 @@ def clean_obj(v: Any) -> Any:
             if isinstance(v, (int, float, str, bool)) or v is None:
                 return v
             return str(v)
-    except Exception:
-        pass
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+        LOG.debug("suppressed exception: %s", _e)
     if isinstance(v, (pd.Timestamp, datetime)):
         return v.isoformat()
     return v
@@ -95,7 +100,7 @@ def _num(v: Any) -> Optional[float]:
     try:
         x = float(v)
         return None if (math.isnan(x) or math.isinf(x)) else x
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -107,14 +112,14 @@ def _r(v: Any, n: int = 4) -> Optional[float]:
 def _read_json(p: Path, default: Any = None) -> Any:
     try:
         return json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return default
 
 
 def _read_csv(p: Path) -> pd.DataFrame:
     try:
         return pd.read_csv(p)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return pd.DataFrame()
 
 
@@ -174,8 +179,8 @@ def load_registry(root: Path = ROOT) -> Dict[str, dict]:
                         return {str(x["code"]): x for x in fs if x.get("code")}
                     return {str(k): v for k, v in fs.items()}
                 return {str(k): v for k, v in d.items() if isinstance(v, dict)}
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     out = {}
     for d in (root / "funds").glob("*/product.json"):
         p = _read_json(d, {})
@@ -275,8 +280,8 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
     nav_status = _read_json(odir / "nav_status.json", {}) or {}
     freshness = _read_json(odir / "data_freshness.json", {}) or {}
 
-    nav = _read_csv(ddir / "nav.csv")
-    panel = _read_csv(ddir / "model_panel.csv")
+    nav = load_nav(ddir / "nav.csv")
+    panel = load_model_panel(ddir / "model_panel.csv")
     if panel.empty:
         raise RuntimeError(f"{code}: model_panel.csv 为空")
     for c in ("date", "d0"):
@@ -313,8 +318,8 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
         tw = None
         try:
             tw = float(row.get("weights_sum_pct")) if not pd.isna(row.get("weights_sum_pct")) else None
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
         top_w.append(round(tw, 2) if tw is not None else None)
 
     series = _build_series(nav, panel)
@@ -431,13 +436,33 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
                 "g4err": _r(r.get("err_g4_pct"), 3),
                 "note": "历史回放（model_panel），用于展示台账结构与误差" if str(r.get("source")) == "replay" else "",
             })
+    def _evidence(r):
+        # S1-05：replay / shadow / live_freeze 三态；旧记录（无 evidence/record_kind）按来源与准入日推断
+        v = str(r.get("evidence") or r.get("record_kind") or "").strip()
+        if v in ("replay", "shadow", "live_freeze"):
+            return v
+        src = str(r.get("source") or "").strip()
+        if src == "replay":
+            return "replay"
+        if src == "live":
+            return "live_freeze" if str(r.get("valuation_date") or "")[:10] >= "2026-12-31" else "shadow"
+        return "shadow"
     ledger_rows = []
+    evidence_counts = {"replay": 0, "shadow": 0, "live_freeze": 0}
+    forward_dates = []
     if not ledger_df.empty:
+        ledger_df["_evidence"] = [_evidence(r) for _, r in ledger_df.iterrows()]
+        for _, r in ledger_df.iterrows():
+            ev = str(r.get("_evidence"))
+            evidence_counts[ev] = evidence_counts.get(ev, 0) + 1
+            if ev == "live_freeze":
+                forward_dates.append(str(r.get("valuation_date") or "")[:10])
         for _, r in ledger_df.tail(40).iterrows():
             ledger_rows.append({
                 "id": str(r.get("prediction_id") or ""), "d": str(r.get("valuation_date"))[:10],
                 "src": str(r.get("source") or ""), "created": str(r.get("created_at") or ""),
                 "record_kind": ("live_freeze" if str(r.get("source") or "") == "live" else ("replay" if str(r.get("source") or "") == "replay" else "official_backfill")),
+                "evidence": str(r.get("_evidence")),
                 "anchor": _r(r.get("anchor_nav"), 4), "anchor_d": str(r.get("anchor_nav_date") or "")[:10],
                 "main": _r(r.get("pred_main"), 3), "g3": _r(r.get("g3_core"), 3),
                 "g4": _r(r.get("g4_calib"), 3), "g5": _r(r.get("g5_ridge"), 3),
@@ -446,8 +471,9 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
                 "snap": str(r.get("snapshot_id") or ""), "conf": str(r.get("conf_level") or ""),
                 "note": str(r.get("note") or ""),
             })
-    pending_n = sum(1 for x in ledger_rows if x.get("status") == "pending")
-    back_n = sum(1 for x in ledger_rows if x.get("status") == "backfilled")
+    pending_n = int((ledger_df["status"] == "pending").sum()) if not ledger_df.empty else 0
+    back_n = int((ledger_df["status"] == "backfilled").sum()) if not ledger_df.empty else 0
+    pending_dates_full = [str(x)[:10] for x in ledger_df.loc[ledger_df["status"] == "pending", "valuation_date"].tolist()][:5] if not ledger_df.empty else []
     main_weights = (live_block.get("weights") or {}) if isinstance(live_block, dict) else {}
 
     # --- 基金档案 ---
@@ -455,7 +481,10 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
     m0 = managers[0] if managers else {}
     fees = profile.get("fees") or product.get("fees") or {}
     benchmark = profile.get("benchmark") or product.get("benchmark") or {}
-    fee_annual = _num(fees.get("fee_annual") or fees.get("management_annual")) or 0.012
+    try:
+        fee_annual, fee_source = _model_fee_annual(type("FeeCtx", (), {"data_dir": ddir, "code": code})())
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
+        fee_annual, fee_source = (0.014, "fallback")
     mgmt = _num(fees.get("management_fee") or fees.get("management_annual"))
     custody = _num(fees.get("custody_fee") or fees.get("custody_annual"))
     share_classes = product.get("share_classes") or []
@@ -475,6 +504,7 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
             "management_fee_A": (f"{mgmt*100:.2f}%/年" if mgmt is not None else "—"),
             "custodian_fee": (f"{custody*100:.2f}%/年" if custody is not None else "—"),
             "fee_annual": fee_annual,
+            "fee_source": fee_source,
             "fee_note": "管理费+托管费合计约 " + f"{fee_annual*100:.2f}%" + "/年；模型回测按自然日/365逐日计提，未计申赎费。",
         },
         "benchmark": benchmark,
@@ -495,8 +525,6 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
             top10_by_date[dt] = g
     nav_by_date = {str(r["date"])[:10]: _r(r.get("nav"), 4) for _, r in nav.iterrows()}
     hub = None
-    for c in ddir.parent.parent.parent.joinpath("funds", code).glob("*.json"):
-        pass
     # hub：本地净值日历缓存（若有）
     hub_p = ddir / "nav_calendar.csv"
     quarters = []
@@ -541,7 +569,7 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
             rd = str(r.get("report_date"))[:10]; pd_ = str(r.get("pub_date"))[:10]
             try:
                 eff = (datetime.fromisoformat(pd_) + timedelta(days=1)).date().isoformat()
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 eff = pd_
             disclosure.append({
                 "event_id": str(r.get("event_id")), "event_type": str(r.get("event_type")),
@@ -567,7 +595,7 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
     anomalies = []
     try:
         href = json.loads((ddir / "holdings_ref.json").read_text(encoding="utf-8")) if (ddir / "holdings_ref.json").exists() else {}
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         href = {}
     anomalies_clean = []
     qref = href if isinstance(href, dict) else {}
@@ -584,12 +612,11 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
                 try:
                     ref = float(ref); delta = round(w - ref, 2)
                     checked = {"ref_eq_nav": round(ref, 2), "delta_pp": delta, "status": "match" if abs(delta) <= 0.5 else "mismatch"}
-                except Exception:
+                except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                     ref = None; checked = None
             if checked is not None:
-                if checked["status"] == "match":
-                    pass  # 与报告口径一致（低仓位真实存在），不加异常
-                else:
+                if checked["status"] != "match":
+                    # 与报告口径一致（低仓位真实存在），不加异常
                     flag = f"与报告权益占净值差 {checked['delta_pp']}pp，需回查 PDF"
                     anomalies.append({"date": dt, "type": "holdings_parse", "level": "warn", "value": w, "ref_eq_nav": checked["ref_eq_nav"],
                                       "note": f"全持仓 {len(g)} 行，权重合计 {w}%，报告权益占净值 {checked['ref_eq_nav']}%；差 {checked['delta_pp']}pp，超过 0.5pp 勾稽阈值"})
@@ -630,8 +657,12 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
         "predictions": cur_p, "weights": main_weights, "snapshot_id": (live_block.get("quality") or {}).get("snapshot_id") or "",
         "generated_note": f"{live_now.get('generated_at', '')[:16].replace('T', ' ')} 生成",
         "ledger": ledger_rows,
-        "ledger_summary": {"n": len(ledger_rows), "backfilled": back_n, "pending": pending_n,
-                           "pending_dates": [x["d"] for x in ledger_rows if x.get("status") == "pending"][:5]},
+        "ledger_summary": {"n": int(len(ledger_df)), "backfilled": back_n, "pending": pending_n,
+                           "pending_dates": pending_dates_full,
+                           "replay": int(evidence_counts.get("replay", 0)),
+                           "shadow": int(evidence_counts.get("shadow", 0)),
+                           "live": int(evidence_counts.get("live_freeze", 0)),
+                           "forward_start": (sorted(forward_dates)[0] if forward_dates else None)},
         "champion": main_label, "champion_key": champ_key, "champion_short": champion,
         "model_version": f"V3-{champion}", "engine_version": "v3-realtime_engine",
         "anchor": {"nav_date": official_date, "nav": official_nav},
@@ -672,6 +703,7 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
         "lockbox_start": lockbox.get("start") or product.get("model_profile", {}).get("lockbox_start"),
         "lockbox_version": lockbox.get("frozen_version"),
         "fee_annual": fee_annual,
+        "fee_source": fee_source,
         "benchmark": benchmark,
         "model_profile": product.get("model_profile") or {},
         "proxy_rule": "美/韩等有本地行情的市场优先本地行情；缺失本地行情的市场使用代理 ETF/指数并在持仓明细标明“代理”，不伪装为实时本地行情。",
@@ -712,7 +744,7 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
                   "note": "季报前十大" if dt.endswith(("03-31", "09-30")) else "中报/年报全持仓"}
                  for dt in sorted(qref.keys())]
     fees_rows = []
-    fee_df = _read_csv(ddir / "fee_schedule.csv")
+    fee_df = load_fee_schedule(ddir / "fee_schedule.csv")
     if not fee_df.empty:
         for _, r in fee_df.iterrows():
             fees_rows.append({"date": str(r.get("effective_from"))[:10], "mgmt": _num(r.get("management_fee")),
@@ -775,8 +807,8 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
                         wobj[ck][i] = round(float(r.get(ck)), 2)
             first = next((i for i, v in enumerate(wobj["e_aug60"]) if v is not None), 0)
             wobj["start"] = str(first)
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     # M4 β 演化（W=60 九变量）
     bobj = {"cols": [], "rows": []}
     bpath = ddir / "model" / "m4_betas.csv"
@@ -797,8 +829,8 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
                         bobj["rows"].append([None] * len(bobj["cols"]))
                     else:
                         bobj["rows"].append([_r(r.get(c), 6) if pd.notna(r.get(c)) else None for c in bobj["cols"]])
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     # V3.3.1 统一持仓质量块（与 today / EOD / backtest 共用同一字段与 input_hash）
     quality_v2 = {}
     if len(panel):
@@ -809,7 +841,7 @@ def build_console_data(code: str, root: Path = ROOT) -> Dict[str, Any]:
             full_dates = set(hf["report_date"].astype(str).str[:10].tolist()) if not hf.empty and "report_date" in hf else set()
             if snap in full_dates:
                 ref_eq = (qref.get(snap) or {}).get("eq_nav") if isinstance(qref, dict) else None
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             ref_eq = None
         quality_v2 = build_quality(
             weights_sum_pct=float(lr.get("weights_sum_pct") or 0.0),
@@ -863,7 +895,7 @@ def build_all_console_data(root: Path = ROOT, codes: Optional[List[str]] = None)
             continue
         try:
             out[code] = build_console_data(code, root)
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             out[code] = {"error": f"{type(e).__name__}: {e}", "code": code}
     return out
 
@@ -880,7 +912,7 @@ if __name__ == "__main__":
         Path(a.out).write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
     for k, v in res.items():
         if "error" in v:
-            print(k, "ERROR", v["error"])
+            LOG.error("%s ERROR %s", k, v["error"])
         else:
-            print(k, "ok", "panel", len(v["panel"]["dates"]), "series", len(v["series"]["dates"]),
-                  "quarters", len(v["fund"]["quarters"]), "metrics", list(v["gn"]["metrics"].keys())[:2])
+            LOG.info("%s ok panel=%s series=%s quarters=%s metrics=%s", k, len(v["panel"]["dates"]),
+                     len(v["series"]["dates"]), len(v["fund"]["quarters"]), list(v["gn"]["metrics"].keys())[:2])

@@ -6,3 +6,11 @@ __pycache__/
 .env.*
 output/.scheduler.lock
 .tmp-tool-results/
+
+node_modules/
+
+# S3-04 大型只读资产（定期报告 PDF 不进 git；scripts/hydrate_data.py 按 manifest 校验恢复）
+data/funds/*/knowledge/reports/*.pdf
+funds/*/knowledge/hk_docs/*.pdf
+# 运行日志/失败记录（运行时生成）
+output/logs/

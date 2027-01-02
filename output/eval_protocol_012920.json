@@ -1,0 +1,162 @@
+{
+  "fund_code": "012920",
+  "protocol_version": "1.1",
+  "generated_for": "audit",
+  "selection_window": [
+    "2024-04-01",
+    "2025-12-31"
+  ],
+  "selection_label": "选型窗口",
+  "reporting_window": [
+    "2026-01-05",
+    "2026-12-30"
+  ],
+  "reporting_label": "独立汇报窗口（walk-forward，含一次因子集选择）",
+  "overlap_with_selection": false,
+  "window_assertion": {
+    "passed": true,
+    "rule": "selection.end < reporting.start",
+    "selection_window": [
+      "2024-04-01",
+      "2025-12-31"
+    ],
+    "reporting_window": [
+      "2026-01-01",
+      "2026-12-30"
+    ],
+    "gap_trading_days": null
+  },
+  "lockbox_review": {
+    "window": [
+      "2026-01-05",
+      "2026-12-30"
+    ],
+    "label": "锁定后复核（2026 起）"
+  },
+  "champion": "G4",
+  "ranking": {
+    "fund_code": "012920",
+    "basis": "walk-forward 独立汇报窗口（选型期之后；含一次因子集选择，非独立样本外验证）",
+    "metric": "MAE(pp)",
+    "champion": "G4",
+    "champion_mae": 0.5645,
+    "champion_rank": 1,
+    "n_candidates": 8,
+    "best": "G4",
+    "best_mae": 0.5645,
+    "champion_is_best": true,
+    "delta_mae_pp": 0.0,
+    "candidates": [
+      {
+        "key": "G4",
+        "label": "G4_两段校准",
+        "mae": 0.5645,
+        "rmse": 0.7175,
+        "n": 241,
+        "hit": 0.8921,
+        "source": "panel_reporting_window",
+        "bias": -0.0369,
+        "rank": 1
+      },
+      {
+        "key": "M5",
+        "label": "M5_在线集成",
+        "mae": 0.6486,
+        "rmse": 0.8411,
+        "n": 241,
+        "hit": 0.9004,
+        "source": "panel_reporting_window",
+        "bias": -0.0762,
+        "rank": 2
+      },
+      {
+        "key": "G5",
+        "label": "G5_标准化岭",
+        "mae": 0.6657,
+        "rmse": 0.8382,
+        "n": 241,
+        "hit": 0.8921,
+        "source": "panel_reporting_window",
+        "bias": -0.0582,
+        "rank": 3
+      },
+      {
+        "key": "M4",
+        "label": "M4_因子+信号",
+        "mae": 0.6749,
+        "rmse": 0.8739,
+        "n": 241,
+        "hit": 0.888,
+        "source": "panel_reporting_window",
+        "bias": -0.073,
+        "rank": 4
+      },
+      {
+        "key": "M3",
+        "label": "M3_纯因子",
+        "mae": 0.748,
+        "rmse": 0.9634,
+        "n": 241,
+        "hit": 0.8548,
+        "source": "panel_reporting_window",
+        "bias": -0.0613,
+        "rank": 5
+      },
+      {
+        "key": "G3",
+        "label": "G3_全持仓核心",
+        "mae": 0.8879,
+        "rmse": 1.2574,
+        "n": 241,
+        "hit": 0.9046,
+        "source": "panel_reporting_window",
+        "bias": -0.1235,
+        "rank": 6
+      },
+      {
+        "key": "M2",
+        "label": "G2_M2前十大穿透",
+        "mae": 0.8941,
+        "rmse": 1.2219,
+        "n": 241,
+        "hit": 0.9004,
+        "source": "panel_reporting_window",
+        "bias": -0.1132,
+        "rank": 7
+      },
+      {
+        "key": "M1",
+        "label": "G1_M1合同基准代理",
+        "mae": 1.4953,
+        "rmse": 2.0134,
+        "n": 241,
+        "hit": 0.7676,
+        "source": "panel_reporting_window",
+        "bias": -0.1504,
+        "rank": 8
+      }
+    ],
+    "significance": {
+      "status": "not_applicable",
+      "reason": "champion_is_best_in_reported_window"
+    },
+    "selection_window": [
+      "2024-04-01",
+      "2025-12-31"
+    ],
+    "reporting_window": [
+      "2026-01-05",
+      "2026-12-30"
+    ],
+    "n_days": 241,
+    "window_rule": "selection.end < reporting.start（两窗口无交集）",
+    "note": "排名由独立汇报窗口的 panel 重算；不改变已锁定主推，不构成投资建议"
+  },
+  "prospective": {
+    "start": "2027-01-04",
+    "min_n": 60,
+    "label": "真实前瞻（live）",
+    "note": "前瞻样本不足 min_n 时必须输出 insufficient_sample，不计算显著性"
+  },
+  "note": "选型窗口与汇报窗口已硬隔离且两窗口无交集；汇报窗口数值由 panel 重算；前瞻评估从 2027-01-04 起按 live_freeze 单独统计，n<60 不出显著性。"
+}

@@ -173,7 +173,7 @@ def resolve_live_estimate():
                 e = json.loads(p.read_text(encoding="utf-8"))
                 if e.get("valuation_date") and e.get("g4_pct") is not None:
                     cands.append((str(e["valuation_date"]), 2, _from_eod(e)))
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 continue
     lp = OUT / "live_predictions.jsonl"
     if lp.exists():
@@ -196,7 +196,7 @@ def resolve_live_estimate():
                     "est_nav_g4": r.get("est_nav_g4"), "est_nav_g5": r.get("est_nav_g5"),
                     "estimate_source": r.get("estimate_source") or "live_record",
                 }))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     for p in sorted(OUT.glob("live_estimate_g_*.json")):
         if p.name == "live_estimate_g_latest.json":
@@ -206,7 +206,7 @@ def resolve_live_estimate():
             vd = r.get("valuation_date")
             if vd and r.get("g4_calib_pct") is not None:
                 cands.append((str(vd), 0, r))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             continue
     if not cands:
         return {}
@@ -281,7 +281,7 @@ def build_g7_live(live, q80_live, q95_live):
     if _r5.exists():
         try:
             g7_inputs = json.loads(_r5.read_text(encoding="utf-8")).get("g7_inputs") or {}
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             g7_inputs = {}
     est = live.get("est_nav_g4")
     if est is None and anchor_nav is not None:
@@ -348,7 +348,7 @@ def main():
     try:
         _pk = json.loads((OUT / "gn_pk_metrics.json").read_text(encoding="utf-8"))
         g4_vs_m5_p = float(_pk["significance"]["G4_vs_M5"]["dm"]["p_value"])
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
     e_g4 = m["g4_calib"].to_numpy(float) - y
     ok6 = np.isfinite(g6)
@@ -484,7 +484,7 @@ def main():
     if logp.exists():
         try:
             existing = list(_csv.DictReader(open(logp, encoding="utf-8")))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             existing = []
     key = (monitor["as_of"], overall)
     if not any((r.get("as_of"), r.get("overall")) == key for r in existing):
@@ -556,7 +556,7 @@ def main():
                             "version": "C1-v1", "approval_status": "影子观察（未审批为 champion）",
                             "approved_by": "—", "approved_at": "—", "effective_to": "", "rollback_to": "G4-v1",
                             "evidence": "r4_cohort_mr6.json"})
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     reg_cols = ["model", "name", "params", "effective_from", "status", "note", "version", "approval_status",
                 "approved_by", "approved_at", "effective_to", "rollback_to", "evidence"]
@@ -570,7 +570,7 @@ def main():
             _oldh = pd.read_csv(histp, dtype=str).fillna("")
             _oldh = _oldh[_oldh["snapshot_date"] != run_date]
             _newh = pd.concat([_oldh, _newh], ignore_index=True)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     _newh.to_csv(histp, index=False)
     ap_log = [
@@ -591,7 +591,7 @@ def main():
             _keys = set(zip(_newap["date"], _newap["model"], _newap["action"]))
             _mask = [tuple(x) not in _keys for x in zip(_oldap["date"], _oldap["model"], _oldap["action"])]
             _newap = pd.concat([_oldap[_mask], _newap], ignore_index=True)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     _newap.to_csv(app, index=False)
 
@@ -641,7 +641,7 @@ def main():
                 _wins = "G4/G5 双通道" if (_s4["significant_better"] and _s5["significant_better"]) else ("G5 通道" if _s5["significant_better"] else ("G4 通道" if _s4["significant_better"] else "边缘通道"))
                 _r4msg = ("- V0.4.0：同门篮子 COHORT_T 在 %s 显著改善（G4 %.3f→%.3f，DM p=%.4f；G5 %.3f→%.3f，DM p=%.4f）→ 登记为 challenger 影子，主推仍为 G4；香港 master 月报仅影子展示，不进模型；文本信号仍只展示。"
                           % (_wins, _mm6["G4_base"]["mae"], _mm6["G4+COHORT_T"]["mae"], _s4["dm"]["p_value"], _mm6["G5_base"]["mae"], _mm6["G5+COHORT_T"]["mae"], _s5["dm"]["p_value"]))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     lines.append(_r4msg)
     lines.append("- V0.5.0/V0.6.0：补齐披露页码/解析置信度、资产桥与 T 类费率版本、原始/复权行情与拆股核查、D2 分市场门控；G7 置信纳入数据陈旧权重，g7_inputs 仅说明；告警落本地日志（外发渠道未配置，已如实标注）。")

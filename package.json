@@ -1,0 +1,8 @@
+{
+  "name": "fund-valuation-agent-site",
+  "private": true,
+  "description": "Build-time JS minifier for the single-file console (not required at runtime).",
+  "devDependencies": {
+    "terser": "^5.44.0"
+  }
+}

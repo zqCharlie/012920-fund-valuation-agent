@@ -1,0 +1,223 @@
+{
+  "fund_code": "539002",
+  "protocol_version": "1.1",
+  "generated_for": "audit",
+  "selection_window": [
+    "2024-04-01",
+    "2025-12-31"
+  ],
+  "selection_label": "选型窗口",
+  "reporting_window": [
+    "2026-01-05",
+    "2026-12-30"
+  ],
+  "reporting_label": "独立汇报窗口（walk-forward，含一次因子集选择）",
+  "overlap_with_selection": false,
+  "window_assertion": {
+    "passed": true,
+    "rule": "selection.end < reporting.start",
+    "selection_window": [
+      "2024-04-01",
+      "2025-12-31"
+    ],
+    "reporting_window": [
+      "2026-01-01",
+      "2026-12-30"
+    ],
+    "gap_trading_days": null
+  },
+  "lockbox_review": {
+    "window": [
+      "2026-01-05",
+      "2026-12-30"
+    ],
+    "label": "锁定后复核（2026 起）"
+  },
+  "champion": "M2",
+  "ranking": {
+    "fund_code": "539002",
+    "basis": "walk-forward 独立汇报窗口（选型期之后；含一次因子集选择，非独立样本外验证）",
+    "metric": "MAE(pp)",
+    "champion": "M2",
+    "champion_mae": 0.9845,
+    "champion_rank": 9,
+    "n_candidates": 12,
+    "best": "M4_W120",
+    "best_mae": 0.8145,
+    "champion_is_best": false,
+    "delta_mae_pp": 0.17,
+    "candidates": [
+      {
+        "key": "M4_W120",
+        "label": "m4_w120",
+        "mae": 0.8145,
+        "rmse": 1.0843,
+        "n": 231,
+        "hit": 0.8874,
+        "source": "panel_reporting_window",
+        "bias": -0.0328,
+        "rank": 1
+      },
+      {
+        "key": "M4",
+        "label": "m4",
+        "mae": 0.8276,
+        "rmse": 1.1324,
+        "n": 231,
+        "hit": 0.8961,
+        "source": "panel_reporting_window",
+        "bias": -0.0148,
+        "rank": 2
+      },
+      {
+        "key": "M4_W60",
+        "label": "m4_w60",
+        "mae": 0.8276,
+        "rmse": 1.1324,
+        "n": 231,
+        "hit": 0.8961,
+        "source": "panel_reporting_window",
+        "bias": -0.0148,
+        "rank": 3
+      },
+      {
+        "key": "M5",
+        "label": "m5",
+        "mae": 0.8339,
+        "rmse": 1.1152,
+        "n": 231,
+        "hit": 0.8874,
+        "source": "panel_reporting_window",
+        "bias": -0.0284,
+        "rank": 4
+      },
+      {
+        "key": "M4_W30",
+        "label": "m4_w30",
+        "mae": 0.8801,
+        "rmse": 1.1958,
+        "n": 231,
+        "hit": 0.8788,
+        "source": "panel_reporting_window",
+        "bias": -0.0175,
+        "rank": 5
+      },
+      {
+        "key": "G3",
+        "label": "g3",
+        "mae": 0.9286,
+        "rmse": 1.2603,
+        "n": 231,
+        "hit": 0.8831,
+        "source": "panel_reporting_window",
+        "bias": -0.0477,
+        "rank": 6
+      },
+      {
+        "key": "G6",
+        "label": "g6",
+        "mae": 0.9365,
+        "rmse": 1.2676,
+        "n": 231,
+        "hit": 0.8701,
+        "source": "panel_reporting_window",
+        "bias": -0.0304,
+        "rank": 7
+      },
+      {
+        "key": "M3",
+        "label": "m3",
+        "mae": 0.9775,
+        "rmse": 1.345,
+        "n": 231,
+        "hit": 0.8701,
+        "source": "panel_reporting_window",
+        "bias": -0.0076,
+        "rank": 8
+      },
+      {
+        "key": "M2",
+        "label": "m2",
+        "mae": 0.9845,
+        "rmse": 1.3447,
+        "n": 231,
+        "hit": 0.8874,
+        "source": "panel_reporting_window",
+        "bias": -0.0554,
+        "rank": 9
+      },
+      {
+        "key": "G4",
+        "label": "g4",
+        "mae": 0.9919,
+        "rmse": 1.3798,
+        "n": 231,
+        "hit": 0.8788,
+        "source": "panel_reporting_window",
+        "bias": -0.052,
+        "rank": 10
+      },
+      {
+        "key": "G5",
+        "label": "g5",
+        "mae": 1.0428,
+        "rmse": 1.3879,
+        "n": 231,
+        "hit": 0.8571,
+        "source": "panel_reporting_window",
+        "bias": -0.0235,
+        "rank": 11
+      },
+      {
+        "key": "M1",
+        "label": "m1",
+        "mae": 1.6023,
+        "rmse": 2.1672,
+        "n": 231,
+        "hit": 0.7879,
+        "source": "panel_reporting_window",
+        "bias": -0.1384,
+        "rank": 12
+      }
+    ],
+    "significance": {
+      "status": "ok",
+      "method": "Newey-West HAC DM(5% two-sided) + paired bootstrap",
+      "n": 231,
+      "window": [
+        "2026-01-05",
+        "2026-12-30"
+      ],
+      "mean_loss_diff_pp": 0.1699,
+      "dm_stat": 3.5375,
+      "dm_p_value": 0.000404,
+      "bootstrap_p_value": 0.001998,
+      "bootstrap_ci95": [
+        0.0699,
+        0.2613
+      ],
+      "n_boot": 1000,
+      "seed": 20270102,
+      "significant_5pct": true,
+      "interpretation": "差距在 5% 水平显著（主推劣于最佳候选）"
+    },
+    "selection_window": [
+      "2024-04-01",
+      "2025-12-31"
+    ],
+    "reporting_window": [
+      "2026-01-05",
+      "2026-12-30"
+    ],
+    "n_days": 231,
+    "window_rule": "selection.end < reporting.start（两窗口无交集）",
+    "note": "排名由独立汇报窗口的 panel 重算；不改变已锁定主推，不构成投资建议"
+  },
+  "prospective": {
+    "start": "2027-01-04",
+    "min_n": 60,
+    "label": "真实前瞻（live）",
+    "note": "前瞻样本不足 min_n 时必须输出 insufficient_sample，不计算显著性"
+  },
+  "note": "选型窗口与汇报窗口已硬隔离且两窗口无交集；汇报窗口数值由 panel 重算；前瞻评估从 2027-01-04 起按 live_freeze 单独统计，n<60 不出显著性。"
+}

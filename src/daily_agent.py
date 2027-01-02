@@ -89,7 +89,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
             raise RuntimeError(f"EOD 未冻结：{eod_file.name} 不存在，拒绝生成 {target} 上日收盘主推（等待 EOD 重试）")
         try:
             _eod = json.loads(eod_file.read_text(encoding="utf-8"))
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             raise RuntimeError(f"EOD 冻结文件无法读取：{eod_file.name}（{type(e).__name__}: {e}）")
         if _eod.get("valuation_date") != str(target)[:10] or _eod.get("g4_pct") is None:
             raise RuntimeError(f"EOD 冻结块无效：{eod_file.name} valuation_date={_eod.get('valuation_date')} g4_pct={_eod.get('g4_pct')}")
@@ -104,7 +104,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
                 print("[gate] degraded：" + "；".join((_q.get("degraded_reasons") or [])[:2]))
         except RuntimeError:
             raise
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     feat, ev, top = load_all()
     live = build_live_feature_row(target)
@@ -125,7 +125,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
     if fp.exists():
         try:
             snap_id = json.loads(fp.read_text(encoding="utf-8")).get("snapshot_id")
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             snap_id = None
     out = {
         "target_nav_date": target,
@@ -163,7 +163,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
             out["champion_model"] = "G4"
             out["model_version"] = "G4-v1"
             out["engine_version"] = "v2-V0.6.0"
-    except Exception as e:  # G 系列失败不阻断 legacy 预测，但留下可追溯提示
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:  # G 系列失败不阻断 legacy 预测，但留下可追溯提示
         out["g_series_error"] = str(e)
 
     # V0.8.0 桥接：美股收盘后由 V0.8.0 冻结的 EOD 估算块是「上日收盘」的权威数值；
@@ -214,7 +214,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
                 out["champion_model"] = "G4"
                 out["model_version"] = "G4-v1"
                 out["engine_version"] = "v2-V0.8.0"
-    except Exception as e:  # EOD 读取失败不阻断，但留下可追溯提示
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:  # EOD 读取失败不阻断，但留下可追溯提示
         out["eod_bridge_error"] = str(e)
 
     try:
@@ -237,7 +237,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
                 out["interval_95"] = g7["interval_95"]
             out["confidence"] = g7["confidence"]
             out["g7_method"] = g7.get("method")
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
         out["g7_error"] = str(e)
     if verbose:
         print(json.dumps(out, ensure_ascii=False, indent=2))
@@ -248,7 +248,7 @@ def predict_for_date(target: str, verbose: bool = True, require_eod: bool = Fals
     # D1：登记到预测台账（幂等，按估值日唯一）
     try:
         out["prediction_id"] = ledger.record_live(out)
-    except Exception as e:  # 台账失败不影响预测输出
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:  # 台账失败不影响预测输出
         print("[ledger] record_live 失败:", e)
     return out
 

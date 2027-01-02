@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """多基金观测台统一数据包：012920 摘要 + 新基金影子数据（由 build_site 内嵌为 window.__MULTIFUND__）。"""
 from __future__ import annotations
+import logging
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -8,7 +9,10 @@ from typing import Dict, List, Optional
 
 import pandas as pd
 
+from .data_contracts import load_nav
+
 from .registry import FundContext, get_registry
+LOG = logging.getLogger(__name__)
 
 CST = timezone(timedelta(hours=8))
 
@@ -17,7 +21,7 @@ def _latest_nav(ctx: FundContext) -> Dict:
     p = ctx.path("nav.csv")
     if not p.exists():
         return {"date": None, "nav": None, "pct_chg": None}
-    d = pd.read_csv(p)
+    d = load_nav(p)
     if d.empty:
         return {"date": None, "nav": None, "pct_chg": None}
     r = d.iloc[-1]
@@ -46,7 +50,7 @@ def _legacy_summary(ctx: FundContext) -> Dict:
                 "quote_kind": "sina" if (q.get("level") or "") else None,
                 "quality_note": q.get("note"),
             }
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             live = {"error": str(e)}
     return {
         "code": ctx.code, "short_name": ctx.short_name, "name": ctx.name,
@@ -75,7 +79,7 @@ def _new_summary(ctx: FundContext) -> Dict:
                 "metrics": sh.get("metrics"),
                 "holdings": sh.get("holdings"),
             }
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             shadow = {"error": str(e)}
     # profile & product
     prof = {}
@@ -83,7 +87,7 @@ def _new_summary(ctx: FundContext) -> Dict:
     if pp.exists():
         try:
             prof = json.loads(pp.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             prof = {}
     if not prof:
         prof = {"managers": []}
@@ -101,7 +105,7 @@ def _new_summary(ctx: FundContext) -> Dict:
                 "pred_port": [round(float(x), 4) if pd.notna(x) else None for x in d.get("pred_port", pd.Series([None]*len(d))).tolist()],
                 "bench_ret": [round(float(x) * 100.0, 4) if pd.notna(x) else None for x in d.get("bench_ret", pd.Series([None]*len(d))).tolist()],
             }
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             series = {"error": str(e)}
     return {
         "code": ctx.code, "short_name": ctx.short_name, "name": ctx.name,
@@ -143,4 +147,4 @@ if __name__ == "__main__":
     out = Path(__file__).resolve().parents[2] / "output" / "common" / "multifund_data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"wrote {out}: funds={[f['code'] for f in d['funds']]}")
+    LOG.info("wrote %s: funds=%s", out, [f["code"] for f in d["funds"]])

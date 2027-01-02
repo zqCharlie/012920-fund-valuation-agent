@@ -1,0 +1,293 @@
+{
+  "schema": "fv_data_assets.v1",
+  "note": "S3-04 外部大文件清单（定期报告 PDF）；git 不跟踪，scripts/hydrate_data.py 恢复并校验",
+  "count": 57,
+  "total_bytes": 50385082,
+  "assets": [
+    {
+      "path": "data/funds/002891/knowledge/reports/ar_2022.pdf",
+      "size": 1275957,
+      "sha256": "6fbb20a9a067340583c34186515963892f7c8fc777f802f285b425b82a35c948"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/ar_2023.pdf",
+      "size": 2030994,
+      "sha256": "9a691f9811d1687e652196f555ccb3a95a0870ed743428bb7797e6ac207efea9"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/ar_2024.pdf",
+      "size": 1981200,
+      "sha256": "636fc27d0ea1831f3b7482ee83a7ac2a02e495625c41238f50577c70123634d5"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/ar_2025.pdf",
+      "size": 1842743,
+      "sha256": "e391edef3880a9604514e36d4ddfba0336440a6c219bac106d719dd4696ce2a9"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/interim_2022.pdf",
+      "size": 1034701,
+      "sha256": "149203c634ad8eb92a181341698c31833f2e894d99be50df36ddec80bea5fda4"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/interim_2023.pdf",
+      "size": 1785589,
+      "sha256": "9d28d69367cf1e3cf9136c3246a1f81d4506a24887ca4ea7af1865582e689f01"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/interim_2024.pdf",
+      "size": 1481747,
+      "sha256": "09ec98baeeb5ec90415760797299aa3fe2e056a1c7e112c415354197b0e345f3"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/interim_2025.pdf",
+      "size": 1598793,
+      "sha256": "3ac966f940dae6f56ab925dcc59577d3dd56a57d3e5b425f61cc734d73623d1d"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/interim_2026.pdf",
+      "size": 1617359,
+      "sha256": "33997d4ecb70b9fa9f4d5f0387fe46f9f01d7778b12e56af7f65ff0b7000f517"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q1_2022.pdf",
+      "size": 290895,
+      "sha256": "a5df33ae6ca68124231aa159c21d16ac697569fb2da50b80d9b7cc7f4d5dfce9"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q1_2023.pdf",
+      "size": 277811,
+      "sha256": "f749c57a4c77b90bbb8aaa4f17c9e904d2208eddd8ff5e2ad80f3b80477f731e"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q1_2024.pdf",
+      "size": 399425,
+      "sha256": "8bb073eba64db33d1b9270377294d1e03a504778e804b39901e7e3cdbf300032"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q1_2025.pdf",
+      "size": 499890,
+      "sha256": "6e094c6fe23d5334f559cdaeba5a0e3e327b53ee3fcaaa41320425588d84eca9"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q1_2026.pdf",
+      "size": 529911,
+      "sha256": "ddb7fbdd2e9bac4a7cbe1ba8d45c75b9524b458a7fb109b116da9f5175670afb"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q2_2022.pdf",
+      "size": 286465,
+      "sha256": "e302e183a4dd071b9137258452aafe2be4696293e45e2318a5a682eba3353b89"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q2_2023.pdf",
+      "size": 370853,
+      "sha256": "b3da64541dc68f548cbd5471f350ea96257b4afc3bd7bc8ee78ec38b4f6359be"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q2_2024.pdf",
+      "size": 380324,
+      "sha256": "71e8cae89a30de2d7d1c6e1584a6e21f8764d1cea9f0a75467ed8abc4ff28e97"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q2_2025.pdf",
+      "size": 500065,
+      "sha256": "c77784a654d031b3150d7b79ed36ce334dd26f6a5006a98dc056e5f9b06ac4a7"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q2_2026.pdf",
+      "size": 297679,
+      "sha256": "f2bc477a7502d58270cd5b3be2a3f5fcfc26e12a8eec162ef4778836ff9d5c1a"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q3_2022.pdf",
+      "size": 292221,
+      "sha256": "1b5bf9259cfc24a4eaaa8027cc69a665b3ccec80820cf3f7f0c01d6098c7199e"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q3_2023.pdf",
+      "size": 381473,
+      "sha256": "df10f28f823dafa034ba3ea9988cce86179200902b7ecefb9f691de74b83dc50"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q3_2024.pdf",
+      "size": 398064,
+      "sha256": "19c175550730ea715fb791debd585a926d7aeb82060035ef8b2d7de641aec0cf"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q3_2025.pdf",
+      "size": 488295,
+      "sha256": "8d856197c179effde0602db8d322f18f8ec57368acdb73358252184a3cd4ba67"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q3_2026.pdf",
+      "size": 528170,
+      "sha256": "1b0076f254885f5421569acc4a6849d8eded2331da79d15747ddd329bc20f565"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q4_2022.pdf",
+      "size": 286234,
+      "sha256": "0fbfbb496711e65bf4f41e8b972bdd9739df71cfb1b1026ba9f5e96d8375e64c"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q4_2023.pdf",
+      "size": 378912,
+      "sha256": "23f9e3c722aa57531f4d004a9a875dffa6509399d5368fc6bb2552721ab9d2a0"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q4_2024.pdf",
+      "size": 498160,
+      "sha256": "60aef49bb4ec275ee066c5ea86d4a4784dd15366ca30d742a88d85aeaa08251f"
+    },
+    {
+      "path": "data/funds/002891/knowledge/reports/q4_2025.pdf",
+      "size": 495437,
+      "sha256": "5ab10dd6b74647a795b8c48a8d9573c7d369ec50001f9220e2504762e54e0d05"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/ar_2022.pdf",
+      "size": 1729735,
+      "sha256": "f54940efb9584d278f351b1a606e79ea2f3568d789966b2e051f3df945895dc7"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/ar_2023.pdf",
+      "size": 2036722,
+      "sha256": "cfaa45d138cf3b93975c1aefe285452fb7311be3a63cfc37b133a0dd028d31c3"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/ar_2024.pdf",
+      "size": 2092536,
+      "sha256": "77f61f8a2d6b9845132e3e1e0a2212d0335fa1578e9912cda26e6e255f8d78b9"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/ar_2025.pdf",
+      "size": 2055508,
+      "sha256": "cc227dbe1bc09721abc7c5e42ca7e8fa16bbc1cb2dce25d02dbc7282498edbf7"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/interim_2022.pdf",
+      "size": 1516194,
+      "sha256": "f51973b536153662dc0442bb58ad0719297344c185dacb5836e30180e3a10608"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/interim_2023.pdf",
+      "size": 1729775,
+      "sha256": "3d9366f2785c5854aa80e2c92795eb2b5c369b579607578619f5a0becf900786"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/interim_2024.pdf",
+      "size": 1817650,
+      "sha256": "8c72c6d7e768a5afc345b8947709cb082e42280f3b9cb922f4a6de422135153f"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/interim_2025.pdf",
+      "size": 1746522,
+      "sha256": "dc323d21efa7060a0a39e26a1233291ffe7c817ff7d6eda2351c70a480fe26cc"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/interim_2026.pdf",
+      "size": 1760767,
+      "sha256": "e9036a80c262e6080d932593f7491f996a823e3b8fce55a260e8f3e41a0623a0"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q1_2022.pdf",
+      "size": 457494,
+      "sha256": "3d3c41a35022d008112bb761153f0b412ce928c4cde5c7a12abc8596cdae58d5"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q1_2023.pdf",
+      "size": 585479,
+      "sha256": "a336c32abdb6e6705a6847cd6e27a9039fc60e3c804d58b052ad535f3c4f737e"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q1_2024.pdf",
+      "size": 690250,
+      "sha256": "ff08e9ac225d4ec74c582f782961e9a87b423c67f9292958a842cbe0451fe174"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q1_2025.pdf",
+      "size": 553889,
+      "sha256": "534ef56107ae93c61b93980c16630f20433635baf9089ee8999b1f5f145dcc5b"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q1_2026.pdf",
+      "size": 504313,
+      "sha256": "df577e74b9c4de141595ffc7205c095c9253a7de35284090debc4a33929cf248"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q2_2022.pdf",
+      "size": 494333,
+      "sha256": "5e55e7bece46fea31aac5992785b77be2e634bb5139427e09be1f476e6f11021"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q2_2023.pdf",
+      "size": 561276,
+      "sha256": "a5f44ccd6537ead95e4e7d797047f154e3ec0ae1e732857a45610b94f00f4b4d"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q2_2024.pdf",
+      "size": 648429,
+      "sha256": "df53e915a7ebd8cd8bf54ca4c94c963c3a66fb527eb0b0effb967a178b2fa8c6"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q2_2025.pdf",
+      "size": 553635,
+      "sha256": "ef710a345f5f5aa41515138c0ffa6be0b3fc6d195de0904df10f2c84b5fa0640"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q2_2026.pdf",
+      "size": 516666,
+      "sha256": "1620d8106193992c96eb4f5075776a4a95d53e99a2aa7fd1d990dec5d04689a7"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q3_2022.pdf",
+      "size": 489280,
+      "sha256": "6eb2a7d9a09dfba6bb22a8cd1cb7eff74c13ac7643ba7fb8ab6168a286444f36"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q3_2023.pdf",
+      "size": 570927,
+      "sha256": "a8fb36456217f103285c5db530fd12da06f516bba2d160daf54daf4700b74026"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q3_2024.pdf",
+      "size": 720126,
+      "sha256": "ce947be6ae373ae577b6ce985ee2cbc1a7f60783febb3ce9468896c9c2937591"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q3_2025.pdf",
+      "size": 541944,
+      "sha256": "f2537ba202071d02d47464b83fa8fd361e3b4d62761ef4e33e7b7a9a55c7c91d"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q3_2026.pdf",
+      "size": 536503,
+      "sha256": "d68382770f9a6e23b105ad581ef1e311de3c9c5c8a99d702d43d820dafc44de2"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q4_2022.pdf",
+      "size": 493146,
+      "sha256": "614f0c46727619246f0e2ba0b029c5d479935a1e70fd8f5d5f52ad8142da3999"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q4_2023.pdf",
+      "size": 612526,
+      "sha256": "da35ba03c96d5adbf0f3f435a068a66a18ec2d381a4cc1559a53075302736b9e"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q4_2024.pdf",
+      "size": 626601,
+      "sha256": "5fc2f3d45629d734a2eefa18f200132efe0cdcb0e756932d98c419668ac26a3d"
+    },
+    {
+      "path": "data/funds/539002/knowledge/reports/q4_2025.pdf",
+      "size": 519352,
+      "sha256": "51b4bbc1a543e99a08d413beb55c78e4735c811734eb9e228f6dbf5cc8da37c9"
+    },
+    {
+      "path": "funds/012920/knowledge/hk_docs/hk_61_monthly_2026-11-30.pdf",
+      "size": 994137,
+      "sha256": "7748f631c9b2671d8101d786100f22e7e929d61c6c9af57292cd449232eb6420"
+    }
+  ]
+}

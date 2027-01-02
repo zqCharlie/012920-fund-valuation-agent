@@ -60,7 +60,7 @@ def load():
     if STATE.exists():
         try:
             return json.loads(STATE.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
             pass
     return {"run_id": None, "steps": {}}
 

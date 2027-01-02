@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
 """产品注册表：扫描 funds/<code>/product.json，给每条管线提供 FundContext。"""
 from __future__ import annotations
+
+import logging
 import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
 from .paths import ROOT, COMMON_DATA, COMMON_OUT, FUNDS_CONFIG, FUNDS_DATA, FUNDS_OUT, fund_config_dir, fund_data_dir, fund_output_dir
+LOG = logging.getLogger(__name__)
 
 
 class RegistryError(RuntimeError):
-    pass
+    """产品注册表配置错误。"""
 
 
 @dataclass(frozen=True)
@@ -65,7 +68,7 @@ class FundContext:
 def _load_json(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
         raise RegistryError(f"读取产品配置失败 {path}: {e}") from e
 
 

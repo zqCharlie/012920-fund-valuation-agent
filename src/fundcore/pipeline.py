@@ -4,6 +4,8 @@
 所有输出写入 data/funds/<code>/ 与 output/funds/<code>/；新基金只做 shadow，不改 012920 参数与 lockbox。
 """
 from __future__ import annotations
+
+import logging
 import importlib
 import json
 from datetime import datetime, timedelta, timezone
@@ -13,7 +15,10 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+from .data_contracts import load_nav
+
 from .registry import FundContext, get_registry
+LOG = logging.getLogger(__name__)
 
 CST = timezone(timedelta(hours=8))
 
@@ -55,7 +60,7 @@ def _daily_ret(s: Optional[pd.Series]) -> pd.Series:
 
 def build_features(ctx: FundContext) -> pd.DataFrame:
     common = ctx.common_data
-    nav = pd.read_csv(ctx.path("nav.csv"), parse_dates=["date"]).sort_values("date").reset_index(drop=True)
+    nav = load_nav(ctx.path("nav.csv"), parse_dates=True).sort_values("date").reset_index(drop=True)
     if nav.empty:
         raise RuntimeError(f"{ctx.code} 缺少 nav.csv")
     # V3.3.2：历史回填后从 2022-01-01 起构建特征（公共因子/个股行情已回溯至 2021）
@@ -149,8 +154,8 @@ def build_features(ctx: FundContext) -> pd.DataFrame:
         try:
             adapter = importlib.import_module(f"funds.{ctx.code}.adapter")
             rp = getattr(adapter, "RESIDUAL_PROXY", rp)
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
         rr_res = float(proxy_ret.get(rp, pd.Series(dtype=float)).get(d, 0.0)) if proxy_ret.get(rp) is not None else float(feat.iloc[i].get(f"r_{rp.split(':')[-1]}", 0.0))
         val += max(0.0, 1.0 - sw) * rr_res
         r_port[i] = val; r_top10[i] = val_top; top10_sum[i] = sw
@@ -162,7 +167,7 @@ def build_features(ctx: FundContext) -> pd.DataFrame:
     try:
         adapter = importlib.import_module(f"funds.{ctx.code}.adapter")
         bench = adapter.benchmark_returns(feat) if hasattr(adapter, "benchmark_returns") else None
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         bench = None
     feat["bench_ret"] = bench if bench is not None else feat["r_port"]
     feat["fee_daily"] = 0.014 / 365.0
@@ -192,7 +197,7 @@ def rolling_calib(df: pd.DataFrame, base_col: str, factor_cols: List[str], W: in
         y = rf[tr] + fee[tr]
         try:
             b = np.linalg.lstsq(X[tr], y, rcond=None)[0]
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             continue
         pred[i] = (X[i] @ b - fee[i]) * 100.0
         coef[i] = b
@@ -292,7 +297,7 @@ def latest_holdings(ctx: FundContext) -> Dict:
 
 
 def nav_series_tail(ctx: FundContext, n: int = 120) -> List[Dict]:
-    nav = pd.read_csv(ctx.path("nav.csv"))
+    nav = load_nav(ctx.path("nav.csv"))
     if nav.empty:
         return []
     nav = nav.tail(n)

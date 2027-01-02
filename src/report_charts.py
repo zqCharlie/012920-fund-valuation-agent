@@ -71,7 +71,7 @@ def fig2_mae():
         ax.text(b.get_x() + b.get_width() / 2, v + 0.03, f"{v:.2f}", ha="center", fontsize=7.5, color="#444444")
     ax.set_xticks(x); ax.set_xticklabels([names[o] for o in order], fontsize=8.5, rotation=18)
     ax.set_ylabel("百分点（pp）")
-    ax.set_title("图2  样本外（2024-01 至 2026-12，n=726）各模型日度净值预测误差", fontsize=11)
+    ax.set_title("图2  历史滚动验证期（2024-01 至 2026-12，n=726）各模型日度净值预测误差", fontsize=11)
     ax.legend(fontsize=8.5, frameon=False, loc="upper right")
     ax.grid(axis="y", alpha=0.25)
     fig.savefig(OUT / "fig2_mae.png"); plt.close(fig)
@@ -89,7 +89,7 @@ def fig3_rolling():
         lw = 2.2 if m == "m5_ensemble" else 1.2
         ax.plot(roll[m].index, roll[m].values, color=c, lw=lw, label=lab)
     ax.set_ylim(0, 2.6); ax.set_ylabel("20 日滚动 MAE（pp）")
-    ax.set_title("图3  样本外 20 日滚动平均绝对偏差（越低越好）", fontsize=11)
+    ax.set_title("图3  历史滚动验证期 20 日滚动平均绝对偏差（越低越好）", fontsize=11)
     ax.legend(fontsize=8, ncol=3, frameon=False)
     ax.grid(alpha=0.25)
     fig.savefig(OUT / "fig3_rolling_mae.png"); plt.close(fig)
@@ -123,7 +123,7 @@ def fig5_scatter():
             transform=ax.transAxes, fontsize=9, va="top")
     ax.set_xlim(lim); ax.set_ylim(lim)
     ax.set_xlabel("实际日涨跌幅（%）"); ax.set_ylabel("M5 预测日涨跌幅（%）")
-    ax.set_title("图5  样本外 M5 预测 vs 实际", fontsize=11)
+    ax.set_title("图5  历史滚动验证期 M5 预测 vs 实际", fontsize=11)
     ax.grid(alpha=0.25)
     fig.savefig(OUT / "fig5_scatter.png"); plt.close(fig)
 

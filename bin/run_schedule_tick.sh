@@ -1,10 +1,12 @@
 #!/bin/sh
-# V0.9.0 调度器 cron 入口：加载本机私有运行凭据（仅用于静态页发布），再执行单次 tick。
+# 调度器 cron 入口：根路径由脚本自身位置推导，不写作者本机绝对路径。
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ENVF="/home/user/.config/012920/lark_env.sh"
-if [ -f "$ENVF" ]; then . "$ENVF"; fi
-export PATH="/home/user/vm/resource-loader/bin:/opt/python3.12/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
-export HOME="${HOME:-/home/user}"
+if [ -f "${FV_ENV_FILE:-$HOME/.config/fv/env.sh}" ]; then
+  # shellcheck disable=SC1090
+  . "${FV_ENV_FILE:-$HOME/.config/fv/env.sh}"
+fi
+export PATH="${FV_PATH:-/usr/local/bin:/usr/bin:/bin}:$PATH"
+export HOME="${HOME:-$(pwd)}"
 cd "$ROOT"
-exec /opt/python3.12/bin/python3 src/schedule_tick.py "$@"
+exec "${PYTHON:-python3}" src/schedule_tick.py "$@"

@@ -1,0 +1,127 @@
+{
+  "schema": "r4_ablation.v1",
+  "fund_code": "539002",
+  "generated_from": "model_panel.csv (read-only)",
+  "window": [
+    "2024-01-02",
+    "2026-12-30"
+  ],
+  "champion": "M2",
+  "factors": [
+    "SMH",
+    "EEM"
+  ],
+  "delta": {
+    "delta_mae_pp": 0.066,
+    "mae_g3": 0.6974,
+    "mae_g4": 0.7634,
+    "p_value": 0.041927,
+    "bootstrap_ci95": [
+      0.0116,
+      0.1427
+    ],
+    "bootstrap_p_value": 0.015984,
+    "dm_stat": 2.0342,
+    "n": 689,
+    "method": "Newey-West HAC DM(5% two-sided) + paired bootstrap",
+    "definition": "MAE(G4) − MAE(G3)；正值表示 G4 比 G3 更差，负值表示 G4 有增益"
+  },
+  "beta_stability": {
+    "beta_core": {
+      "available": true,
+      "mean": 0.8799,
+      "sd": 1.1164,
+      "sign_flips": 22,
+      "n": 689
+    },
+    "gamma_smh": {
+      "available": true,
+      "mean": 0.1672,
+      "sd": 0.6229,
+      "sign_flips": 54,
+      "n": 689
+    },
+    "delta_cn": {
+      "available": false,
+      "mean": null,
+      "sd": null,
+      "sign_flips": null,
+      "n": 0,
+      "reason": "539002 冻结因子为 SMH/EEM，无 CN 因子；delta_cn 不适用，不伪造"
+    }
+  },
+  "window_sensitivity": {
+    "grid": [
+      {
+        "W": 10,
+        "LAG": 0,
+        "mae": 0.4898,
+        "n": 679
+      },
+      {
+        "W": 10,
+        "LAG": 1,
+        "mae": 0.8705,
+        "n": 678
+      },
+      {
+        "W": 10,
+        "LAG": 2,
+        "mae": 0.9027,
+        "n": 677
+      },
+      {
+        "W": 20,
+        "LAG": 0,
+        "mae": 0.5562,
+        "n": 669
+      },
+      {
+        "W": 20,
+        "LAG": 1,
+        "mae": 0.7321,
+        "n": 668
+      },
+      {
+        "W": 20,
+        "LAG": 2,
+        "mae": 0.7576,
+        "n": 667
+      },
+      {
+        "W": 40,
+        "LAG": 0,
+        "mae": 0.5818,
+        "n": 649
+      },
+      {
+        "W": 40,
+        "LAG": 1,
+        "mae": 0.6689,
+        "n": 648
+      },
+      {
+        "W": 40,
+        "LAG": 2,
+        "mae": 0.6682,
+        "n": 647
+      }
+    ],
+    "best": {
+      "W": 10,
+      "LAG": 0,
+      "mae": 0.4898,
+      "n": 679
+    },
+    "baseline": {
+      "W": 20,
+      "LAG": 2,
+      "mae": 0.7634
+    },
+    "note": "按 model_engine G4 同一公式重算的敏感性诊断，不替换生产预测与锁盒参数"
+  },
+  "verdict": "gain_not_established",
+  "verdict_rule": "p<0.05 且 bootstrap 95% CI 不含 0 且 delta_mae_pp<0 才算 gain_established",
+  "reason": "delta_mae_pp=0.0660，p=0.041927，CI=[0.0116, 0.1427]；未同时满足 delta<0、p<0.05、CI 不含 0，G4 仅作 reference，不改主推",
+  "note": "结论仅影响规则页角色标注（G4=reference），不修改 champion/frozen_params（R3）。"
+}

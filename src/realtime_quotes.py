@@ -174,7 +174,7 @@ def _safe_float(v, default=None):
         if s in ("", "-", "--", "0.000"):
             return default
         return float(s)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return default
 
 
@@ -185,7 +185,7 @@ def _parse_bj_datetime(ds: str, ts: str = "00:00:00") -> Optional[datetime]:
         if len(ts) == 5:
             ts += ":00"
         return datetime.strptime(ds + " " + ts, "%Y-%m-%d %H:%M:%S").replace(tzinfo=BJ_TZ)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -242,7 +242,7 @@ def _parse_iso_dt(s, tz) -> Optional[datetime]:
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=tz)
         return dt.astimezone(tz)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -597,7 +597,7 @@ def parse_us_quote(key: str, symbol: str, fields: List[str], now: datetime) -> O
     ext_date = ext_dt.date().isoformat() if ext_dt else None
     try:
         remote_bj = fields[3].strip()
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         remote_bj = ""
     return {
         "key": key, "symbol": symbol, "name": fields[0], "source": "sina", "market": "US",
@@ -781,7 +781,7 @@ def _fetch_tencent_raw(symbols: Iterable[str], timeout: int = 12, retries: int =
                         out[orig] = payload.split(",") if orig.startswith("hf_") else payload.split("~")
                 last_err = None
                 break
-            except Exception as e:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
                 last_err = e
         if last_err is not None:
             out.setdefault("__errors__", []).append(
@@ -817,7 +817,7 @@ def _fetch_robinhood_raw(tickers: Iterable[str], timeout: int = 12, retries: int
                 code = getattr(getattr(e, "response", None), "status_code", None)
                 if code in (403, 429):
                     break
-            except Exception as e:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
                 last_err = e
         if last_err is not None:
             out.setdefault("__errors__", []).append(
@@ -864,7 +864,7 @@ def _fetch_cnbc_raw(tickers: Iterable[str], timeout: int = 12, retries: int = 1)
                 code = getattr(getattr(e, "response", None), "status_code", None)
                 if code in (403, 429):
                     break
-            except Exception as e:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
                 last_err = e
         if last_err is not None:
             out.setdefault("__errors__", []).append(
@@ -900,7 +900,7 @@ def _fetch_sina_raw(symbols: Iterable[str], timeout: int = 12, retries: int = 2)
                 # 403/429 是源站/网关策略拦截，立即失败交给备用源，避免重试放大封锁
                 if code in (403, 429):
                     break
-            except Exception as e:  # 网络失败重试后继续其他批次，由调用方标记缺失
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:  # 网络失败重试后继续其他批次，由调用方标记缺失
                 last_err = e
         if last_err is not None:
             # 记录到特殊错误键，由上层转成 fetch_errors；不抛出阻断其他批次
@@ -1092,7 +1092,7 @@ def _age_seconds(qtime: Optional[datetime], now: datetime) -> Optional[float]:
         return None
     try:
         return max(0.0, (now - qtime.astimezone(now.tzinfo)).total_seconds())
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 

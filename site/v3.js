@@ -1,6 +1,9 @@
 /* V3.3 基金估值观测台：单一外壳 + 共享观测台引擎；012920 / 539002 / 002891 同壳同 8 视图。 */
 (function () {
   var THEME_KEY = 'fund_console_theme';
+  var BP_MOBILE = 640, BP_TABLET = 1023;
+  function isMobile() { return window.matchMedia('(max-width:' + BP_MOBILE + 'px)').matches; }
+  function isTablet() { return window.matchMedia('(max-width:' + BP_TABLET + 'px)').matches; }
   var VIEWS = [
     { id: 'overview', label: '基金概览', sub: '主推估算、近期核对与模型表现' },
     { id: 'today', label: '今日实时', sub: '目标净值日累计估算与 24 小时走势' },
@@ -331,7 +334,8 @@
   var MANIFEST = window.__V3_MANIFEST__ || [];
   var GZ = window.__V3_GZ__ || {};
   var PAY = window.__FUND_DATA__ = window.__FUND_DATA__ || {};
-  var decoded = false, decodeError = '', decoding = null;
+  var decoder = window.__DECODE__ = window.__DECODE__ || { cache: {}, errors: {}, pending: {} };
+  function decodeErrorOf(code) { return decoder.errors[String(code)] || ''; }
   var lastFundCode = '012920', lastKey = '', railExpanded = true;
   try { railExpanded = localStorage.getItem('railExpanded') !== '0'; } catch (e) { railExpanded = true; }
 
@@ -389,13 +393,41 @@
       return '<a class="v3-sw-item' + (on ? ' on' : '') + '" href="' + fundHref(x.code, view) + '" data-code="' + esc(x.code) + '" role="menuitem"><span class="v3-sw-item-code">' + esc(x.code) + '</span><span class="v3-sw-item-main"><b>' + esc(x.short || x.name || x.code) + '</b><small>' + esc(small) + '</small></span></a>';
     }).join('') + '<a class="v3-sw-item v3-sw-home" href="#/funds" role="menuitem"><span class="v3-sw-item-main"><b>总览</b><small>三只基金横向对比与使用说明</small></span></a>';
   }
+  var __railLastFocus = null;
+  function trapTab(container, e) {
+    if (e.key !== 'Tab' || !container) return;
+    var f = container.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!container.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  }
   function setRailOpen(open) {
-    document.body.classList.toggle('rail-open', !!open);
+    var on = !!open, body = document.body;
     var ro = document.getElementById('rail-open');
-    if (ro) ro.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var rail = document.getElementById('rail');
+    var main = document.querySelector('.main');
+    if (on) {
+      if (body.classList.contains('rail-open')) return;
+      __railLastFocus = document.activeElement;
+      body.classList.add('rail-open');
+      if (rail) { rail.setAttribute('role', 'dialog'); rail.setAttribute('aria-modal', 'true'); rail.setAttribute('aria-label', '主导航'); }
+      if (main) main.setAttribute('aria-hidden', 'true');
+      if (ro) ro.setAttribute('aria-expanded', 'true');
+      setTimeout(function () { if (!rail) return; var first = rail.querySelector('a[href],button:not([disabled])'); if (first) first.focus(); }, 30);
+    } else {
+      body.classList.remove('rail-open');
+      if (rail) { rail.removeAttribute('role'); rail.removeAttribute('aria-modal'); }
+      if (main) main.removeAttribute('aria-hidden');
+      if (ro) ro.setAttribute('aria-expanded', 'false');
+      var back = __railLastFocus || ro;
+      __railLastFocus = null;
+      if (back && back.focus) { try { back.focus(); } catch (e) {} }
+    }
   }
   function applyRailCollapse() {
-    var mob = window.matchMedia('(max-width:1020px)').matches;
+    var mob = isTablet();
     var home = document.body.classList.contains('v3-home-mode');
     document.body.classList.toggle('rail-collapsed', !mob && !home && !railExpanded);
     var b = document.getElementById('rail-toggle');
@@ -477,11 +509,6 @@
     var fsw = document.getElementById('fund-switch'); if (fsw) fsw.style.display = '';
     if (findFund(r.code)) rememberFund(r.code);
     if (!window.__ConsoleCore || !window.__ConsoleCore.ready) { requestAnimationFrame(function () { renderFund(r); }); return; }
-    if (r.code !== '012920' && !PAY[r.code]) {
-      document.getElementById('page-title').textContent = '数据加载';
-      document.getElementById('view').innerHTML = '<div class="v3-notice">' + esc(decodeError || '数据加载失败，请刷新重试') + '</div>';
-      return;
-    }
     document.documentElement.style.setProperty('--acc', themeFundAccent(r.code));
     fillSwitch(r.code, r.view);
     window.__ConsoleCore.show(r.code, r.view);
@@ -498,10 +525,17 @@
     var r = route();
     if (r.page === 'funds') return renderHome();
     if (r.page === 'settings' || r.page === 'settings-theme') return renderSettings(r);
-    if (!decoded) {
-      document.getElementById('page-title').textContent = '加载中…';
+    if (!window.__ConsoleCore || !window.__ConsoleCore.ready) { requestAnimationFrame(render); return; }
+    if (r.code !== '012920' && !PAY[r.code]) {
+      var err = decodeErrorOf(r.code);
+      document.getElementById('page-title').textContent = err ? '数据加载失败' : '加载中…';
       document.getElementById('page-sub').textContent = '';
-      document.getElementById('view').innerHTML = decodeError ? ('<div class="v3-notice">数据解压失败：' + esc(decodeError) + '</div>') : '<div class="v3-notice">正在加载基金数据…</div>';
+      if (err) {
+        document.getElementById('view').innerHTML = '<div class="v3-notice" role="alert">数据解压失败：' + esc(err) + ' <button class="btn" type="button" onclick="location.reload()">重新加载</button></div>';
+      } else {
+        document.getElementById('view').innerHTML = '<div class="v3-notice" role="status" aria-live="polite">正在加载基金数据…</div>';
+        decodeOne(r.code).then(function () { render(); });
+      }
       return;
     }
     renderFund(r);
@@ -528,24 +562,41 @@
     }
     return d;
   }
-  function decodeAll() {
-    if (decoded) return Promise.resolve();
-    if (decoding) return decoding;
-    var codes = Object.keys(GZ);
-    if (!codes.length) { decoded = true; return Promise.resolve(); }
-    if (!window.DecompressionStream || !window.Response) { decodeError = '浏览器不支持 DecompressionStream'; decoded = true; return Promise.resolve(); }
-    decoding = Promise.all(codes.map(function (code) {
-      return new Promise(function (resolve, reject) {
-        try {
-          var bin = atob(GZ[code] || '');
-          var bytes = new Uint8Array(bin.length);
-          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  function decodeOne(code) {
+    code = String(code);
+    if (code === '012920' || !GZ[code]) return Promise.resolve();
+    if (PAY[code]) return Promise.resolve();
+    if (decoder.pending[code]) return decoder.pending[code];
+    decoder.pending[code] = new Promise(function (resolve) {
+      function done(txt) {
+        try { PAY[code] = expandPayload(JSON.parse(txt)); decoder.errors[code] = ''; resolve(true); }
+        catch (e) { decoder.errors[code] = e && e.message ? e.message : String(e); resolve(false); }
+      }
+      try {
+        var bin = atob(GZ[code] || '');
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        if (window.DecompressionStream && window.Response) {
           var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-          new Response(stream).text().then(function (txt) { PAY[code] = expandPayload(JSON.parse(txt)); resolve(); }).catch(reject);
-        } catch (e) { reject(e); }
-      });
-    })).then(function () { decoded = true; }).catch(function (e) { decodeError = e && e.message ? e.message : String(e); decoded = true; });
-    return decoding;
+          new Response(stream).text().then(done, function (e) { decoder.errors[code] = e && e.message ? e.message : String(e); resolve(false); });
+        } else if (window.pako && window.pako.ungzip) {
+          done(window.pako.ungzip(bytes, { to: 'string' }));
+        } else {
+          decoder.errors[code] = '浏览器不支持数据解压（缺少 DecompressionStream / pako）';
+          resolve(false);
+        }
+      } catch (e) { decoder.errors[code] = e && e.message ? e.message : String(e); resolve(false); }
+    });
+    return decoder.pending[code];
+  }
+  function decodeAll() {
+    return Promise.all(Object.keys(GZ).map(decodeOne));
+  }
+  function prefetchRest() {
+    setTimeout(function () {
+      var run = function () { Object.keys(GZ).forEach(function (c) { if (!PAY[c]) decodeOne(c); }); };
+      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 }); else run();
+    }, 1200);
   }
   function init() {
     try { lastFundCode = localStorage.getItem('lastFundCode') || '012920'; } catch (e) { lastFundCode = '012920'; }
@@ -579,21 +630,34 @@
     var nv = document.getElementById('nav');
     if (nv) nv.addEventListener('click', function (e) {
       var t = e.target; while (t && t !== nv && t.tagName !== 'A') t = t.parentNode;
-      if (t && t.tagName === 'A' && (window.matchMedia('(max-width:1020px)').matches || document.body.classList.contains('v3-home-mode'))) setRailOpen(false);
+      if (t && t.tagName === 'A' && ((isTablet() || document.body.classList.contains('v3-home-mode')))) setRailOpen(false);
     });
     document.addEventListener('keydown', function (e) {
-      if ((e.key === 'Escape' || e.key === 'Esc')) {
-        if (document.body.classList.contains('rail-open')) setRailOpen(false);
-        var sw2 = document.getElementById('fund-switch'); if (sw2) sw2.classList.remove('open');
+      var modal = document.getElementById('gn-full');
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        if (modal && !modal.hidden) { if (window.__gnClose) window.__gnClose(); else modal.hidden = true; return; }
+        var sw2 = document.getElementById('fund-switch');
+        if (sw2 && sw2.classList.contains('open')) { sw2.classList.remove('open'); var sb = sw2.querySelector('.v3-sw-btn'); if (sb) { sb.setAttribute('aria-expanded', 'false'); sb.focus(); } return; }
+        if (document.body.classList.contains('rail-open')) { setRailOpen(false); return; }
+      }
+      if (e.key === 'Tab') {
+        if (modal && !modal.hidden) { trapTab(modal, e); return; }
+        if (document.body.classList.contains('rail-open')) { trapTab(document.getElementById('rail'), e); return; }
       }
     });
     window.addEventListener('resize', function () { applyRailCollapse(); });
     applyTheme(currentThemeId(), false);
     window.addEventListener('hashchange', render);
-    // 先按路由尽快渲染（总览/设置无需等待解压；基金页等解压）
+    // S2-13 懒解压：总览/设置与 012920 首屏不等待新基金数据；仅目标基金按需解压，空闲时预取其余
     var r0 = route();
-    if (r0.page === 'funds' || r0.page.indexOf('settings') === 0) render();
-    decodeAll().then(function () { render(); });
+    if (r0.page === 'funds' || r0.page.indexOf('settings') === 0) { render(); prefetchRest(); }
+    else if (r0.code && r0.code !== '012920') { render(); decodeOne(r0.code).then(function () { render(); prefetchRest(); }); }
+    else { render(); prefetchRest(); }
+    // S2-07 未手动选主题时跟随系统深浅色
+    try {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      mq.addEventListener && mq.addEventListener('change', function () { if (window.__applySystemScheme) { window.__applySystemScheme(); applyTheme(currentThemeId(), false); if (window.__ConsoleCore) window.__ConsoleCore.render(); } });
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

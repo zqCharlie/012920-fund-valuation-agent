@@ -7,7 +7,7 @@
   python3 src/v3_tick.py --once [--no-fetch] [--publish]
 """
 from __future__ import annotations
-import argparse, json, subprocess, sys, time
+import argparse, json, os, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,7 +22,7 @@ def _parse(s):
     try:
         dt = datetime.fromisoformat(str(s))
         return dt.astimezone(CST) if dt.tzinfo else dt.replace(tzinfo=CST)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -42,7 +42,7 @@ def main(argv=None) -> int:
     old = {}
     if state_p.exists():
         try: old = json.loads(state_p.read_text(encoding="utf-8"))
-        except Exception: old = {}
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration): old = {}
     res = {"checked_at": now.isoformat(timespec="seconds"), "funds": {}, "updated": [], "errors": []}
     for ctx in reg.values():
         if ctx.code == "012920" or ctx.spec.get("lifecycle", {}).get("status") != "active":
@@ -73,10 +73,10 @@ def main(argv=None) -> int:
                     res["updated"].append(ctx.code)
                     item["g4_pct"] = (data.get("today_live") or {}).get("g4_pct")
                     item["quality"] = (data.get("today_live") or {}).get("quality", {}).get("level")
-                except Exception as e:
+                except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
                     res["errors"].append({"fund": ctx.code, "error": f"{type(e).__name__}: {e}"})
             res["funds"][ctx.code] = item
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             res["errors"].append({"fund": ctx.code, "error": f"{type(e).__name__}: {e}"})
     build_ok = True
     if res["updated"] or not (ROOT / "valuation-console.html").exists():
@@ -84,17 +84,20 @@ def main(argv=None) -> int:
             import build_site
             build_site.main()
             res["build_site"] = "ok"
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             res["build_site"] = f"failed: {type(e).__name__}: {e}"
             build_ok = False
     if args.publish and build_ok:
-        lark = "/home/user/vm/resource-loader/bin/lark-cli"
-        if not Path(lark).exists():
-            lark = "lark-cli"
-        p = subprocess.run([lark, "html", "+publish", "--file-path", str(ROOT / "valuation-console.html"),
-                            "--app-id", "app_17n0gknder1", "--as", "user"], capture_output=True, text=True,
-                           cwd=str(ROOT), timeout=180)
-        res["publish"] = {"ok": p.returncode == 0, "tail": (p.stdout or p.stderr or "")[-300:]}
+        publisher = os.environ.get("FV_PUBLISHER", "auto").strip().lower()
+        if publisher == "none":
+            res["publish"] = {"ok": True, "skipped": True, "publisher": "none"}
+        else:
+            lark = os.environ.get("FV_LARK_CLI", "lark-cli")
+            app_id = os.environ.get("FV_APP_ID", "app_17n0gknder1")
+            p = subprocess.run([lark, "html", "+publish", "--file-path", str(ROOT / "valuation-console.html"),
+                                "--app-id", app_id, "--as", "user"], capture_output=True, text=True,
+                               cwd=str(ROOT), timeout=180)
+            res["publish"] = {"ok": p.returncode == 0, "publisher": "lark", "tail": (p.stdout or p.stderr or "")[-300:]}
     res["ok"] = build_ok and not res["errors"]
     state_p.parent.mkdir(parents=True, exist_ok=True)
     state_p.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")

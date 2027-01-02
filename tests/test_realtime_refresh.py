@@ -283,3 +283,31 @@ class TestSchedulerAllFunds(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLegacyAdapterS3(unittest.TestCase):
+    def test_upper_layer_has_no_literal_legacy_branch(self):
+        src = (ROOT / "src" / "fundcore" / "realtime_refresh.py").read_text(encoding="utf-8")
+        self.assertNotIn('kind.*legacy', src)
+        self.assertNotIn('== "legacy"', src)
+        # 除 adapter 本体外，fundcore 不得再按字符串 legacy 识别引擎
+        import re
+        hits = []
+        for p in (ROOT / "src" / "fundcore").rglob("*.py"):
+            if "adapters" in p.parts:
+                continue
+            for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                if re.search(r"kind.*legacy", line):
+                    hits.append((str(p.relative_to(ROOT)), i))
+        self.assertEqual(hits, [])
+
+    def test_legacy_adapter_expected_state_wraps_r8(self):
+        from fundcore.adapters import Legacy012920Adapter
+        now = dt("2027-01-04T10:00:00+08:00")
+        a = Legacy012920Adapter(ROOT)
+        exp = a.expected_state(now)
+        for k in ("target_date", "ref_date", "phase", "is_live", "active_markets", "calendar_source"):
+            self.assertIn(k, exp)
+        self.assertEqual(exp["calendar_source"], "legacy_union")
+        self.assertTrue(a.live_path(ROOT).as_posix().endswith("output/realtime/live_now.json"))
+        self.assertTrue(a.eod_path("2026-12-31", ROOT).as_posix().endswith("output/realtime/eod_20261231.json"))

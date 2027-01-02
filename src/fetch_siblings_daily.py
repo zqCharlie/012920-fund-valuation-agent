@@ -30,7 +30,7 @@ def main():
             p = subprocess.run([sys.executable, str(script)], cwd=str(ROOT), capture_output=True, text=True, timeout=420)
             ok = p.returncode == 0
             lines.append(f"{'ok' if ok else 'fail'} {script.name} rc={p.returncode} {(p.stdout or p.stderr).strip().splitlines()[-1:]}")
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             lines.append(f"fail {script.name}: {e}")
     LOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(lines[-1])

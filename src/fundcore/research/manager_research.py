@@ -8,6 +8,7 @@
   r4_cohort_mr6.json
 """
 from __future__ import annotations
+import logging
 
 import csv
 import hashlib
@@ -22,12 +23,15 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+
+from ..data_contracts import load_model_panel, load_nav
 import requests
 
 ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 from fundcore.research.themes import THEMES, count_themes, match_theme  # noqa: E402
+LOG = logging.getLogger(__name__)
 
 BJ = ZoneInfo("Asia/Shanghai")
 NOW = "2027-01-02T12:00:00+08:00"
@@ -165,10 +169,8 @@ def extract_report_sections(raw: str, fund_kw: str) -> dict:
 
 
 def _page_of(text: str, pos: int) -> int | None:
-    m = None
-    for m in re.finditer(r"\[\[PAGE:(\d+)\]\]", text[:pos]):
-        pass
-    return int(m.group(1)) if m else None
+    ms = list(re.finditer(r"\[\[PAGE:(\d+)\]\]", text[:pos]))
+    return int(ms[-1].group(1)) if ms else None
 
 
 def extract_excerpts(seg: str, themes: list[dict], max_n: int = 3) -> list[dict]:
@@ -501,7 +503,7 @@ def fetch_announcements(code: str) -> list[dict]:
         try:
             r = requests.get(u, headers=H, timeout=30)
             rows = (r.json() or {}).get("Data") or []
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             break
         out += rows
         if len(rows) < 100:
@@ -603,7 +605,7 @@ def _peer_pub_dates(code: str) -> dict:
         u = f"https://api.fund.eastmoney.com/f10/JJGG?fundcode={code}&pageIndex={page}&pageSize=100&type=3"
         try:
             rows = (requests.get(u, headers=H, timeout=30).json() or {}).get("Data") or []
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             break
         for a in rows:
             t = str(a.get("TITLE") or "")
@@ -656,7 +658,7 @@ def _peer_nav(code: str) -> pd.Series:
         if not rows:
             return pd.Series(dtype=float)
         return pd.Series(dict(rows)).sort_index()
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return pd.Series(dtype=float)
 
 
@@ -772,7 +774,7 @@ def build_cohort_002891() -> dict:
                 spans.append((pp["start"], pp.get("end")))
         intervals.append((p["code"], s, spans))
     # 目标交易日：目标 nav
-    tnav = pd.read_csv(ddir / "nav.csv")
+    tnav = load_nav(ddir / "nav.csv")
     dcol = "date" if "date" in tnav.columns else tnav.columns[0]
     vcol = "nav" if "nav" in tnav.columns else ("unit_nav" if "unit_nav" in tnav.columns else tnav.columns[-1])
     tnav[dcol] = tnav[dcol].astype(str).str[:10]
@@ -823,7 +825,7 @@ def _dm_test(d: np.ndarray, lag: int = 1) -> tuple[float, float]:
 
 def _mr6_ablation(ddir: Path, sig: pd.DataFrame, peer_used: list) -> dict:
     from scipy import stats as _st  # 若不可用则退回正态近似
-    panel = pd.read_csv(ddir / "model_panel.csv")
+    panel = load_model_panel(ddir / "model_panel.csv")
     panel["date"] = panel["date"].astype(str).str[:10]
     df = panel[["date", "ret_pct", "pred_main_pct"]].merge(
         sig[["date", "r_cohort", "r_cohort_lag1"]], on="date", how="inner")
@@ -840,7 +842,7 @@ def _mr6_ablation(ddir: Path, sig: pd.DataFrame, peer_used: list) -> dict:
         yv = hist["ret_pct"].values
         try:
             beta = np.linalg.lstsq(X, yv, rcond=None)[0]
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             continue
         row = df.iloc[i]
         if pd.isna(row["r_cohort_lag1"]):
@@ -977,27 +979,27 @@ def main():
     for code, meta in TARGETS.items():
         prof = rj(ROOT / "funds" / code / "profile.json", {})
         fund_kw = meta["name"]
-        print("== build", code)
+        LOG.info("== build %s", code)
         build_master(code)
-        print(" master ok")
+        LOG.info(" master ok")
         out, ostats = build_outlook(code, fund_kw)
-        print(" outlook", ostats)
+        LOG.info(" outlook %s", ostats)
         st = build_style(code, fund_kw)
-        print(" style", len(st["concentration"]), len(st["industry"]), st["factor"])
+        LOG.info(" style %s %s %s", len(st["concentration"]), len(st["industry"]), st["factor"])
         kev = build_key_events(code)
-        print(" key_events", len(kev["events"]), kev["counts"])
+        LOG.info(" key_events %s %s", len(kev["events"]), kev["counts"])
         build_hk(code)
         if code == "002891":
             cstats = build_cohort_002891()
         else:
             cstats = build_cohort_empty(code)
-        print(" cohort", cstats)
+        LOG.info(" cohort %s", cstats)
         man = build_manifest(code, ostats, cstats, kev)
-        print(" manifest", {k: v["status"] for k, v in man["modules"].items()})
+        LOG.info(" manifest %s", {k: v["status"] for k, v in man["modules"].items()})
         summary[code] = {"outlook": ostats, "style": {"quarters": len(st["concentration"]), "industry": len(st["industry"])},
                          "cohort": cstats, "events": len(kev["events"]), "manifest": {k: v["status"] for k, v in man["modules"].items()}}
     wj(ROOT / "output" / "v332_manager_research_summary.json", summary)
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    LOG.info("%s", json.dumps(summary, ensure_ascii=False))
 
 
 if __name__ == "__main__":

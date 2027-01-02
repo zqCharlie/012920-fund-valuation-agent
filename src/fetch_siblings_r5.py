@@ -27,7 +27,7 @@ def fetch_announcements():
             u = f"https://api.fund.eastmoney.com/f10/JJGG?fundcode={code}&pageIndex={page}&pageSize=50&type=3"
             try:
                 r = requests.get(u, headers=H, timeout=25); js = r.json()
-            except Exception as e:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
                 print("ann fail", code, e); break
             data = js.get("Data") or []
             if not data: break
@@ -68,12 +68,12 @@ def fetch_full():
             try:
                 r = requests.get(u, headers=H, timeout=30)
                 txt = r.text
-            except Exception as e:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
                 print("full fail", code, year, e); continue
             if "content:" not in txt: continue
             try:
                 content = json.loads(txt.split("content:", 1)[1].rsplit(",arryear", 1)[0].strip())
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 m = re.search(r'content:"(.*?)",arryear', txt, re.S)
                 content = m.group(1) if m else ""
             soup = BeautifulSoup(content, "html.parser")
@@ -90,7 +90,7 @@ def fetch_full():
                     if len(tds) < 5 or not tds[1]: continue
                     pct = tds[4].replace("%", "").replace(",", "")
                     try: pct = float(pct)
-                    except Exception: continue
+                    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration): continue
                     rows.append({"report_date": rd, "fund_code": code, "rank": int(tds[0]) if tds[0].isdigit() else None,
                                  "code": tds[1], "name": tds[2], "pct_nav": pct, "norm": norm(tds[1]),
                                  "source": u, "retrieved_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S+08:00")})

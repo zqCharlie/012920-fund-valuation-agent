@@ -183,7 +183,7 @@ def _mkt_of_top(code):
     try:
         from models import market_of
         return market_of(c)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return "UNKNOWN"
 
 
@@ -280,7 +280,7 @@ def _load_full_pub(events_path=None):
                     if not rd or rd == "nan" or not pub or pub == "nan":
                         continue
                     mp[rd] = min(mp[rd], pub) if rd in mp else pub
-        except Exception as e:  # 保留历史兜底，不因增量文件格式问题阻断模型
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:  # 保留历史兜底，不因增量文件格式问题阻断模型
             print(f"[gn_models] 读取 disclosure_events 失败，使用内置 FULL_PUB：{e}")
     return mp
 
@@ -552,7 +552,7 @@ def _alloc_prefill(rd, alloc):
     try:
         nav_yi = float(row.get("net_assets_yi"))
         eq_pct = float(row.get("equity_pct"))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
     if not (np.isfinite(nav_yi) and np.isfinite(eq_pct)):
         return None
@@ -715,7 +715,7 @@ def main():
         base_mu = np.array([r["core"] for r in rows_mu])
         p_mu = predict_calib(rows_mu, base_mu, ["SMH", "CN"])
         sens["kioxia_proxy"] = {"base_SNDK": sens["W"]["20"], "alt_MU": _metrics(p_mu, y_full)["mae"]}
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
         sens["kioxia_proxy"] = {"base_SNDK": sens["W"]["20"], "alt_MU": None, "error": str(e)}
     finally:
         if old_proxy is not None:

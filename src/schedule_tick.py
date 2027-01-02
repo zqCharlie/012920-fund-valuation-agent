@@ -35,6 +35,11 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 BJ = ZoneInfo("Asia/Shanghai")
+
+from fundcore.logging_setup import configure_logging, record_failure  # noqa: E402
+import logging
+
+LOG = logging.getLogger(__name__)
 CONFIG_PATH = ROOT / "config" / "scheduler.json"
 LOCK_STALE_SEC = 20 * 60
 
@@ -54,7 +59,7 @@ def _parse_iso(s: Optional[str]) -> Optional[datetime]:
     try:
         dt = datetime.fromisoformat(str(s))
         return dt.astimezone(BJ) if dt.tzinfo else dt.replace(tzinfo=BJ)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         return None
 
 
@@ -68,7 +73,7 @@ def _atomic_write_json(path: Path, obj) -> None:
 def _read_json(path: Path) -> Optional[dict]:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         return None
 
 
@@ -92,7 +97,7 @@ def _any_market_trading_days() -> set:
                 d = (row.get("trade_date") or "").strip()
                 if d:
                     days.add(d)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         pass
     for fn, col in (("trade_calendar_hk.csv", "is_trading"), ("trade_calendar_us.csv", "is_trading")):
         try:
@@ -101,7 +106,7 @@ def _any_market_trading_days() -> set:
                     d = (row.get("date") or "").strip()
                     if d and str(row.get(col, "0")).strip() == "1":
                         days.add(d)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
             pass
     _TRADING_DAY_CACHE["any"] = days
     return days
@@ -134,7 +139,7 @@ def _pid_alive(pid: int) -> bool:
         return False
     except PermissionError:
         return True
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         return False
 
 
@@ -194,7 +199,7 @@ def default_runner(cmd: List[str], timeout: int = 120, cwd: Optional[Path] = Non
     except subprocess.TimeoutExpired:
         return {"ok": False, "rc": -9, "seconds": round(time.time() - t0, 2),
                 "tail": f"timeout>{timeout}s", "stdout": "", "stderr": f"timeout>{timeout}s"}
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as e:
         return {"ok": False, "rc": -1, "seconds": round(time.time() - t0, 2),
                 "tail": f"{type(e).__name__}: {e}", "stdout": "", "stderr": str(e)}
 
@@ -203,7 +208,7 @@ def _last_csv_line(path: Path) -> str:
     try:
         lines = [x for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
         return lines[-1] if lines else ""
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         return ""
 
 
@@ -215,7 +220,7 @@ def _csv_live_rows(path: Path) -> List[Dict]:
             rows = [r for r in csv.DictReader(f) if str(r.get("source", "")) == "live"]
         rows.sort(key=lambda r: str(r.get("valuation_date", ""))[:10])
         return rows
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         return []
 
 
@@ -230,7 +235,7 @@ def _features_last_date(path: Path) -> Optional[str]:
                 d = str(r.get("date", ""))[:10]
                 if d:
                     last = d if last is None or d > last else last
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         return None
     return last
 
@@ -251,7 +256,7 @@ def validate_live_now(data: Optional[dict], now: datetime, st: dict, phase: dict
         gen = _parse_iso(data.get("generated_at"))
         if gen is None:
             return False, "generated_at_invalid"
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
         return False, "generated_at_invalid"
     if st:
         if data.get("target_date") != st.get("target_date"):
@@ -342,7 +347,7 @@ class Scheduler:
                 self.log_path.parent.mkdir(parents=True, exist_ok=True)
                 with self.log_path.open("a", encoding="utf-8") as f:
                     f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
                 pass
         return rec
 
@@ -420,7 +425,7 @@ class Scheduler:
             reg = get_registry(root=self.root)
             return [ctx for ctx in reg.values()
                     if ctx.code != "012920" and ctx.spec.get("lifecycle", {}).get("status") == "active"]
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
             return []
 
     def _inspect_new_fund(self, ctx) -> dict:
@@ -428,7 +433,7 @@ class Scheduler:
         fund = {"code": ctx.code, "name": ctx.short_name, "kind": "v3", "ctx": ctx}
         try:
             exp = RR.expected_state(fund, self.now)
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as e:
             return {"code": ctx.code, "valid": False, "reason": f"expected_state_failed:{type(e).__name__}: {e}",
                     "age_sec": None, "generated_at": None, "data": None}
         item = RR.inspect_fund(self.root, fund, self.now, expected=exp)
@@ -594,7 +599,7 @@ class Scheduler:
         try:
             import realtime_r8 as R
             complete = R.eod_complete(P, self.now)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
             complete = False
         if not complete:
             return
@@ -651,7 +656,7 @@ class Scheduler:
         try:
             import daily_agent as DA
             target = DA.default_target()
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as e:
             self._log("morning_daily", "precheck", False, 0.0, f"default_target failed: {e}")
             return
         feat_last = _features_last_date(self.root / "data" / "features.csv")
@@ -913,7 +918,7 @@ class Scheduler:
                         dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
                 else:
                     r = dict(r, ok=False, tail="weekly review source file missing")
-            except Exception as e:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as e:
                 r = dict(r, ok=False, tail=f"archive failed: {e}")
         if r.get("ok"):
             job.update({"last_date": today.isoformat(), "last_success": _iso(self.now),
@@ -939,7 +944,7 @@ class Scheduler:
             mae = pd.read_csv(self.out / "monthly_mae.csv")
             if "month" in mae.columns:
                 lines += ["", "## 月度 MAE", "", mae.tail(3).to_markdown(index=False) if hasattr(mae, "to_markdown") else mae.tail(3).to_string(index=False)]
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
             pass
         dst = self.out / f"monthly_archive_{self.now.strftime('%Y%m')}.md"
         dst.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -957,14 +962,14 @@ class Scheduler:
         try:
             if not self.dry_run:
                 dst = self._generate_monthly_archive()
-                detail = str(dst)
+                detail = dst.name
             else:
                 detail = "DRY-RUN monthly archive"
             self._log("monthly_archive", "generate", True, 0.0, detail)
             job.update({"last_date": self.now.date().isoformat(), "last_success": _iso(self.now),
                         "retries": 0, "last_error": None})
             self._mark_dirty("monthly_archive", force=False)
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as e:
             job["retries"] = int(job.get("retries", 0) or 0) + 1
             job["last_error"] = f"{type(e).__name__}: {e}"
             self._log("monthly_archive", "generate", False, 0.0, job["last_error"])
@@ -1013,7 +1018,7 @@ class Scheduler:
         site_hash = ""
         try:
             site_hash = hash_file.read_text(encoding="utf-8").strip()
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
             site_hash = ""
         last_success = _parse_iso(pub.get("last_success"))
         elapsed = (self.now - last_success).total_seconds() if last_success else None
@@ -1047,10 +1052,20 @@ class Scheduler:
             pub["needs_rebuild"] = False
             try:
                 site_hash = hash_file.read_text(encoding="utf-8").strip()
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
                 pass
-        lark = self.cfg.get("lark_cli") or shutil.which("lark-cli") or "lark-cli"
-        app_id = self.cfg.get("app_id", "app_17n0gknder1")
+        publisher = (os.environ.get("FV_PUBLISHER") or self.cfg.get("publisher") or "auto").strip().lower()
+        pub["publisher"] = publisher
+        if publisher == "none":
+            pub.update({"last_attempt": _iso(self.now), "dirty": False, "dirty_since": None,
+                        "force": False, "last_error": None, "next_attempt_at": None,
+                        "skipped_reason": "publisher=none"})
+            self._save_state()
+            return
+        lark = (os.environ.get(self.cfg.get("lark_cli_env", "FV_LARK_CLI"))
+                or self.cfg.get("lark_cli") or shutil.which("lark-cli") or "lark-cli")
+        app_env = self.cfg.get("publish_app_id_env", "FV_APP_ID")
+        app_id = os.environ.get(app_env) or self.cfg.get("app_id", "app_17n0gknder1")
         cmd = [lark, "html", "+publish", "--file-path", str(html), "--app-id", app_id, "--as", "user"]
         res = self._run(cmd, tmo, "publish", "publish_app")
         ok = bool(res.get("ok"))
@@ -1062,7 +1077,7 @@ class Scheduler:
                     if isinstance(j, dict) and j.get("ok") is False:
                         ok = False
                         break
-                except Exception:
+                except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError):
                     continue
         if ok:
             pub.update({"last_success": _iso(self.now), "last_hash": site_hash or pub.get("last_hash"),
@@ -1079,6 +1094,10 @@ class Scheduler:
         idx = min(int(pub["retries"]) - 1, len(backoffs) - 1)
         pub["next_attempt_at"] = _iso(self.now + timedelta(seconds=int(backoffs[idx])))
         # 发布失败不撤 dirty，下次重发；不把数据任务标记失败
+        try:
+            record_failure("publish", error, root=self.root, run_id=os.environ.get("FV_RUN_ID"))
+        except Exception as exc:  # 失败记录本身不得阻断调度
+            LOG.warning("record publish failure failed: %s", exc)
 
     # ---------- 主流程
     def run(self) -> List[Dict]:
@@ -1090,6 +1109,20 @@ class Scheduler:
             self.actions.append({"ts": _iso(self.now), "job": "scheduler", "action": "dry_run_tick",
                                  "ok": True, "seconds": 0.0, "detail": "", "snapshot_id": None})
         try:
+            if self.only == "build_site":
+                r = self._run(self._cmd("src/build_site.py"),
+                              int(self.cfg.get("job_timeouts_sec", {}).get("build_site", 180)),
+                              "build_site", "build")
+                self._log("build_site", "build", bool(r.get("ok")), float(r.get("seconds", 0) or 0),
+                          str(r.get("tail", ""))[:400])
+                publisher = (os.environ.get("FV_PUBLISHER") or self.cfg.get("publisher") or "auto").strip().lower()
+                pub = self._j("publish")
+                pub["publisher"] = publisher
+                if publisher == "none":
+                    pub.update({"last_attempt": _iso(self.now), "skipped_reason": "publisher=none",
+                                "last_error": None, "next_attempt_at": None})
+                self._save_state()
+                return self.actions
             jobs = [self.job_nav_status, self.job_nav_watch, self.job_eod_watch,
                     self.job_morning_daily, self.job_realtime_tick,
                     self.job_weekly_review, self.job_monthly_archive, self.job_heal_refresh,
@@ -1098,7 +1131,8 @@ class Scheduler:
                 try:
                     fn()
                 except Exception as e:
-                    # 单个任务异常不影响其他任务；写日志但不改坏状态
+                    # 单个任务异常不影响其他任务；写日志但不改坏状态（边界宽捕获，带堆栈）
+                    LOG.exception("job %s crashed", fn.__name__)
                     self._log(fn.__name__, "exception", False, 0.0, f"{type(e).__name__}: {e}")
             self._save_state()
             return self.actions
@@ -1108,6 +1142,7 @@ class Scheduler:
 
 
 def main(argv=None) -> int:
+    configure_logging(ROOT, "schedule_tick", run_id=os.environ.get("FV_RUN_ID"))
     ap = argparse.ArgumentParser(description="V0.9.0 定时任务调度 tick（单一时钟 + 到期判定）")
     ap.add_argument("--now", default=None, help="调试/测试用 ISO 时间（默认当前北京时间）")
     ap.add_argument("--config", default="", help="调度配置路径（默认 config/scheduler.json）")

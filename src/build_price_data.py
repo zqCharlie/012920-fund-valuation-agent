@@ -130,7 +130,7 @@ def main():
             age_td = len(nxt)
             try:
                 age_cal = (datetime.strptime(ASOF, "%Y-%m-%d") - datetime.strptime(last_d, "%Y-%m-%d")).days if last_d else 9999
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 age_cal = 9999
             stale = age_cal > STALE_CAL_DAYS
             freq_rows.append({"security_key": key, "market": mk, "last_date": last_d,

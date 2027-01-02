@@ -48,7 +48,7 @@ def get(url, ref=None, retries=3):
     for i in range(retries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=40).read()
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as e:
             last = e
             time.sleep(1.5)
     raise last
@@ -68,7 +68,7 @@ def fetch_main_nav(code):
         j = raw.index("[", i)
         mg = json.JSONDecoder().raw_decode(raw[j:])[0]
         mgs = [{"name": m.get("name"), "workTime": m.get("workTime"), "fundSize": m.get("fundSize")} for m in mg]
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as e:
         mgs = []
     return name.group(1) if name else MAIN[code], mgs, len(df), df["date"].iloc[0], df["date"].iloc[-1]
 
@@ -188,7 +188,7 @@ def main():
                 r = parse_holdings(code, yr)
                 print("HOLD", code, yr, len(r), sorted({x["report_date"] for x in r}))
                 rows += r
-            except Exception as e:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration, subprocess.SubprocessError) as e:
                 print("HOLD FAIL", code, yr, e)
     df = pd.DataFrame(rows).drop_duplicates(["report_date", "fund_code", "code"])
     df["norm"] = df["code"].map(norm_code)

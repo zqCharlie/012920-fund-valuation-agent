@@ -134,7 +134,7 @@ def build() -> pd.DataFrame:
                 for s in srcs:
                     _add(rows, x.get("code", ""), x.get("market", ""), x.get("name", ""), "", s,
                          x.get("exchange", ""), x.get("country", ""), x.get("currency", ""))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             old = None
 
     # 前十大（仅有代码/名称/权重，含市场由代码规则判定）

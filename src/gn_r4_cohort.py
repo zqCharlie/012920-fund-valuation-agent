@@ -303,7 +303,7 @@ def main():
     try:
         fx = pd.read_csv(DATA / "fx_mid.csv")
         print("fx cols", fx.columns.tolist())
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
         print("fx skip", e)
     mr4 = {"hk_shadow": hk_json, "performance": perf}
     # feeder 跟踪

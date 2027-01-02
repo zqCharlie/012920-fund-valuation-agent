@@ -1,0 +1,62 @@
+{
+  "schema": "fv_site_modules.v1",
+  "order": [
+    {
+      "path": "src/core/00_prefix.js",
+      "lines": 7
+    },
+    {
+      "path": "src/data/10_context.js",
+      "lines": 81
+    },
+    {
+      "path": "src/core/20_utils.js",
+      "lines": 66
+    },
+    {
+      "path": "src/data/20_metrics.js",
+      "lines": 89
+    },
+    {
+      "path": "src/charts/30_base.js",
+      "lines": 125
+    },
+    {
+      "path": "src/views/40_overview.js",
+      "lines": 267
+    },
+    {
+      "path": "src/views/45_manager.js",
+      "lines": 665
+    },
+    {
+      "path": "src/views/50_prev.js",
+      "lines": 482
+    },
+    {
+      "path": "src/views/60_backtest.js",
+      "lines": 293
+    },
+    {
+      "path": "src/views/70_adjust.js",
+      "lines": 368
+    },
+    {
+      "path": "src/views/80_fund_detail.js",
+      "lines": 363
+    },
+    {
+      "path": "src/views/85_rules.js",
+      "lines": 272
+    },
+    {
+      "path": "src/views/90_realtime.js",
+      "lines": 730
+    },
+    {
+      "path": "src/core/90_router_boot.js",
+      "lines": 247
+    }
+  ],
+  "note": "按 order 拼接为单份 IIFE，再由 build_site.py 内联；等价于 Vite 单文件打包"
+}

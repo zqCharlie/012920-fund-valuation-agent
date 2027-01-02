@@ -152,7 +152,7 @@
       "desc": "D1 按目标日学习并重建学习日志",
       "optional": false,
       "tail": [
-        "[learn] 日志 → /home/user/Doubao/chats/38462970991738626/fund_valuation_agent/output/agent_learning_log.csv"
+        "[learn] 日志 → output/agent_learning_log.csv"
       ]
     },
     "ledger_learn": {
@@ -251,7 +251,7 @@
       "desc": "V0.7.0 今日实时/上日收盘快照 + EOD 冻结（公开行情）",
       "optional": true,
       "tail": [
-        "{\"ok\": true, \"out\": \"/home/user/Doubao/chats/38462970991738626/fund_valuation_agent/output/realtime/live_now.json\", \"valuation_date\": \"2027-01-04\", \"phase\": \"closed\", \"phase_label\": \"休市 · 下一官方净值日 2027-01-04\", \"today_g4_pct\": 0.145, \"today_est_nav_g4\": 3.1706, \"prev_close_date\": \"2026-12-31\", \"prev_close_g4_pct\": -0.398, \"prev_close_est_nav_g4\": 3.166, \"quality\": \"good\"}"
+        "{\"ok\": true, \"out\": \"output/realtime/live_now.json\", \"valuation_date\": \"2027-01-04\", \"phase\": \"closed\", \"phase_label\": \"休市 · 下一官方净值日 2027-01-04\", \"today_g4_pct\": 0.145, \"today_est_nav_g4\": 3.1706, \"prev_close_date\": \"2026-12-31\", \"prev_close_g4_pct\": -0.398, \"prev_close_est_nav_g4\": 3.166, \"quality\": \"good\"}"
       ]
     }
   }

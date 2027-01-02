@@ -16,6 +16,8 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import hmac
+import os
 import threading
 import time
 import traceback
@@ -70,7 +72,7 @@ def write_heartbeat(path: Path = HEARTBEAT, **extra) -> None:
         tmp = path.with_name(path.name + ".tmp")
         tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(path)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
 
 
@@ -92,7 +94,7 @@ def refresh_once(out_path: Path = DEFAULT_JSON, heartbeat_path: Path = HEARTBEAT
             STATE.last_error = None
             write_heartbeat(heartbeat_path)
             return data
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             STATE.last_error = f"{type(e).__name__}: {e}"
             write_heartbeat(heartbeat_path)
             traceback.print_exc()
@@ -115,7 +117,7 @@ def refresh_all_once(heartbeat_path: Path = HEARTBEAT) -> dict:
             write_heartbeat(heartbeat_path, all_ok=summary.get("all_ok"),
                             summary_at=summary.get("finished_at"))
             return summary
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             STATE.last_error = f"{type(e).__name__}: {e}"
             write_heartbeat(heartbeat_path, all_ok=False)
             traceback.print_exc()
@@ -128,7 +130,7 @@ def refresh_loop(interval: int, out_path: Path, stop: threading.Event, heartbeat
     while not stop.is_set():
         try:
             refresh_all_once(heartbeat_path)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
         stop.wait(max(5, interval))
 
@@ -136,8 +138,25 @@ def refresh_loop(interval: int, out_path: Path, stop: threading.Event, heartbeat
 def _load_json(path: Path) -> Optional[dict]:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
+
+
+def refresh_auth_ok(client_ip: str, headers, token: Optional[str] = None) -> bool:
+    """S3-07：POST /api/refresh 鉴权。
+
+    - 设置 FV_API_TOKEN：必须带匹配的 X-FV-Token；
+    - 未设置：仅允许本机（127.0.0.1 / ::1）。
+    """
+    tok = token if token is not None else os.environ.get("FV_API_TOKEN", "")
+    if tok:
+        got = ""
+        try:
+            got = headers.get("X-FV-Token", "") or ""
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
+            got = ""
+        return hmac.compare_digest(str(got), str(tok))
+    return str(client_ip or "") in ("127.0.0.1", "::1", "localhost")
 
 
 def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] = None):
@@ -182,7 +201,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
             for pj in sorted((ROOT / "funds").glob("*/product.json")):
                 try:
                     spec = json.loads(pj.read_text(encoding="utf-8"))
-                except Exception:
+                except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                     continue
                 code = str(spec.get("code") or pj.parent.name)
                 out.append({"code": code, "name": spec.get("name"), "short_name": spec.get("short_name"),
@@ -226,7 +245,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
                     # 首次尚无文件时同步构建一次（012920 原路径逻辑）
                     try:
                         data = refresh_once(json_path)
-                    except Exception as e:
+                    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
                         self._send(503, json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False).encode("utf-8"),
                                    "application/json; charset=utf-8")
                         return
@@ -256,6 +275,10 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
             path = u.path
             qs = parse_qs(u.query or "")
             if path in ("/api/refresh", "/api/refresh_now"):
+                if not refresh_auth_ok(self.client_address[0], self.headers):
+                    body = json.dumps({"ok": False, "error": "unauthorized"}, ensure_ascii=False).encode("utf-8")
+                    self._send(401, body, "application/json; charset=utf-8")
+                    return
                 fund = (qs.get("fund") or ["012920"])[0]
                 try:
                     if fund == "all":
@@ -270,6 +293,8 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
                     body = json.dumps(data, ensure_ascii=False).encode("utf-8")
                     self._send(200, body, "application/json; charset=utf-8")
                 except Exception as e:
+                    # HTTP 请求边界：任何异常都转 503 JSON，不让服务线程崩溃
+                    traceback.print_exc()
                     body = json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False).encode("utf-8")
                     self._send(503, body, "application/json; charset=utf-8")
                 return
@@ -280,7 +305,7 @@ def make_handler(html_path: Path, json_path: Path, console_path: Optional[Path] 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="V0.7.0 实时估值 HTTP 服务")
-    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--refresh", type=int, default=20, help="后台刷新间隔（秒，最小 5）")
     ap.add_argument("--html", default=str(DEFAULT_HTML))
@@ -301,7 +326,7 @@ def main(argv=None):
     if not json_path.exists():
         try:
             refresh_once(json_path, HEARTBEAT)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             print("[realtime_server] 首次生成快照失败，页面将使用内嵌快照兜底")
             write_heartbeat(HEARTBEAT)
 

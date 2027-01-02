@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "html_chars": 847728,
+  "html_bytes": 889446,
+  "html_gzip_bytes": 405817,
+  "pako_inline_bytes": 46859,
+  "payload_gzip_bytes": {
+    "012920": 116548,
+    "002891": 77126,
+    "539002": 70563
+  },
+  "payload_gzip_total_bytes": 264237,
+  "first_screen_js_bytes": 254508,
+  "budget": {
+    "html_gzip_bytes_max": 420000
+  },
+  "site_hash": "24b91103f26887479c900a498d59d342b05ee4ba77ac9565abee3069acf8dce9"
+}

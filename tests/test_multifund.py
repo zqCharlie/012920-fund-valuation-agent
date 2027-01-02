@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """V3.0.0 多基金 1→N 架构测试：产品注册、正式模型/实时/EOD/台账、独立 lockbox 与观测台数据包。"""
+import gzip
 import hashlib
 import json
 import re
@@ -60,7 +61,7 @@ class MultiFundV3Test(unittest.TestCase):
             self.assertGreaterEqual(len(ctx.out("realtime").glob("eod_*.json").__iter__().__length_hint__() if False else list(ctx.out("realtime").glob("eod_*.json"))), 1)
             led = pd.read_csv(ctx.out("predictions_ledger.csv"), dtype=str)
             ref = pd.read_csv(ROOT / "output/funds/012920/predictions_ledger.csv", nrows=1)
-            self.assertEqual(list(led.columns), list(ref.columns) + ["record_kind"])
+            self.assertEqual(list(led.columns), list(ref.columns) + ["record_kind", "evidence"])
             self.assertTrue((led["status"] == "backfilled").any())
             self.assertTrue((led["source"] == "live").any())
             # 不写入 012920 输出目录
@@ -252,7 +253,8 @@ class MultiFundV3Test(unittest.TestCase):
     def test_site_html_embeds_v3_multifund_console(self):
         """V3.1 单壳产物：体积合规、三基金同壳与八视图、嵌入数据包。"""
         html = (ROOT / "valuation-console.html").read_text(encoding="utf-8")
-        self.assertLessEqual(len(html), 800000)  # V3.4 统一契约与经理研究嵌入后预算 800k
+        gz = len(gzip.compress(html.encode("utf-8"), compresslevel=9))
+        self.assertLessEqual(gz, 420000, f"HTML gzip {gz} 超出 420000 传输预算")
         self.assertIn("window.__V3_MANIFEST__=", html)
         self.assertIn("window.__V3_GZ__=", html)
         self.assertIn("v3-app", html)

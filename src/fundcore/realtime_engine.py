@@ -7,6 +7,7 @@
 并写 output/funds/<code>/live_predictions.jsonl 与 predictions_ledger.csv。
 """
 from __future__ import annotations
+import logging
 
 import bisect
 import csv
@@ -21,11 +22,18 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from .data_contracts import load_model_panel, load_nav
+
 from .registry import FundContext, get_registry
-from .model_engine import FundData, FUND_SPEC, FACTOR_KEYS, FEE_FALLBACK, CNAME
+from .model_engine import FundData, FUND_SPEC, FACTOR_KEYS, FEE_FALLBACK, CNAME, fee_annual
+LOG = logging.getLogger(__name__)
 
 BJ = ZoneInfo("Asia/Shanghai")
 CST = timezone(timedelta(hours=8))
+
+
+class CalendarUnavailable(RuntimeError):
+    """官方净值日历不可用或日历中无有效未来净值日（禁止静默回落 today）。"""
 
 
 def now_bj() -> datetime:
@@ -50,8 +58,8 @@ def _clean(o):
             if isinstance(v, float) and (math.isnan(v) or math.isinf(v)):
                 return None
             return v
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     if isinstance(o, dict):
         return {str(k): _clean(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)):
@@ -62,7 +70,7 @@ def _clean(o):
 
 
 def _load_nav_dates(ctx: FundContext) -> List[str]:
-    nav = pd.read_csv(ctx.path("nav.csv"))
+    nav = load_nav(ctx.path("nav.csv"))
     return sorted(str(x)[:10] for x in nav["date"].tolist())
 
 
@@ -81,15 +89,19 @@ def resolve_target(ctx: FundContext, now: datetime) -> dict:
     nav_dates = _load_nav_dates(ctx)
     latest_nav = nav_dates[-1] if nav_dates else None
     cal = _official_calendar(ctx)
+    if not cal:
+        raise CalendarUnavailable(f"{ctx.code}: official_nav_calendar 缺失或为空")
     days = [r["date"] for r in cal if int(r.get("is_official_nav_day", 1)) == 1]
     if not days:
         days = sorted({r["date"] for r in cal})
+    if not days:
+        raise CalendarUnavailable(f"{ctx.code}: official_nav_calendar 无有效日期")
     future = [d for d in days if d >= today and (latest_nav is None or d > latest_nav)]
+    if not future and latest_nav:
+        future = [d for d in days if d > latest_nav]
     if not future:
-        future = [d for d in days if d > (latest_nav or "0000-00-00")]
-    target = future[0] if future else today
-    ref = latest_nav or today
-    return {"today": today, "target_date": target, "ref_date": ref,
+        raise CalendarUnavailable(f"{ctx.code}: 日历中无 {today} 之后的有效净值日")
+    return {"today": today, "target_date": future[0], "ref_date": latest_nav or today,
             "latest_nav_date": latest_nav, "calendar": "official_nav_calendar"}
 
 
@@ -143,7 +155,7 @@ def _latest_eod(ctx: FundContext) -> Optional[dict]:
         return None
     try:
         return json.loads(files[-1].read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -163,7 +175,7 @@ def _quote_price(q: Optional[dict], mode: str) -> Optional[float]:
     try:
         v = float(v)
         return v if v > 0 else None
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -184,8 +196,8 @@ def _ref_price(fd: FundData, key: str, q: Optional[dict], ref_date: str) -> Tupl
             if qtd and qtd > ref_date and q.get("prev_close"):
                 try:
                     return float(q["prev_close"]) * fd.price_factor(key, ref_date), ref_date
-                except Exception:
-                    pass
+                except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+                    LOG.debug("suppressed exception: %s", _e)
         return fd.PM[key][dd], dd
     if q and q.get("regular_price"):
         return float(q["regular_price"]) * fd.price_factor(key, ref_date), str(q.get("trade_date") or ref_date)
@@ -223,8 +235,8 @@ def enrich_bundle(bundle: dict, val_date: str, mode: str, now: datetime) -> dict
     import realtime_quotes as RQ
     try:
         RQ.enrich_quotes(bundle, val_date, mode, now=now, target_date=val_date)
-    except Exception:
-        pass
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+        LOG.debug("suppressed exception: %s", _e)
     return bundle
 
 
@@ -384,9 +396,10 @@ def compute_block(ctx: FundContext, fd: FundData, panel: pd.DataFrame, factors: 
     # fee
     try:
         days = max(1, (_date.fromisoformat(val_date) - _date.fromisoformat(ref_date)).days)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         days = 1
-    fee = FEE_FALLBACK / 365.0 * days
+    fee_val, fee_src = fee_annual(ctx)
+    fee = fee_val / 365.0 * days
     g3 = core - fee
     row = _latest_panel_row(panel, ref_date)
     coef_map = {}
@@ -394,7 +407,8 @@ def compute_block(ctx: FundContext, fd: FundData, panel: pd.DataFrame, factors: 
         if c.startswith("g4_"):
             v = row.get(c)
             try: coef_map[c[3:]] = float(v)
-            except Exception: pass
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+                LOG.debug("suppressed exception: %s", _e)
     alpha = coef_map.get("alpha", 0.0); beta = coef_map.get("beta", 1.0)
     g4 = alpha + beta * core
     for f in factors:
@@ -409,8 +423,8 @@ def compute_block(ctx: FundContext, fd: FundData, panel: pd.DataFrame, factors: 
             for f in factors:
                 g5 += float(row.get(f"g5_w_{f}", 0.0)) * (factor_returns.get(f, 0.0) / 100.0)
             g5 -= fee
-    except Exception:
-        pass
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+        LOG.debug("suppressed exception: %s", _e)
     # M2 前十大穿透实时（champion=M2 时作为主推）
     m2 = None
     try:
@@ -440,7 +454,7 @@ def compute_block(ctx: FundContext, fd: FundData, panel: pd.DataFrame, factors: 
                 wdh = h["w"] * (1 + rid) / (1 + rnav_t) if rnav_t else h["w"]
                 m2_core += wdh * rh
             m2 = m2_core - fee
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         m2 = None
     main_g = {"G4": g4, "G5": g5, "M2": m2 if m2 is not None else g4, "G3": g3}.get(champion, g4)
     anchor_nav = anchor.get("effective_nav") or anchor.get("official_nav") or fd.nav.get(p_nav_date) or 1.0
@@ -469,7 +483,7 @@ def compute_block(ctx: FundContext, fd: FundData, panel: pd.DataFrame, factors: 
         "est_nav_g3": nav_from(g3 * 100.0), "est_nav_g4": nav_from(g4 * 100.0), "est_nav_g5": nav_from(g5 * 100.0),
         "m2_pct": round(m2 * 100.0, 4) if m2 is not None else None,
         "pred_main_pct": round(main_g * 100.0, 4), "est_nav_main": nav_from(main_g * 100.0),
-        "fee_pct": round(fee * 100.0, 4), "fee_days": days,
+        "fee_pct": round(fee * 100.0, 4), "fee_days": days, "fee_source": fee_src,
         "factor_returns_pct": factor_returns, "factor_detail": factor_detail,
         "g4_coef": {"alpha": alpha, "beta": beta, **{f"gamma_{f}": coef_map.get(f"gamma_{f}") for f in factors}},
         "g4_contrib_pct": {"core": round(beta * core * 100.0, 4),
@@ -484,6 +498,14 @@ def compute_block(ctx: FundContext, fd: FundData, panel: pd.DataFrame, factors: 
         "note": "研究估算，非官方净值；新基金基于披露持仓与代理行情，proxy 权重按质量分级披露。",
         "champion": champion,
     }
+    if fee_src == "fallback":
+        q = dict(block.get("quality") or {})
+        ws = list(q.get("warnings") or [])
+        msg = "fee_schedule 读取失败或缺失，已使用 fallback 年费率"
+        if msg not in ws:
+            ws.append(msg)
+        q["warnings"] = ws
+        block["quality"] = q
     return block
 
 
@@ -501,7 +523,7 @@ def _anchor_for(ctx: FundContext, fd: FundData, val_date: str, ref_date: str) ->
                 eod = json.loads(ep.read_text(encoding="utf-8"))
                 if eod.get("valuation_date") != ref_date:
                     eod = None
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 eod = None
     if eod and eod.get("est_nav_g4"):
         return {"official_nav": official, "official_nav_date": p_date,
@@ -519,7 +541,7 @@ def _build_quality_from_row(row) -> dict:
         w = float(row.get("weights_sum_pct") or 0.0)
         proxy = float(row.get("proxy_weight_pct") or 0.0)
         covered = float(row.get("covered_weight_pct") or w)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         w = proxy = covered = 0.0
     return build_quality(weights_sum_pct=w, proxy_weight_pct=proxy, covered_weight_pct=covered,
                          snapshot_asof=str(row.get("snapshot_asof") or ""), quality_asof=str(row.get("date") or ""),
@@ -562,17 +584,32 @@ def _load_curve(ctx: FundContext, now: datetime) -> dict:
                     if dt.tzinfo is None: dt = dt.replace(tzinfo=BJ)
                     if (now - dt).total_seconds() <= 24 * 3600:
                         pts.append([t, o.get("g3"), o.get("g4"), o.get("g5")])
-            except Exception:
-                pass
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+                LOG.debug("suppressed exception: %s", _e)
     return {"window_hours": 24, "from": pts[0][0] if pts else None, "to": pts[-1][0] if pts else None,
             "points": pts, "count": len(pts), "max_points": 240,
             "note": "每 5 分钟保留一点；优先保留最新点"}
 
 
 def freeze_eod(ctx: FundContext, target_date: str, now: Optional[datetime] = None, force: bool = False) -> dict:
+    from .logging_setup import record_failure
+    try:
+        return _freeze_eod_impl(ctx, target_date, now=now, force=force)
+    except Exception as exc:
+        rec = record_failure("freeze_eod", exc, root=getattr(ctx, "root", None), fund_code=ctx.code, target_date=target_date)
+        try:
+            fp = ctx.out("realtime", f"eod_{target_date.replace('-', '')}_failure.json")
+            fp.write_text(json.dumps({"ok": False, "fund_code": ctx.code, "target_date": target_date,
+                                      "error": rec["error"], "error_type": rec["error_type"], "ts": rec["ts"]}, ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError as e2:
+            LOG.warning("write eod failure record failed: %s", e2)
+        raise
+
+
+def _freeze_eod_impl(ctx: FundContext, target_date: str, now: Optional[datetime] = None, force: bool = False) -> dict:
     now = now or now_bj()
     fd = FundData(ctx)
-    panel = pd.read_csv(ctx.path("model_panel.csv"))
+    panel = load_model_panel(ctx.path("model_panel.csv"))
     factors = _load_lock(ctx).get("frozen_params", {}).get("factors") or FundData(ctx).spec["candidates"][0]
     champion = _load_lock(ctx).get("frozen_params", {}).get("champion", "G4")
     # 前一个官方净值日
@@ -623,7 +660,7 @@ def _quote_summary(bundle: dict, now: datetime) -> dict:
 def build_live_now(ctx: FundContext, now: Optional[datetime] = None, fetch: bool = True) -> dict:
     now = now or now_bj()
     fd = FundData(ctx)
-    panel = pd.read_csv(ctx.path("model_panel.csv"))
+    panel = load_model_panel(ctx.path("model_panel.csv"))
     lock = _load_lock(ctx)
     factors = lock.get("frozen_params", {}).get("factors") or fd.spec["candidates"][0]
     champion = lock.get("frozen_params", {}).get("champion", "G4")
@@ -684,7 +721,7 @@ def build_live_now(ctx: FundContext, now: Optional[datetime] = None, fetch: bool
     old = {}
     if state_p.exists():
         try: old = json.loads(state_p.read_text(encoding="utf-8"))
-        except Exception: old = {}
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration): old = {}
     prev_fail = int(old.get("consecutive_failures", 0))
     state = {"fund_code": ctx.code, "last_success": ts, "last_attempt": ts, "last_error": None,
              "consecutive_failures": 0, "degraded": False, "phase": ph["phase"],
@@ -705,8 +742,8 @@ def _load_lock(ctx: FundContext) -> dict:
     if p.exists():
         try:
             return json.loads(p.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     return {}
 
 
@@ -714,13 +751,13 @@ def _fmt(x, d=3):
     try:
         if x is None or (isinstance(x, float) and math.isnan(x)): return ""
         return round(float(x), d)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return ""
 
 
 def rebuild_ledger(ctx: FundContext, eod: Optional[dict] = None, pending_date: Optional[str] = None) -> Path:
     """从 model_panel 重建正式预测台账；最新目标日 pending 行来自 EOD 或 live_now。"""
-    panel = pd.read_csv(ctx.path("model_panel.csv"))
+    panel = load_model_panel(ctx.path("model_panel.csv"))
     lock = _load_lock(ctx)
     champion = lock.get("frozen_params", {}).get("champion", "G4")
     factors = lock.get("frozen_params", {}).get("factors") or []
@@ -732,7 +769,7 @@ def rebuild_ledger(ctx: FundContext, eod: Optional[dict] = None, pending_date: O
             "g3_core", "g4_calib", "g5_ridge", "pred_main",
             "main_lo80", "main_hi80", "main_lo95", "main_hi95", "conf_level", "conf_score", "interval_method",
             "snapshot_asof", "weights_covered", "fee_pct", "g4_alpha", "g4_beta_core",
-            "err_g3_pct", "err_g4_pct", "err_g5_pct", "err_main_pct", "record_kind"]
+            "err_g3_pct", "err_g4_pct", "err_g5_pct", "err_main_pct", "record_kind", "evidence"]
     rows = []
     # 历史行从 2024-04-01 起；控制体量
     hist = panel[panel["date"] >= "2024-04-01"].copy()
@@ -769,6 +806,7 @@ def rebuild_ledger(ctx: FundContext, eod: Optional[dict] = None, pending_date: O
             "err_g5_pct": _fmt(g("g5_pct") - y, 3) if not pd.isna(g("g5_pct")) else "",
             "err_main_pct": _fmt(main - y, 3),
             "record_kind": "replay",
+            "evidence": "replay",
         })
     # 最新 pending 行（EOD 冻结优先，其次 live_now）
     pending = None
@@ -776,7 +814,7 @@ def rebuild_ledger(ctx: FundContext, eod: Optional[dict] = None, pending_date: O
         ep = _find_eod(ctx, pending_date)
         if ep:
             try: eod = json.loads(ep.read_text(encoding="utf-8"))
-            except Exception: eod = None
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration): eod = None
     if eod and eod.get("valuation_date") and eod.get("valuation_date") > (panel["date"].iloc[-1] if len(panel) else ""):
         vd = str(eod["valuation_date"])
         anchor = eod.get("anchor") or {}
@@ -801,6 +839,7 @@ def rebuild_ledger(ctx: FundContext, eod: Optional[dict] = None, pending_date: O
             "g4_beta_core": _fmt((eod.get("g4_coef") or {}).get("beta"), 4),
             "err_g3_pct": "", "err_g4_pct": "", "err_g5_pct": "", "err_main_pct": "",
             "record_kind": "live_freeze",
+            "evidence": "live_freeze",
         })
     out = ctx.out("predictions_ledger.csv")
     pd.DataFrame(rows, columns=cols).to_csv(out, index=False, encoding="utf-8-sig")
@@ -809,7 +848,7 @@ def rebuild_ledger(ctx: FundContext, eod: Optional[dict] = None, pending_date: O
 
 def write_nav_and_freshness(ctx: FundContext, now: Optional[datetime] = None, pending_eod: Optional[dict] = None) -> None:
     now = now or now_bj()
-    nav = pd.read_csv(ctx.path("nav.csv"))
+    nav = load_nav(ctx.path("nav.csv"))
     latest_date = str(nav["date"].iloc[-1])[:10]
     latest_nav = float(nav["nav"].iloc[-1])
     pending_date = None
@@ -837,7 +876,7 @@ def write_nav_and_freshness(ctx: FundContext, now: Optional[datetime] = None, pe
     if live_p.exists():
         try:
             live_obj = json.loads(live_p.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             live_obj = {}
     tl = live_obj.get("today_live") or {}
     qy = tl.get("quality") or {}
@@ -849,7 +888,7 @@ def write_nav_and_freshness(ctx: FundContext, now: Optional[datetime] = None, pe
     def lag_days(a: str, b: str) -> int:
         try:
             return max(0, (_date.fromisoformat(a) - _date.fromisoformat(b)).days)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             return 0
     stock_lag = lag_days(latest_date, ref_date)
     issues = []
@@ -898,7 +937,7 @@ def run_all(root: Optional[Path] = None, now: Optional[datetime] = None, fetch: 
             continue
         try:
             out[ctx.code] = {"ok": True, "data": run_fund(ctx, now=now, fetch=fetch)}
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             out[ctx.code] = {"ok": False, "error": f"{type(e).__name__}: {e}"}
     return out
 
@@ -918,7 +957,7 @@ if __name__ == "__main__":
         for c in codes:
             ctx = reg.get(c)
             b = freeze_eod(ctx, a.eod, now=now, force=True)
-            print(c, "EOD", a.eod, b.get("g4_pct"), b.get("est_nav_g4"))
+            LOG.info("%s EOD %s g4=%s nav=%s", c, a.eod, b.get("g4_pct"), b.get("est_nav_g4"))
             rebuild_ledger(ctx, eod=b)
             write_nav_and_freshness(ctx, now=now, pending_eod=b)
     else:
@@ -927,7 +966,8 @@ if __name__ == "__main__":
             ctx = reg.get(c)
             try:
                 res[c] = run_fund(ctx, now=now, fetch=not a.no_fetch)
-                print(c, "live_now", res[c].get("valuation_date"), res[c].get("phase"),
-                      (res[c].get("today_live") or {}).get("g4_pct"), (res[c].get("today_live") or {}).get("quality", {}).get("level"))
-            except Exception as e:
-                print(c, "ERROR", type(e).__name__, e)
+                LOG.info("%s live_now vd=%s phase=%s g4=%s quality=%s", c, res[c].get("valuation_date"),
+                         res[c].get("phase"), (res[c].get("today_live") or {}).get("g4_pct"),
+                         (res[c].get("today_live") or {}).get("quality", {}).get("level"))
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
+                LOG.exception("%s ERROR %s: %s", c, type(e).__name__, e)

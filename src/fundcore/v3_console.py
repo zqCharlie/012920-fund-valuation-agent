@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """V3 新基金观测台数据包构建（供单文件 HTML 内嵌，压缩前控制在可读规模）。"""
 from __future__ import annotations
+import logging
 
 import json
 import math
@@ -12,8 +13,11 @@ from typing import Dict, Optional
 import numpy as np
 import pandas as pd
 
+from .data_contracts import load_model_panel, load_nav
+
 from .registry import FundContext, get_registry
-from .model_engine import FundData, W_DEF, LAG_DEF
+from .model_engine import FundData, W_DEF, LAG_DEF, fee_annual as _fee_annual
+LOG = logging.getLogger(__name__)
 
 BJ = timezone(timedelta(hours=8))
 
@@ -41,7 +45,7 @@ def _arr(series, nd=3):
         try:
             f = float(v)
             out.append(None if math.isnan(f) or math.isinf(f) else round(f, nd))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             out.append(None)
     return out
 
@@ -70,7 +74,7 @@ def _latest_eod(ctx: FundContext) -> Optional[dict]:
         return None
     try:
         return json.loads(fs[-1].read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -210,7 +214,7 @@ def _holdings_payload(ctx: FundContext, fd: FundData, latest_date: str) -> dict:
 def build_payload(ctx: FundContext, now: Optional[datetime] = None) -> dict:
     now = now or datetime.now(tz=BJ)
     fd = FundData(ctx)
-    panel = pd.read_csv(ctx.path("model_panel.csv"))
+    panel = load_model_panel(ctx.path("model_panel.csv"))
     metrics = json.loads(ctx.out("gn_pk_metrics.json").read_text(encoding="utf-8"))
     lock = json.loads((ctx.data_dir / "lockbox.json").read_text(encoding="utf-8"))
     latest_path = ctx.out("live_estimate_g_latest.json")
@@ -218,7 +222,7 @@ def build_payload(ctx: FundContext, now: Optional[datetime] = None) -> dict:
     live_p = ctx.out("realtime", "live_now.json")
     live_now = json.loads(live_p.read_text(encoding="utf-8")) if live_p.exists() else {}
     eod = _latest_eod(ctx)
-    nav = pd.read_csv(ctx.path("nav.csv"))
+    nav = load_nav(ctx.path("nav.csv"))
     nav["date"] = nav["date"].astype(str).str.slice(0, 10)
     nav_last = nav.iloc[-1]
     nav_prev = nav.iloc[-2] if len(nav) > 1 else nav_last
@@ -275,19 +279,21 @@ def build_payload(ctx: FundContext, now: Optional[datetime] = None) -> dict:
                                    "g5_pct": b.get("g5_pct"), "pred_main_pct": b.get("pred_main_pct"),
                                    "est_nav_g4": b.get("est_nav_g4"), "est_nav_main": b.get("est_nav_main"),
                                    "quality": (b.get("quality") or {}).get("level"), "frozen_at": b.get("frozen_at")})
-            except Exception:
-                pass
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+                LOG.debug("suppressed exception: %s", _e)
     # source freshness
     fresh = {}
     fp = ctx.out("data_freshness.json")
     if fp.exists():
         try: fresh = json.loads(fp.read_text(encoding="utf-8"))
-        except Exception: pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     navstat = {}
     np_ = ctx.out("nav_status.json")
     if np_.exists():
         try: navstat = json.loads(np_.read_text(encoding="utf-8"))
-        except Exception: pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     # lockbox + rules
     fees = profile.get("fees") or {}
     summary = {
@@ -328,8 +334,23 @@ def build_payload(ctx: FundContext, now: Optional[datetime] = None) -> dict:
         "eod_recent": eod_recent,
         "source": "fund_valuation_agent/V3.3.4",
     }
+    r4_path = ctx.out("r4_ablation.json")
+    r4_info = None
+    if r4_path.exists():
+        try:
+            r4 = json.loads(r4_path.read_text(encoding="utf-8"))
+            r4_info = {"verdict": r4.get("verdict"), "delta_mae_pp": (r4.get("delta") or {}).get("delta_mae_pp"),
+                       "p_value": (r4.get("delta") or {}).get("p_value"),
+                       "bootstrap_ci95": (r4.get("delta") or {}).get("bootstrap_ci95"),
+                       "g4_role": "reference" if r4.get("verdict") != "gain_established" and summary["champion"] != "G4" else "champion_or_raw",
+                       "note": r4.get("reason")}
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
+            r4_info = None
+    fee_val, fee_src = _fee_annual(ctx)
     rules = {
-        "champion": summary["champion"], "factors": factors, "W": W_DEF, "LAG": LAG_DEF, "fee_annual": 0.014,
+        "champion": summary["champion"], "factors": factors, "W": W_DEF, "LAG": LAG_DEF, "fee_annual": fee_val, "fee_source": fee_src,
+        "g4_role": (r4_info or {}).get("g4_role") or ("champion" if summary["champion"] == "G4" else "reference"),
+        "r4_ablation": r4_info,
         "lockbox_start": lock.get("start"), "lockbox_status": lock.get("status"),
         "validation": lock.get("validation", {}),
         "frozen_rule": lock.get("rule"),
@@ -386,4 +407,4 @@ if __name__ == "__main__":
     ps = build_all_payloads()
     for code, p in ps.items():
         s = json.dumps(p, ensure_ascii=False, separators=(",", ":"))
-        print(code, "payload chars", len(s), "summary", p["summary"]["name"], p["summary"]["champion"])
+        LOG.info("%s payload chars=%s summary=%s/%s", code, len(s), p["summary"]["name"], p["summary"]["champion"])

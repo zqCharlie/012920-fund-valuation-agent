@@ -1,0 +1,30 @@
+{
+  "version": "1.1",
+  "effective_date": "2027-01-02",
+  "owner": "evaluation-protocol",
+  "selection": {
+    "start": "2024-04-01",
+    "end": "2025-12-31",
+    "label": "选型窗口",
+    "note": "历史候选/超参选型窗口（已发生，不追溯修改已锁定模型）"
+  },
+  "reporting": {
+    "start": "2026-01-01",
+    "end": "2026-12-30",
+    "label": "独立汇报窗口（walk-forward，含一次因子集选择）",
+    "overlap_with_selection": false,
+    "note": "选型期结束后的独立汇报窗口，与 selection 窗口无交集；不得称样本外，统一称 walk-forward 汇报窗口"
+  },
+  "lockbox_review": {
+    "start": "2026-01-01",
+    "end": "2026-12-30",
+    "label": "锁定后复核（2026 起）",
+    "note": "单列复核口径，不并入选型窗口"
+  },
+  "prospective": {
+    "start": "2027-01-04",
+    "min_n": 60,
+    "label": "真实前瞻（live）",
+    "note": "前瞻样本不足 min_n 时必须输出 insufficient_sample，不计算显著性"
+  }
+}

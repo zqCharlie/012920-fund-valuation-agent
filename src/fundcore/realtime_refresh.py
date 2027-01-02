@@ -13,14 +13,17 @@
 """
 from __future__ import annotations
 
-import contextlib
-import io
 import json
 import math
-import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
+
+from .adapters import Legacy012920Adapter, V3FundAdapter
+from .logging_setup import record_failure
+import logging
+
+LOG = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 BJ = timezone(timedelta(hours=8))
@@ -37,7 +40,7 @@ def parse_iso(s: object) -> Optional[datetime]:
     try:
         dt = datetime.fromisoformat(str(s))
         return dt.astimezone(BJ) if dt.tzinfo else dt.replace(tzinfo=BJ)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -45,7 +48,7 @@ def _num(v) -> Optional[float]:
     try:
         f = float(v)
         return None if (math.isnan(f) or math.isinf(f)) else f
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -60,14 +63,14 @@ def _read_json(path: Path) -> Optional[dict]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         return data if isinstance(data, dict) else None
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
 def _rel(root: Path, path: Path) -> str:
     try:
         return str(path.relative_to(root))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return str(path)
 
 
@@ -75,71 +78,58 @@ def _rel(root: Path, path: Path) -> str:
 def active_funds(root: Optional[Path] = None) -> List[dict]:
     """返回刷新目标：012920 固定在前，其后为 active 新产品（按注册表 UI 顺序）。"""
     root = Path(root or ROOT)
+    a0 = Legacy012920Adapter(root=root)
     out: List[dict] = [{
-        "code": "012920", "name": "易方达全球成长精选混合(QDII)A",
-        "kind": "legacy", "champion_default": "G4",
+        "code": a0.code, "name": a0.name,
+        "kind": a0.kind,
+        "adapter": a0, "champion_default": "G4",
     }]
     try:
         from .registry import get_registry
         reg = get_registry(root=root)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return out
     for ctx in reg.values():
         if ctx.code == "012920":
             continue
         if ctx.spec.get("lifecycle", {}).get("status") != "active":
             continue
+        adapter = V3FundAdapter(ctx, root)
         out.append({
-            "code": ctx.code, "name": ctx.short_name, "kind": "v3",
-            "ctx": ctx, "champion_default": None,
+            "code": ctx.code, "name": ctx.short_name,
+            "kind": adapter.kind,
+            "adapter": adapter, "ctx": ctx, "champion_default": None,
         })
     return out
 
 
+def _adapter(fund: dict, root: Optional[Path] = None):
+    a = fund.get("adapter")
+    if a is not None:
+        return a
+    r = Path(root or ROOT)
+    if str(fund.get("code")) == "012920":
+        a = Legacy012920Adapter(root=r)
+    elif fund.get("ctx") is not None:
+        a = V3FundAdapter(fund["ctx"], r)
+    else:
+        raise KeyError("fund adapter missing")
+    fund["adapter"] = a
+    return a
+
+
 def fund_live_path(root: Path, fund: dict) -> Path:
-    root = Path(root)
-    if fund["kind"] == "legacy":
-        return root / "output" / "realtime" / "live_now.json"
-    return root / "output" / "funds" / fund["code"] / "realtime" / "live_now.json"
+    return Path(_adapter(fund, root).live_path(Path(root)))
 
 
 def fund_eod_path(root: Path, fund: dict, target_date: str) -> Path:
-    root = Path(root)
-    name = f"eod_{target_date.replace('-', '')}.json"
-    if fund["kind"] == "legacy":
-        return root / "output" / "realtime" / name
-    return root / "output" / "funds" / fund["code"] / "realtime" / name
+    return Path(_adapter(fund, root).eod_path(target_date, Path(root)))
 
 
 # ------------------------------------------------------------------ 预期状态 / 校验
 def expected_state(fund: dict, now: datetime) -> dict:
-    """当前时点该基金的预期目标日/phase（与各自引擎同源）。"""
-    if fund["kind"] == "legacy":
-        import realtime_r8 as R
-        st = R.resolve_r8_state(now)
-        ph = R.resolve_phase_r8(now, st)
-        return {
-            "target_date": str(st.get("target_date") or ""),
-            "ref_date": str(st.get("ref_date") or ""),
-            "phase": str(ph.get("phase") or ""),
-            "is_live": bool(ph.get("is_live")),
-            "mode": ph.get("mode"),
-            "active_markets": list(ph.get("active_markets") or []),
-            "us_ext_post": bool(st.get("us_ext_post")),
-        }
-    from . import realtime_engine as RT
-    ctx = fund["ctx"]
-    st = RT.resolve_target(ctx, now)
-    ph = RT.resolve_phase(ctx, now)
-    return {
-        "target_date": str(st.get("target_date") or ""),
-        "ref_date": str(st.get("ref_date") or ""),
-        "phase": str(ph.get("phase") or ""),
-        "is_live": bool(ph.get("is_live")),
-        "mode": "live" if ph.get("is_live") else "eod",
-        "active_markets": list(ph.get("active_markets") or []),
-        "us_ext_post": bool(ph.get("us_ext_post")),
-    }
+    """当前时点该基金的预期目标日/phase（由各自适配器提供，上层不识别引擎实现）。"""
+    return _adapter(fund).expected_state(now)
 
 
 def snapshot_facts(data: Optional[dict]) -> dict:
@@ -226,22 +216,46 @@ def inspect_fund(root: Path, fund: dict, now: datetime,
     root = Path(root)
     p = fund_live_path(root, fund)
     data = _read_json(p)
-    exp = expected if expected is not None else expected_state(fund, now)
-    ok, reason = validate_snapshot(data, exp)
+    cal_error = None
+    if expected is not None:
+        exp = expected
+    else:
+        try:
+            exp = expected_state(fund, now)
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
+            try:
+                from .realtime_engine import CalendarUnavailable
+                is_cal = isinstance(e, CalendarUnavailable)
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
+                is_cal = False
+            if not is_cal:
+                raise
+            cal_error = str(e)
+            exp = {"target_date": None, "ref_date": None, "phase": None, "is_live": False,
+                   "active_markets": [], "us_ext_post": False, "calendar_source": "missing",
+                   "error": "calendar_unavailable", "detail": cal_error}
+    if cal_error:
+        ok, reason = False, "calendar_unavailable"
+    else:
+        ok, reason = validate_snapshot(data, exp)
     facts = snapshot_facts(data)
     gen = parse_iso(facts.get("generated_at"))
     age = None
     if gen is not None:
         try:
             age = max(0.0, (now - gen).total_seconds())
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             age = None
     item = {
-        "code": fund["code"], "name": fund.get("name") or fund["code"], "kind": fund["kind"],
+        "code": fund["code"], "name": fund.get("name") or fund["code"],
+        "kind": _adapter(fund, root).kind,
         "live_path": _rel(root, p), "exists": p.exists(), "valid": bool(ok), "reason": reason,
         "age_sec": round(age, 1) if age is not None else None,
-        "expected": {k: exp.get(k) for k in ("target_date", "ref_date", "phase", "is_live", "active_markets")},
+        "expected": {k: exp.get(k) for k in ("target_date", "ref_date", "phase", "is_live",
+                                               "active_markets", "calendar_source", "error", "detail") if k in exp},
     }
+    if cal_error:
+        item["calendar_error"] = cal_error
     item.update(facts)
     item["_data"] = data
     return item
@@ -271,20 +285,6 @@ def inspect_all(root: Optional[Path] = None, now: Optional[datetime] = None) -> 
 
 
 # ------------------------------------------------------------------ 刷新执行
-def _refresh_legacy_default(root: Path, now: Optional[datetime]) -> dict:
-    """012920：走既有 realtime_estimator --once（保留其原子写/质量保护/历史/台账行为）。"""
-    import realtime_estimator as E
-    out = root / "output" / "realtime" / "live_now.json"
-    state = root / "output" / "realtime" / "live_state.json"
-    argv = ["--once", "--out", str(out), "--state-out", str(state)]
-    if now is not None:
-        argv += ["--now", now.astimezone(BJ).isoformat(timespec="seconds")]
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        rc = int(E.main(argv))
-    if rc != 0:
-        raise RuntimeError(f"realtime_estimator rc={rc}: {buf.getvalue().strip()[-300:]}")
-    return {"rc": rc, "tail": buf.getvalue().strip()[-300:]}
 
 
 def _refresh_v3_default(fund: dict, now: Optional[datetime], fetch: bool) -> dict:
@@ -301,21 +301,25 @@ def refresh_all(root: Optional[Path] = None, now: Optional[datetime] = None, fet
     started = now
     funds = active_funds(root)
     results: Dict[str, dict] = {}
-    legacy_fn = legacy_refresher or (lambda: _refresh_legacy_default(root, now))
-    v3_fn = v3_refresher or (lambda f: _refresh_v3_default(f, now, fetch))
-
     for fund in funds:
         code = fund["code"]
+        _adapter(fund, root)
         pre = inspect_fund(root, fund, now)
         err = None
         refreshed_flag = False
         try:
-            if fund["kind"] == "legacy":
-                legacy_fn()
+            adapter = fund["adapter"]
+            if code == "012920" and legacy_refresher is not None:
+                legacy_refresher()
+            elif code != "012920" and v3_refresher is not None:
+                v3_refresher(fund)
             else:
-                v3_fn(fund)
+                adapter.run_fund(fetch=fetch, now=now)
             refreshed_flag = True
         except Exception as e:
+            # 单基金失败隔离边界：保留上次成功快照，继续刷新其他基金
+            LOG.exception("refresh %s failed", code)
+            record_failure("live_refresh", e, root=root, fund_code=code)
             err = f"{type(e).__name__}: {e}"
         post = inspect_fund(root, fund, now)
         gen = parse_iso(post.get("generated_at"))
@@ -365,32 +369,36 @@ def refresh_eod_all(root: Optional[Path] = None, target_date: str = "",
         target_date = str(exp.get("ref_date") or "")
     if not target_date:
         raise RuntimeError("无法确定 EOD 目标日")
-    legacy_fn = legacy_refresher or (lambda: _refresh_legacy_default(root, now))
-
     def _v3_eod_default(fund: dict) -> dict:
-        from . import realtime_engine as RT
-        return RT.freeze_eod(fund["ctx"], target_date, now=now, force=False)
-
-    eod_fn = eod_refresher or _v3_eod_default
+        return fund["adapter"].freeze_eod(target_date, now=now)
     results: Dict[str, dict] = {}
     for fund in funds:
         code = fund["code"]
+        _adapter(fund, root)
         p = fund_eod_path(root, fund, target_date)
         existed = p.exists()
         err = None
         if not existed:
             try:
-                if fund["kind"] == "legacy":
-                    legacy_fn()
+                if code == "012920":
+                    if legacy_refresher is not None:
+                        legacy_refresher()
+                    else:
+                        fund["adapter"].run_fund(fetch=True, now=now)
                 else:
-                    eod_fn(fund)
+                    if eod_refresher is not None:
+                        eod_refresher(fund)
+                    else:
+                        _v3_eod_default(fund)
             except Exception as e:
+                LOG.exception("freeze eod %s %s failed", code, target_date)
+                record_failure("freeze_eod", e, root=root, fund_code=code, target_date=target_date)
                 err = f"{type(e).__name__}: {e}"
         data = _read_json(p)
         valid = bool(isinstance(data, dict) and str(data.get("valuation_date") or "") == target_date)
         facts = snapshot_facts(data) if data else {}
         item = {
-            "code": code, "name": fund.get("name") or code, "kind": fund["kind"],
+            "code": code, "name": fund.get("name") or code, "kind": fund["adapter"].kind,
             "eod_path": _rel(root, p), "target_date": target_date,
             "ok": bool(valid and err is None), "existed": existed, "refreshed": bool(not existed and valid and err is None),
             "error": err if err is not None else (None if valid else "eod_missing_or_invalid"),

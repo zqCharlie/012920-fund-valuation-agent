@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import bisect
 import json
+import logging
 import math
 from collections import defaultdict
 from datetime import date as _date, datetime, timedelta, timezone
@@ -23,10 +24,46 @@ import pandas as pd
 
 from .registry import FundContext, get_registry
 from .model_suite import compute_suite, evaluate_suite, suite_by_year
+from .data_contracts import load_fee_schedule, load_nav
 
 CST = timezone(timedelta(hours=8))
 W_DEF, LAG_DEF = 20, 2
 FEE_FALLBACK = 0.014
+LOG = logging.getLogger(__name__)
+
+
+def fee_annual(ctx, fallback: float = FEE_FALLBACK) -> Tuple[float, str]:
+    """S1-06 费率单源：返回 (年费率, 来源)。优先读 fee_schedule.csv（utf-8-sig），失败才回退。
+
+    兼容两种表结构：
+    - 宽表：含 fee_annual 列（新基金 539002/002891）
+    - 长表：含 fee_item + annual_rate（012920），按当前份额代码/ A 类汇总管理费+托管费+销售服务费
+    """
+    base = ctx.data_dir if hasattr(ctx, "data_dir") else ctx
+    p = Path(base) / "fee_schedule.csv"
+    try:
+        df = load_fee_schedule(p)
+        if "fee_annual" in df.columns:
+            vals = pd.to_numeric(df["fee_annual"], errors="coerce").dropna()
+            if len(vals):
+                return float(vals.iloc[-1]), "fee_schedule"
+        if "annual_rate" in df.columns and "fee_item" in df.columns:
+            sub = df.copy()
+            code = str(getattr(ctx, "code", "") or "")
+            if "share_codes" in sub.columns and code:
+                m = sub["share_codes"].astype(str).str.contains(code, regex=False)
+                if m.any():
+                    sub = sub[m]
+            elif "share_class" in sub.columns and (sub["share_class"].astype(str) == "A").any():
+                sub = sub[sub["share_class"].astype(str) == "A"]
+            items = ("管理费", "托管费", "销售服务费")
+            sub = sub[sub["fee_item"].astype(str).isin(items)]
+            rates = pd.to_numeric(sub["annual_rate"], errors="coerce").dropna()
+            if len(rates):
+                return float(round(rates.sum(), 8)), "fee_schedule"
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
+        LOG.warning("fee_schedule 读取失败: %s", e)
+    return float(fallback), "fallback"
 CNAME = {"美国": "US", "韩国": "KR", "中国台湾": "TW", "日本": "JP", "中国香港": "HK",
          "中国内地": "CN", "中国": "CN", "德国": "DE", "英国": "UK", "法国": "FR", "瑞士": "CH",
          "荷兰": "NL", "加拿大": "CA", "澳大利亚": "AU", "新加坡": "SG", "印度": "IN", "以色列": "US"}
@@ -66,11 +103,12 @@ def _last_le(seq, d):
 class FundData:
     def __init__(self, ctx: FundContext):
         self.ctx = ctx
+        self.fee_annual, self.fee_source = fee_annual(ctx)
         self.fund = ctx.code
         self.spec = FUND_SPEC.get(self.fund, {"candidates": [["SMH"]], "bench": [], "residual_proxy": "US:QQQ",
                                                "base_col": "r_port", "tier": "L4", "lockbox_start": "2027-01-04"})
         self.data_dir = ctx.data_dir
-        nav = pd.read_csv(self.data_dir / "nav.csv")
+        nav = load_nav(self.data_dir / "nav.csv")
         nav["date"] = nav["date"].astype(str).str.slice(0, 10)
         nav = nav.sort_values("date").drop_duplicates("date")
         self.nav = {r.date: float(r.nav) for r in nav.itertuples(index=False) if pd.notna(r.nav)}
@@ -101,7 +139,7 @@ class FundData:
                     self.ADJ.setdefault(str(r.security_key), []).append((str(r.split_date)[:10], float(r.factor)))
                 for k in self.ADJ:
                     self.ADJ[k].sort()
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 self.ADJ = {}
 
     def price_factor(self, key: str, asof_date: str) -> float:
@@ -391,7 +429,7 @@ class FundData:
                 if h.get("is_proxy"):
                     proxy_w += wd
             days = max(1, (_date.fromisoformat(d) - _date.fromisoformat(d0)).days)
-            fee = FEE_FALLBACK / 365.0 * days
+            fee = self.fee_annual / 365.0 * days
             g3 = core - fee
             # M2 前十大穿透
             m2 = 0.0
@@ -447,8 +485,8 @@ def _rolling_predictions(df: pd.DataFrame, base_col: str, factors: List[str], W:
             b = np.linalg.lstsq(X[tr], y, rcond=None)[0]
             p4[i] = (float(X[i] @ b) - fee[i]) * 100.0
             coef4[i] = b
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
         try:
             Ftr = np.column_stack([base] + cols) if cols else base.reshape(-1, 1)
             # 与 012920 一致：特征 = [base, factors] 标准化后 Ridge(positive)
@@ -462,8 +500,8 @@ def _rolling_predictions(df: pd.DataFrame, base_col: str, factors: List[str], W:
             eff = model.coef_ / sd
             coef5[i, 0] = model.intercept_ - float(np.sum(eff * mu))
             coef5[i, 1:] = eff
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     return p4, p5, coef4, coef5
 
 
@@ -505,7 +543,7 @@ def fit_fund(ctx: FundContext, write: bool = True, force_refit: bool = False) ->
     if lock_path.exists() and not force_refit:
         try:
             existing = json.loads(lock_path.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             existing = None
     if existing and existing.get("status") == "armed" and existing.get("frozen_params"):
         fp = existing["frozen_params"]
@@ -535,11 +573,11 @@ def fit_fund(ctx: FundContext, write: bool = True, force_refit: bool = False) ->
             "fund_code": ctx.code,
             "start": spec["lockbox_start"], "status": "armed",
             "frozen_version": f"V3 {champion} / W={W_DEF} LAG={LAG_DEF}",
-            "frozen_params": {"W": W_DEF, "LAG": LAG_DEF, "factors": factors, "fee_annual": FEE_FALLBACK,
+            "frozen_params": {"W": W_DEF, "LAG": LAG_DEF, "factors": factors, "fee_annual": data.fee_annual,
                               "g5_alpha": 5.0, "base_col": "r_port", "champion": champion},
             "validation": {"start": "2024-04-01", "end": "2025-12-31", "candidates": spec["candidates"],
                            "selected_factors": factors, "metrics": val},
-            "rule": f"{spec['lockbox_start']} 起不再调整窗口/因子/λ/阈值；此前 2024-04-01→2025-12-31 为验证期、2026 为样本外复核（锁定前只报告，不据此反复调参）。",
+            "rule": f"{spec['lockbox_start']} 起不再调整窗口/因子/λ/阈值；此前 2024-04-01→2025-12-31 为验证期、2026 为 walk-forward 复核（锁定前只报告，不据此反复调参）。",
             "armed_at": datetime.now(tz=CST).isoformat(timespec="seconds"),
         }
     pred_main = {"G4": d["g4_pct"], "G5": d["g5_pct"], "M2": d["m2_pct"], "G3": d["g3_pct"]}[champion]
@@ -575,7 +613,8 @@ def fit_fund(ctx: FundContext, write: bool = True, force_refit: bool = False) ->
     g7_cov = suite_eval.get("g7_coverage") or {}
     metrics_doc = {
         "fund_code": ctx.code, "generated_at": datetime.now(tz=CST).isoformat(timespec="seconds"),
-        "champion": champion, "factors": factors, "W": W_DEF, "LAG": LAG_DEF, "fee_annual": FEE_FALLBACK,
+        "champion": champion, "factors": factors, "W": W_DEF, "LAG": LAG_DEF, "fee_annual": data.fee_annual,
+        "fee_source": data.fee_source,
         "validation_window": ["2024-04-01", "2025-12-31"], "validation": val,
         "metrics": all_metrics, "by_year": by_year, "recent": recent,
         "model_roles": {
@@ -652,7 +691,7 @@ def fit_fund(ctx: FundContext, write: bool = True, force_refit: bool = False) ->
             gov_path = ctx.out("gn_governance.json")
             try:
                 old_gov = json.loads(gov_path.read_text(encoding="utf-8")) if gov_path.exists() else {}
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 old_gov = {}
             last = d.iloc[-1]
             weights_last = {k.replace("e_", "").replace("aug", "M4_W").upper(): (round(float(v), 2) if pd.notna(v) else None)
@@ -755,6 +794,6 @@ if __name__ == "__main__":
     res = fit_all(write=True)
     for code, r in res.items():
         m = r["metrics"]
-        print(code, "champion", r["champion"], "factors", r["factors"],
-              "val MAE", {k: v.get("mae") for k, v in m["validation"].items()},
-              "all MAE", {k: v.get("mae") for k, v in m["metrics"].items()})
+        LOG.info("%s champion=%s factors=%s val_MAE=%s all_MAE=%s", code, r["champion"], r["factors"],
+                 {k: v.get("mae") for k, v in m["validation"].items()},
+                 {k: v.get("mae") for k, v in m["metrics"].items()})

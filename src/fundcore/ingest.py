@@ -4,6 +4,7 @@
 仅用于产品接入初版；所有数据落盘到 data/funds/<code>/，原始来源写进 profile。
 """
 from __future__ import annotations
+import logging
 import json
 import re
 import time
@@ -16,6 +17,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .registry import FundContext
+LOG = logging.getLogger(__name__)
 
 HEADERS = {"Referer": "https://fundf10.eastmoney.com/", "User-Agent": "Mozilla/5.0"}
 NAV_URL = "https://fund.eastmoney.com/pingzhongdata/{code}.js"
@@ -32,7 +34,7 @@ def _get(url: str, timeout: int = 20) -> str:
             r.raise_for_status()
             r.encoding = r.encoding or "utf-8"
             return r.text
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             last = e
             time.sleep(0.6 * (i + 1))
     raise RuntimeError(f"GET failed {url}: {last}")
@@ -49,7 +51,7 @@ def _parse_js_json(text: str, name: str, default=None):
         return default
     try:
         return json.loads(raw)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return default
 
 
@@ -199,7 +201,7 @@ def parse_holdings_html(html_text: str, code_hint: str = "") -> List[Dict]:
                 s = tds[i].get_text(" ", strip=True).replace(",", "").replace("%", "").strip()
                 try:
                     return float(s)
-                except Exception:
+                except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                     return None
             w_pct = num_cell(i_w)
             if w_pct is None:
@@ -224,15 +226,15 @@ def fetch_holdings(code: str, years: List[int]) -> pd.DataFrame:
     for y in years:
         try:
             text = _get(HOLD_URL.format(code=code, year=y))
-        except Exception as e:
-            print(f"[ingest {code}] holdings {y} failed: {e}")
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
+            LOG.warning("[ingest %s] holdings %s failed: %s", code, y, e)
             continue
         m = re.search(r'content:"(.*?)",arryear:', text, re.S)
         if not m:
             continue
         try:
             html = json.loads('"' + m.group(1) + '"')
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             html = m.group(1).replace('\\"', '"').replace("\\'", "'")
         rows.extend(parse_holdings_html(html, code))
         time.sleep(0.15)
@@ -292,8 +294,8 @@ def ingest_fund(ctx: FundContext, years: Optional[List[int]] = None) -> Dict:
         DEFAULT_PROXY = getattr(adapter, "DEFAULT_PROXY", {})
         RESIDUAL_PROXY = getattr(adapter, "RESIDUAL_PROXY", "US:QQQ")
         bench_fn = getattr(adapter, "benchmark_returns", None)
-    except Exception as e:
-        print(f"[ingest {ctx.code}] adapter import fallback: {e}")
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
+        LOG.warning("[ingest %s] adapter import fallback: %s", ctx.code, e)
         PROXY_MAP, DEFAULT_PROXY, RESIDUAL_PROXY, bench_fn = {}, {}, "US:QQQ", None
 
     pz = parse_pingzhong(ctx.code)
@@ -318,5 +320,7 @@ def ingest_fund(ctx: FundContext, years: Optional[List[int]] = None) -> Dict:
     if len(h):
         h["proxy_key"] = h.apply(proxy_for, axis=1)
     h.to_csv(ctx.path("holdings_top10.csv"), index=False, encoding="utf-8")
-    print(f"[ingest {ctx.code}] nav={len(pz['nav'])} {pz['nav'].date.min()}→{pz['nav'].date.max()}, holdings={len(h)} reports={h.report_date.nunique() if len(h) else 0}, name={prof['short_name']}")
+    LOG.info("[ingest %s] nav=%s %s→%s, holdings=%s reports=%s, name=%s", ctx.code, len(pz["nav"]),
+             pz["nav"].date.min(), pz["nav"].date.max(), len(h), h.report_date.nunique() if len(h) else 0,
+             prof.get("short_name"))
     return {"nav_rows": len(pz["nav"]), "holding_rows": len(h), "profile": prof}

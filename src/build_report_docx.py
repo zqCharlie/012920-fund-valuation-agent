@@ -31,13 +31,13 @@ def _data_dates():
             rows = list(csv.DictReader(fh))
         if rows:
             nav_latest = max(r["date"] for r in rows)[:10]
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
     quote_latest = "—"
     try:
         meta = json.loads((ROOT / "site" / "site_data.json").read_text(encoding="utf-8")).get("meta", {})
         quote_latest = meta.get("quotes_date") or "—"
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
     return nav_latest, quote_latest
 

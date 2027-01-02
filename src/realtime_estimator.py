@@ -92,7 +92,7 @@ def reload_data_if_changed(force: bool = False):
         try:
             import importlib
             importlib.reload(G)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
         _TRADE_DATES = None
         _HK_CAL = None
@@ -136,7 +136,7 @@ def load_hk_calendar() -> Dict[str, Dict]:
                     "holiday": str(r.get("holiday") or ""),
                     "source": str(r.get("source") or ""),
                 }
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             out = {}
     _HK_CAL = out
     return out
@@ -322,13 +322,13 @@ def resolve_fx(valuation_date: str, ref_date: str, bundle: Dict) -> Dict:
             out[cur] = {"ref_rate": ref_cny, "live_rate": live_cny,
                         "move_pct": (live_cny / ref_cny - 1) * 100 if ref_cny else 0.0,
                         "source": "fx_dual_track"}
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             out[cur] = {"ref_rate": 1.0, "live_rate": 1.0, "move_pct": 0.0, "source": "fallback_1"}
     # 其余币种（如 TWD 无即期列）：按官方中间价静态，仅 0 变动
     for cur in ("TWD",):
         try:
             r = float(G.fx_cny(cur, ref_date))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             r = 1.0
         out[cur] = {"ref_rate": r, "live_rate": r, "move_pct": 0.0, "source": "static_fx"}
     out["_meta"] = {
@@ -410,7 +410,7 @@ def rolling_beta(key: str, base_key: str, end_date: str, window: int = 60) -> fl
         if not math.isfinite(beta):
             return 1.0
         return float(min(2.0, max(0.2, beta)))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return 1.0
 
 
@@ -589,20 +589,20 @@ def load_eod_block(d: str) -> Optional[Dict]:
             x = json.loads(p.read_text(encoding="utf-8"))
             x["source"] = "eod_freeze"
             return x
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     lp = _legacy_live_path(d)
     if lp.exists():
         try:
             return _block_from_legacy(json.loads(lp.read_text(encoding="utf-8")))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     # 日频数据已经覆盖到 d 时，用 gn_models.live_estimate 兜底
     try:
         last_dates = [G.PD[k][-1] for k in ("US:SMH", "IDX:399006") if G.PD.get(k)]
         if last_dates and min(last_dates) >= d and d in G.NAV:
             return _block_from_legacy(G.live_estimate(d))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
     return None
 
@@ -651,7 +651,7 @@ def _snapshot_div(rows: List[Dict], ref_date: str) -> Tuple[Optional[float], Dic
         w0 = float(h["w"])
         try:
             ri = G.ret_cny(h["key"], h.get("cur") or RQ_CUR_FALLBACK.get(h.get("market"), "CNY"), s, ref_date)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             ri = 0.0
         out[str(h["key"])] = w0 * (1.0 + ri) / (1.0 + rnav) if rnav else w0
     return (G.NAV[ref_date] if ref_date in G.NAV else None), out, ("ok" if ref_date in G.NAV else "nav_ref_fallback")
@@ -931,12 +931,12 @@ def append_curve_point(block: Dict, ts: Optional[str] = None):
                         r = json.loads(line)
                         if str(r.get("t") or "") >= cutoff:
                             kept.append(line.rstrip("\n"))
-                    except Exception:
+                    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                         continue
             CURVE_PATH.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
         with CURVE_PATH.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
 
 
@@ -958,7 +958,7 @@ def build_curve_24h(now_bj: datetime, today_block: Optional[Dict], hours: int = 
                 t = t.replace(tzinfo=BJ_TZ)
             else:
                 t = t.astimezone(BJ_TZ)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             return
         if t < start or t > now_bj + timedelta(minutes=2):
             return
@@ -976,12 +976,12 @@ def build_curve_24h(now_bj: datetime, today_block: Optional[Dict], hours: int = 
                 for line in f:
                     try:
                         r = json.loads(line)
-                    except Exception:
+                    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                         continue
                     if kind == "history" and r.get("display_role") != "intraday_live":
                         continue
                     add_rec(r.get("t") if kind == "curve" else r.get("as_of"), r, kind)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
 
     if today_block:
@@ -1016,7 +1016,7 @@ def build_curve_24h(now_bj: datetime, today_block: Optional[Dict], hours: int = 
             v = rec.get(k)
             try:
                 item[k] = None if v is None or not math.isfinite(float(v)) else round(float(v), 4)
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 item[k] = None
         clean.append(item)
 
@@ -1052,7 +1052,7 @@ def append_history(block: Dict, ts: Optional[str] = None):
                 last = json.loads(tail[-1])
                 if all(last.get(k) == rec.get(k) for k in key_fields):
                     return
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     with p.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -1130,7 +1130,7 @@ def validate_live_snapshot(data: Dict, previous: Optional[Dict] = None) -> None:
         raise ValueError("today_live 缺少 g4_pct/est_nav_g4 核心字段")
     try:
         datetime.fromisoformat(str(data["generated_at"]))
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
         raise ValueError(f"generated_at 非法：{e}")
     if data.get("overall_quality") == "bad":
         raise ValueError("overall_quality=bad，拒绝覆盖上次可用快照")
@@ -1151,7 +1151,7 @@ def update_live_state(state_path: Path, ok: bool, data: Optional[Dict], error: O
     try:
         if state_path.exists():
             rec = json.loads(state_path.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         rec = {}
     iso = now.astimezone(BJ_TZ).isoformat(timespec="seconds")
     rec["last_attempt"] = iso
@@ -1176,7 +1176,7 @@ def update_live_state(state_path: Path, ok: bool, data: Optional[Dict], error: O
         rec.setdefault("last_success", None)
     try:
         _atomic_write_json(state_path, rec)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
     return rec
 
@@ -1188,6 +1188,7 @@ def main(argv=None):
     ap.add_argument("--state-out", default="", help="live_state.json 路径（默认与 --out 同目录）")
     ap.add_argument("--now", default=None, help="调试用：指定 ISO 时间（默认当前北京时间）")
     ap.add_argument("--no-history", action="store_true", help="不追加 live_history.jsonl")
+    ap.add_argument("--no-fetch", action="store_true", help="不抓取外部行情（离线/测试用）")
     args = ap.parse_args(argv)
 
     now = datetime.fromisoformat(args.now).astimezone(BJ_TZ) if args.now else datetime.now(tz=BJ_TZ)
@@ -1195,12 +1196,12 @@ def main(argv=None):
     p.parent.mkdir(parents=True, exist_ok=True)
     state_path = Path(args.state_out) if args.state_out else (p.parent / "live_state.json")
     try:
-        out = build_live_now(now=now)
+        out = build_live_now(now=now, fetch=not args.no_fetch)
         prev = None
         if p.exists():
             try:
                 prev = json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 prev = None
         validate_live_snapshot(out, previous=prev)
         _atomic_write_json(p, out)
@@ -1209,7 +1210,7 @@ def main(argv=None):
                 append_history(out["today_live"], ts=out.get("generated_at"))
                 if out.get("prev_close") and out["prev_close"].get("valuation_date") != out["today_live"].get("valuation_date"):
                     append_history(out["prev_close"], ts=out.get("generated_at"))
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 pass
         update_live_state(state_path, True, out, None, now)
         print(json.dumps({
@@ -1224,7 +1225,7 @@ def main(argv=None):
             "quality": out.get("overall_quality"),
         }, ensure_ascii=False))
         return 0
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
         msg = f"{type(e).__name__}: {e}"
         update_live_state(state_path, False, None, msg, now)
         print(json.dumps({"ok": False, "error": msg, "out": str(p)}, ensure_ascii=False), file=sys.stderr)

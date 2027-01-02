@@ -531,7 +531,7 @@ def resolve_fx_r8(T: str, P: str, bundle: Dict, now_bj: datetime, st: Dict) -> D
             try:
                 r = float(dual_ref[col])
                 rate = ref_usd / r if r else 1.0
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 rate = 1.0
             out[cur] = {"ref_rate": rate, "live_rate": rate, "move_pct": 0.0,
                         "source": "pboc_mid_carried_fx_dual_ref"}
@@ -546,12 +546,12 @@ def resolve_fx_r8(T: str, P: str, bundle: Dict, now_bj: datetime, st: Dict) -> D
                 out[cur] = {"ref_rate": ref_cny, "live_rate": live_cny,
                             "move_pct": (live_cny / ref_cny - 1) * 100 if ref_cny else 0.0,
                             "source": "fx_dual_track"}
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 out[cur] = {"ref_rate": 1.0, "live_rate": 1.0, "move_pct": 0.0, "source": "fallback_1"}
     for cur in ("TWD",):
         try:
             r = float(G.fx_cny(cur, P))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             r = 1.0
         out[cur] = {"ref_rate": r, "live_rate": r, "move_pct": 0.0, "source": "static_fx"}
     out["_meta"] = {
@@ -650,7 +650,7 @@ def _snapshot_div_r8(rows: List[Dict], P: str, anchor: Dict) -> Tuple[Optional[f
         else:
             try:
                 ri = G.ret_cny(key, h.get("cur") or E.RQ_CUR_FALLBACK.get(h.get("market"), "CNY"), s, P)
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 ri = 0.0
         out[key] = w0 * (1.0 + ri) / (1.0 + rnav) if rnav else w0
     return nav_p, out, status
@@ -1132,7 +1132,7 @@ def build_live_now_r8(now: Optional[datetime] = None, fetch: bool = True,
             prev_block = E.build_estimate(P, "eod", bp, now_bj, "上日收盘", "prev_close_eod", ph_prev)
             E.freeze_eod(prev_block)
             built_prev_now = True
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             prev_block = None
     if prev_block is not None:
         prev_block = dict(prev_block)
@@ -1144,7 +1144,7 @@ def build_live_now_r8(now: Optional[datetime] = None, fetch: bool = True,
     # 2) 目标锚定（用于 target_meta 与今日块）
     try:
         anchor_t = resolve_anchor_r8(T, P, bt, now_bj, st)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         anchor_t = None
 
     # 3) 今日实时块

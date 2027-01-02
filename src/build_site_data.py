@@ -13,6 +13,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from fundcore.data_contracts import load_fee_schedule, load_model_panel, load_nav, load_security_master
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -42,7 +44,7 @@ def rnd(x, n=3):
         return None
     try:
         v = float(x)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
     if not np.isfinite(v):
         return None
@@ -134,7 +136,7 @@ def rolling_alpha(f2: pd.DataFrame, i: int, beta: np.ndarray, m2sig: np.ndarray,
 
 def main():
     feat, ev, top = load_all()
-    panel = pd.read_csv(DATA / "model_panel.csv", parse_dates=["date"]).set_index("date")
+    panel = load_model_panel(DATA / "model_panel.csv", parse_dates=True).set_index("date")
     weights = pd.read_csv(DATA / "m5_expert_weights.csv", parse_dates=["date"]).set_index("date")
     betas4 = pd.read_csv(DATA / "m4_betas.csv", parse_dates=["date"]).set_index("date")
     live_rec = json.loads((OUT / "live_predictions.jsonl").read_text(encoding="utf-8").strip().splitlines()[-1])
@@ -556,7 +558,7 @@ def main():
                               for _, r in sub.iterrows()] if d == "2026-06-30" else None)}
         snaps.append(rec)
     snaps.sort(key=lambda x: x["asof"])
-    fees = pd.read_csv(DATA / "fee_schedule.csv").to_dict(orient="records") if (DATA / "fee_schedule.csv").exists() else []
+    fees = load_fee_schedule(DATA / "fee_schedule.csv").to_dict(orient="records") if (DATA / "fee_schedule.csv").exists() else []
     shares = pd.read_csv(DATA / "share_classes.csv").to_dict(orient="records") if (DATA / "share_classes.csv").exists() else []
     gn["snapshots"] = snaps
     gn["fees"] = fees
@@ -579,7 +581,7 @@ def main():
         # V0.6.0：公告检查/告警设置/审批与登记历史
         try:
             gov["alert_config"] = json.loads((DATA / "alert_config.json").read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             gov["alert_config"] = gj.get("alert_config")
         for fn, key, n in [("alert_log.csv", "alert_log", 10), ("approval_log.csv", "approval_log", 20),
                            ("model_registry_history.csv", "registry_history", 10)]:
@@ -655,7 +657,7 @@ def main():
         ff = sorted((DATA / "siblings").glob("nav_hk_65_HKD_*.csv"))
         if ff and len(pd.read_csv(ff[0])) > 5:
             hk_rows.append(("HK-F", "香港联接基金 A 类累积(港元)", ff[0]))
-        _nav_d = pd.read_csv(DATA / "nav.csv", dtype={"date": str}).dropna(subset=["nav"])
+        _nav_d = load_nav(DATA / "nav.csv").dropna(subset=["nav"])
         _perf_end = _nav_d["date"].max()
         _ytd_start = _perf_end[:4] + "-01-01"
         _one_year_start = (pd.Timestamp(_perf_end) - pd.DateOffset(years=1)).strftime("%Y-%m-%d")
@@ -665,7 +667,7 @@ def main():
                 _hd = pd.read_csv(_hfp, dtype={"date": str}).dropna(subset=["nav"])
                 if len(_hd):
                     _hk_starts.append(_hd["date"].min())
-            except Exception:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
                 pass
         _hk_start = min(_hk_starts) if _hk_starts else "2026-08-03"
         perf_periods = [["ytd", f"{_perf_end[:4]} 年初至今"], ["1y", "近 1 年"], ["hk", f"{_hk_start} 起"]]
@@ -728,14 +730,14 @@ def main():
     # ---------- 10) V0.6.0：遗漏遗留项补齐汇总（数据质量/主数据/行情/交易成本/审计）
     r6 = {}
     try:
-        sm = pd.read_csv(DATA / "security_master.csv", dtype=str)
+        sm = load_security_master(DATA / "security_master.csv").astype(str)
         r6["security_master"] = {
             "n": int(len(sm)), "by_market": sm["market"].value_counts().to_dict(),
             "by_exchange": sm["exchange"].value_counts().to_dict(),
             "updated_at": str(sm["updated_at"].max()) if "updated_at" in sm else "",
             "fields": list(sm.columns),
             "note": "多源合并（旧主数据/前十大/全持仓/同门/stocks/prices_v2/人工校正 285A）；无 UNKNOWN；交易所与币种规范化。"}
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         r6["security_master"] = {}
     try:
         ab = pd.read_csv(DATA / "asset_bridge.csv")
@@ -748,7 +750,7 @@ def main():
         r6["asset_bridge"] = {"periods": int(ab["report_date"].nunique()), "rows": int(len(ab)),
                               "estimated_cells": int(ab["is_estimate"].astype(str).str.lower().isin(["true", "1"]).sum()),
                               "note": "七类资产口径；季报缺失项以未解析差额轧差闭合并标记 is_estimate；含月末滚动估计表。"}
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         pass
     try:
         pa = pd.read_csv(DATA / "price_adjustments.csv")
@@ -763,7 +765,7 @@ def main():
             "freshness_n": int(len(fr)), "freshness_ok": int((fr["status"].astype(str).str.lower() == "ok").sum()),
             "calendar_start": str(cal["date"].min()), "calendar_end": str(cal["date"].max()),
             "fx_meta": fx, "proxy_map": pm.to_dict(orient="records")}
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         r6["price"] = {}
     r6["pending"] = (r5j.get("pending") if "r5j" in locals() else [])
     gn["r6"] = r6

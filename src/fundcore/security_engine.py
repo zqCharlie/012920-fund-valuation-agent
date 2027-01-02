@@ -7,12 +7,16 @@
 isin / listing_type / name_status / clean_name。
 """
 from __future__ import annotations
+import logging
+
+from .data_contracts import load_security_master
 import json, re
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
 import pandas as pd
+LOG = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -132,7 +136,7 @@ def _norm_rows_from_fund(code: str) -> List[dict]:
 
 def build() -> dict:
     p_common = DATA / "common" / "security_master.csv"
-    old = pd.read_csv(p_common, dtype=str).fillna("") if p_common.exists() else pd.DataFrame()
+    old = load_security_master(p_common).fillna("") if p_common.exists() else pd.DataFrame()
     n_before = len(old)
     rows: Dict[str, dict] = {}
     for _, r in old.iterrows():
@@ -213,12 +217,12 @@ def build() -> dict:
             au["security_master"].update({"before": n_before, "added": max(0, len(df) - n_before), "after": len(df),
                                           "v334_extended": True, "v334_by_fund": {c: len(v) for c, v in per_fund.items()}})
             audit_p.write_text(json.dumps(au, ensure_ascii=False, indent=2), encoding="utf-8")
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as _e:
+            LOG.debug("suppressed exception: %s", _e)
     return {"rows": len(df), "before": n_before, "added": max(0, len(df) - n_before),
             "by_fund": {c: len(v) for c, v in per_fund.items()},
             "name_status": df["name_status"].value_counts().to_dict()}
 
 
 if __name__ == "__main__":
-    print(build())
+    LOG.info("%s", build())

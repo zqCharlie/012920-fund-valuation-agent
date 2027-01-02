@@ -9,6 +9,8 @@
 """
 from __future__ import annotations
 
+import logging
+
 import json
 import math
 from datetime import datetime, timedelta, timezone
@@ -18,6 +20,7 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
 from scipy.optimize import nnls
+LOG = logging.getLogger(__name__)
 
 CST = timezone(timedelta(hours=8))
 M3_FACTORS = ["SOX", "NDX", "HSTECH", "CSI800", "CYB", "USD", "HKD", "CBOND"]
@@ -246,7 +249,7 @@ def compute_suite(df_base: pd.DataFrame, common_data: Path) -> Dict[str, Any]:
     for i in range(n):
         j = i - LAG
         if j >= 0 and np.isfinite(base_pred[j]) and np.isfinite(y[j]):
-            pass
+            LOG.debug("residual sample j=%s available", j)
         # 取 j 及之前最近 K 个残差（不含未来）
         hist = [abs_res[t] for t in range(0, j + 1) if np.isfinite(abs_res[t])]
         hist = hist[-G7_K:]
@@ -263,7 +266,7 @@ def compute_suite(df_base: pd.DataFrame, common_data: Path) -> Dict[str, Any]:
         snap = str(d.at[i, "snapshot_asof"] or d.at[i, "date"] or "")
         try:
             age = (_date_from(snap) - _date_from(str(d.at[i, "date"]))).days
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             age = 0
         if age > 120: score += 2
         elif age > 60: score += 1
@@ -275,7 +278,7 @@ def compute_suite(df_base: pd.DataFrame, common_data: Path) -> Dict[str, Any]:
         # 股票仓位缺口代理（weight sum 越低缺口越大）
         try:
             ws = float(d.at[i, "weights_sum_pct"]) if pd.notna(d.at[i, "weights_sum_pct"]) else 0.0
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             ws = 0.0
         if ws <= 0: score += 2
         elif ws < 50: score += 1

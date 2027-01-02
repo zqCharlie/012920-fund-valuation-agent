@@ -1,0 +1,9 @@
+[Unit]
+Description=fund-valuation-agent scheduler tick (single clock)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/fund-valuation-agent
+ExecStart=/opt/fund-valuation-agent/bin/run_schedule_tick.sh
+Environment=FV_PUBLISHER=none

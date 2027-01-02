@@ -1,0 +1,6 @@
+# fund-valuation-agent 系统 cron 调度示例（S3-07）
+# 安装：bash bin/install_cron.sh
+# 说明：单一时钟；由 src/schedule_tick.py 按 config/scheduler.json 判定到期任务。
+SHELL=/bin/sh
+CRON_TZ=Asia/Shanghai
+*/2 * * * * __ROOT__/bin/run_schedule_tick.sh >> __LOG__ 2>&1

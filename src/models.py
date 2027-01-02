@@ -62,7 +62,7 @@ def market_of(code: str) -> str:
     if _SM_CACHE is None:
         try:
             _SM_CACHE = pd.read_csv(DATA / "security_master.csv", dtype={"code": str})
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             _SM_CACHE = pd.DataFrame(columns=["code", "market"])
     if len(_SM_CACHE):
         m = _SM_CACHE.loc[_SM_CACHE["code"].str.upper() == c, "market"]

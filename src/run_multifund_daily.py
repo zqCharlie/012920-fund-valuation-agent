@@ -50,7 +50,7 @@ def main() -> int:
     if state_path.exists():
         try:
             state["last_run"] = json.loads(state_path.read_text(encoding="utf-8")).get("started_at")
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     targets = []
     for ctx in reg.values():
@@ -74,14 +74,14 @@ def main() -> int:
                 item["fetch"] = {"ran": True, "ok": True, "years": [cur_year - 1, cur_year]}
             else:
                 item["fetch"] = {"ran": False, "skipped": True}
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             item["fetch"] = {"ran": True, "ok": False, "error": f"{type(e).__name__}: {e}"}
         try:
             r = fit_fund(ctx, write=True)
             m = r["metrics"]
             item["model"] = {"ok": True, "champion": r["champion"], "factors": r["factors"],
                              "main_mae": (m.get("metrics", {}).get("main") or {}).get("mae")}
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             item["model"] = {"ok": False, "error": f"{type(e).__name__}: {e}"}
             item["error"] = traceback.format_exc(limit=4)
             state["ok"] = False
@@ -91,7 +91,7 @@ def main() -> int:
                 item["realtime"] = {"ok": True, "valuation_date": live.get("valuation_date"),
                                     "phase": live.get("phase"),
                                     "g4_pct": (live.get("today_live") or {}).get("g4_pct")}
-            except Exception as e:
+            except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
                 item["realtime"] = {"ok": False, "error": f"{type(e).__name__}: {e}"}
                 # 实时失败不阻断模型与站点（保留上次成功 live_now）
         else:
@@ -108,7 +108,7 @@ def main() -> int:
         out.write_text(json.dumps(payloads, ensure_ascii=False, indent=2), encoding="utf-8")
         state["v3_funds"] = list(payloads.keys())
         state["v3_console_data"] = str(out.relative_to(ROOT))
-    except Exception as e:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
         state["ok"] = False
         state["console_error"] = f"{type(e).__name__}: {e}"
 
@@ -117,7 +117,7 @@ def main() -> int:
             import build_site
             build_site.main()
             state["build_site"] = "ok"
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration) as e:
             state["ok"] = False
             state["build_site_error"] = f"{type(e).__name__}: {e}"
 

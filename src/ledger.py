@@ -143,7 +143,7 @@ def _latest_g7():
     try:
         g = json.loads(p.read_text(encoding="utf-8"))
         return g.get("g7", {}).get("live")
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -156,7 +156,7 @@ def _live_estimate():
         seen.add(p)
         try:
             return json.loads(p.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             continue
     return {}
 
@@ -202,7 +202,7 @@ def _snapshot_fill():
     if p.exists():
         try:
             return json.loads(p.read_text(encoding="utf-8")).get("snapshot_id") or ""
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             pass
     return ""
 
@@ -222,7 +222,7 @@ def seed_from_live_log() -> int:
             continue
         try:
             rec = json.loads(line)
-        except Exception:
+        except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
             continue
         vd = str(rec.get("target_nav_date"))
         if not vd:

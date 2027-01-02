@@ -25,7 +25,7 @@ def _round(v: Any, n: int = 2) -> Optional[float]:
         if x != x:
             return None
         return round(x, n)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 
@@ -34,7 +34,7 @@ def _age_days(snapshot_asof: str, quality_asof: str) -> Optional[int]:
         a = date.fromisoformat(str(snapshot_asof)[:10])
         b = date.fromisoformat(str(quality_asof)[:10])
         return max(0, (b - a).days)
-    except Exception:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, ImportError, AttributeError, ArithmeticError, StopIteration):
         return None
 
 

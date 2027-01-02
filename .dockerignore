@@ -1,0 +1,6 @@
+.git
+node_modules
+__pycache__
+*.pyc
+output/logs
+.tmp-tool-results

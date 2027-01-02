@@ -17,7 +17,7 @@
 | 历史与经理研究 | 2022–2026 回填 28 期事件/19 期 qref/19 期 top10/9 期全持仓（勾稽 ±0.5pp）；两新基金 56 份报告抽取与 MR1–MR7 落盘；012920 master v2 成立日修正 2022-01-11（MR3 partial） | `scripts/v3_backfill_history.py`、`scripts/v3_extract_reports.py`、`src/fundcore/research/`、`data/funds/<code>/knowledge/` |
 | 锁盒 | 新基金 `lockbox.v2`（G7 conformal K=120/LAG=2）；012920 lockbox SHA 前缀 `0b93b2e76e38d497` 未变 | `data/funds/<code>/lockbox.json` |
 | 验收 | 全量 **151 tests OK**（新增 6 项全基金实时刷新测试）；`node --check` 通过；1280/390/320 三基金×八视图回归 0 problems/0 errors；七主题切换/刷新持久化通过；HTML 778,541 chars / 819,316 bytes（≤800,000 预算） | `tests/`、`src/build_site.py`、`docs/05_reports/RPT-003...` |
-| 限制/未完成 | GitHub/发布页未推送或更新（本轮仅发布前质检与准备）；539002 公共样本 n=515（27 天官方 NAV 休市缺口，不可抗力）；002891 MR2 partial（cohort_full 仅 schema）、MR6 未过门槛只展示；539002 MR2/MR4/MR6 不适用；012920 MR3 partial | 见 `docs/05_reports/RPT-001...`、`docs/03_model_data/DATA-001...` |
+| 限制/未完成 | GitHub 仓库已更名 `fund-valuation-agent` 并同步完整项目至 `main`；GitHub Pages 与线上观测台页已更新；539002 公共样本 n=515（27 天官方 NAV 休市缺口，不可抗力）；002891 MR2 partial（cohort_full 仅 schema）、MR6 未过门槛只展示；539002 MR2/MR4/MR6 不适用；012920 MR3 partial | 见 `docs/05_reports/RPT-001...`、`docs/03_model_data/DATA-001...` |
 
 ## 常用命令
 
